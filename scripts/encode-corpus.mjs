@@ -6,9 +6,9 @@
 // folds over the marks (scripts/fold-corpus.mjs; janus lists candidates; penelope commits), run later, as often as the judges improve,
 // without reading a document again.
 //
-//   text-marks  INS·Figure  addr marks:doc:<sha256>  body { source, language, parser, rows, sentences, extent: [from, to), blob, bytes }
-//               `extent` is the work's characters inside the file's text (after the header, inside the Gutenberg markers); the marks'
-//               addresses count UTF-16 units into that extent with \r dropped. `blob` is the pack's sha256 in this pharos.
+//   text-marks  INS·Figure  addr marks:<sha16 of the work's text>  body { source: doc:<sha256 of the file>, language, parser, lexicon, rows, cuts, blocks, blob, bytes }
+//               written by khora's own door for the encoding (the-fold/pharos-fold.mjs writeMarks), under the canonical codec. The work's
+//               extent inside the file (after the header, inside the Gutenberg markers, \r dropped) is in encode-checkpoint.jsonl.
 //
 // ANY language whose codec is filed (not only English): the document's own label -> khora's stemOf -> that stem's parser prior. No label,
 // no stem, or no parser prior is a typed gap, counted, never another language's codec. This is NOT the canonical read and does not claim
@@ -27,10 +27,10 @@ const BUDGET = Number(arg("--budget-sec", 0)) || Infinity, MAX_BYTES = Number(ar
 const OUT = path.resolve(arg("--dir", path.join(ROOT, "..", "zenodotus-pharos", `marks-${SI}of${SN}`))); fs.mkdirSync(OUT, { recursive: true });
 const KHORA = process.env.KHORA_HOME ? path.resolve(process.env.KHORA_HOME) : path.join(ROOT, "..", "khora");
 const PHAROS = process.env.PHAROS_HOME ? path.resolve(process.env.PHAROS_HOME) : path.join(ROOT, "..", "pharos");
-const { grammarFor, readingRows } = await import(path.join(KHORA, "native/the-fold/pharos-reading.mjs"));
-const { packRows, PACK_SCHEMA } = await import(path.join(KHORA, "native/the-fold/reading-pack.mjs"));
+process.env.PHAROS_HOME = PHAROS; process.env.PHAROS_FORMAT ??= "phb";
+const { writeMarks, CANONICAL_FOLD } = await import(path.join(KHORA, "native/the-fold/pharos-fold.mjs"));
+const { blocksOfText } = await import(path.join(KHORA, "native/the-fold/fold-episodes.mjs"));
 const { stemOf } = await import(path.join(KHORA, "native/the-fold/language-grammar.js"));
-const { open, weave, putBlob } = await import(path.join(PHAROS, "lib", "pharos.mjs"));
 export const header = (text) => {   // a leading `---` block of `key: value` lines, read by line (a file format)
   const claims = {}; if (!text.startsWith("---\n")) return { claims, bodyStart: 0 };
   let pos = 4;
@@ -48,9 +48,7 @@ if (process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).
   all.sort((a, b) => (a.sha256 < b.sha256 ? -1 : 1));   // a stable, content-addressed order: shards and strides are reproducible
   const mine = all.filter((d) => !ONLY || d.path.startsWith(ONLY)).filter((_, i) => i % STRIDE === 0).filter((_, i) => i % SN === SI);
   const done = new Set(), dcp = path.join(OUT, "encode-checkpoint.jsonl"); if (fs.existsSync(dcp)) for (const l of fs.readFileSync(dcp, "utf8").split("\n")) if (l) done.add(JSON.parse(l).sha256);
-  const h = open("marks", { dir: OUT, writer: "zenodotus-marks", format: "phb" });
-  weave(h, { cell: "DEF·Figure", kind: "kind", addr: "kind:text-marks", body: { name: "text-marks", cell: "INS·Figure", why: "the codec's rows for a document, packed with their addresses and without the text: nominations by the UD parser prior, not definitions" } });
-  const t0 = Date.now(), st = { documents: 0, chars: 0, rows: 0, packBytes: 0, encodeMs: 0, byLanguage: {}, gaps: { no_label: 0, no_stem: 0, no_parser_prior: {}, too_large: 0 }, failed: [] };
+  const t0 = Date.now(), st = { documents: 0, chars: 0, rows: 0, packBytes: 0, encodeMs: 0, byLanguage: {}, gaps: { no_label: 0, no_stem: 0, too_large: 0 }, failed: [] };
   for (const d of mine) {
     if ((Date.now() - t0) / 1000 > BUDGET || st.documents >= LIMIT) break;
     if (done.has(d.sha256)) continue;
@@ -58,19 +56,16 @@ if (process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).
     const text = fs.readFileSync(file, "utf8"), { claims, extent, body } = bodyOf(text);
     if (!claims.language) { st.gaps.no_label++; continue; }
     const stem = stemOf(claims.language); if (!stem) { st.gaps.no_stem++; continue; }
-    const g = await grammarFor(stem); if (g.gap) { st.gaps.no_parser_prior[stem] = (st.gaps.no_parser_prior[stem] ?? 0) + 1; continue; }
-    try {
-      const m0 = performance.now(), rows = readingRows(g, body), pack = packRows(rows), ms = performance.now() - m0;
-      const sentences = rows.length ? rows.at(-1).s + 1 : 0, blob = putBlob(h, pack), docAddr = `doc:${d.sha256}`;
-      weave(h, { cell: "INS·Figure", kind: "text-marks", addr: `marks:${docAddr}`, body: { source: docAddr, language: stem, parser: g.prior, rows: rows.length, sentences, unaddressed: rows.filter((r) => r.at == null).length, extent, blob, bytes: pack.length, pack: PACK_SCHEMA },
-        basis: { door: "khora native/the-fold/pharos-reading.mjs#readingRows (the encoding only: no cast, no binding, no gate act)", nominated: g.prior, tokenizer: g.tokenizer ? "prior" : "none (whitespace and punctuation)", note: "labels and the sentence index are nominations by the UD parser prior, not definitions" } });
-      st.documents++; st.chars += body.length; st.rows += rows.length; st.packBytes += pack.length; st.encodeMs += ms; const L = (st.byLanguage[stem] ??= { documents: 0, chars: 0 }); L.documents++; L.chars += body.length;
-      fs.appendFileSync(dcp, JSON.stringify({ sha256: d.sha256, path: d.path, language: stem, chars: body.length, rows: rows.length, bytes: pack.length, ms: Math.round(ms) }) + "\n");
+    try {   // khora's own door for the encoding (writeMarks): the canonical codec for English (round 35: clitics, lexicon); another language's codec as filed, its options unmeasured
+      const m0 = performance.now(), m = await writeMarks(body, { language: stem, log: "marks", dir: OUT, writer: "zenodotus-marks", source: `doc:${d.sha256}`, codec: stem === "eng" ? CANONICAL_FOLD.codec : {}, blocks: blocksOfText(body) }), ms = performance.now() - m0;
+      if (m.gap) { const G = (st.gaps[m.gap] ??= {}); G[stem] = (G[stem] ?? 0) + 1; continue; }
+      st.documents++; st.chars += body.length; st.rows += m.rows; st.packBytes += m.bytes; st.encodeMs += ms; const L = (st.byLanguage[stem] ??= { documents: 0, chars: 0 }); L.documents++; L.chars += body.length;
+      fs.appendFileSync(dcp, JSON.stringify({ sha256: d.sha256, text: m.sha, path: d.path, language: stem, extent, chars: body.length, rows: m.rows, bytes: m.bytes, ms: Math.round(ms) }) + "\n");
     } catch (e) { st.failed.push({ path: d.path, why: String(e.message).split("\n")[0].slice(0, 160) }); }
     if (st.documents % 20 === 0) process.stdout.write(`\r  shard ${SI}: ${st.documents} docs, ${(st.chars / 1e6).toFixed(1)}M chars, ${((Date.now() - t0) / 1000).toFixed(0)}s`);
   }
   const bytes = fs.readdirSync(OUT).reduce((n, f) => n + fs.statSync(path.join(OUT, f)).size, 0);
-  const summary = { schema: "CorpusEncodeRun@1", shard: `${SI}/${SN}`, door: "khora pharos-reading.mjs readingRows + reading-pack.mjs packRows", dials: { only: ONLY, stride: STRIDE, max_bytes: MAX_BYTES === Infinity ? null : MAX_BYTES, budget_sec: BUDGET === Infinity ? null : BUDGET }, assigned: mine.length, ...st, failed_count: st.failed.length,
+  const summary = { schema: "CorpusEncodeRun@1", shard: `${SI}/${SN}`, door: "khora the-fold/pharos-fold.mjs writeMarks (canonical codec for eng)", dials: { only: ONLY, stride: STRIDE, max_bytes: MAX_BYTES === Infinity ? null : MAX_BYTES, budget_sec: BUDGET === Infinity ? null : BUDGET }, assigned: mine.length, ...st, failed_count: st.failed.length,
     chars_per_ms: st.encodeMs ? +(st.chars / st.encodeMs).toFixed(1) : null, pack_bytes_per_row: st.rows ? +(st.packBytes / st.rows).toFixed(2) : null, pack_share_of_text: st.chars ? +(st.packBytes / st.chars).toFixed(4) : null, pharos_bytes: bytes, seconds: Math.round((Date.now() - t0) / 1000) };
   fs.writeFileSync(path.join(OUT, "encode-summary.json"), JSON.stringify(summary, null, 1));
   console.log(`\n${JSON.stringify({ ...summary, failed: undefined })}`);
