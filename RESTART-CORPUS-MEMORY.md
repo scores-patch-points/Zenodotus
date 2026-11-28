@@ -30,18 +30,17 @@ log 1.6 bytes for a character of text, none of it the text. On one long book the
 |---|---|
 | provenance (one `source` entry per document) | built for all 16,953 documents (372.9M words); `manifests/corpus-ingest-manifest.json` |
 | which documents can be read | `manifests/corpus-reading-plan.json` (built for the OLD door: 55.5% of words readable English, 29.0% readable with typed gaps, 5.1% no stem, 10.5% no label). The encode path reads any language with a parser prior, so this plan undercounts; not yet rebuilt |
-| encode and fold for the corpus | `scripts/encode-corpus.mjs`, `scripts/fold-corpus.mjs` (commit 60fba791, LOCAL ONLY: the push was refused and needs the owner's word). Trial on 40 Old Bailey documents: 13.4M characters encoded in 176 s, folded in 9 s |
-| the corpus scripts versus khora today | BEHIND. They call the round 33 fold (names only, deflate packs, JSON activation). They do not yet use: the codec's clitics and lexicon (round 35), the other kinds of referent (round 34), packed referents, `writeMarks` |
+| encode and fold for the corpus | `scripts/encode-corpus.mjs`, `scripts/fold-corpus.mjs`, now thin callers of khora's own door (`the-fold/pharos-fold.mjs` `writeMarks`, `writeFoldReferents`, `CANONICAL_FOLD` round 35; khora 320ac49). LOCAL ONLY: the push needs the owner's word. Trial (exploratory, 12 Old Bailey documents, 3,586,384 characters, 2026-11-28): encode 45 s (79.7 characters/ms), fold 31 s, log 3.78 MB = 1.05 bytes a character, none of it the text; a second fold wrote nothing (12 of 12 reused) but still took 31 s, because it folds before it compares |
+| referent ids | scoped to their text by khora's fold: the same name in two documents is no longer one referent by accident. The night's `standing-being` still counts the old `activation` ids and has NOT been moved to `text-referents` |
+| other languages | encoded with their own codec as filed; folded with names and the measured register only (the other kinds are measured for English only) |
 | the day, the night, recall, falsifiers (old path) | `read-corpus.mjs`, `consolidate-corpus.mjs`, `recall-corpus.mjs`, `falsify-corpus-memory.mjs`: still work on what the old door wrote; the night reads `activation` entries, which the fold also writes |
 | the full run over the corpus | **not done**. About 40 documents through each path |
 
-## Before any corpus run: one correctness fix
+## Before any corpus run
 
-A referent's id is a hash of its words (`ref:name:<hash>`, `ref:nominal:<hash>`, `ref:speaker`). Inside one document that is a fine
-local key. Across documents it silently says that every "John Smith", every "report" and every speaker is one being. Sameness across
-documents is a corpus-level judgement (the night nominates it, penelope declares it); it must be a separate entry, never an accident
-of the id. The night's `standing-being` (floor 2) currently counts by that id. Fix this before running the corpus, or the model will
-assert identities nobody judged.
+Done: referent ids are scoped to their text (khora round 36). Not done: the night (`consolidate-corpus.mjs`) and recall read the old
+`activation` entries, which the fold no longer writes; they must read `text-referents` (khora `referentsOf`), and sameness across
+documents must be its own entry, judged, never an accident of an id.
 
 ## The decisions that are the owner's
 
@@ -85,8 +84,8 @@ Clone the siblings beside each other (`khora`, `janus`, `pharos`, `penelope`, `Z
 
 ## Open threads, in order
 
-1. Scope referent ids to their document; write cross-document sameness as its own entry (above).
-2. Bring `encode-corpus.mjs` and `fold-corpus.mjs` up to khora's round 35 path (codec options, kinds, packed referents).
+1. Move the night and recall from `activation` to `text-referents`; write cross-document sameness as its own entry (above).
+2. Done 2026-11-28: the corpus scripts call khora's door.
 3. Rebuild the reading plan for the encode path (any language with a parser prior).
 4. Per (collection, language) deposits for the reading plan, written in bulk at the end of an encode run, with the plan's first
    choice with and without them as the control (agreed with the session working on trail deposits).
