@@ -1,51 +1,96 @@
 # Restart: the corpus memory (Zenodotus → the pharos)
 
-Written 2026-11-28 at the end of a working session, so the next one can pick up without re-deriving anything. Everything below that is code is on `main` in Zenodotus, khora and penelope; what lives only on a machine is listed with how to rebuild it and the hash to check it against.
+Rewritten 2026-11-28 (evening) after khora rounds 33 to 35 changed how the corpus should be read. The morning version of this file
+described a read through khora's canonical door at about 1 KB/s; that path is superseded for the corpus by the encode-and-fold path
+below. Everything that is code is on a branch or a draft PR named here; what lives only on a machine is listed with how to rebuild it.
 
 ## The goal
 
-All of Zenodotus as the reader's priors and as memory a chat can draw on. Three things, all written to the pharos (binary, PHB1): the **corpus** (Zenodotus itself, never restated), the **model** (what reading it changed in the reader), the **activation paths** (byte addresses from the model back into the corpus). The design, stage by stage on the 27-cell cube and by holon level, with every falsifier and result: `INGEST-CUBE.md`.
+All of Zenodotus as the reader's priors and as memory a chat can draw on. Three things, all written to the pharos (binary, PHB1): the
+**corpus** (Zenodotus itself, never restated), the **model** (what reading it changed in the reader), the **activation paths** (byte
+addresses from the model back into the corpus). The design by cube cell and holon level: `INGEST-CUBE.md`. The current understanding
+of how the layers nest: khora `identity/ESSAY-THE-LAYERS-OF-READING-AND-THE-CUBE.md`.
+
+## What changed, and why it matters here
+
+Reading is now two steps, not one (khora PR 122, `identity/novels/NOVELS-RESULTS-ROUND33.md`, `…34.md`, `…35.md`):
+
+1. **Encode** (once per document): the language's codec gives each token its row (part of speech, features, head, relation, address);
+   the rows are packed and kept, not the text. About 87 characters per millisecond on one core for English.
+2. **Fold** (as often as the judges improve, without reading again): who is mentioned where is read off the rows: names, he/she by
+   khora's presence rung, I/we/you, common-noun referents, it/they, appositions.
+
+Measured on unseen English GUM documents with the official CorefUD scorer (CoNLL F1): the fold through a binary pharos log 52.65
+against the old read's best 30.35 (GUM test, the clean file); khora's two steps 6.9 s against the read's about 18 s on that file; the
+log 1.6 bytes for a character of text, none of it the text. On one long book the stored record is 0.84 bytes a character.
 
 ## Where it stands
 
 | part | state |
 |---|---|
 | provenance (one `source` entry per document) | built for all 16,953 documents (372.9M words); `manifests/corpus-ingest-manifest.json` |
-| which documents the reader can read | `manifests/corpus-reading-plan.json`: 55.5% of words readable English, 29.0% readable with typed gaps, 5.1% no stem, 10.5% no label |
-| the day, the night, recall, falsifiers | built and tested on 32 + 8 Old Bailey trials; `scripts/read-corpus.mjs`, `consolidate-corpus.mjs`, `recall-corpus.mjs`, `falsify-corpus-memory.mjs` |
-| the full read of the corpus | **not done**: about 40 documents read. Blocked by time (about 14 core-days for the readable English at ~1 KB/s per core) and by where to run it (below) |
+| which documents can be read | `manifests/corpus-reading-plan.json` (built for the OLD door: 55.5% of words readable English, 29.0% readable with typed gaps, 5.1% no stem, 10.5% no label). The encode path reads any language with a parser prior, so this plan undercounts; not yet rebuilt |
+| encode and fold for the corpus | `scripts/encode-corpus.mjs`, `scripts/fold-corpus.mjs` (commit 60fba791, LOCAL ONLY: the push was refused and needs the owner's word). Trial on 40 Old Bailey documents: 13.4M characters encoded in 176 s, folded in 9 s |
+| the corpus scripts versus khora today | BEHIND. They call the round 33 fold (names only, deflate packs, JSON activation). They do not yet use: the codec's clitics and lexicon (round 35), the other kinds of referent (round 34), packed referents, `writeMarks` |
+| the day, the night, recall, falsifiers (old path) | `read-corpus.mjs`, `consolidate-corpus.mjs`, `recall-corpus.mjs`, `falsify-corpus-memory.mjs`: still work on what the old door wrote; the night reads `activation` entries, which the fold also writes |
+| the full run over the corpus | **not done**. About 40 documents through each path |
 
-Merged along the way: khora #118 (doors take `minCharacters`; the gate writes a read in one bulk write, about 6× faster; DMD renamed apart), #119 (rounds 31 and 32: two opt-in being-ladder rungs, preregistered, results in `identity/novels/NOVELS-RESULTS-ROUND31.md` and `ROUND32.md`), #121 (unknown languages refused, never read as English; the language alias table `LanguageAliases@1`); penelope #18; Zenodotus #15, #17, #18.
+## Before any corpus run: one correctness fix
 
-## The one decision that unblocks the rest
+A referent's id is a hash of its words (`ref:name:<hash>`, `ref:nominal:<hash>`, `ref:speaker`). Inside one document that is a fine
+local key. Across documents it silently says that every "John Smith", every "report" and every speaker is one being. Sameness across
+documents is a corpus-level judgement (the night nominates it, penelope declares it); it must be a separate entry, never an accident
+of the id. The night's `standing-being` (floor 2) currently counts by that id. Fix this before running the corpus, or the model will
+assert identities nobody judged.
 
-Where the full read runs. This cloud container restarts when idle and loses its processes and anything not pushed. Options: the owner's machine (attach a folder), a persistent cloud environment with a resumable job, or a declared sample (e.g. `--stride N`). The pharos for the whole corpus is expected to stay under 1 GB in its compact form; measured so far: the gate's own entries about 1.16 MB per 130K characters, the compact index and deposits about 0.24 MB.
+## The decisions that are the owner's
+
+- **Where the full run executes.** This cloud container loses its processes when idle. At 87 characters per millisecond the English
+  part (about 2.2 GB of text by estimate) is roughly 7 core-hours to encode, and the fold is minutes. Options: the owner's machine, a
+  persistent environment with a resumable job (the scripts are resumable and sharded), or a declared sample (`--stride N`).
+- **The size target.** Measured 0.84 bytes a character on a long document, 1.6 on short ones; for the English part that is about
+  2 to 3.5 GB, under 5 GB and not under 1 GB. Under 1 GB needs either a harder squeeze than Brotli gives (not found) or not keeping
+  the rows for documents nobody asks about.
+- **Pushes.** pharos 52aacce (the per-kind rule for what counts as latest, which khora's fold asks for) and Zenodotus 60fba791 are
+  local only. Another session's pharos PR 2 (marks between agents) is designed to meet that rule.
+- **khora's red CI.** `native/organs/cast-identity.test.mjs` R1 compares the read's entry on three fixtures with hashes recorded for
+  "base 15f82fcd". On this machine and in CI the hashes are different at 15f82fc itself, at the commit that recorded them (190d769)
+  and at today's head, and they do not change with janus's priors of 2026-11-20 or of today. So the recorded values came from a
+  machine with data this one lacks, and no commit since can be blamed. Options: record this environment's hashes beside the owner's,
+  or make the fixtures' read independent of machine-local givers. Not changed.
 
 ## Rebuild what lived only on the machine
 
-Clone the siblings beside each other (`khora`, `janus`, `pharos`, `penelope`, `Zenodotus` in one directory). Environment for every read: `PHAROS_HOME=../pharos KHORA_HOME=../khora KHORA_PRIORS_DIR=../janus/priors`.
+Clone the siblings beside each other (`khora`, `janus`, `pharos`, `penelope`, `Zenodotus`). Environment:
+`PHAROS_HOME=../pharos KHORA_HOME=../khora KHORA_PRIORS_DIR=../janus/priors`.
 
-1. **Provenance pharos and the checkpoint the other scripts need** (about 15 min):
-   `node scripts/ingest-corpus.mjs --dir ../zenodotus-pharos` → `../zenodotus-pharos/ingest-checkpoint.jsonl`.
-2. **The Wiktionary pack** (192 MB): `node scripts/wiktionary/fetch-wiktionary-slim.mjs --dir ~/.cache/live_priors/wiktionary`; sha256 `3ca48e8a84125a07279c756e408b219939bb96820851d7ae6d6bb6abb95ba478` (v2; the `v3` and Spanish packs janus's `run.sh` names were never published).
-3. **The hyperlexicon** (janus, about 25 min, 6.7 GB), in `janus/scripts/hyperlexicon` with `HL_ZEN=<Zenodotus> HL_OUT=<out>`:
-   `python3 -I s0_ground.py`, `python3 -I s1_postings.py`, `node s2_givers.mjs --pack <pack> --giver wiktionary-en --version 2026-10-01-v2`, `python3 -I s3_join.py`, `python3 -I s4_gates.py` (all four gates T1-T4 passed), the manifest and head lines of `run.sh`, `python3 -I s5_compile.py`. Head last built: `997d3665b8acc8bfd9db23ea649ed2e480cd165ffa59cf0ffd38dd6a50af40a3`. No dates input was available (P1 resolutions 0).
-   Door: `node janus/native/organs/hyperlexicon/door.mjs --log <out> --zen <Zenodotus> --port 11450`. Its `names` ask answers only dotted forms by design.
-4. **Gold for the reader's rounds** (UD English GUM, master): train sha256 `4672bc446b6f516877b023384d2e33952bb012aca052506b197c92ddba67b78e` (the one khora's baseline pins), test `40854b004a1475412c8cdd0ba9536d77e4876467238d8e035718dd33bd29c1e3`, dev `ed955aa38fe62d3c2670701ef92dd577608a9a10c5ee452e6990dc3d1fe3c7ce`. With them, `GUM_TRAIN=<train> node identity/novels/gum-falsify3.mjs E` reproduces the baseline (CONTROL 101/40 on slice E).
-5. **The language alias table** (only to rebuild it): the Library of Congress ISO 639-2 table from `datasets/language-codes` (`data/language-codes-full.csv`, sha256 `72735a905b71b9779344429a2a50ce973990e09186cc2a43b927769a1ab635e9`, ODC-PDDL-1.0); `node scripts/build-language-aliases.mjs <csv> [--pharos <dir>]` in khora. SIL's own host was not reachable from the cloud environment.
+1. **Provenance pharos and the checkpoint** (about 15 min): `node scripts/ingest-corpus.mjs --dir ../zenodotus-pharos`.
+2. **Gold for the reader's rounds**: UD English GUM master: train sha256 `4672bc44…`, dev `ed955aa3…`, test `40854b00…`. The scorer
+   needs each mention's head: `udapi` 0.5.2 `corefud.MoveHead`, written with the header `eid-etype-head-other` (dev `a171dd27…`, test
+   `fa5d7bd9…`). Two held-out sets of 40 train documents were chosen by sha256 of the document id (positions 1-40 and 41-80, the first
+   two documents of the file left out); 115 train documents are still unscored.
+3. **The scorer**: `pip install udapi` and `identity/givers/corefud-scorer/requirements.txt` (khora).
+4. **The Wiktionary pack and the hyperlexicon** (only for the old recall path and for a synonymy giver; not needed to encode or
+   fold): as in the morning version: `node scripts/wiktionary/fetch-wiktionary-slim.mjs`, then janus `scripts/hyperlexicon`.
+5. **The language alias table** (only to rebuild it): the Library of Congress ISO 639-2 table; khora
+   `scripts/build-language-aliases.mjs`.
 
-## Then, to read
+## To run
 
-- The day, sharded, resumable, whole documents only: `node scripts/read-corpus.mjs --shard i/4 [--only <collection>] [--stride N] [--budget-sec S] [--max-bytes B] --dir ../zenodotus-pharos/model-i`. English only today (labels must resolve to `eng`).
-- The night: `node scripts/consolidate-corpus.mjs <model dirs>` (khora `projectField`, floor 2; a new directory each night).
-- Recall: `node scripts/recall-corpus.mjs "<cue>" <model and field dirs>`.
-- Checks: `node scripts/falsify-corpus-memory.mjs --model <dirs> --field <dir> [--again <dirs>]` (F1 spans open onto their beings, F2 recurrence, F7 reproducibility).
-- Rebuild the plan after the corpus changes: `node scripts/plan-corpus-reading.mjs`.
+- Encode, sharded and resumable, whole documents only: `node scripts/encode-corpus.mjs --shard i/4 [--only <collection>]
+  [--stride N] [--budget-sec S] --dir ../zenodotus-pharos/marks-i`.
+- Fold: `node scripts/fold-corpus.mjs <marks dirs>` (appends to the same log as the marks it cites).
+- khora's own path for a set of texts (what the rounds measured): `the-fold/pharos-fold.mjs` `writeMarks` then
+  `writeFoldReferents({ textOf, kinds, compact: true })` with `PHAROS_FORMAT=phb`.
 
-## Open threads
+## Open threads, in order
 
-- **No POS prior:** Sepedi (nso), Xitsonga (ts), Tshivenda (ve), siSwati (ss), Sumerian: 5.1% of words. Needs treebanks, if any exist.
-- **No language label:** 2,441 documents (10.5% of words), including the CORAAL transcripts (English) and the CRC charter files: their manifests or headers should declare it; a folder name is never taken as a language.
-- **Roles judged per perspective** (the next reader round): khora nominates a span's role distribution and collapses nothing; penelope judges it per perspective (author, observer, asker, annotator), reusing `organs/perspective-eva.mjs`, `asker-dmd.mjs`, `minds-ledger.mjs`. The annotator lens is measurable on GUM; the asker lens has no gold yet. Why: rounds 31 and 32 (above) collapsed in the reader and paid in recall.
-- **Known, not fixed:** `stemOf("ga")` gives Ga (gaa) through the registry though ISO 639-1 `ga` is Irish; the night does not run the elenchus (it needs a model `ask` and surface matching, both outside the rules); the gate's per-pronoun bindings are most of the bytes (a khora gate change); holodeck and the-fold still vendor the old `dmd.js` names until they re-vendor.
-- **Another live session** (khora drafts #117, #120; Zenodotus draft #16, `25-industry-discovery/`, licence not established) is working near these files; its category number and licences are the owner's call.
+1. Scope referent ids to their document; write cross-document sameness as its own entry (above).
+2. Bring `encode-corpus.mjs` and `fold-corpus.mjs` up to khora's round 35 path (codec options, kinds, packed referents).
+3. Rebuild the reading plan for the encode path (any language with a parser prior).
+4. Per (collection, language) deposits for the reading plan, written in bulk at the end of an encode run, with the plan's first
+   choice with and without them as the control (agreed with the session working on trail deposits).
+5. Accuracy, from khora round 35's own list: the choice among candidates for he/she/it/they (found 92%, linked 58%); nouns met once
+   that are linked to a synonym or description; the parser (93.4% tag agreement on GUM dev).
+6. Still true from before: no POS prior for Sepedi, Xitsonga, Tshivenda, siSwati, Sumerian; 2,441 documents with no language label;
+   `stemOf("ga")` gives Ga though ISO 639-1 `ga` is Irish; holodeck and the-fold vendor old `dmd.js` names.
