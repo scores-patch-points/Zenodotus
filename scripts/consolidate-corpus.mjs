@@ -1,4 +1,8 @@
 #!/usr/bin/env node
+// 2026-11-28: SUPERSEDED FOR SAMENESS ACROSS DOCUMENTS. The `standing-being` projection below reads `activation` entries, which the fold
+// (fold-corpus.mjs, khora writeFoldReferents) no longer writes, and it counted a being as standing by a shared id, which asserted identity
+// silently. Cross-document sameness is now NOMINATED by scripts/nominate-corpus.mjs (janus referent-stops.mjs) and JUDGED by penelope
+// (organs/equivalence.mjs). The code below is unchanged and still works on what the old door wrote.
 // consolidate-corpus.mjs — THE NIGHT over the day's deposits (khora organs/consolidation.js): what STANDS across documents
 // is projected into the field; the rest is the ECHO, still on the record by address. Corpus level of the void holarchy; the
 // Pattern grain there (DMD, the difference that makes a difference): what recurs across documents is the corpus's difference
