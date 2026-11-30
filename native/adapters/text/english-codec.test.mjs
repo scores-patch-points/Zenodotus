@@ -35,11 +35,37 @@ test("a parser with no tokenizer is a typed gap that names the missing file, nev
   assert.equal(await loadGrammar("en", { priors: dir, cache: path.join(dir, "none") }), null);
 });
 
-test("with no English parser anywhere, the reader says so and hands no rows", () => {
-  const dir = tmp(), reading = new URL("../../reading.js", import.meta.url).href;
-  const out = execFileSync(process.execPath, ["--input-type=module", "-e", `const { rowsOfFor } = await import(${JSON.stringify(reading)}); const p = await rowsOfFor("eng"); console.log(JSON.stringify({ gap: p.gap, rows: typeof p.rowsOf }));`],
-    { env: { ...process.env, KHORA_PRIORS_DIR: dir, FOLD_UD_CODECS: path.join(dir, "none") }, encoding: "utf8" });
-  const r = JSON.parse(out.trim().split("\n").at(-1));
-  assert.equal(r.rows, "undefined");
-  assert.match(r.gap, /no UD codec is filed for eng/);
+// the priors home is fixed when prior-source.mjs loads, so each home is read in its own process
+const inHome = (dir, body) => JSON.parse(execFileSync(process.execPath, ["--input-type=module", "-e", `const R = await import(${JSON.stringify(new URL("../../reading.js", import.meta.url).href)});\n${body}\nprocess.exit(0);`],
+  { env: { ...process.env, KHORA_PRIORS_DIR: dir, FOLD_UD_CODECS: path.join(dir, "none") }, encoding: "utf8", timeout: 600000 }).trim().split("\n").at(-1));
+
+test("with no parser anywhere, any language is a typed gap and a bare read: the words as typed, no parse, no claims", () => {
+  const r = inHome(tmp(), `const out = {}; for (const [stem, text] of [["eng", "pierre wrote a letter."], ["spa", "Ella escribió una carta."]]) { const p = await R.rowsOfFor(stem), q = await R.rowsOfWithPaniniRoles(stem);
+    out[stem] = { gap: p.gap, by: p.by, cut: p.cut, claims: typeof p.claimsOf, gaps: (p.gaps ?? []).map((g) => g.gap), text, rows: p.rowsOf(text), roles: q.rowsOf(text) }; } console.log(JSON.stringify(out));`);
+  assert.deepEqual([r.eng.cut, r.spa.cut], ["ud-tokenizer", "unicode-words"], "English's tokenizer is shipped; Spanish's is not in an empty home");
+  for (const x of [r.eng, r.spa]) {
+    assert.match(x.gap, /no UD codec is filed for|has a UD parser but no tokenizer/);
+    assert.equal(x.by, "bare"); assert.equal(x.claims, "undefined");
+    assert.ok(x.gaps.includes("no_morphology") && x.gaps.includes("no_pos_prior"), String(x.gaps));
+    for (const row of x.rows) { assert.equal(x.text.slice(row.start, row.end), row.form); assert.deepEqual([row.lemma, row.upos, row.head, row.deprel, row.karaka], [row.form, "_", null, "_", undefined]); }
+    assert.ok(x.roles.every((row) => !("paniniRoles" in row)));
+  }
+  assert.deepEqual(r.eng.rows.map((x) => x.form), ["pierre", "wrote", "a", "letter", "."], "nothing is recased without a parser");
+});
+
+test("a parser without its lexicon or the morphology file parses, and says what it lacks", async (t) => {
+  const g = await loadGrammar("en"), dir = tmp();
+  fs.symlinkSync(g.parser.file, path.join(dir, path.basename(g.parser.file)));
+  // pharos' gate asks for the vocabulary prior before readDocument runs at all
+  fs.symlinkSync(path.join(path.dirname(g.parser.file), "pos-eng.json"), path.join(dir, "pos-eng.json"));
+  const r = inHome(dir, `const p = await R.rowsOfFor("eng"); const e = await R.readDocument("She wrote a letter.", { language: "eng", rows: true, lexicon: false, allowDegraded: true });
+    console.log(JSON.stringify({ gap: p.gap ?? null, by: p.by, gaps: (p.gaps ?? []).map((x) => x.gap), upos: p.rowsOf("She wrote a letter.").map((x) => x.upos), entry: (e.gaps ?? []).map((x) => x.gap) }));`);
+  assert.equal(r.gap, null); assert.equal(r.by, "grammar-ud:en");
+  assert.ok(r.upos.includes("VERB"));
+  for (const gap of ["no_parser_lexicon", "no_morphology"]) { assert.ok(r.gaps.includes(gap), `the parser names ${gap}: ${r.gaps}`); assert.ok(r.entry.includes(gap), `the entry names ${gap}: ${r.entry}`); }
+});
+
+test("with every prior held, the English parser lists no gap of its own", async () => {
+  const p = await rowsOfFor("eng");
+  assert.ok(!(p.gaps ?? []).some((g) => /^no_(parser|pack|morphology)/.test(g.gap)), JSON.stringify(p.gaps));
 });
