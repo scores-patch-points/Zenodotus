@@ -10,8 +10,10 @@ Base commit: `86fc14f2`. "Old" below is that commit, "new" is this branch.
 |---|---|---|
 | `ud-parser-eng-ewt.json.gz` | priors home (janus) | typed gap, bare read |
 | `ud-tokenizer-eng.json.gz` | `priors-shipped/` (new, built by `scripts/train-ud-tokenizer.mjs` from UD_English-EWT train, CC BY-SA 4.0) | typed gap naming the file, bare read |
-| `unimorph-eng-pos.json.gz`, `morphology-eng.json` | priors home | read without them |
+| `unimorph-eng-pos.json.gz`, `morphology-eng.json` | priors home | typed gaps `no_parser_lexicon`, `no_morphology`; the read goes on without them |
 | closed classes | `PACKS.en` in `grammar-packs.js` | |
+
+**Missing priors, any language** (second commit). A missing parser or tokenizer leaves the parser object carrying `gap`, `by: "bare"` and rows that are the words alone (`upos` and `deprel` `_`, `head` null, lemma as typed), cut by the codec's tokenizer if held, else the Unicode word segmenter (`cut` says which). It has no `claimsOf`. `readDocument` and `reading-one` do not put bare rows in `entry.parse`; `readerFor` still answers a message with the gap and no rows. A parser that does read lists what it lacks on `gaps`, and the entry lists the same. `readDocument` is still refused by pharos' gate when `pos-eng.json` is absent. These changes came after the measurements below: they change no parsed row, and the 12 test files that go through the changed doors give the same results as before, apart from the new tests.
 
 The tokenizer was trained from a newer EWT release (train sha256 `fa6b2c9f…`) than the parser (`d68e0612…`). It could move to the priors home in janus.
 The non-commercial GUM codec is not used or committed.
