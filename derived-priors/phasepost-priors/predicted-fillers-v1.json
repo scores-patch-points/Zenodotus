@@ -1,0 +1,304 @@
+{
+  "schema": "PredictedFillers@1",
+  "title": "The 14 empty positions, treated as Mendeleev gaps: what must fill each, and where to look",
+  "created": "2026-11-29",
+  "method": "The 14 cells with no codec evidence are read as predicted places. Each is given its function (from the cube), the grammatical phenomenon that must fill it, and the sources/codecs where that phenomenon is documented. A prediction is wrong if no codec can instantiate the cell, or if the phenomenon it names is a re-description of a filled cell.",
+  "periodic_reading": "8 of the 9 Ground cells are empty (only SEG·Ground, the boundary, is filled). That is not scattered noise: the whole Ground 'period' is missing, and it is the descriptive/ambient grammar (sound inventory, lexicon, kind list, default syntax, category frame, acceptability, change). The other 6 gaps are exactly the Figure 'single-act' cells and Pattern 'recurrence' cells that need individual or repeated evidence rather than a grammar.",
+  "predictions": [
+    {
+      "cell": "NUL·Ground",
+      "terrain": "Void",
+      "stance": "Clearing",
+      "mode": "Differentiate",
+      "domain": "Existence",
+      "function": "clear the ambient absence: what is unmarked/default",
+      "predicted_filler": "the unmarked/default inventory — zero-marking and default order at the ambient level",
+      "where_to_look": [
+        "śikṣā / Prātiśākhya (the unmarked sound set)",
+        "typological default word order",
+        "zero-marking paradigms"
+      ],
+      "confidence": "high",
+      "fill_status": "partial",
+      "fill_source": [
+        "panini-ashtadhyayi (Śivasūtras, IAST)"
+      ],
+      "fill_gap": "Prātiśākhya/śikṣā standalone sound inventory still missing"
+    },
+    {
+      "cell": "SIG·Ground",
+      "terrain": "Void",
+      "stance": "Tending",
+      "mode": "Relate",
+      "domain": "Existence",
+      "function": "tend the naming ground: the inventory's naming capacity",
+      "predicted_filler": "the base lexicon's naming capacity — etymology and inherited vocabulary",
+      "where_to_look": [
+        "Yāska, Nirukta",
+        "a dictionary / base word list"
+      ],
+      "confidence": "high",
+      "fill_status": "available",
+      "fill_source": [
+        "yaska-nirukta (IAST)",
+        "kudaka-samanvayadi (IAST)"
+      ],
+      "fill_gap": null
+    },
+    {
+      "cell": "INS·Ground",
+      "terrain": "Void",
+      "stance": "Cultivating",
+      "mode": "Generate",
+      "domain": "Existence",
+      "function": "cultivate a new kind in the ambient",
+      "predicted_filler": "the inventory of kinds — roots, affixes, the gaṇa (a closed list that grounds derivation)",
+      "where_to_look": [
+        "Pāṇini dhātupāṭha / gaṇapāṭha",
+        "morpheme inventory"
+      ],
+      "confidence": "high",
+      "fill_status": "partial",
+      "fill_source": [
+        "panini-ashtadhyayi (gaṇa lists, IAST)"
+      ],
+      "fill_gap": "dhātupāṭha/gaṇapāṭha as a separate list not confirmed in the pulled files"
+    },
+    {
+      "cell": "CON·Ground",
+      "terrain": "Field",
+      "stance": "Tending",
+      "mode": "Relate",
+      "domain": "Structure",
+      "function": "tend the field: maintain the default connection",
+      "predicted_filler": "default agreement / alignment / word order — the language's default linking",
+      "where_to_look": [
+        "typology (SVO, accusative alignment)",
+        "default concord rules"
+      ],
+      "confidence": "high",
+      "fill_status": "available",
+      "fill_source": [
+        "panini-ashtadhyayi (IAST)",
+        "patanjali-mahabhashya (IAST)"
+      ],
+      "fill_gap": null
+    },
+    {
+      "cell": "SYN·Ground",
+      "terrain": "Field",
+      "stance": "Cultivating",
+      "mode": "Generate",
+      "domain": "Structure",
+      "function": "cultivate the field: the ambient composition capacity",
+      "predicted_filler": "valence / subcategorization — what a predicate can combine with",
+      "where_to_look": [
+        "argument-structure frames",
+        "verb valency lexicons"
+      ],
+      "confidence": "high",
+      "fill_status": "available",
+      "fill_source": [
+        "panini-ashtadhyayi (kāraka/valence, IAST)"
+      ],
+      "fill_gap": null
+    },
+    {
+      "cell": "DEF·Ground",
+      "terrain": "Atmosphere",
+      "stance": "Clearing",
+      "mode": "Differentiate",
+      "domain": "Interpretation",
+      "function": "clear the atmosphere: fix the category frame (what counts)",
+      "predicted_filler": "the category frame — what counts as a word / part of speech in this codec",
+      "where_to_look": [
+        "Dionysius Thrax parts of speech",
+        "Pāṇini saṃjñā rules",
+        "tag sets"
+      ],
+      "confidence": "high",
+      "fill_status": "available",
+      "fill_source": [
+        "panini-ashtadhyayi (saṃjñā, IAST)",
+        "bhattoji-siddhantakaumudi (Deva)"
+      ],
+      "fill_gap": null
+    },
+    {
+      "cell": "EVA·Ground",
+      "terrain": "Atmosphere",
+      "stance": "Tending",
+      "mode": "Relate",
+      "domain": "Interpretation",
+      "function": "tend the atmosphere: meter acceptability",
+      "predicted_filler": "the acceptability background — grammaticality norms and the corpus baseline",
+      "where_to_look": [
+        "native-speaker norms",
+        "treebank/corpus baseline"
+      ],
+      "confidence": "medium",
+      "fill_status": "available",
+      "fill_source": [
+        "patanjali-mahabhashya (IAST)",
+        "nagesha-paribhashendushekhara (IAST)"
+      ],
+      "fill_gap": null
+    },
+    {
+      "cell": "REC·Ground",
+      "terrain": "Atmosphere",
+      "stance": "Cultivating",
+      "mode": "Generate",
+      "domain": "Interpretation",
+      "function": "cultivate the atmosphere: re-ground the category frame",
+      "predicted_filler": "language change / grammaticalization at the ambient level — the frame shifting over time",
+      "where_to_look": [
+        "historical grammar",
+        "grammaticalization clines"
+      ],
+      "confidence": "medium",
+      "fill_status": "available",
+      "fill_source": [
+        "bhartrhari-vakyapadiya (IAST)",
+        "patanjali-mahabhashya (IAST)"
+      ],
+      "fill_gap": null
+    },
+    {
+      "cell": "NUL·Pattern",
+      "terrain": "Kind",
+      "stance": "Unraveling",
+      "mode": "Differentiate",
+      "domain": "Existence",
+      "function": "unravel a recurring absence: systematic zero / ellipsis",
+      "predicted_filler": "a zero-morpheme paradigm, systematic ellipsis, pro-drop as a type",
+      "where_to_look": [
+        "zero-marking paradigms",
+        "ellipsis constructions",
+        "pro-drop typology"
+      ],
+      "confidence": "high",
+      "fill_status": "available",
+      "fill_source": [
+        "panini-ashtadhyayi (lopa/zero rules, IAST)"
+      ],
+      "fill_gap": null
+    },
+    {
+      "cell": "SIG·Pattern",
+      "terrain": "Kind",
+      "stance": "Tracing",
+      "mode": "Relate",
+      "domain": "Existence",
+      "function": "trace a recurring sign→referent: stable sense / anaphoric chain",
+      "predicted_filler": "stable polysemy and coreference chains — the same sign recurring to the same referent",
+      "where_to_look": [
+        "lexical semantics",
+        "coreference / anaphora chains"
+      ],
+      "confidence": "high",
+      "fill_status": "available",
+      "fill_source": [
+        "bhartrhari-vakyapadiya (IAST)",
+        "kaunda-vaiyakaranabhushanasara (Deva)",
+        "kudaka-samanvayadi (IAST)"
+      ],
+      "fill_gap": null
+    },
+    {
+      "cell": "SEG·Pattern",
+      "terrain": "Network",
+      "stance": "Unraveling",
+      "mode": "Differentiate",
+      "domain": "Structure",
+      "function": "unravel the network: the segmentation rule that recurs",
+      "predicted_filler": "a segmentation rule applying across the language — syllabification, morpheme-boundary, sandhi-as-rule",
+      "where_to_look": [
+        "phonology (syllabification)",
+        "sandhi rule system",
+        "morphological parsing rule"
+      ],
+      "confidence": "high",
+      "fill_status": "available",
+      "fill_source": [
+        "nagesha-paribhashendushekhara (IAST)",
+        "panini-ashtadhyayi (sandhi, IAST)"
+      ],
+      "fill_gap": null
+    },
+    {
+      "cell": "INS·Figure",
+      "terrain": "Entity",
+      "stance": "Making",
+      "mode": "Generate",
+      "domain": "Existence",
+      "function": "make one new unit (coin / derive one form)",
+      "predicted_filler": "one coinage or derived form — a neologism, a single new sign",
+      "where_to_look": [
+        "word-formation in a corpus",
+        "a documented coinage"
+      ],
+      "confidence": "medium",
+      "fill_status": "partial",
+      "fill_source": [
+        "panini-ashtadhyayi (worked derivations, IAST)",
+        "bhattoji-siddhantakaumudi (Deva)"
+      ],
+      "fill_gap": "a single coinage/derived form must be read as an instance; Devanagari edition needs transliteration"
+    },
+    {
+      "cell": "EVA·Figure",
+      "terrain": "Lens",
+      "stance": "Binding",
+      "mode": "Relate",
+      "domain": "Interpretation",
+      "function": "bind the lens: judge one form",
+      "predicted_filler": "one grammaticality / acceptability judgement on a single form",
+      "where_to_look": [
+        "a native judgement record",
+        "a parser accept/reject on one token"
+      ],
+      "confidence": "high",
+      "fill_status": "available",
+      "fill_source": [
+        "patanjali-mahabhashya (IAST)",
+        "nagesha-paribhashendushekhara (IAST)"
+      ],
+      "fill_gap": null
+    },
+    {
+      "cell": "REC·Figure",
+      "terrain": "Lens",
+      "stance": "Making",
+      "mode": "Generate",
+      "domain": "Interpretation",
+      "function": "make the lens: re-ground one form",
+      "predicted_filler": "one form's meaning shift — the semantic change of a single word",
+      "where_to_look": [
+        "attested semantic shifts",
+        "a reanalysis of one form"
+      ],
+      "confidence": "medium",
+      "fill_status": "available",
+      "fill_source": [
+        "yaska-nirukta (IAST)",
+        "bhartrhari-vakyapadiya (IAST)"
+      ],
+      "fill_gap": null
+    }
+  ],
+  "mendeleev_test": "For each prediction: find a codec + source that instantiates the cell. If none can, the cell is mis-typed (merge or drop it, as Mendeleev merged some predicted elements). The highest-leverage first move is the Ground row: Sanskrit's ancillary sciences (śikṣā, Nirukta, dhātupāṭha) are the natural sources for NUL·Ground, SIG·Ground and INS·Ground.",
+  "history": [
+    {
+      "date": "2026-11-29",
+      "action": "14 empty positions analysed as predicted fillers",
+      "note": "Ground row (8/9 empty) read as the missing descriptive period; Figure/Pattern gaps read as single-act and recurrence cells. Each given a predicted phenomenon and source."
+    },
+    {
+      "date": "2026-11-30",
+      "action": "predictions matched to the vyākaraṇa canon",
+      "note": "see vyakarana-canon-v1.json"
+    }
+  ],
+  "correction": "The canon was ingested after these predictions: 11 now have a documented filler, 3 partial, 0 fully missing. The Ground-row prediction held."
+}

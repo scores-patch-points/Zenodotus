@@ -1,0 +1,138 @@
+{
+  "schema": "StationLoop@1",
+  "created": "2026-11-30",
+  "note": "First slice: decode a san clause to stations, compute the ground by DMD, encode English, and run falsification controls.",
+  "clause": "rājā gajaṃ paśyati",
+  "stations": [
+    {
+      "phasepost": "CON·Figure",
+      "level": "clause",
+      "function": "role",
+      "sign": "nominative -ḥ",
+      "sign_type": "symbol",
+      "object": "kartṛ",
+      "interpretant": "DEF",
+      "form": "rājā",
+      "deprel": "nsubj"
+    },
+    {
+      "phasepost": "CON·Figure",
+      "level": "clause",
+      "function": "role",
+      "sign": "accusative -ṃ",
+      "sign_type": "symbol",
+      "object": "karman",
+      "interpretant": "DEF",
+      "form": "gajaṃ",
+      "deprel": "obj"
+    },
+    {
+      "phasepost": "SYN·Figure",
+      "level": "clause",
+      "function": "predication",
+      "sign": "finite verb -ti (3sg)",
+      "sign_type": "symbol",
+      "object": "kriyā",
+      "interpretant": "DEF",
+      "form": "paśyati",
+      "deprel": "root"
+    }
+  ],
+  "dmd": {
+    "candidates": [
+      {
+        "candidate": "the case ending",
+        "perturbed": "rājā (Nom) -> rājānam (Acc)",
+        "baseline": "nsubj",
+        "after": "obj",
+        "moved": true
+      },
+      {
+        "candidate": "the lexical stem",
+        "perturbed": "rājā -> devaḥ (same Nom)",
+        "baseline": "nsubj",
+        "after": "nsubj",
+        "moved": false
+      }
+    ],
+    "ground": [
+      "the lexical stem"
+    ],
+    "figure": [
+      "the case ending"
+    ]
+  },
+  "translation": {
+    "source": "rājā gajaṃ paśyati",
+    "source_codec": "san-classical",
+    "target_codec": "eng",
+    "target": "The king sees the elephant.",
+    "alignments": [
+      {
+        "station": "CON·Figure @ clause",
+        "source": "rājā",
+        "role": "kartṛ",
+        "target": "the king",
+        "target_role": "subject"
+      },
+      {
+        "station": "CON·Figure @ clause",
+        "source": "gajaṃ",
+        "role": "karman",
+        "target": "the elephant",
+        "target_role": "object"
+      },
+      {
+        "station": "SYN·Figure @ clause",
+        "source": "paśyati",
+        "role": "kriyā",
+        "target": "sees",
+        "target_role": "verb"
+      }
+    ],
+    "gaps": []
+  },
+  "byte_address": {
+    "source": "nexus:11-multi-language/sanskrit-originals/yaska-nirukta.txt",
+    "addr": "text@0#b743-1801",
+    "sha256": "336d5c7ab3784d15",
+    "verified": true
+  },
+  "cube_validation": {
+    "cells": 27,
+    "unknown_accepted": false
+  },
+  "falsification": [
+    {
+      "hypothesis": "the case ending carries the role",
+      "test": "Nom -> Acc on the agent",
+      "result": "survived",
+      "note": "role nsubj -> obj"
+    },
+    {
+      "hypothesis": "the lexical stem carries the role",
+      "test": "swap the stem, keep the case",
+      "result": "refuted",
+      "note": "role nsubj -> nsubj"
+    },
+    {
+      "hypothesis": "English uses the same sign (case)",
+      "test": "encode the same stations into English",
+      "result": "refuted",
+      "note": "same stations, different sign (word order); the station survives, the sign does not transfer"
+    },
+    {
+      "hypothesis": "any string is a valid cell",
+      "test": "check 'XYZ·Figure' against the 27",
+      "result": "survived",
+      "note": "refused (not in the cube)"
+    },
+    {
+      "hypothesis": "the byte address is intact",
+      "test": "re-read the Nirukta span and hash",
+      "result": "survived",
+      "note": "336d5c7ab3784d15"
+    }
+  ],
+  "verdict": "some hypotheses refuted (as predicted)"
+}

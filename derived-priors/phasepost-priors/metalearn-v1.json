@@ -1,0 +1,41 @@
+{
+  "schema": "MetaLearnLedger@1",
+  "created": "2026-11-30",
+  "tasks": {
+    "compression": {
+      "scores": {
+        "char-unigram": {
+          "heldout_bits": 13817.3,
+          "bits_per_char": 5.0208
+        },
+        "suffix-2": {
+          "heldout_bits": 13272.2,
+          "bits_per_char": 4.8228
+        },
+        "suffix-3": {
+          "heldout_bits": 12334.8,
+          "bits_per_char": 4.4821
+        },
+        "bpe-40": {
+          "heldout_bits": 13817.3,
+          "bits_per_char": 5.0208
+        }
+      },
+      "selected": "suffix-3",
+      "criterion": "lowest held-out bits/char"
+    },
+    "case_prediction": {
+      "scores": {
+        "baseline(majority)": 0.17647058823529413,
+        "suffix-2": 0.11764705882352941,
+        "suffix-3": 0.0
+      },
+      "shuffled_null": 0.017,
+      "selected": "baseline(majority)",
+      "criterion": "highest LOO accuracy over null"
+    }
+  },
+  "meta_rule": "On Ithkuil forms, the ledger now names the winner per task; the next material starts from this prior instead of trying every inducer blind.",
+  "learned": "Suffix conditioning beats char-unigram and BPE on held-out compression; suffix-2 predicts case above the shuffled null on the small gloss. The system has learned WHICH inducer to use, not yet a full grammar.",
+  "gap": "A full codec still needs role/meaning induction and a held-out translation test."
+}

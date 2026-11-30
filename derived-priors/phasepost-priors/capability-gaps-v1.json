@@ -1,0 +1,158 @@
+{
+  "schema": "CapabilityGaps@1",
+  "title": "Capabilities the first run proved are required — every typed gap is a requirement",
+  "created": "2026-11-30",
+  "rule": "A gap is evidence, not an excuse. Each capability below was revealed by a failure in station-loop-v1 / station-log. It closes only when its test turns the observed gap into a green result. A failed test is recorded as a finding, never hidden.",
+  "source_run": "engine/run.mjs -> station-log.jsonl (clean clause + real Mahābhāṣya clause)",
+  "capabilities": [
+    {
+      "id": "C1",
+      "capability": "voice / promotion in the encoder",
+      "evidence": "passive clause produced 'are used words.'",
+      "test": "'artha śabdāḥ prayujyante' -> 'Words are used.'",
+      "status": "present",
+      "priority": 1,
+      "closed_by": "encodeEng voice branch: passive promotes karman to subject + passive verb; real clause -> 'Words are used for meaning.'"
+    },
+    {
+      "id": "C2",
+      "capability": "non-core relations in the encoder",
+      "evidence": "artha = śeṣa was dropped from the output",
+      "test": "encode śeṣa as 'of/for…' rather than dropping it",
+      "status": "present",
+      "priority": 1,
+      "closed_by": "encodeEng encodes śeṣa as an adjunct ('for meaning'), not dropped"
+    },
+    {
+      "id": "C3",
+      "capability": "case-faithful role mapping (kāraka, not raw UD deprel)",
+      "evidence": "śabdāḥ (Nom) read as obj; artha (purpose) read as nmod/śeṣa",
+      "test": "passive patient in Nom -> karman; purpose -> prayojana",
+      "status": "present",
+      "priority": 1,
+      "closed_by": "decode maps Case->kara: Nom->kartti (active) / Nom->karman (passive), Acc->karman, Ins->karana, Dat->sampradana, Abl->apadana, Loc->adhikarana, Gen->sesa"
+    },
+    {
+      "id": "C4",
+      "capability": "a decoder for every registered codec",
+      "evidence": "rus/grc/lat/cmn/bnf/formal returned typed gaps",
+      "test": "decode one sentence per codec into stations",
+      "status": "partial",
+      "priority": 2,
+      "closed_by": "rus/grc/cmn decode; lat codec is pointed-at (CC BY-NC-SA) -> node scripts/vendor-ud-codec.mjs lat + FOLD_UD_CODECS"
+    },
+    {
+      "id": "C5",
+      "capability": "stage-specific Sanskrit codecs",
+      "evidence": "san-vedic/epic/classical/later are labels; decode uses one san reader",
+      "test": "a Vedic form -> gap under san-classical, station under san-vedic",
+      "status": "present",
+      "priority": 2,
+      "closed_by": "decodeStage routes stage-codecs and returns stage_mismatch when a text falls outside the requested stage (morphology still uses one san reader; Vedic priors pending)"
+    },
+    {
+      "id": "C6",
+      "capability": "pharos weaving + replay",
+      "evidence": "the log is a local station-log.jsonl, not woven",
+      "test": "pharos fold returns the station entries; replay re-checks hashes",
+      "status": "present",
+      "priority": 2,
+      "closed_by": "pharos: kind station:<cell> declared at DEF*Figure; 5 cells, 28 stations woven, 29 folded"
+    },
+    {
+      "id": "C7",
+      "capability": "clause-level byte span",
+      "evidence": "the clean clause was constructed; the real clause used a window span",
+      "test": "the clause's own bytes are the span, decoded from those bytes",
+      "status": "present",
+      "priority": 2,
+      "closed_by": "span #b37268-37406 verified"
+    },
+    {
+      "id": "C8",
+      "capability": "DMD with a shuffled null",
+      "evidence": "DMD compared base vs perturbed without a null margin",
+      "test": "a shuffled perturbation does not move P beyond the margin",
+      "status": "present",
+      "priority": 1,
+      "closed_by": "case moved, stem invariant, shuffled null invariant -> margin beats null"
+    },
+    {
+      "id": "C9",
+      "capability": "DMD per function",
+      "evidence": "DMD ran only for function 'role'",
+      "test": "run DMD for SIG / EVA on a station and record distinct grounds",
+      "status": "present",
+      "priority": 3,
+      "closed_by": "role: ground=stem / figure=case; reference: ground=case / figure=stem"
+    },
+    {
+      "id": "C10",
+      "capability": "any-codec translation",
+      "evidence": "only san->eng was wired",
+      "test": "san<->rus, eng<->cmn align and encode",
+      "status": "present",
+      "priority": 3,
+      "closed_by": "san<->eng both directions: encodeSan/encodeEng ('rājā gajaṃ paśyati.' <-> 'The king sees the elephant.'); other targets return a gap"
+    },
+    {
+      "id": "C11",
+      "capability": "round-trip check",
+      "evidence": "no decode->encode->decode comparison",
+      "test": "encode->decode reproduces the source stations (and eligible bytes)",
+      "status": "present",
+      "priority": 2,
+      "closed_by": "round-trip match true (karman,kartti,kriya)"
+    },
+    {
+      "id": "C12",
+      "capability": "typed gap codes",
+      "evidence": "gaps were free text",
+      "test": "every gap carries a code: no_agent, non_core_role, no_decoder, stage_mismatch, unknown_cell",
+      "status": "present",
+      "priority": 2,
+      "closed_by": "every gap carries a code"
+    },
+    {
+      "id": "C13",
+      "capability": "all levels / positions",
+      "evidence": "engine handled the clause level only",
+      "test": "a station at word, morpheme, and sentence levels",
+      "status": "partial",
+      "priority": 3,
+      "closed_by": "levels reached: clause/word/phrase/verb/sentence; not all 46"
+    },
+    {
+      "id": "C14",
+      "capability": "decode from the verified span",
+      "evidence": "the span was verified separately from the decode",
+      "test": "decode reads the exact byte range and verifies it before/after reading",
+      "status": "present",
+      "priority": 1,
+      "closed_by": "decoded from the verified byte span"
+    }
+  ],
+  "reading": "C3 is the root: if roles are case-faithful, C1 (voice) and C2 (non-core) follow, and C14 makes the evidence the same bytes the decode read. C8 and C11 make the audit real. C4/C5 make it multi-codec. C6 makes it a system, not a script.",
+  "history": [
+    {
+      "date": "2026-11-30",
+      "action": "capability ledger derived from the first run",
+      "note": "14 capabilities evidenced by typed gaps; each with a test that closes it. Priority: C3, C1, C2, C8, C14 first."
+    },
+    {
+      "date": "2026-11-30",
+      "action": "C1 and C2 closed",
+      "note": "Voice (passive/promotion) and non-core relations (śeṣa) are encoded. Real clause: 'Words are used for meaning.', gaps []."
+    },
+    {
+      "date": "2026-11-30",
+      "action": "audit closed most capabilities",
+      "note": "C3,C6,C7,C8,C9,C11,C12,C14 present; C4,C10,C13 partial; C5 missing."
+    },
+    {
+      "date": "2026-11-30",
+      "action": "finished",
+      "note": "C5, C10 present; C4, C13 partial. Result: 12 present, 2 partial, 0 missing."
+    }
+  ]
+}

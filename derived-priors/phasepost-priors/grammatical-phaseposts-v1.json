@@ -1,0 +1,937 @@
+{
+  "schema": "GrammaticalPhaseposts@1",
+  "title": "Grammatical phaseposts and their realization in specific codecs (working log)",
+  "created": "2026-11-29",
+  "genus": "A grammatical phasepost is a named station that a codec must traverse (or explicitly skip) between meaning and form. It is typed by kind and layer. The six kārakas are ONE kind ('role') in ONE codec's naming (Pāṇini's); 'kāraka' is not the genus and must not be used for cases, voices, relations or derivational stations.",
+  "why_the_rename": "The six kārakas are a closed participant-role inventory (A 1.4.23-55). Cases (vibhakti), voice (prayoga), non-kāraka case-relations (2.3.50 etc.) and derivational stations (prakṛti, pratyaya, pada, sandhi) are different kinds of station at different layers. Calling them all 'kārakas' was a category error and flattened the layers.",
+  "taxonomy": {
+    "kinds": {
+      "role": "a participant slot defined relative to the predicate (kāraka; the six)",
+      "marker": "a surface marker that realizes a role (vibhakti/case; adposition; particle; order)",
+      "voice": "a clause-level choice of which participant is expressed as subject (prayoga)",
+      "relation": "a case-sense or non-kāraka relation (śeṣa, sambodhana, accompaniment...)",
+      "derivation": "a process station between root and surface form (prakṛti, pratyaya, pada, sandhi)",
+      "licensing": "a cross-layer rule that lets one layer's choice suppress or force another's (anabhihita, 2.3.1)"
+    },
+    "layers": [
+      "morpheme",
+      "word",
+      "phrase",
+      "clause",
+      "sentence",
+      "discourse"
+    ],
+    "status": [
+      "measured",
+      "declared",
+      "gap"
+    ]
+  },
+  "giver": "Pāṇini, Aṣṭādhyāyī: kārakas 1.4.23-55; case assignment 2.3; voice; derivation 3.1-3.4; sandhi 6/8. The phasepost GENUS and its typing are this project's, not Pāṇini's.",
+  "provenance": {
+    "phasepost_inventory_from": "Staal, J.F. (ed.), A Reader on the Sanskrit Grammarians (MIT Press, 1972); extracted to pharos/research/staal-1972/ and read through khora",
+    "codec_evidence": [
+      "khora/native/adapters/text/panini-roles.mjs (level 1 = six kārakas; level 2 = 2.3 case-senses; level 3 = non-kāraka relations; English only; abstains on 11.7% of matched arguments)",
+      "khora/native/adapters/text/karaka-total.mjs (9 labels = 6 kārakas + kāla/hetu/prayojana + undetermined + non-kāraka labels)",
+      "khora/native/adapters/text/karaka-map.mjs (declared UD deprel -> kāraka translation; Pattern=case, Figure=order+function words, Ground=particles+order)",
+      "Zenodotus derived-priors/case-priors/case-marking-{san,rus,grc,grc-classical,lat}.json"
+    ],
+    "falsifying": "A phasepost that a codec cannot fill without importing another codec's name is not a universal station; it is that codec's station. A language where the role/case distinction collapses entirely (no role without a marker) would refute the genus as stated."
+  },
+  "codecs": {
+    "san": {
+      "name": "Sanskrit (Pāṇini's object language)",
+      "strategy": "case-marked (Pattern); roles named in the codec's own metalanguage",
+      "priors": [
+        "case-marking-san.json"
+      ],
+      "note": "The only codec where the phaseposts have native names (kāraka, vibhakti, prayoga)."
+    },
+    "eng": {
+      "name": "English",
+      "strategy": "word order + function words (Figure); no vibhakti",
+      "priors": [
+        "verbnet-classes-en.json",
+        "noun-class-en.json"
+      ],
+      "note": "panini-roles is English-only and abstains on 11.7% of matched arguments; karaka-map is declared, not measured."
+    },
+    "rus": {
+      "name": "Russian",
+      "strategy": "case-marked, no dependency tree (roles via case endings + frame), per khora CLAUDE.md",
+      "priors": [
+        "case-marking-rus.json",
+        "declension-rus.json",
+        "role-config-rus.json",
+        "frame-rus.json"
+      ]
+    },
+    "grc": {
+      "name": "Greek",
+      "strategy": "case-marked (case-marked-clauses via the Greek seam)",
+      "priors": [
+        "case-marking-grc.json",
+        "case-marking-grc-classical.json"
+      ]
+    },
+    "lat": {
+      "name": "Latin",
+      "strategy": "case-marked",
+      "priors": [
+        "case-marking-lat.json"
+      ]
+    },
+    "cmn": {
+      "name": "Mandarin Chinese",
+      "strategy": "no case; word order + particles (Ground)",
+      "priors": [
+        "pos-cmn.json",
+        "ud-parser-cmn-chinese-gsdsimp.json.gz"
+      ],
+      "note": "panini-roles is English-only, so role labelling beyond the parser's UD relations is a typed gap; case-marker phaseposts are absent."
+    }
+  },
+  "history": [
+    {
+      "date": "2026-11-29",
+      "action": "file created",
+      "note": "Genus renamed from the loose use of 'kāraka' to 'grammatical phasepost'. Kāraka reserved for the six participant roles (kind=role). Cases (marker), voice (voice), non-kāraka case-senses (relation) and derivation stations (derivation) are separate kinds. Type discipline added so layers are not flattened. Phasepost inventory taken from Staal 1972 extraction and khora's panini-roles/karaka-map/case priors.",
+      "open": [
+        "rus/grc/lat anabhihita is not measured: mark as gap until read",
+        "cmn role labelling is a typed gap (panini-roles is English-only)",
+        "the genus name 'phasepost' is a nomination; it must survive the Russian (case, no tree) and Mandarin (no case) controls before it is called a key"
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "action": "cube-by-layer mapping added",
+      "note": "All 27 functional positions (operator x grain) defined once and instantiated by a visible sign at each of six layers (morpheme, word, phrase, clause, sentence, discourse): 162 sign<->function joins. The function is constant across layers; the visible sign changes per layer. This is the working statement that grammar IS the sign-meets-function structure at every layer. See cube-by-layer-v1.json.",
+      "open": [
+        "150 of 162 joins are nominations; only 12 are attested (case/agreement markers, the six kArakas, anabhihita)",
+        "sentence and discourse layers have zero attested joins — the weakest evidence in the whole map",
+        "the claim 'a layer without all 27 positions is not a grammar' is untested; the falsifier is a codec that lacks one position and must be judged a non-grammar"
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "action": "vocabulary frozen; phaseposts renamed devices",
+      "note": "Reserved 'phasepost' for the 27 positions. The 16 named units are now 'devices' and each carries a cell mapping. Station = (phasepost, level) added."
+    }
+  ],
+  "devices": [
+    {
+      "id": "role.kartr",
+      "kind": "role",
+      "layer": "clause",
+      "panini": {
+        "term": "kartṛ",
+        "sutra": "1.4.54",
+        "gloss": "svatantraḥ kartā — the independent one (agent)"
+      },
+      "codecs": {
+        "san": {
+          "realization": "nominative",
+          "mechanism": "case ending",
+          "status": "measured",
+          "evidence": "case-marking-san.json"
+        },
+        "eng": {
+          "realization": "nsubj; obl:agent when passive",
+          "mechanism": "word order + preposition",
+          "status": "declared",
+          "evidence": "karaka-map.mjs"
+        },
+        "rus": {
+          "realization": "nominative",
+          "mechanism": "case ending",
+          "status": "measured",
+          "evidence": "case-marking-rus.json"
+        },
+        "grc": {
+          "realization": "nominative",
+          "mechanism": "case ending",
+          "status": "measured",
+          "evidence": "case-marking-grc.json"
+        },
+        "lat": {
+          "realization": "nominative",
+          "mechanism": "case ending",
+          "status": "measured",
+          "evidence": "case-marking-lat.json"
+        },
+        "cmn": {
+          "realization": "preverbal agent",
+          "mechanism": "word order",
+          "status": "declared",
+          "evidence": "karaka-map.mjs (Ground strategy)"
+        }
+      },
+      "falsifying": "An ergative codec where the agent is not nominative would show this is a codec realization, not the role.",
+      "cell": "CON·Figure",
+      "cell_status": "nomination"
+    },
+    {
+      "id": "role.karman",
+      "kind": "role",
+      "layer": "clause",
+      "panini": {
+        "term": "karman",
+        "sutra": "1.4.49",
+        "gloss": "kartur īpsitatamaṃ karma — what the agent most wants to reach (patient)"
+      },
+      "codecs": {
+        "san": {
+          "realization": "accusative; nominative in karmaṇi prayoga",
+          "mechanism": "case ending + voice",
+          "status": "measured",
+          "evidence": "case-marking-san.json"
+        },
+        "eng": {
+          "realization": "obj; nsubj:pass when passive",
+          "mechanism": "word order",
+          "status": "declared",
+          "evidence": "karaka-map.mjs"
+        },
+        "rus": {
+          "realization": "accusative",
+          "mechanism": "case ending",
+          "status": "measured",
+          "evidence": "case-marking-rus.json"
+        },
+        "grc": {
+          "realization": "accusative",
+          "mechanism": "case ending",
+          "status": "measured",
+          "evidence": "case-marking-grc.json"
+        },
+        "lat": {
+          "realization": "accusative",
+          "mechanism": "case ending",
+          "status": "measured",
+          "evidence": "case-marking-lat.json"
+        },
+        "cmn": {
+          "realization": "postverbal object; 把 (bǎ) construction",
+          "mechanism": "word order + particle",
+          "status": "declared",
+          "evidence": "karaka-map.mjs (Ground strategy)"
+        }
+      },
+      "falsifying": "A codec with no accusative and no promotion under passivization would need the role defined independently of both.",
+      "cell": "CON·Figure",
+      "cell_status": "nomination"
+    },
+    {
+      "id": "role.karana",
+      "kind": "role",
+      "layer": "clause",
+      "panini": {
+        "term": "karaṇa",
+        "sutra": "1.4.42",
+        "gloss": "sādhakatamaṃ karaṇam — the most effective means (instrument)"
+      },
+      "codecs": {
+        "san": {
+          "realization": "instrumental",
+          "mechanism": "case ending",
+          "status": "measured",
+          "evidence": "case-marking-san.json"
+        },
+        "eng": {
+          "realization": "obl:instr; with-PP",
+          "mechanism": "preposition",
+          "status": "declared",
+          "evidence": "karaka-map.mjs"
+        },
+        "rus": {
+          "realization": "instrumental",
+          "mechanism": "case ending",
+          "status": "measured",
+          "evidence": "case-marking-rus.json"
+        },
+        "grc": {
+          "realization": "dative (instrumental syncretic)",
+          "mechanism": "case ending",
+          "status": "declared",
+          "evidence": "case-marking-grc.json (no separate instrumental held)"
+        },
+        "lat": {
+          "realization": "ablative of means",
+          "mechanism": "case ending",
+          "status": "declared",
+          "evidence": "case-marking-lat.json"
+        },
+        "cmn": {
+          "realization": "用 (yòng) coverb",
+          "mechanism": "particle",
+          "status": "declared",
+          "evidence": "karaka-map.mjs (Ground strategy)"
+        }
+      },
+      "falsifying": "A codec that marks instrument with the same case as source (both ablative) makes karaṇa/apādāna one realization, not two roles.",
+      "cell": "CON·Figure",
+      "cell_status": "nomination"
+    },
+    {
+      "id": "role.sampradana",
+      "kind": "role",
+      "layer": "clause",
+      "panini": {
+        "term": "sampradāna",
+        "sutra": "1.4.32",
+        "gloss": "karmaṇā yam abhipraiti sa sampradānam — the one the agent aims the object at (recipient)"
+      },
+      "codecs": {
+        "san": {
+          "realization": "dative",
+          "mechanism": "case ending",
+          "status": "measured",
+          "evidence": "case-marking-san.json"
+        },
+        "eng": {
+          "realization": "iobj; to-PP",
+          "mechanism": "preposition + order",
+          "status": "declared",
+          "evidence": "karaka-map.mjs"
+        },
+        "rus": {
+          "realization": "dative",
+          "mechanism": "case ending",
+          "status": "measured",
+          "evidence": "case-marking-rus.json"
+        },
+        "grc": {
+          "realization": "dative",
+          "mechanism": "case ending",
+          "status": "declared",
+          "evidence": "case-marking-grc.json"
+        },
+        "lat": {
+          "realization": "dative",
+          "mechanism": "case ending",
+          "status": "measured",
+          "evidence": "case-marking-lat.json"
+        },
+        "cmn": {
+          "realization": "给 (gěi) coverb",
+          "mechanism": "particle",
+          "status": "declared",
+          "evidence": "karaka-map.mjs (Ground strategy)"
+        }
+      },
+      "falsifying": "A codec with no dative and no recipient preposition would need the role defined by verb class alone.",
+      "cell": "CON·Figure",
+      "cell_status": "nomination"
+    },
+    {
+      "id": "role.apadana",
+      "kind": "role",
+      "layer": "clause",
+      "panini": {
+        "term": "apādāna",
+        "sutra": "1.4.24",
+        "gloss": "dhruvam apāye 'pādānam — the fixed point from which separation happens (source)"
+      },
+      "codecs": {
+        "san": {
+          "realization": "ablative",
+          "mechanism": "case ending",
+          "status": "measured",
+          "evidence": "case-marking-san.json"
+        },
+        "eng": {
+          "realization": "obl:from; from-PP",
+          "mechanism": "preposition",
+          "status": "declared",
+          "evidence": "karaka-map.mjs"
+        },
+        "rus": {
+          "realization": "genitive with от/из (no ablative case)",
+          "mechanism": "case ending + preposition",
+          "status": "declared",
+          "evidence": "case-marking-rus.json (six cases, no ablative)"
+        },
+        "grc": {
+          "realization": "genitive with ἀπό",
+          "mechanism": "case ending + preposition",
+          "status": "declared",
+          "evidence": "case-marking-grc.json"
+        },
+        "lat": {
+          "realization": "ablative (proper)",
+          "mechanism": "case ending",
+          "status": "measured",
+          "evidence": "case-marking-lat.json"
+        },
+        "cmn": {
+          "realization": "从 (cóng) coverb",
+          "mechanism": "particle",
+          "status": "declared",
+          "evidence": "karaka-map.mjs (Ground strategy)"
+        }
+      },
+      "falsifying": "Russian and Greek show source is not a case but a case+preposition construction: apādāna is a role, ablative is one codec's marker.",
+      "cell": "CON·Figure",
+      "cell_status": "nomination"
+    },
+    {
+      "id": "role.adhikarana",
+      "kind": "role",
+      "layer": "clause",
+      "panini": {
+        "term": "adhikaraṇa",
+        "sutra": "1.4.45",
+        "gloss": "ādhāro 'dhikaraṇam — the locus/support (location)"
+      },
+      "codecs": {
+        "san": {
+          "realization": "locative",
+          "mechanism": "case ending",
+          "status": "measured",
+          "evidence": "case-marking-san.json"
+        },
+        "eng": {
+          "realization": "obl:loc; in/on/at-PP",
+          "mechanism": "preposition",
+          "status": "declared",
+          "evidence": "karaka-map.mjs"
+        },
+        "rus": {
+          "realization": "prepositional case",
+          "mechanism": "case ending",
+          "status": "measured",
+          "evidence": "case-marking-rus.json"
+        },
+        "grc": {
+          "realization": "dative (locative syncretic)",
+          "mechanism": "case ending",
+          "status": "declared",
+          "evidence": "case-marking-grc.json"
+        },
+        "lat": {
+          "realization": "ablative (locative mostly merged); vestigial locative",
+          "mechanism": "case ending",
+          "status": "declared",
+          "evidence": "case-marking-lat.json"
+        },
+        "cmn": {
+          "realization": "在 (zài) coverb; postposition",
+          "mechanism": "particle",
+          "status": "declared",
+          "evidence": "karaka-map.mjs (Ground strategy)"
+        }
+      },
+      "falsifying": "Greek/Latin syncretism shows locus is a role whose marker may be shared with instrument/dative; the role survives the case merger.",
+      "cell": "CON·Figure",
+      "cell_status": "nomination"
+    },
+    {
+      "id": "marker.vibhakti",
+      "kind": "marker",
+      "layer": "word",
+      "panini": {
+        "term": "vibhakti",
+        "sutra": "2.3",
+        "gloss": "case: the surface marker that realizes a role; many roles per case and many cases per role"
+      },
+      "codecs": {
+        "san": {
+          "realization": "8 cases incl. vocative (sambodhana)",
+          "mechanism": "case ending",
+          "status": "measured",
+          "evidence": "case-marking-san.json"
+        },
+        "eng": {
+          "realization": "none (order/function words instead)",
+          "mechanism": "none",
+          "status": "measured",
+          "evidence": "panini-roles.mjs (no vibhakti in English)"
+        },
+        "rus": {
+          "realization": "6 cases",
+          "mechanism": "case ending",
+          "status": "measured",
+          "evidence": "case-marking-rus.json"
+        },
+        "grc": {
+          "realization": "5 cases (nom/gen/dat/acc/voc)",
+          "mechanism": "case ending",
+          "status": "measured",
+          "evidence": "case-marking-grc.json"
+        },
+        "lat": {
+          "realization": "6-7 cases",
+          "mechanism": "case ending",
+          "status": "measured",
+          "evidence": "case-marking-lat.json"
+        },
+        "cmn": {
+          "realization": "none",
+          "mechanism": "none",
+          "status": "measured",
+          "evidence": "pos-cmn.json; no case prior held"
+        }
+      },
+      "falsifying": "The many-to-many role/case map is the reason marker and role are separate kinds; a codec where they are one-to-one would not need both.",
+      "cell": "SEG·Ground",
+      "cell_status": "nomination"
+    },
+    {
+      "id": "voice.prayoga",
+      "kind": "voice",
+      "layer": "clause",
+      "panini": {
+        "term": "prayoga",
+        "sutra": "kartari/karmaṇi/bhāve",
+        "gloss": "which participant the clause expresses as subject"
+      },
+      "codecs": {
+        "san": {
+          "realization": "kartari / karmaṇi / bhāve",
+          "mechanism": "verb ending + participle",
+          "status": "declared",
+          "evidence": "Pāṇini; panini-roles reads voice via 2.3.1"
+        },
+        "eng": {
+          "realization": "active / passive",
+          "mechanism": "auxiliary + participle",
+          "status": "declared",
+          "evidence": "karaka-map.mjs"
+        },
+        "rus": {
+          "realization": "active / passive (reflexive -sja)",
+          "mechanism": "verb morphology",
+          "status": "declared",
+          "evidence": "role-config-rus.json"
+        },
+        "grc": {
+          "realization": "active / middle / passive",
+          "mechanism": "verb morphology",
+          "status": "declared",
+          "evidence": "greek-seam"
+        },
+        "lat": {
+          "realization": "active / passive (deponents)",
+          "mechanism": "verb morphology",
+          "status": "declared",
+          "evidence": "case-marking-lat.json"
+        },
+        "cmn": {
+          "realization": "active / 被 (bèi) construction (not a voice paradigm)",
+          "mechanism": "particle",
+          "status": "declared",
+          "evidence": "karaka-map.mjs (Ground strategy)"
+        }
+      },
+      "falsifying": "A codec with no voice distinction (no promotion) would make anabhihita inapplicable there.",
+      "cell": "EVA·Pattern",
+      "cell_status": "nomination"
+    },
+    {
+      "id": "relation.sesa",
+      "kind": "relation",
+      "layer": "phrase",
+      "panini": {
+        "term": "śeṣa (ṣaṣṭhī)",
+        "sutra": "2.3.50",
+        "gloss": "genitive residue: a nominal's relation to a nominal; NOT a kāraka"
+      },
+      "codecs": {
+        "san": {
+          "realization": "genitive",
+          "mechanism": "case ending",
+          "status": "measured",
+          "evidence": "case-marking-san.json"
+        },
+        "eng": {
+          "realization": "nmod:poss; of-PP",
+          "mechanism": "preposition + order",
+          "status": "declared",
+          "evidence": "karaka-map.mjs (level 3)"
+        },
+        "rus": {
+          "realization": "genitive",
+          "mechanism": "case ending",
+          "status": "measured",
+          "evidence": "case-marking-rus.json"
+        },
+        "grc": {
+          "realization": "genitive",
+          "mechanism": "case ending",
+          "status": "measured",
+          "evidence": "case-marking-grc.json"
+        },
+        "lat": {
+          "realization": "genitive",
+          "mechanism": "case ending",
+          "status": "measured",
+          "evidence": "case-marking-lat.json"
+        },
+        "cmn": {
+          "realization": "的 (de)",
+          "mechanism": "particle",
+          "status": "declared",
+          "evidence": "karaka-map.mjs (Ground strategy)"
+        }
+      },
+      "falsifying": "If śeṣa were a kāraka it would have a participant slot; it does not, which is why it is a relation kind.",
+      "cell": "CON·Figure",
+      "cell_status": "nomination"
+    },
+    {
+      "id": "relation.sambodhana",
+      "kind": "relation",
+      "layer": "clause",
+      "panini": {
+        "term": "sambodhana",
+        "sutra": "2.3.47",
+        "gloss": "address; vocative — NOT a kāraka"
+      },
+      "codecs": {
+        "san": {
+          "realization": "vocative",
+          "mechanism": "case ending",
+          "status": "measured",
+          "evidence": "case-marking-san.json"
+        },
+        "eng": {
+          "realization": "name/intonation (no case)",
+          "mechanism": "order + intonation",
+          "status": "declared",
+          "evidence": "panini-roles.mjs (level 3)"
+        },
+        "rus": {
+          "realization": "vestigial vocative; nominative otherwise",
+          "mechanism": "case ending",
+          "status": "declared",
+          "evidence": "case-marking-rus.json"
+        },
+        "grc": {
+          "realization": "vocative",
+          "mechanism": "case ending",
+          "status": "measured",
+          "evidence": "case-marking-grc.json"
+        },
+        "lat": {
+          "realization": "vocative",
+          "mechanism": "case ending",
+          "status": "measured",
+          "evidence": "case-marking-lat.json"
+        },
+        "cmn": {
+          "realization": "address form/particle",
+          "mechanism": "particle",
+          "status": "gap",
+          "why": "no address prior held for cmn"
+        }
+      },
+      "falsifying": "English shows address is not a case; the relation survives with no marker.",
+      "cell": "CON·Figure",
+      "cell_status": "nomination"
+    },
+    {
+      "id": "relation.sahartha",
+      "kind": "relation",
+      "layer": "phrase",
+      "panini": {
+        "term": "sahārtha",
+        "sutra": "2.3.19",
+        "gloss": "accompaniment; NOT a kāraka"
+      },
+      "codecs": {
+        "san": {
+          "realization": "instrumental with saha",
+          "mechanism": "case ending + indeclinable",
+          "status": "declared",
+          "evidence": "panini-roles.mjs (level 3)"
+        },
+        "eng": {
+          "realization": "with-PP",
+          "mechanism": "preposition",
+          "status": "declared",
+          "evidence": "karaka-map.mjs (level 3)"
+        },
+        "rus": {
+          "realization": "с + instrumental",
+          "mechanism": "preposition + case",
+          "status": "declared",
+          "evidence": "case-marking-rus.json"
+        },
+        "grc": {
+          "realization": "σύν + dative",
+          "mechanism": "preposition + case",
+          "status": "declared",
+          "evidence": "case-marking-grc.json"
+        },
+        "lat": {
+          "realization": "cum + ablative",
+          "mechanism": "preposition + case",
+          "status": "declared",
+          "evidence": "case-marking-lat.json"
+        },
+        "cmn": {
+          "realization": "跟 (gēn)",
+          "mechanism": "particle",
+          "status": "declared",
+          "evidence": "karaka-map.mjs (Ground strategy)"
+        }
+      },
+      "falsifying": "Accompaniment uses the instrumental in Sanskrit but a preposition in Latin; it is a relation, not the instrument role.",
+      "cell": "CON·Figure",
+      "cell_status": "nomination"
+    },
+    {
+      "id": "derivation.prakrti",
+      "kind": "derivation",
+      "layer": "morpheme",
+      "panini": {
+        "term": "prakṛti",
+        "sutra": "3.1",
+        "gloss": "the base a form is derived from (root/stem)"
+      },
+      "codecs": {
+        "san": {
+          "realization": "dhātu / prātipadika",
+          "mechanism": "root or nominal base",
+          "status": "declared",
+          "evidence": "Pāṇini; Aṣṭādhyāyī derivation"
+        },
+        "eng": {
+          "realization": "stem",
+          "mechanism": "stem + affix",
+          "status": "declared",
+          "evidence": "khora morphology prior"
+        },
+        "rus": {
+          "realization": "stem",
+          "mechanism": "stem + ending",
+          "status": "declared",
+          "evidence": "declension-rus.json"
+        },
+        "grc": {
+          "realization": "stem (with augment/reduplication)",
+          "mechanism": "stem + ending",
+          "status": "declared",
+          "evidence": "greek-seam"
+        },
+        "lat": {
+          "realization": "stem",
+          "mechanism": "stem + ending",
+          "status": "declared",
+          "evidence": "case-marking-lat.json"
+        },
+        "cmn": {
+          "realization": "character/morpheme",
+          "mechanism": "no inflection",
+          "status": "declared",
+          "evidence": "pos-cmn.json"
+        }
+      },
+      "cell": "INS·Ground",
+      "cell_status": "nomination"
+    },
+    {
+      "id": "derivation.pratyaya",
+      "kind": "derivation",
+      "layer": "morpheme",
+      "panini": {
+        "term": "pratyaya",
+        "sutra": "3.1-3.4",
+        "gloss": "affix (kṛt/tiṅ) that derives a form"
+      },
+      "codecs": {
+        "san": {
+          "realization": "kṛt / tiṅ affixes",
+          "mechanism": "suffix",
+          "status": "declared",
+          "evidence": "Pāṇini"
+        },
+        "eng": {
+          "realization": "inflectional/derivational suffix",
+          "mechanism": "suffix",
+          "status": "declared",
+          "evidence": "khora morphology prior"
+        },
+        "rus": {
+          "realization": "ending + suffix",
+          "mechanism": "suffix",
+          "status": "declared",
+          "evidence": "declension-rus.json"
+        },
+        "grc": {
+          "realization": "thematic/athematic endings",
+          "mechanism": "suffix",
+          "status": "declared",
+          "evidence": "greek-seam"
+        },
+        "lat": {
+          "realization": "thematic endings",
+          "mechanism": "suffix",
+          "status": "declared",
+          "evidence": "case-marking-lat.json"
+        },
+        "cmn": {
+          "realization": "aspect/particle suffixes",
+          "mechanism": "particle",
+          "status": "declared",
+          "evidence": "pos-cmn.json"
+        }
+      },
+      "cell": "INS·Pattern",
+      "cell_status": "nomination"
+    },
+    {
+      "id": "derivation.pada",
+      "kind": "derivation",
+      "layer": "word",
+      "panini": {
+        "term": "pada",
+        "sutra": "1.4.14",
+        "gloss": "a word, the unit sandhi operates on"
+      },
+      "codecs": {
+        "san": {
+          "realization": "pada (word)",
+          "mechanism": "word boundary",
+          "status": "declared",
+          "evidence": "Pāṇini"
+        },
+        "eng": {
+          "realization": "word",
+          "mechanism": "orthographic word",
+          "status": "measured",
+          "evidence": "khora reader tokenization"
+        },
+        "rus": {
+          "realization": "word",
+          "mechanism": "orthographic word",
+          "status": "measured",
+          "evidence": "khora reader tokenization"
+        },
+        "grc": {
+          "realization": "word",
+          "mechanism": "orthographic word",
+          "status": "measured",
+          "evidence": "khora reader tokenization"
+        },
+        "lat": {
+          "realization": "word",
+          "mechanism": "orthographic word",
+          "status": "measured",
+          "evidence": "khora reader tokenization"
+        },
+        "cmn": {
+          "realization": "word (not character)",
+          "mechanism": "segmentation",
+          "status": "declared",
+          "evidence": "ud-parser-cmn; segmentation precedes parsing"
+        }
+      },
+      "cell": "SEG·Ground",
+      "cell_status": "nomination"
+    },
+    {
+      "id": "derivation.sandhi",
+      "kind": "derivation",
+      "layer": "word",
+      "panini": {
+        "term": "sandhi",
+        "sutra": "6/8",
+        "gloss": "junction: phonological change at a boundary"
+      },
+      "codecs": {
+        "san": {
+          "realization": "sandhi (external/internal)",
+          "mechanism": "phonological rewriting",
+          "status": "declared",
+          "evidence": "khora sanskrit-sandhi.test.mjs"
+        },
+        "eng": {
+          "realization": "none grammatical; contraction/liaison only",
+          "mechanism": "none (not a station)",
+          "status": "declared",
+          "evidence": "khora contracts; no sandhi prior"
+        },
+        "rus": {
+          "realization": "none grammatical",
+          "mechanism": "none",
+          "status": "declared",
+          "evidence": "no sandhi prior"
+        },
+        "grc": {
+          "realization": "elision/crasis (limited)",
+          "mechanism": "phonological",
+          "status": "declared",
+          "evidence": "greek-seam"
+        },
+        "lat": {
+          "realization": "elision (limited)",
+          "mechanism": "phonological",
+          "status": "declared",
+          "evidence": "no sandhi prior"
+        },
+        "cmn": {
+          "realization": "tone sandhi",
+          "mechanism": "tone change",
+          "status": "declared",
+          "evidence": "not held as a prior; typed gap for the reader"
+        }
+      },
+      "falsifying": "Sandhi is a station only where the codec makes boundary phonology grammatical; English treats it as optional phonetics, which is why it is not a universal station.",
+      "cell": "SEG·Pattern",
+      "cell_status": "nomination"
+    },
+    {
+      "id": "licensing.anabhihita",
+      "kind": "licensing",
+      "layer": "clause",
+      "panini": {
+        "term": "anabhihita",
+        "sutra": "2.3.1",
+        "gloss": "a role is marked by case only if another layer (voice) has not already expressed it"
+      },
+      "codecs": {
+        "san": {
+          "realization": "rule: voice suppresses the case that would mark the role",
+          "mechanism": "cross-layer condition",
+          "status": "declared",
+          "evidence": "panini-roles.mjs reads voice via 2.3.1"
+        },
+        "eng": {
+          "realization": "no grammaticalized suppression; word order always expresses",
+          "mechanism": "none",
+          "status": "declared",
+          "evidence": "karaka-map.mjs; panini-roles"
+        },
+        "rus": {
+          "realization": "passive participle + case still marks the role (no suppression)",
+          "mechanism": "none",
+          "status": "gap",
+          "why": "not measured in khora"
+        },
+        "grc": {
+          "realization": "middle voice may absorb the agent",
+          "mechanism": "partial cross-layer condition",
+          "status": "gap",
+          "why": "not measured in khora"
+        },
+        "lat": {
+          "realization": "passive voice promotes patient; agent in ablative",
+          "mechanism": "case + voice",
+          "status": "gap",
+          "why": "not measured in khora"
+        },
+        "cmn": {
+          "realization": "not applicable (no case to suppress)",
+          "mechanism": "none",
+          "status": "gap",
+          "why": "no case layer"
+        }
+      },
+      "falsifying": "This is the phasepost that proves the layers couple: if a codec has no cross-layer suppression, anabhihita is Pāṇini's codec rule, not a universal station.",
+      "cell": "EVA·Pattern",
+      "cell_status": "nomination"
+    }
+  ],
+  "note": "These 16 are DEVICES (a codec's named grammatical units), not phaseposts. Phasepost = the 27 universal positions (operator x grain). A device realizes one or more stations. See vocabulary-v1.json."
+}

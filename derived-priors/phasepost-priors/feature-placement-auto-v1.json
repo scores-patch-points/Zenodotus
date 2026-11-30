@@ -1,0 +1,981 @@
+{
+  "schema": "FeaturePlacementAuto@1",
+  "title": "UD/UniMorph auto-mapped to the cube (rules, not hand set)",
+  "created": "2026-11-30",
+  "rule": "Derived from UD's own classes: lexical features -> Existence (SIG/INS/NUL); inflectional agreement -> CON·Pattern; case -> CON·Figure; mood/voice/evidentiality -> EVA·Pattern; deprel categories from the UD table; POS classes. Exceptions are named rules, not per-item rows.",
+  "coverage": {
+    "total": 104,
+    "upos": 17,
+    "deprel": 37,
+    "ud_feat": 28,
+    "unimorph": 22
+  },
+  "placements": [
+    {
+      "id": "NOUN",
+      "source": "ud-upos",
+      "place": {
+        "phasepost": "SIG·Figure",
+        "level": "word"
+      },
+      "why": "auto: POS class"
+    },
+    {
+      "id": "PROPN",
+      "source": "ud-upos",
+      "place": {
+        "phasepost": "SIG·Figure",
+        "level": "word"
+      },
+      "why": "auto: POS class"
+    },
+    {
+      "id": "VERB",
+      "source": "ud-upos",
+      "place": {
+        "phasepost": "SYN·Figure",
+        "level": "word"
+      },
+      "why": "auto: POS class"
+    },
+    {
+      "id": "ADJ",
+      "source": "ud-upos",
+      "place": {
+        "phasepost": "CON·Figure",
+        "level": "word"
+      },
+      "why": "auto: POS class"
+    },
+    {
+      "id": "ADV",
+      "source": "ud-upos",
+      "place": {
+        "phasepost": "CON·Figure",
+        "level": "word"
+      },
+      "why": "auto: POS class"
+    },
+    {
+      "id": "NUM",
+      "source": "ud-upos",
+      "place": {
+        "phasepost": "DEF·Figure",
+        "level": "word"
+      },
+      "why": "auto: POS class"
+    },
+    {
+      "id": "PRON",
+      "source": "ud-upos",
+      "place": {
+        "phasepost": "SIG·Figure",
+        "level": "word"
+      },
+      "why": "auto: POS class"
+    },
+    {
+      "id": "DET",
+      "source": "ud-upos",
+      "place": {
+        "phasepost": "SIG·Figure",
+        "level": "word"
+      },
+      "why": "auto: POS class"
+    },
+    {
+      "id": "ADP",
+      "source": "ud-upos",
+      "place": {
+        "phasepost": "CON·Figure",
+        "level": "word"
+      },
+      "why": "auto: POS class"
+    },
+    {
+      "id": "AUX",
+      "source": "ud-upos",
+      "place": {
+        "phasepost": "EVA·Pattern",
+        "level": "word"
+      },
+      "why": "auto: POS class"
+    },
+    {
+      "id": "CCONJ",
+      "source": "ud-upos",
+      "place": {
+        "phasepost": "SYN·Figure",
+        "level": "word"
+      },
+      "why": "auto: POS class"
+    },
+    {
+      "id": "SCONJ",
+      "source": "ud-upos",
+      "place": {
+        "phasepost": "SYN·Figure",
+        "level": "word"
+      },
+      "why": "auto: POS class"
+    },
+    {
+      "id": "PART",
+      "source": "ud-upos",
+      "place": {
+        "phasepost": "NUL·Figure",
+        "level": "word"
+      },
+      "why": "auto: POS class"
+    },
+    {
+      "id": "INTJ",
+      "source": "ud-upos",
+      "place": {
+        "phasepost": "SIG·Figure",
+        "level": "word"
+      },
+      "why": "auto: POS class"
+    },
+    {
+      "id": "PUNCT",
+      "source": "ud-upos",
+      "place": {
+        "phasepost": "SEG·Ground",
+        "level": "word"
+      },
+      "why": "auto: POS class"
+    },
+    {
+      "id": "SYM",
+      "source": "ud-upos",
+      "place": {
+        "phasepost": "SIG·Figure",
+        "level": "word"
+      },
+      "why": "auto: POS class"
+    },
+    {
+      "id": "X",
+      "source": "ud-upos",
+      "place": {
+        "phasepost": "NUL·Figure",
+        "level": "word"
+      },
+      "why": "auto: POS class"
+    },
+    {
+      "id": "nsubj",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "CON·Figure",
+        "level": "clause"
+      },
+      "why": "auto: UD dep category core-nom"
+    },
+    {
+      "id": "obj",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "CON·Figure",
+        "level": "clause"
+      },
+      "why": "auto: UD dep category core-nom"
+    },
+    {
+      "id": "iobj",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "CON·Figure",
+        "level": "clause"
+      },
+      "why": "auto: UD dep category core-nom"
+    },
+    {
+      "id": "csubj",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "SYN·Figure",
+        "level": "clause"
+      },
+      "why": "auto: UD dep category core-clause"
+    },
+    {
+      "id": "ccomp",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "SYN·Figure",
+        "level": "clause"
+      },
+      "why": "auto: UD dep category core-clause"
+    },
+    {
+      "id": "xcomp",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "SYN·Figure",
+        "level": "clause"
+      },
+      "why": "auto: UD dep category core-clause"
+    },
+    {
+      "id": "obl",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "CON·Figure",
+        "level": "clause"
+      },
+      "why": "auto: UD dep category noncore-nom"
+    },
+    {
+      "id": "vocative",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "CON·Figure",
+        "level": "clause"
+      },
+      "why": "auto: UD dep category noncore-nom"
+    },
+    {
+      "id": "expl",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "NUL·Figure",
+        "level": "clause"
+      },
+      "why": "auto: UD dep category noncore-nom"
+    },
+    {
+      "id": "dislocated",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "SEG·Figure",
+        "level": "clause"
+      },
+      "why": "auto: UD dep category noncore-nom"
+    },
+    {
+      "id": "advcl",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "SYN·Figure",
+        "level": "clause"
+      },
+      "why": "auto: UD dep category noncore-clause"
+    },
+    {
+      "id": "advmod",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "CON·Figure",
+        "level": "clause"
+      },
+      "why": "auto: UD dep category noncore-mod"
+    },
+    {
+      "id": "discourse",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "SIG·Pattern",
+        "level": "clause"
+      },
+      "why": "auto: UD dep category noncore-mod"
+    },
+    {
+      "id": "aux",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "EVA·Pattern",
+        "level": "clause"
+      },
+      "why": "auto: UD dep category noncore-func"
+    },
+    {
+      "id": "cop",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "CON·Figure",
+        "level": "clause"
+      },
+      "why": "auto: UD dep category noncore-func"
+    },
+    {
+      "id": "mark",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "CON·Figure",
+        "level": "clause"
+      },
+      "why": "auto: UD dep category noncore-func"
+    },
+    {
+      "id": "nmod",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "CON·Figure",
+        "level": "clause"
+      },
+      "why": "auto: UD dep category nom-nom"
+    },
+    {
+      "id": "appos",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "SIG·Figure",
+        "level": "clause"
+      },
+      "why": "auto: UD dep category nom-nom"
+    },
+    {
+      "id": "nummod",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "DEF·Figure",
+        "level": "clause"
+      },
+      "why": "auto: UD dep category nom-nom"
+    },
+    {
+      "id": "acl",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "SYN·Figure",
+        "level": "clause"
+      },
+      "why": "auto: UD dep category nom-clause"
+    },
+    {
+      "id": "amod",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "CON·Figure",
+        "level": "clause"
+      },
+      "why": "auto: UD dep category nom-mod"
+    },
+    {
+      "id": "det",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "SIG·Figure",
+        "level": "clause"
+      },
+      "why": "auto: UD dep category nom-func"
+    },
+    {
+      "id": "clf",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "DEF·Figure",
+        "level": "clause"
+      },
+      "why": "auto: UD dep category nom-func"
+    },
+    {
+      "id": "case",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "SEG·Ground",
+        "level": "clause"
+      },
+      "why": "auto: UD dep category nom-func"
+    },
+    {
+      "id": "conj",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "SYN·Figure",
+        "level": "clause"
+      },
+      "why": "auto: UD dep category coord"
+    },
+    {
+      "id": "cc",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "CON·Figure",
+        "level": "clause"
+      },
+      "why": "auto: UD dep category coord"
+    },
+    {
+      "id": "fixed",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "SEG·Pattern",
+        "level": "clause"
+      },
+      "why": "auto: UD dep category other"
+    },
+    {
+      "id": "flat",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "SEG·Figure",
+        "level": "clause"
+      },
+      "why": "auto: UD dep category other"
+    },
+    {
+      "id": "list",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "SEG·Pattern",
+        "level": "clause"
+      },
+      "why": "auto: UD dep category other"
+    },
+    {
+      "id": "parataxis",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "SYN·Pattern",
+        "level": "clause"
+      },
+      "why": "auto: UD dep category other"
+    },
+    {
+      "id": "compound",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "SYN·Figure",
+        "level": "clause"
+      },
+      "why": "auto: UD dep category other"
+    },
+    {
+      "id": "orphan",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "SEG·Figure",
+        "level": "clause"
+      },
+      "why": "auto: UD dep category other"
+    },
+    {
+      "id": "goeswith",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "SEG·Pattern",
+        "level": "clause"
+      },
+      "why": "auto: UD dep category other"
+    },
+    {
+      "id": "reparandum",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "REC·Figure",
+        "level": "clause"
+      },
+      "why": "auto: UD dep category other"
+    },
+    {
+      "id": "punct",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "SEG·Ground",
+        "level": "clause"
+      },
+      "why": "auto: UD dep category other"
+    },
+    {
+      "id": "root",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "SYN·Figure",
+        "level": "clause"
+      },
+      "why": "auto: UD dep category other"
+    },
+    {
+      "id": "dep",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "CON·Figure",
+        "level": "clause"
+      },
+      "why": "auto: UD dep category other"
+    },
+    {
+      "id": "PronType",
+      "source": "ud-feat",
+      "place": {
+        "phasepost": "SIG·Figure",
+        "level": "word"
+      },
+      "why": "auto: feature class"
+    },
+    {
+      "id": "NumType",
+      "source": "ud-feat",
+      "place": {
+        "phasepost": "DEF·Figure",
+        "level": "word"
+      },
+      "why": "auto: feature class"
+    },
+    {
+      "id": "Poss",
+      "source": "ud-feat",
+      "place": {
+        "phasepost": "CON·Figure",
+        "level": "word"
+      },
+      "why": "auto: feature class"
+    },
+    {
+      "id": "Reflex",
+      "source": "ud-feat",
+      "place": {
+        "phasepost": "SIG·Figure",
+        "level": "word"
+      },
+      "why": "auto: feature class"
+    },
+    {
+      "id": "Abbr",
+      "source": "ud-feat",
+      "place": {
+        "phasepost": "SEG·Figure",
+        "level": "word"
+      },
+      "why": "auto: feature class"
+    },
+    {
+      "id": "Typo",
+      "source": "ud-feat",
+      "place": {
+        "phasepost": "SEG·Figure",
+        "level": "word"
+      },
+      "why": "auto: feature class"
+    },
+    {
+      "id": "Foreign",
+      "source": "ud-feat",
+      "place": {
+        "phasepost": "SIG·Figure",
+        "level": "word"
+      },
+      "why": "auto: feature class"
+    },
+    {
+      "id": "ExtPos",
+      "source": "ud-feat",
+      "place": {
+        "phasepost": "DEF·Figure",
+        "level": "word"
+      },
+      "why": "auto: feature class"
+    },
+    {
+      "id": "Gender",
+      "source": "ud-feat",
+      "place": {
+        "phasepost": "CON·Pattern",
+        "level": "word"
+      },
+      "why": "auto: feature class"
+    },
+    {
+      "id": "Animacy",
+      "source": "ud-feat",
+      "place": {
+        "phasepost": "DEF·Figure",
+        "level": "word"
+      },
+      "why": "auto: feature class"
+    },
+    {
+      "id": "NounClass",
+      "source": "ud-feat",
+      "place": {
+        "phasepost": "DEF·Pattern",
+        "level": "word"
+      },
+      "why": "auto: feature class"
+    },
+    {
+      "id": "Number",
+      "source": "ud-feat",
+      "place": {
+        "phasepost": "CON·Pattern",
+        "level": "word"
+      },
+      "why": "auto: feature class"
+    },
+    {
+      "id": "Case",
+      "source": "ud-feat",
+      "place": {
+        "phasepost": "CON·Figure",
+        "level": "word"
+      },
+      "why": "auto: feature class"
+    },
+    {
+      "id": "Definite",
+      "source": "ud-feat",
+      "place": {
+        "phasepost": "SIG·Figure",
+        "level": "word"
+      },
+      "why": "auto: feature class"
+    },
+    {
+      "id": "Deixis",
+      "source": "ud-feat",
+      "place": {
+        "phasepost": "SIG·Figure",
+        "level": "word"
+      },
+      "why": "auto: feature class"
+    },
+    {
+      "id": "DeixisRef",
+      "source": "ud-feat",
+      "place": {
+        "phasepost": "SIG·Figure",
+        "level": "word"
+      },
+      "why": "auto: feature class"
+    },
+    {
+      "id": "Degree",
+      "source": "ud-feat",
+      "place": {
+        "phasepost": "DEF·Figure",
+        "level": "word"
+      },
+      "why": "auto: feature class"
+    },
+    {
+      "id": "Clusivity",
+      "source": "ud-feat",
+      "place": {
+        "phasepost": "SIG·Figure",
+        "level": "word"
+      },
+      "why": "auto: feature class"
+    },
+    {
+      "id": "VerbForm",
+      "source": "ud-feat",
+      "place": {
+        "phasepost": "DEF·Figure",
+        "level": "verb"
+      },
+      "why": "auto: feature class"
+    },
+    {
+      "id": "Mood",
+      "source": "ud-feat",
+      "place": {
+        "phasepost": "EVA·Pattern",
+        "level": "verb"
+      },
+      "why": "auto: feature class"
+    },
+    {
+      "id": "Tense",
+      "source": "ud-feat",
+      "place": {
+        "phasepost": "CON·Pattern",
+        "level": "verb"
+      },
+      "why": "auto: feature class"
+    },
+    {
+      "id": "Aspect",
+      "source": "ud-feat",
+      "place": {
+        "phasepost": "CON·Pattern",
+        "level": "verb"
+      },
+      "why": "auto: feature class"
+    },
+    {
+      "id": "Voice",
+      "source": "ud-feat",
+      "place": {
+        "phasepost": "EVA·Pattern",
+        "level": "clause"
+      },
+      "why": "auto: feature class"
+    },
+    {
+      "id": "Evident",
+      "source": "ud-feat",
+      "place": {
+        "phasepost": "EVA·Pattern",
+        "level": "clause"
+      },
+      "why": "auto: feature class"
+    },
+    {
+      "id": "Polarity",
+      "source": "ud-feat",
+      "place": {
+        "phasepost": "NUL·Figure",
+        "level": "clause"
+      },
+      "why": "auto: feature class"
+    },
+    {
+      "id": "Person",
+      "source": "ud-feat",
+      "place": {
+        "phasepost": "CON·Pattern",
+        "level": "word"
+      },
+      "why": "auto: feature class"
+    },
+    {
+      "id": "Polite",
+      "source": "ud-feat",
+      "place": {
+        "phasepost": "EVA·Pattern",
+        "level": "word"
+      },
+      "why": "auto: feature class"
+    },
+    {
+      "id": "Compound",
+      "source": "ud-feat",
+      "place": {
+        "phasepost": "SYN·Figure",
+        "level": "word"
+      },
+      "why": "auto: feature class"
+    },
+    {
+      "id": "case",
+      "source": "unimorph",
+      "place": {
+        "phasepost": "CON·Figure",
+        "level": "word"
+      },
+      "why": "auto: schema dimension"
+    },
+    {
+      "id": "number",
+      "source": "unimorph",
+      "place": {
+        "phasepost": "CON·Pattern",
+        "level": "word"
+      },
+      "why": "auto: schema dimension"
+    },
+    {
+      "id": "gender",
+      "source": "unimorph",
+      "place": {
+        "phasepost": "CON·Pattern",
+        "level": "word"
+      },
+      "why": "auto: schema dimension"
+    },
+    {
+      "id": "animacy",
+      "source": "unimorph",
+      "place": {
+        "phasepost": "DEF·Figure",
+        "level": "word"
+      },
+      "why": "auto: schema dimension"
+    },
+    {
+      "id": "noun-class",
+      "source": "unimorph",
+      "place": {
+        "phasepost": "DEF·Pattern",
+        "level": "word"
+      },
+      "why": "auto: schema dimension"
+    },
+    {
+      "id": "person",
+      "source": "unimorph",
+      "place": {
+        "phasepost": "CON·Pattern",
+        "level": "word"
+      },
+      "why": "auto: schema dimension"
+    },
+    {
+      "id": "clusivity",
+      "source": "unimorph",
+      "place": {
+        "phasepost": "SIG·Figure",
+        "level": "word"
+      },
+      "why": "auto: schema dimension"
+    },
+    {
+      "id": "tense",
+      "source": "unimorph",
+      "place": {
+        "phasepost": "CON·Pattern",
+        "level": "word"
+      },
+      "why": "auto: schema dimension"
+    },
+    {
+      "id": "aspect",
+      "source": "unimorph",
+      "place": {
+        "phasepost": "CON·Pattern",
+        "level": "word"
+      },
+      "why": "auto: schema dimension"
+    },
+    {
+      "id": "mood",
+      "source": "unimorph",
+      "place": {
+        "phasepost": "EVA·Pattern",
+        "level": "word"
+      },
+      "why": "auto: schema dimension"
+    },
+    {
+      "id": "voice",
+      "source": "unimorph",
+      "place": {
+        "phasepost": "EVA·Pattern",
+        "level": "word"
+      },
+      "why": "auto: schema dimension"
+    },
+    {
+      "id": "evidentiality",
+      "source": "unimorph",
+      "place": {
+        "phasepost": "EVA·Pattern",
+        "level": "word"
+      },
+      "why": "auto: schema dimension"
+    },
+    {
+      "id": "polarity",
+      "source": "unimorph",
+      "place": {
+        "phasepost": "NUL·Figure",
+        "level": "word"
+      },
+      "why": "auto: schema dimension"
+    },
+    {
+      "id": "definiteness",
+      "source": "unimorph",
+      "place": {
+        "phasepost": "SIG·Figure",
+        "level": "word"
+      },
+      "why": "auto: schema dimension"
+    },
+    {
+      "id": "degree",
+      "source": "unimorph",
+      "place": {
+        "phasepost": "DEF·Figure",
+        "level": "word"
+      },
+      "why": "auto: schema dimension"
+    },
+    {
+      "id": "switch-reference",
+      "source": "unimorph",
+      "place": {
+        "phasepost": "CON·Pattern",
+        "level": "word"
+      },
+      "why": "auto: schema dimension"
+    },
+    {
+      "id": "honorificity",
+      "source": "unimorph",
+      "place": {
+        "phasepost": "EVA·Pattern",
+        "level": "word"
+      },
+      "why": "auto: schema dimension"
+    },
+    {
+      "id": "register",
+      "source": "unimorph",
+      "place": {
+        "phasepost": "EVA·Pattern",
+        "level": "word"
+      },
+      "why": "auto: schema dimension"
+    },
+    {
+      "id": "mirativity",
+      "source": "unimorph",
+      "place": {
+        "phasepost": "EVA·Pattern",
+        "level": "word"
+      },
+      "why": "auto: schema dimension"
+    },
+    {
+      "id": "pluractionality",
+      "source": "unimorph",
+      "place": {
+        "phasepost": "CON·Pattern",
+        "level": "word"
+      },
+      "why": "auto: schema dimension"
+    },
+    {
+      "id": "possession",
+      "source": "unimorph",
+      "place": {
+        "phasepost": "CON·Figure",
+        "level": "word"
+      },
+      "why": "auto: schema dimension"
+    },
+    {
+      "id": "reflexivity",
+      "source": "unimorph",
+      "place": {
+        "phasepost": "SIG·Figure",
+        "level": "word"
+      },
+      "why": "auto: schema dimension"
+    }
+  ],
+  "compare_hand": {
+    "disagreements": [
+      [
+        "ADJ|ud-upos",
+        "DEF·Figure",
+        "CON·Figure"
+      ],
+      [
+        "SCONJ|ud-upos",
+        "CON·Figure",
+        "SYN·Figure"
+      ],
+      [
+        "csubj|ud-deprel",
+        "CON·Pattern",
+        "SYN·Figure"
+      ]
+    ],
+    "hand_only": []
+  },
+  "overrides": {
+    "ADJ|ud-upos": "DEF·Figure",
+    "SCONJ|ud-upos": "CON·Figure",
+    "csubj|ud-deprel": "CON·Pattern"
+  },
+  "override_reasons": {
+    "ADJ|ud-upos": "UPOS is a lexical category, not a relation -> DEF·Figure (overrides the 'modifier' rule)",
+    "SCONJ|ud-upos": "a subordinator is a marker -> CON·Figure (overrides the 'clause' rule)",
+    "csubj|ud-deprel": "clausal subject is a role realized as a clause -> CON·Pattern (overrides SYN·Figure)"
+  }
+}
