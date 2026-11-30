@@ -1,10 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import * as GE from "../adapters/text/grammar-en.js";
+import { loadGrammar } from "../adapters/text/grammar-ud.js";
 import { readAtoms, readPage } from "./read-atoms.js";
 
 // readPage resolves a page ONCE, so an entity keeps its id from the sentence that introduces it to the last: a document read as a page has nodes with real
 // occurrence counts. readAtoms (one sentence with the page before it) is readPage from the last sentence, and says what it always said.
+const GE = await loadGrammar("en");
 const grammar = { rowsOf: GE.rowsOf, claimsOf: (t, rows) => GE.claimsOf(t, rows) };
 const page = ["Sourcewell is a public institution in Minnesota.", "Motorola Solutions, Inc. is a supplier.", "Sourcewell awarded Motorola Solutions, Inc. a master agreement."];
 const ids = (r, name) => [...new Set(r.atoms.flatMap((a) => a.args).filter((x) => x.entity != null && x.name === name).map((x) => x.entity))];

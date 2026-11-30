@@ -2,9 +2,10 @@
 //   node --test native/adapters/text/figure-binding.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
-import { figureClaimsOf, claimsOf } from "./grammar-en.js";
+import { loadGrammar } from "./grammar-ud.js";
 import { verdict } from "../../kernel/eot-claim-match.js";
-const figs = (t) => figureClaimsOf(t).map((c) => ({ being: c.ARG0?.head ?? null, ...c.fig }));
+const EN = await loadGrammar("en"), claimsOf = (t) => EN.claimsOf(t);
+const figs = (t) => claimsOf(t).filter((c) => c.rel === "fig").map((c) => ({ being: c.ARG0?.head ?? null, ...c.fig }));
 const v = (claim, source) => verdict(claimsOf(claim), claimsOf(source)).v;
 
 test("a figure carries its measure in base units, its bracketed equivalent and its being", () => {

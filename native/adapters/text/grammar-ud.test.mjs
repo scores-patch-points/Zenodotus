@@ -4,8 +4,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { loadGrammar } from "./grammar-ud.js";
-import { claimsOf } from "./grammar-en.js";
 import { verdict } from "../../kernel/eot-claim-match.js";
+const EN = await loadGrammar("en"), claimsOf = (t) => EN.claimsOf(t);
 
 const fr = await loadGrammar("fr"), es = await loadGrammar("es");
 
