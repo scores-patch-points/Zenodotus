@@ -1,0 +1,13 @@
+28 languages | adjacency 0.529 | ground100 0.586
+trees built by deletion: mean share of links | beats adjacency
+  del_bylength           0.396 | 0/28
+  del_bylength_near      0.469 | 0/28
+  del_bylength_leaf      0.527 | 12/28
+  del_byedge             0.439 | 1/28
+  del_byedge_near        0.481 | 1/28
+  del_byedge_leaf        0.553 | 14/28
+deletion score as chooser among the other proposals: mean share of pick | pick beats adjacency | rank corr
+  raw        0.564 | 18/28 | +0.21  [('valence_leaf100', 8), ('ground200_pmi', 6), ('ground100_pmi', 5), ('vote', 3)]
+  bylength   0.549 | 15/28 | +0.19  [('valence_leaf100', 8), ('valence_leaf50', 5), ('chain_back', 4), ('ground200_pmi', 4)]
+  byedge     0.570 | 19/28 | +0.34  [('ground200_pmi', 8), ('valence_leaf100', 5), ('ground100_pmi', 4), ('valence_leaf50', 2)]
+  best of the other proposals per language (needs answers): 0.613

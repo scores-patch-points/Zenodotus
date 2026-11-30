@@ -1,0 +1,38 @@
+== sixteen unused (second test) | language | words without lemma | F1 pick / best prefix / fixed / first-run
+  Estonian-EDT              0 | 0.544 / 0.425 / 0.470 / 0.544
+  Latvian-LVTB              0 | 0.600 / 0.470 / 0.650 / 0.598
+  Polish-PDB                0 | 0.683 / 0.487 / 0.685 / 0.585
+  Bulgarian-BTB             0 | 0.442 / 0.454 / 0.606 / 0.624
+  Irish-IDT                 0 | 0.290 / 0.179 / 0.192 / 0.078
+  Icelandic-GC              0 | 0.469 / 0.337 / 0.563 / 0.453
+  Dutch-LassySmall          0 | 0.471 / 0.269 / 0.398 / 0.458
+  Catalan-AnCora            0 | 0.521 / 0.385 / 0.513 / 0.475
+  Greek-GDT                 0 | 0.625 / 0.508 / 0.613 / 0.190
+  Armenian-ArmTDP           0 | 0.653 / 0.410 / 0.659 / 0.616
+  Georgian-GLC              0 | 0.670 / 0.535 / 0.763 / 0.687
+  Hebrew-HTB               65 | 0.520 / 0.418 / 0.402 / 0.520
+  Ancient_Hebrew-PTNK       0 | 0.213 / 0.258 / 0.141 / 0.001
+  Marathi-CMUPAN            0 | 0.403 / 0.418 / 0.590 / 0.277
+  Sindhi-Isra             707 | 0.411 / 0.323 / 0.413 / 0.307
+  Bororo-BDT              726 | 0.091 / 0.130 / 0.083 / 0.225
+  means: 0.475 / 0.375 / 0.484 / 0.415
+  pick vs best prefix: wins 12, ties 0, losses 4
+  pick vs fixed: wins 8, ties 0, losses 8
+  pick vs first-run: wins 11, ties 2, losses 3
+== twelve spent (development) | language | words without lemma | F1 pick / best prefix / fixed / first-run
+  English-EWT               0 | 0.766 / 0.392 / 0.551 / 0.751
+  German-GSD                0 | 0.566 / 0.339 / 0.523 / 0.619
+  Finnish-TDT               0 | 0.500 / 0.383 / 0.518 / 0.190
+  Hindi-HDTB                0 | 0.519 / 0.218 / 0.612 / 0.308
+  Latin-ITTB                0 | 0.646 / 0.509 / 0.651 / 0.437
+  Indonesian-GSD            2 | 0.159 / 0.082 / 0.075 / 0.093
+  Basque-BDT               11 | 0.314 / 0.292 / 0.350 / 0.249
+  Turkish-BOUN              0 | 0.386 / 0.464 / 0.467 / 0.240
+  Sanskrit-Vedic            0 | 0.406 / 0.317 / 0.446 / 0.284
+  Ancient_Greek-PROIEL      0 | 0.360 / 0.287 / 0.306 / 0.090
+  Persian-Seraji            2 | 0.280 / 0.252 / 0.280 / 0.280
+  Korean-Kaist              0 | 0.335 / 0.128 / 0.513 / 0.024
+  means: 0.436 / 0.305 / 0.441 / 0.297
+  pick vs best prefix: wins 11, ties 0, losses 1
+  pick vs fixed: wins 5, ties 0, losses 7
+  pick vs first-run: wins 10, ties 1, losses 1
