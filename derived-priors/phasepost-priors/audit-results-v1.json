@@ -1,0 +1,109 @@
+{
+  "schema": "AuditResults@1",
+  "created": "2026-11-30",
+  "controls": {
+    "C3": {
+      "roles": [
+        {
+          "form": "rājā",
+          "case": "Nom",
+          "role": "kartṛ"
+        },
+        {
+          "form": "gajaṃ",
+          "case": "obj",
+          "role": "karman"
+        },
+        {
+          "form": "paśyati",
+          "case": "root",
+          "role": "kriyā"
+        }
+      ],
+      "passive": false
+    },
+    "C4": {
+      "rus": {
+        "rows": 4,
+        "stations": 27,
+        "gaps": 0,
+        "ok": true
+      },
+      "grc": {
+        "rows": 5,
+        "stations": 32,
+        "gaps": 0,
+        "ok": true
+      },
+      "lat": {
+        "rows": 0,
+        "stations": 0,
+        "gaps": 1,
+        "ok": false
+      },
+      "cmn": {
+        "rows": 4,
+        "stations": 8,
+        "gaps": 4,
+        "ok": true
+      }
+    },
+    "C7": {
+      "span": {
+        "addr": "/Users/mlacy/nexus/Zenodotus/11-multi-language/sanskrit-originals/patanjali-vyakarana-mahabhashya.txt/text@0#b37268-37406",
+        "sha256": "5e2cc77fe20542fb"
+      },
+      "verified": true,
+      "clause": "arthe śabdāḥ prayujyante"
+    },
+    "C14": {
+      "decodedFromSpan": true,
+      "verifiedBeforeDecode": true,
+      "stations": 16
+    },
+    "C8": {
+      "caseMoved": true,
+      "stemMoved": false,
+      "nullMoved": false,
+      "marginBeatsNull": true
+    },
+    "C9": {
+      "role": {
+        "ground": [
+          "stem"
+        ],
+        "figure": [
+          "case ending"
+        ]
+      },
+      "reference": {
+        "ground": [
+          "the case ending"
+        ],
+        "figure": [
+          "the lexical stem"
+        ]
+      }
+    },
+    "C11": {
+      "source": "karman,kartṛ,kriyā",
+      "target": "karman,kartṛ,kriyā",
+      "match": true,
+      "target_text": "The king sees the elephant."
+    },
+    "C12": {
+      "gaps": 0,
+      "allCoded": true,
+      "codes": []
+    },
+    "C13": {
+      "levels": [
+        "clause",
+        "word",
+        "phrase",
+        "verb"
+      ],
+      "clause": true
+    }
+  }
+}

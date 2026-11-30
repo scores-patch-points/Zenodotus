@@ -1,0 +1,161 @@
+{
+  "schema": "Vocabulary@1",
+  "status": "frozen",
+  "frozen_on": "2026-11-30",
+  "rule": "These terms are fixed. Changing a definition requires a new version (Vocabulary@2), never an in-place redefinition. A term used for two axes at once is a defect.",
+  "counts": {
+    "phaseposts": 27,
+    "operators": 9,
+    "grains": 3,
+    "levels": 46,
+    "trees": 9,
+    "devices": 16
+  },
+  "terms": {
+    "phasepost": {
+      "definition": "one universal position = an operator x a grain; level-independent; the ACT-TYPE",
+      "count": 27,
+      "is": [
+        "operator x grain"
+      ],
+      "not": [
+        "a device",
+        "a level",
+        "a sign",
+        "a station"
+      ]
+    },
+    "station": {
+      "definition": "the OCCURRENCE of a phasepost at a level: (phasepost, level). Every level carries all 27. It carries function (P), dmd, ground, sign, sign_type, object, interpretant. The ground is COMPUTED by the DMD test, not declared.",
+      "count": "levels x <=9",
+      "not": [
+        "a phasepost",
+        "a device"
+      ],
+      "fields": [
+        "phasepost",
+        "level",
+        "function",
+        "dmd",
+        "ground",
+        "sign",
+        "sign_type",
+        "object",
+        "interpretant",
+        "evidence",
+        "source",
+        "confidence"
+      ]
+    },
+    "level": {
+      "definition": "a depth in a unit tree (morpheme, word, clause, sentence, episode, block, ...); the OPERAND.",
+      "count": 46,
+      "note": "the unit-levels-v1.json registry; 9 trees"
+    },
+    "tree": {
+      "definition": "a nesting relation a material carries (morphological, syntactic, semantic, discourse, textual, code, music, film, data); several per material.",
+      "count": 9
+    },
+    "device": {
+      "definition": "a codec's own NAMED grammatical unit (karaka, vibhakti, sandhi, anabhihita, ...). It REALIZES one or more stations; it is not a phasepost.",
+      "count": 16,
+      "note": "the Pāṇinian inventory; each device carries a cell mapping"
+    },
+    "sign": {
+      "definition": "the codec's visible marker realizing a station (case ending, preposition, particle, order). Peirce's representamen.",
+      "not": [
+        "the phasepost",
+        "the station"
+      ]
+    },
+    "sign_type": {
+      "definition": "icon | index | symbol (Peirce) — what kind of sign the codec used."
+    },
+    "object": {
+      "definition": "the role/referent the sign stands for (Peirce's immediate object)."
+    },
+    "interpretant": {
+      "definition": "the reader's uptake; the cube's Interpretation domain: DEF = immediate, EVA = dynamical, REC = final interpretant."
+    },
+    "joint": {
+      "definition": "the real boundary at a level (Plato, Phaedrus 265e 'carve at the joints'); the level's cut."
+    },
+    "grain": {
+      "values": [
+        "Ground",
+        "Figure",
+        "Pattern"
+      ],
+      "definition": "scale of the difference, relative to the unit."
+    },
+    "operator": {
+      "count": 9,
+      "values": [
+        "NUL",
+        "SIG",
+        "INS",
+        "SEG",
+        "CON",
+        "SYN",
+        "DEF",
+        "EVA",
+        "REC"
+      ],
+      "definition": "mode x domain, the act."
+    },
+    "cell": {
+      "definition": "the cube coordinate = (operator, grain). Another name for a phasepost's address; a cell classifies a MOVE, never content."
+    },
+    "codec": {
+      "definition": "a language's or notation's grammar that realizes stations (san, eng, rus, grc, lat, cmn, bnf, ...)."
+    },
+    "floor": {
+      "range": "F0-F6",
+      "definition": "grade of operand (LEVELS.md): units -> referents -> arrangements -> claims -> nesting -> corroborated notes -> premises."
+    },
+    "stratum": {
+      "range": "S0-S3",
+      "definition": "channel of evidence (LEVELS.md): S0 bytes, S1 script, S2 heard, S3 meaning."
+    },
+    "function": {
+      "definition": "P — the interpretant the station serves; the function relative to which the ground is measured."
+    },
+    "dmd": {
+      "definition": "a difference in the material that makes a difference to the function P. Figure = the DMD; ground = the invariant baseline; pattern = the DMD recurring."
+    },
+    "ground": {
+      "definition": "the candidate that leaves P invariant under perturbation; computed per station by the DMD test, never declared per level. Two candidates exist (ambient = context above; substrate = pattern below) and the DMD picks per function."
+    },
+    "source": {
+      "definition": "given | induced — whether the codec behind the station was hand-built/registered or learned from parallel text."
+    },
+    "confidence": {
+      "definition": "the held-out accuracy of the codec behind the station (e.g. 0.25 for an induced codec; 1.0 by declaration for a given one); a measured number, not a claim. An unmapped unit is a typed gap, never a guess."
+    }
+  },
+  "station_law": "A level fixes the grain (whole=Ground, part=Figure, sub-part=Pattern...). So one level exercises the nine operators at ITS grain, not all 27. The 27 is the union across grains; the stations are the occurrences.",
+  "used_correctly": {
+    "phasepost": "'CON·Figure is a phasepost' (one of the 27).",
+    "station": "'CON·Figure at the clause level is a station; at the morpheme level it is not available if the level's grain is different.'",
+    "device": "'karaka is a device that realizes CON·Figure stations' (not 'karaka is a phasepost')."
+  },
+  "used_wrongly": [
+    "'the 16 phaseposts'",
+    "'a phasepost at the word level' meaning a different type",
+    "'the level is a phasepost'"
+  ],
+  "falsifier": "If any statement needs 'phasepost' to mean both the 27 positions and a codec's device, or both a type and an occurrence, the vocabulary has failed and this file must be revised.",
+  "dmd_test": "Eq_P(s,c|G) <=> no part of Δ(G⊕s, G⊕c) makes a difference to P. Perturb candidate G -> G'; if P moves beyond the null margin, G is figure; if not, G is ground. See station-schema-v1.json.",
+  "history": [
+    {
+      "date": "2026-11-30",
+      "action": "function and dmd added to the station",
+      "note": "Station now carries function (P), dmd, and a computed ground. Ground is per-phasepost and per-function, measured by perturbation against a shuffled null."
+    },
+    {
+      "date": "2026-11-30",
+      "action": "source + confidence added to the station",
+      "note": "A station now records whether its codec was given or induced, and the induced codec's held-out confidence."
+    }
+  ]
+}

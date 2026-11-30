@@ -1,0 +1,196 @@
+{
+  "schema": "NotationCodec@1",
+  "title": "BNF family — a notation codec where the sign-to-function map is explicitly published",
+  "created": "2026-11-29",
+  "claim": "In a notation codec the VISIBLE SIGN -> FUNCTIONAL ROLE mapping is stated by the standard itself. BNF/ALGOL 60, ISO/IEC 14977 (EBNF), RFC 5234 (ABNF) and W3C XML 1.0 each declare what each symbol does. So for this codec the FUNCTION side is attested (documented); only the cube-cell placement is a nomination. This is the inverse of natural language, where the signs are attested but the function must be inferred.",
+  "codec": "bnf",
+  "family": [
+    "Backus Normal Form (1959)",
+    "ALGOL 60 BNF (1960/1963)",
+    "ISO/IEC 14977 EBNF (1996)",
+    "RFC 5234 ABNF (2008)",
+    "W3C EBNF (XML 1.0, 1998-2008)"
+  ],
+  "layers": {
+    "historical": "the papers where Backus and Naur introduced the notation for ALGOL; introduced inline as the metalanguage, never as a standalone manual",
+    "standard": "the international specifications that formalize the metalanguage for engineering"
+  },
+  "sources": [
+    {
+      "id": "backus-1959",
+      "layer": "historical",
+      "author": "John Backus",
+      "year": "1959",
+      "title": "The Syntax and Semantics of the Proposed International Algebraic Language of the Zurich ACM-GAMM Conference",
+      "venue": "Proceedings of the International Conference on Information Processing (UNESCO, Paris)",
+      "role": "introduced 'Backus Normal Form' using ≡ (later ::=) and 'or' (later |) to define ALGOL 58 syntax"
+    },
+    {
+      "id": "naur-1960",
+      "layer": "historical",
+      "author": "Peter Naur (ed.)",
+      "year": "1960",
+      "title": "Report on the Algorithmic Language ALGOL 60",
+      "venue": "Communications of the ACM, May 1960",
+      "role": "replaced Backus's symbols with ::=, |, and < > for teleprinters; section 1.1 'Formalism for syntactic description' is the classic definition of BNF"
+    },
+    {
+      "id": "naur-1963",
+      "layer": "historical",
+      "author": "Peter Naur (ed.)",
+      "year": "1963",
+      "title": "Revised Report on the Algorithmic Language ALGOL 60",
+      "venue": "Communications of the ACM, January 1963",
+      "role": "the revised report; carries the same BNF formalism"
+    },
+    {
+      "id": "iso-14977",
+      "layer": "standard",
+      "body": "ISO / IEC",
+      "year": "1996",
+      "title": "ISO/IEC 14977: Information technology — Syntactic metalanguage — Extended BNF",
+      "role": "official international specification for EBNF; [ ] optional, { } repetition, explicit concatenation ,"
+    },
+    {
+      "id": "rfc-5234",
+      "layer": "standard",
+      "body": "IETF",
+      "year": "2008",
+      "title": "RFC 5234: Augmented BNF for Syntax Specifications: ABNF",
+      "role": "standard grammar for internet protocols (HTTP, SMTP, URI, JSON); uses / instead of | for alternatives"
+    },
+    {
+      "id": "w3c-xml",
+      "layer": "standard",
+      "body": "W3C",
+      "year": "1998-2008",
+      "title": "Extensible Markup Language (XML) 1.0 — Section 6: Notation",
+      "role": "widely adopted variant (XML, CSS, SPARQL) that blends BNF with regular-expression operators ? * +"
+    }
+  ],
+  "signs": [
+    {
+      "sign": "::=  ( = ; historical ≡ )",
+      "name": "rule definition",
+      "function": "define a rule: name the left side and give its right side",
+      "cell": "DEF·Figure",
+      "cell_rationale": "defining one production is drawing one line in what the notation holds",
+      "standard": "ALGOL 60 §1.1; ISO/IEC 14977; RFC 5234",
+      "example": "<digit> ::= 0 | 1 | 2",
+      "function_status": "attested",
+      "cell_status": "nomination"
+    },
+    {
+      "sign": "|  ( / in ABNF ; historical 'or' )",
+      "name": "alternative",
+      "function": "separate mutually exclusive alternatives",
+      "cell": "SEG·Figure",
+      "cell_rationale": "cutting one alternative from another is one differentiation of the rule's field",
+      "standard": "ALGOL 60 §1.1; ISO/IEC 14977; RFC 5234 uses /",
+      "example": "<bool> ::= \"true\" | \"false\"",
+      "function_status": "attested",
+      "cell_status": "nomination"
+    },
+    {
+      "sign": "[ ... ]",
+      "name": "optional",
+      "function": "enclose an element that appears 0 or 1 time",
+      "cell": "NUL·Figure",
+      "cell_rationale": "the sign admits one specific absence",
+      "standard": "ISO/IEC 14977 EBNF; RFC 5234",
+      "example": "[ \"-\" ] <digit>",
+      "function_status": "attested",
+      "cell_status": "nomination"
+    },
+    {
+      "sign": "{ ... }  ( *n / * in ABNF ; ? * + in W3C )",
+      "name": "repetition",
+      "function": "enclose an element that repeats (0 or more times; counted forms vary)",
+      "cell": "INS·Pattern",
+      "cell_rationale": "repetition generates a recurring kind (0..n)",
+      "standard": "ISO/IEC 14977; RFC 5234 (*n); W3C XML (* + ?)",
+      "example": "{ <digit> }",
+      "function_status": "attested",
+      "cell_status": "nomination"
+    },
+    {
+      "sign": "( ... )",
+      "name": "grouping",
+      "function": "group elements to control precedence",
+      "cell": "SYN·Figure",
+      "cell_rationale": "grouping composes a sub-unit",
+      "standard": "ISO/IEC 14977; RFC 5234",
+      "example": "( \"a\" | \"b\" ) \"c\"",
+      "function_status": "attested",
+      "cell_status": "nomination"
+    },
+    {
+      "sign": "\"...\"  /  '...'",
+      "name": "terminal literal",
+      "function": "enclose literal terminal characters",
+      "cell": "SIG·Figure",
+      "cell_rationale": "binds a sign to one literal terminal referent",
+      "standard": "ISO/IEC 14977; RFC 5234",
+      "example": "\"+\"",
+      "function_status": "attested",
+      "cell_status": "nomination"
+    },
+    {
+      "sign": ";  ( . in ISO )",
+      "name": "rule terminator",
+      "function": "terminate a rule, removing ambiguity across lines",
+      "cell": "SEG·Ground",
+      "cell_rationale": "establishes the rule boundary in the field",
+      "standard": "ISO/IEC 14977 ( ; and . ); RFC 5234 uses ; as comment",
+      "example": "<rule> ::= ... ;",
+      "function_status": "attested",
+      "cell_status": "nomination"
+    },
+    {
+      "sign": ",",
+      "name": "concatenation",
+      "function": "join elements in sequence (explicit in EBNF)",
+      "cell": "CON·Figure",
+      "cell_rationale": "binding one element to the next is one link",
+      "standard": "ISO/IEC 14977",
+      "example": "<a> , <b>",
+      "function_status": "attested",
+      "cell_status": "nomination"
+    }
+  ],
+  "insight": "This codec is the clean control for the cube-by-layer claim: the standard publishes sign -> function, so every function_status here is attested, not inferred. The cube placement (cell) stays a nomination. If the cube is a real structure, a notation codec built by engineers who never read the cube should still land its signs on the same 27 positions. BNF is where that can be checked directly.",
+  "provenance": {
+    "pulledFrom": "operator-supplied research summary on BNF/EBNF/ABNF foundational documentation, 2026-11-29",
+    "note": "Source metadata is reproduced from that summary. Titles, venues and the symbol history were not independently re-verified against the originals in this entry; they are cited as the summary gives them.",
+    "cube": "khora/native/docs/THE-27-CELLS.md"
+  },
+  "falsifying": "If a BNF-family standard assigns the same visible sign two different functions across versions without a stated change, the sign->function map is not stable and the codec is not a clean control. If an engineer's reading of a standard places a sign on a different cell than the nominate here, the cell was a nomination, not a fact.",
+  "history": [
+    {
+      "date": "2026-11-29",
+      "action": "notation codec pulled in",
+      "note": "BNF family added as codec 'bnf' with 6 sources across 2 layers (historical papers, modern standards) and 8 visible signs. Function side attested by the standards; cube-cell side still nomination."
+    },
+    {
+      "date": "2026-11-29",
+      "action": "primary sources ingested",
+      "note": "RFC 5234 and W3C XML §6 held; ISO 14977 and ALGOL 60 OCR'd/cached as pointers. Cross-standard sign conflict recorded: '[' ']' = optional (ISO/ABNF) vs character class (W3C).",
+      "open": [
+        "verify the ALGOL OCR against a second eye on a sample",
+        "confirm licenses for ALGOL 60 and Chomsky 1956 before any vendoring"
+      ]
+    }
+  ],
+  "verified_sources": {
+    "rfc5234": "09-source-code/notation-standards/rfc5234-abnf.txt (held)",
+    "w3c-xml-section6": "09-source-code/notation-standards/w3c-xml-1.0-section6-notation.txt (held)",
+    "iso-14977": ".pointer-cache/iso-14977-1996.txt (pointer)",
+    "algol60-revised": ".pointer-cache/algol60-revised-1963.ocr.txt (pointer, OCR)"
+  },
+  "cross_standard_findings": [
+    "SIGN CONFLICT (falsifier fired): '[' ']' means OPTIONAL in ISO/IEC 14977 and RFC 5234, but a CHARACTER CLASS in W3C XML 1.0 §6. The same visible sign carries two functions across standards; the sign->function map is codec-local, not universal.",
+    "ABNF (RFC 5234): '=' defines; '/ ' separates alternatives; '=/ ' adds incremental alternatives; '[ ]' optional; '*' / 'n*m' repetition; '( )' grouping; quoted strings are case-insensitive literals; '%d/%x/%b' are numeric terminals; ';' starts a COMMENT (not a rule terminator); '< >' is a prose value.",
+    "W3C XML §6: '::=' defines; '|' alternation; '?' optional (0 or 1); '*' zero or more; '+' one or more; '( )' grouping; '[ ]' character range; '#xN' code point; quoted(' ' or \" \") literals.",
+    "ALGOL 60 Revised Report: the classic BNF is Type 2 (context-free); the OCRO text confirms the report defines ALGOL 60 syntax by productions with ::= and |."
+  ]
+}
