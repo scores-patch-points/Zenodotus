@@ -1,0 +1,960 @@
+{
+  "schema": "FeaturePlacement@1",
+  "title": "Every UD/UniMorph feature has a place — nothing left on the table",
+  "created": "2026-11-30",
+  "rule": "Every UPOS, deprel, universal feature, and UniMorph schema dimension is placed at a phasepost + level. Values inherit their feature's place (they are the codec's realization, not new positions). Unplaced = a capability gap, never a drop.",
+  "coverage": {
+    "ud_upos": 17,
+    "ud_deprel": 37,
+    "ud_feat": 28,
+    "unimorph": 22,
+    "total": 104,
+    "unplaced": 0
+  },
+  "placements": [
+    {
+      "id": "ADJ",
+      "source": "ud-upos",
+      "place": {
+        "phasepost": "DEF·Figure",
+        "level": "word"
+      },
+      "why": "adjective category"
+    },
+    {
+      "id": "ADP",
+      "source": "ud-upos",
+      "place": {
+        "phasepost": "CON·Figure",
+        "level": "word"
+      },
+      "why": "adposition links"
+    },
+    {
+      "id": "ADV",
+      "source": "ud-upos",
+      "place": {
+        "phasepost": "CON·Figure",
+        "level": "word"
+      },
+      "why": "adverbial modifier"
+    },
+    {
+      "id": "AUX",
+      "source": "ud-upos",
+      "place": {
+        "phasepost": "EVA·Pattern",
+        "level": "word"
+      },
+      "why": "auxiliary (voice/tense license)"
+    },
+    {
+      "id": "CCONJ",
+      "source": "ud-upos",
+      "place": {
+        "phasepost": "SYN·Figure",
+        "level": "word"
+      },
+      "why": "coordination"
+    },
+    {
+      "id": "DET",
+      "source": "ud-upos",
+      "place": {
+        "phasepost": "SIG·Figure",
+        "level": "word"
+      },
+      "why": "determiner/reference"
+    },
+    {
+      "id": "INTJ",
+      "source": "ud-upos",
+      "place": {
+        "phasepost": "SIG·Figure",
+        "level": "utterance"
+      },
+      "why": "interjection"
+    },
+    {
+      "id": "NOUN",
+      "source": "ud-upos",
+      "place": {
+        "phasepost": "SIG·Figure",
+        "level": "word"
+      },
+      "why": "noun (name/referent)"
+    },
+    {
+      "id": "NUM",
+      "source": "ud-upos",
+      "place": {
+        "phasepost": "DEF·Figure",
+        "level": "word"
+      },
+      "why": "numeral (quantity)"
+    },
+    {
+      "id": "PART",
+      "source": "ud-upos",
+      "place": {
+        "phasepost": "NUL·Figure",
+        "level": "word"
+      },
+      "why": "particle"
+    },
+    {
+      "id": "PRON",
+      "source": "ud-upos",
+      "place": {
+        "phasepost": "SIG·Figure",
+        "level": "word"
+      },
+      "why": "pronoun (deixis)"
+    },
+    {
+      "id": "PROPN",
+      "source": "ud-upos",
+      "place": {
+        "phasepost": "SIG·Figure",
+        "level": "word"
+      },
+      "why": "proper name"
+    },
+    {
+      "id": "PUNCT",
+      "source": "ud-upos",
+      "place": {
+        "phasepost": "SEG·Ground",
+        "level": "word"
+      },
+      "why": "punctuation boundary"
+    },
+    {
+      "id": "SCONJ",
+      "source": "ud-upos",
+      "place": {
+        "phasepost": "CON·Figure",
+        "level": "word"
+      },
+      "why": "subordinator"
+    },
+    {
+      "id": "SYM",
+      "source": "ud-upos",
+      "place": {
+        "phasepost": "SIG·Figure",
+        "level": "word"
+      },
+      "why": "symbol"
+    },
+    {
+      "id": "VERB",
+      "source": "ud-upos",
+      "place": {
+        "phasepost": "SYN·Figure",
+        "level": "word"
+      },
+      "why": "predicate"
+    },
+    {
+      "id": "X",
+      "source": "ud-upos",
+      "place": {
+        "phasepost": "NUL·Figure",
+        "level": "word"
+      },
+      "why": "unknown/unanalysed token"
+    },
+    {
+      "id": "nsubj",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "CON·Figure",
+        "level": "clause"
+      },
+      "why": "kartṛ (subject)"
+    },
+    {
+      "id": "obj",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "CON·Figure",
+        "level": "clause"
+      },
+      "why": "karman (object)"
+    },
+    {
+      "id": "iobj",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "CON·Figure",
+        "level": "clause"
+      },
+      "why": "sampradāna (indirect object)"
+    },
+    {
+      "id": "csubj",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "CON·Pattern",
+        "level": "clause"
+      },
+      "why": "clausal subject"
+    },
+    {
+      "id": "ccomp",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "SYN·Figure",
+        "level": "clause"
+      },
+      "why": "clausal complement"
+    },
+    {
+      "id": "xcomp",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "SYN·Figure",
+        "level": "clause"
+      },
+      "why": "open complement"
+    },
+    {
+      "id": "obl",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "CON·Figure",
+        "level": "clause"
+      },
+      "why": "oblique/adhikaraṇa"
+    },
+    {
+      "id": "vocative",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "CON·Figure",
+        "level": "clause"
+      },
+      "why": "sambodhana (address)"
+    },
+    {
+      "id": "expl",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "NUL·Figure",
+        "level": "clause"
+      },
+      "why": "expletive/zero"
+    },
+    {
+      "id": "dislocated",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "SEG·Figure",
+        "level": "clause"
+      },
+      "why": "dislocation"
+    },
+    {
+      "id": "advcl",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "SYN·Figure",
+        "level": "clause"
+      },
+      "why": "adverbial clause"
+    },
+    {
+      "id": "advmod",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "CON·Figure",
+        "level": "clause"
+      },
+      "why": "adverbial modifier"
+    },
+    {
+      "id": "discourse",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "SIG·Pattern",
+        "level": "discourse"
+      },
+      "why": "discourse marker"
+    },
+    {
+      "id": "aux",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "EVA·Pattern",
+        "level": "clause"
+      },
+      "why": "auxiliary/voice"
+    },
+    {
+      "id": "cop",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "CON·Figure",
+        "level": "clause"
+      },
+      "why": "copula"
+    },
+    {
+      "id": "mark",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "CON·Figure",
+        "level": "clause"
+      },
+      "why": "marker"
+    },
+    {
+      "id": "nmod",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "CON·Figure",
+        "level": "phrase"
+      },
+      "why": "śeṣa (nominal modifier)"
+    },
+    {
+      "id": "appos",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "SIG·Figure",
+        "level": "phrase"
+      },
+      "why": "apposition reference"
+    },
+    {
+      "id": "nummod",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "DEF·Figure",
+        "level": "phrase"
+      },
+      "why": "numeric quantity"
+    },
+    {
+      "id": "acl",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "SYN·Figure",
+        "level": "phrase"
+      },
+      "why": "clausal modifier"
+    },
+    {
+      "id": "amod",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "CON·Figure",
+        "level": "phrase"
+      },
+      "why": "adjectival modifier"
+    },
+    {
+      "id": "det",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "SIG·Figure",
+        "level": "phrase"
+      },
+      "why": "determiner reference"
+    },
+    {
+      "id": "clf",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "DEF·Figure",
+        "level": "phrase"
+      },
+      "why": "classifier"
+    },
+    {
+      "id": "case",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "SEG·Ground",
+        "level": "word"
+      },
+      "why": "case marker"
+    },
+    {
+      "id": "conj",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "SYN·Figure",
+        "level": "clause"
+      },
+      "why": "coordination"
+    },
+    {
+      "id": "cc",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "CON·Figure",
+        "level": "clause"
+      },
+      "why": "coordinator"
+    },
+    {
+      "id": "fixed",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "SEG·Pattern",
+        "level": "phrase"
+      },
+      "why": "fixed multiword"
+    },
+    {
+      "id": "flat",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "SEG·Figure",
+        "level": "phrase"
+      },
+      "why": "flat expression"
+    },
+    {
+      "id": "list",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "SEG·Pattern",
+        "level": "phrase"
+      },
+      "why": "list"
+    },
+    {
+      "id": "parataxis",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "SYN·Pattern",
+        "level": "clause"
+      },
+      "why": "parataxis"
+    },
+    {
+      "id": "compound",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "SYN·Figure",
+        "level": "phrase"
+      },
+      "why": "compound"
+    },
+    {
+      "id": "orphan",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "SEG·Figure",
+        "level": "clause"
+      },
+      "why": "orphan"
+    },
+    {
+      "id": "goeswith",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "SEG·Pattern",
+        "level": "word"
+      },
+      "why": "goeswith"
+    },
+    {
+      "id": "reparandum",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "REC·Figure",
+        "level": "discourse"
+      },
+      "why": "repair"
+    },
+    {
+      "id": "punct",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "SEG·Ground",
+        "level": "word"
+      },
+      "why": "punctuation"
+    },
+    {
+      "id": "root",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "SYN·Figure",
+        "level": "clause"
+      },
+      "why": "predication"
+    },
+    {
+      "id": "dep",
+      "source": "ud-deprel",
+      "place": {
+        "phasepost": "CON·Figure",
+        "level": "clause"
+      },
+      "why": "unspecified dependency"
+    },
+    {
+      "id": "PronType",
+      "source": "ud-feat",
+      "place": {
+        "phasepost": "SIG·Figure",
+        "level": "word"
+      },
+      "why": "pronominal reference type"
+    },
+    {
+      "id": "NumType",
+      "source": "ud-feat",
+      "place": {
+        "phasepost": "DEF·Figure",
+        "level": "word"
+      },
+      "why": "numeral type"
+    },
+    {
+      "id": "Poss",
+      "source": "ud-feat",
+      "place": {
+        "phasepost": "CON·Figure",
+        "level": "phrase"
+      },
+      "why": "possession"
+    },
+    {
+      "id": "Reflex",
+      "source": "ud-feat",
+      "place": {
+        "phasepost": "SIG·Figure",
+        "level": "word"
+      },
+      "why": "reflexive reference"
+    },
+    {
+      "id": "Abbr",
+      "source": "ud-feat",
+      "place": {
+        "phasepost": "SEG·Figure",
+        "level": "word"
+      },
+      "why": "abbreviation"
+    },
+    {
+      "id": "Typo",
+      "source": "ud-feat",
+      "place": {
+        "phasepost": "SEG·Figure",
+        "level": "word"
+      },
+      "why": "typo"
+    },
+    {
+      "id": "Foreign",
+      "source": "ud-feat",
+      "place": {
+        "phasepost": "SIG·Figure",
+        "level": "word"
+      },
+      "why": "foreign sign"
+    },
+    {
+      "id": "ExtPos",
+      "source": "ud-feat",
+      "place": {
+        "phasepost": "DEF·Figure",
+        "level": "word"
+      },
+      "why": "external POS"
+    },
+    {
+      "id": "Gender",
+      "source": "ud-feat",
+      "place": {
+        "phasepost": "CON·Pattern",
+        "level": "word"
+      },
+      "why": "agreement gender"
+    },
+    {
+      "id": "Animacy",
+      "source": "ud-feat",
+      "place": {
+        "phasepost": "DEF·Figure",
+        "level": "word"
+      },
+      "why": "animacy class"
+    },
+    {
+      "id": "NounClass",
+      "source": "ud-feat",
+      "place": {
+        "phasepost": "DEF·Pattern",
+        "level": "word"
+      },
+      "why": "noun-class system"
+    },
+    {
+      "id": "Number",
+      "source": "ud-feat",
+      "place": {
+        "phasepost": "CON·Pattern",
+        "level": "word"
+      },
+      "why": "agreement number"
+    },
+    {
+      "id": "Case",
+      "source": "ud-feat",
+      "place": {
+        "phasepost": "CON·Figure",
+        "level": "word"
+      },
+      "why": "role marker (case)"
+    },
+    {
+      "id": "Definite",
+      "source": "ud-feat",
+      "place": {
+        "phasepost": "SIG·Figure",
+        "level": "word"
+      },
+      "why": "definiteness"
+    },
+    {
+      "id": "Deixis",
+      "source": "ud-feat",
+      "place": {
+        "phasepost": "SIG·Figure",
+        "level": "word"
+      },
+      "why": "deixis"
+    },
+    {
+      "id": "DeixisRef",
+      "source": "ud-feat",
+      "place": {
+        "phasepost": "SIG·Figure",
+        "level": "word"
+      },
+      "why": "deixis reference"
+    },
+    {
+      "id": "Degree",
+      "source": "ud-feat",
+      "place": {
+        "phasepost": "DEF·Figure",
+        "level": "word"
+      },
+      "why": "degree of comparison"
+    },
+    {
+      "id": "Clusivity",
+      "source": "ud-feat",
+      "place": {
+        "phasepost": "SIG·Figure",
+        "level": "word"
+      },
+      "why": "inclusive/exclusive"
+    },
+    {
+      "id": "VerbForm",
+      "source": "ud-feat",
+      "place": {
+        "phasepost": "DEF·Figure",
+        "level": "verb"
+      },
+      "why": "verb form"
+    },
+    {
+      "id": "Mood",
+      "source": "ud-feat",
+      "place": {
+        "phasepost": "EVA·Pattern",
+        "level": "verb"
+      },
+      "why": "modality"
+    },
+    {
+      "id": "Tense",
+      "source": "ud-feat",
+      "place": {
+        "phasepost": "CON·Pattern",
+        "level": "verb"
+      },
+      "why": "tense"
+    },
+    {
+      "id": "Aspect",
+      "source": "ud-feat",
+      "place": {
+        "phasepost": "CON·Pattern",
+        "level": "verb"
+      },
+      "why": "aspect"
+    },
+    {
+      "id": "Voice",
+      "source": "ud-feat",
+      "place": {
+        "phasepost": "EVA·Pattern",
+        "level": "clause"
+      },
+      "why": "voice/promotion"
+    },
+    {
+      "id": "Evident",
+      "source": "ud-feat",
+      "place": {
+        "phasepost": "EVA·Pattern",
+        "level": "clause"
+      },
+      "why": "evidentiality"
+    },
+    {
+      "id": "Polarity",
+      "source": "ud-feat",
+      "place": {
+        "phasepost": "NUL·Figure",
+        "level": "clause"
+      },
+      "why": "negation"
+    },
+    {
+      "id": "Person",
+      "source": "ud-feat",
+      "place": {
+        "phasepost": "CON·Pattern",
+        "level": "word"
+      },
+      "why": "agreement person"
+    },
+    {
+      "id": "Polite",
+      "source": "ud-feat",
+      "place": {
+        "phasepost": "EVA·Pattern",
+        "level": "word"
+      },
+      "why": "register/politeness"
+    },
+    {
+      "id": "case",
+      "source": "unimorph",
+      "place": {
+        "phasepost": "CON·Figure",
+        "level": "word"
+      },
+      "why": "schema dimension"
+    },
+    {
+      "id": "number",
+      "source": "unimorph",
+      "place": {
+        "phasepost": "CON·Pattern",
+        "level": "word"
+      },
+      "why": "schema dimension"
+    },
+    {
+      "id": "gender",
+      "source": "unimorph",
+      "place": {
+        "phasepost": "CON·Pattern",
+        "level": "word"
+      },
+      "why": "schema dimension"
+    },
+    {
+      "id": "animacy",
+      "source": "unimorph",
+      "place": {
+        "phasepost": "DEF·Figure",
+        "level": "word"
+      },
+      "why": "schema dimension"
+    },
+    {
+      "id": "noun-class",
+      "source": "unimorph",
+      "place": {
+        "phasepost": "DEF·Pattern",
+        "level": "word"
+      },
+      "why": "schema dimension"
+    },
+    {
+      "id": "person",
+      "source": "unimorph",
+      "place": {
+        "phasepost": "CON·Pattern",
+        "level": "word"
+      },
+      "why": "schema dimension"
+    },
+    {
+      "id": "clusivity",
+      "source": "unimorph",
+      "place": {
+        "phasepost": "SIG·Figure",
+        "level": "word"
+      },
+      "why": "schema dimension"
+    },
+    {
+      "id": "tense",
+      "source": "unimorph",
+      "place": {
+        "phasepost": "CON·Pattern",
+        "level": "verb"
+      },
+      "why": "schema dimension"
+    },
+    {
+      "id": "aspect",
+      "source": "unimorph",
+      "place": {
+        "phasepost": "CON·Pattern",
+        "level": "verb"
+      },
+      "why": "schema dimension"
+    },
+    {
+      "id": "mood",
+      "source": "unimorph",
+      "place": {
+        "phasepost": "EVA·Pattern",
+        "level": "verb"
+      },
+      "why": "schema dimension"
+    },
+    {
+      "id": "voice",
+      "source": "unimorph",
+      "place": {
+        "phasepost": "EVA·Pattern",
+        "level": "clause"
+      },
+      "why": "schema dimension"
+    },
+    {
+      "id": "evidentiality",
+      "source": "unimorph",
+      "place": {
+        "phasepost": "EVA·Pattern",
+        "level": "clause"
+      },
+      "why": "schema dimension"
+    },
+    {
+      "id": "polarity",
+      "source": "unimorph",
+      "place": {
+        "phasepost": "NUL·Figure",
+        "level": "clause"
+      },
+      "why": "schema dimension"
+    },
+    {
+      "id": "definiteness",
+      "source": "unimorph",
+      "place": {
+        "phasepost": "SIG·Figure",
+        "level": "word"
+      },
+      "why": "schema dimension"
+    },
+    {
+      "id": "degree",
+      "source": "unimorph",
+      "place": {
+        "phasepost": "DEF·Figure",
+        "level": "word"
+      },
+      "why": "schema dimension"
+    },
+    {
+      "id": "switch-reference",
+      "source": "unimorph",
+      "place": {
+        "phasepost": "CON·Pattern",
+        "level": "clause"
+      },
+      "why": "schema dimension"
+    },
+    {
+      "id": "honorificity",
+      "source": "unimorph",
+      "place": {
+        "phasepost": "EVA·Pattern",
+        "level": "word"
+      },
+      "why": "schema dimension"
+    },
+    {
+      "id": "register",
+      "source": "unimorph",
+      "place": {
+        "phasepost": "EVA·Pattern",
+        "level": "word"
+      },
+      "why": "schema dimension"
+    },
+    {
+      "id": "mirativity",
+      "source": "unimorph",
+      "place": {
+        "phasepost": "EVA·Pattern",
+        "level": "clause"
+      },
+      "why": "schema dimension"
+    },
+    {
+      "id": "pluractionality",
+      "source": "unimorph",
+      "place": {
+        "phasepost": "CON·Pattern",
+        "level": "verb"
+      },
+      "why": "schema dimension"
+    },
+    {
+      "id": "possession",
+      "source": "unimorph",
+      "place": {
+        "phasepost": "CON·Figure",
+        "level": "phrase"
+      },
+      "why": "schema dimension"
+    },
+    {
+      "id": "reflexivity",
+      "source": "unimorph",
+      "place": {
+        "phasepost": "SIG·Figure",
+        "level": "word"
+      },
+      "why": "schema dimension"
+    },
+    {
+      "id": "Compound",
+      "source": "ud-feat",
+      "place": {
+        "phasepost": "SYN·Figure",
+        "level": "phrase"
+      },
+      "why": "compound (language-specific feature; placed at composition)"
+    }
+  ],
+  "unplaced": [],
+  "history": [
+    {
+      "date": "2026-11-30",
+      "action": "Compound placed",
+      "note": "The engine's featureGuard flagged Compound=Yes (language-specific) as unplaced; it now has a place at SYN·Figure, phrase. Nothing on the table."
+    }
+  ]
+}

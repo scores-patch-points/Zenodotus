@@ -1,0 +1,178 @@
+{
+  "schema": "FormalLanguageSpans@1",
+  "title": "Verbatim spans for the formal-language / Chomsky layer",
+  "created": "2026-11-30",
+  "method": "Each Chomsky type and concept anchored to a verbatim span with file+byte offset+line.",
+  "cells": {
+    "REC·Pattern": {
+      "class": "Type 0",
+      "witnesses": [
+        {
+          "file": ".pointer-cache/hunter-chomsky-hierarchy.txt",
+          "offset": 15312,
+          "line": 350,
+          "span": "a. The Type 0 grammars are simply all unrestricted rewriting grammars.",
+          "supports": "Type 0 = unrestricted rewriting",
+          "falsifier": "if Type 0 is not the unrestricted class, REC·Pattern is mis-typed"
+        },
+        {
+          "file": ".pointer-cache/foundations-of-computation.txt",
+          "offset": 492721,
+          "line": 12680,
+          "span": "have this property are said to be recursively enumerable languages.",
+          "supports": "recursively enumerable = Type 0",
+          "falsifier": ""
+        }
+      ]
+    },
+    "EVA·Pattern": {
+      "class": "Type 1",
+      "witnesses": [
+        {
+          "file": ".pointer-cache/hunter-chomsky-hierarchy.txt",
+          "offset": 15383,
+          "line": 351,
+          "span": "b. The Type 1 grammars are those satisfying Restriction 1.",
+          "supports": "Type 1 = context-sensitive",
+          "falsifier": "if agreement/context is not Type 1, EVA·Pattern fails"
+        },
+        {
+          "file": ".pointer-cache/foundations-of-computation.txt",
+          "offset": 483454,
+          "line": 12450,
+          "span": "free grammars and general grammars. In a so-called context-sensitive grammar, every",
+          "supports": "context-sensitive production |x|≥|u|",
+          "falsifier": ""
+        }
+      ]
+    },
+    "SYN·Pattern": {
+      "class": "Type 2",
+      "witnesses": [
+        {
+          "file": ".pointer-cache/hunter-chomsky-hierarchy.txt",
+          "offset": 15443,
+          "line": 353,
+          "span": "c. The Type 2 grammars are those satisfying Restriction 2 (and therefore also Restriction 1).",
+          "supports": "Type 2 = context-free",
+          "falsifier": "if phrase composition is not context-free, SYN·Pattern fails"
+        }
+      ],
+      "concept_witnesses": [
+        {
+          "file": ".pointer-cache/chomsky-1956-three-models.txt",
+          "offset": 21718,
+          "line": 2027,
+          "span": "Phrase Structure.",
+          "supports": "phrase structure / immediate constituent analysis",
+          "falsifier": ""
+        },
+        {
+          "file": ".pointer-cache/chomsky-1956-three-models.txt",
+          "offset": 21947,
+          "line": 2033,
+          "span": "the like. Below, we shall investigate e still broader claes of processes that might provide us with an English gremmar. 3 . Phrase Structure. 3.1. Customarily, syntactic description is given in terms of what is called nimmediate constituent analyeie.n In description of this sort the words of a sentence are grouped into phrases, these are grouped into smaller conati- tuent phrases and so on, ‘until the ultimate constituents (generally morphemes3) are reached. These phrases are then classified as noun phras",
+          "supports": "phrase structure / immediate constituent analysis"
+        }
+      ]
+    },
+    "CON·Pattern": {
+      "class": "Type 3",
+      "witnesses": [
+        {
+          "file": ".pointer-cache/hunter-chomsky-hierarchy.txt",
+          "offset": 16392,
+          "line": 423,
+          "span": "d. The Type 3 grammars are those satisfying Restriction 3 (and therefore also Restrictions 1 and 2).",
+          "supports": "Type 3 = finite-state/regular",
+          "falsifier": "if regular chaining is not finite-state, CON·Pattern fails"
+        }
+      ],
+      "concept_witnesses": [
+        {
+          "file": ".pointer-cache/chomsky-1956-three-models.txt",
+          "offset": 466,
+          "line": 39,
+          "span": "Markov process",
+          "supports": "no finite-state Markov process can serve as an English grammar",
+          "falsifier": ""
+        }
+      ]
+    },
+    "DEF·Pattern": {
+      "concept": "grammar / rule / derivation",
+      "witnesses": [
+        {
+          "file": ".pointer-cache/hunter-chomsky-hierarchy.txt",
+          "offset": 6431,
+          "line": 93,
+          "span": "An unrestricted rewriting grammar works with a specified set of nonterminal symbols, and specified set of",
+          "supports": "a grammar = nonterminals + terminals + start symbol + rules",
+          "falsifier": ""
+        }
+      ]
+    },
+    "INS·Pattern": {
+      "concept": "production / terminal-nonterminal kinds",
+      "witnesses": [
+        {
+          "file": ".pointer-cache/iso-14977-1996.txt",
+          "offset": 7407,
+          "line": 347,
+          "span": "by use of a number of rules. Each rule names part of the language (called a",
+          "supports": "a rule names a non-terminal and defines its forms",
+          "falsifier": ""
+        },
+        {
+          "file": ".pointer-cache/hunter-chomsky-hierarchy.txt",
+          "offset": 9528,
+          "line": 253,
+          "span": "(b) A derivation using this grammar",
+          "supports": "a derivation applies rules in sequence",
+          "falsifier": ""
+        }
+      ]
+    },
+    "SYN·Ground": {
+      "concept": "derivation",
+      "witnesses": [
+        {
+          "file": ".pointer-cache/chomsky-1956-three-models.txt",
+          "offset": 23761,
+          "line": 2212,
+          "span": "). we say that: (19)(i) (ii) (W (iv) (4 a atring BRollowa from a string a if a&xi W end $4*YinW, for some i I rni7 a derivation of the string S is a sequence D=(Sl,. . ,St) of atr 1 ngn, where Sle c and foreach i< t, Si+l followa from Si: a atring S is derivable from (18) If there is a derivation of S in terms of (18); a derivation of St is terminated if there la no atring that followsfrom St; a string St la a terminal string if It la the last line of a terminated derivation. A derivati",
+          "supports": "derivation = a sequence of strings under rewrite rules",
+          "falsifier": "if derivation is not string rewriting, SYN·Ground is wrong"
+        }
+      ]
+    },
+    "DEF·Figure": {
+      "concept": "BNF notation",
+      "witnesses": [
+        {
+          "file": ".pointer-cache/foundations-of-computation.txt",
+          "offset": 419471,
+          "line": 10794,
+          "span": "guages is somewhat different from the notation introduced in the preceding section. The notation that is used is called Backus-Naur Form or BNF. It is named after computer scientists John Backus and Peter Naur, who developed the notation. Actually, several variations of BNF exist. I will discuss one of them here. BNF can be used to describe the syntax of natural languages, as well as programming languages, and some of the examples in this section will deal with the syntax of",
+          "supports": "BNF named for Backus and Naur (the rule notation)",
+          "falsifier": "if BNF is not the rule notation, DEF·Figure fails"
+        }
+      ]
+    }
+  },
+  "algol_reproduction": {
+    "file": ".pointer-cache/algol60-revised-1963.ocr.txt",
+    "offset": 80721,
+    "line": 1612,
+    "span": "shed in Numerische Mathematik, in the Communications of the ACM, and in the Journal of the British Computer Soc. Reproduction of this report for any purpose is explicitely permitted; reference should be made to this issue of Numerische Mathematik and to the respective issues of the Communications and the Journal of the Brilish Computer Soc, as the source. Technical University Delft Delft, Holland W. L. van der Poel,",
+    "supports": "reproduction explicitly permitted — vendorable",
+    "falsifier": "if absent, the vendoring claim fails"
+  },
+  "history": [
+    {
+      "date": "2026-11-30",
+      "action": "formal-language spans extracted",
+      "note": "Type 0-3 from Hunter; derivation/phrase-structure/Markov from Chomsky 1956; CFG/RE/context-sensitive from Foundations; BNF from Foundations; terminal/non-terminal from ISO; ALGOL reproduction-permitted statement found."
+    }
+  ]
+}
