@@ -2,8 +2,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { rereadAtoms, recurse, sideOf, remedyOf } from "./reread.js";
-import { rowsOf, rowsOfK, claimsOf } from "../adapters/text/grammar-en.js";
+import { loadGrammar } from "../adapters/text/grammar-ud.js";
 import { readAtoms as _ra } from "../organs/read-atoms.js"; globalThis.__readAtoms = _ra;
+const { rowsOf, rowsOfK, claimsOf } = await loadGrammar("en");
 const grammar = { rowsOf, rowsOfK, claimsOf };
 test("a grammar with no k-best reader reads once and says so", () => {
   const r = rereadAtoms({ text: "Mercury orbits the Sun.", grammar: { rowsOf, claimsOf } });
