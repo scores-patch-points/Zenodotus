@@ -70,6 +70,8 @@ function workExtent(text, from) {
 }
 
 const cp = path.join(ROOT, "..", "zenodotus-pharos", "ingest-checkpoint.jsonl");
+const infByPath = new Map();
+try { const inf = JSON.parse(fs.readFileSync(path.join(ROOT, "manifests", "corpus-language-inference.json"), "utf8")); for (const r of inf.rows || []) if (r.verdict === "recovered" && r.stem) infByPath.set(r.path, r.stem); } catch {}
 const all = fs.readFileSync(cp, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l));
 const eligible = []; const skipped = { no_label: 0, no_stem: 0, other_stem: 0, too_large: 0 };
 for (const d of all) {
@@ -78,11 +80,12 @@ for (const d of all) {
   // A language label comes only from the document's own header (`language`, declared by the source). A folder name is never taken as a language:
   // the earlier guess (a 2-3 letter folder tail) read CORAAL site codes (dcb, roc, prv: English transcripts) as languages, prv as Provencal.
   const label = claims.language ?? null;
-  if (!label) { skipped.no_label++; continue; }
-  const stem = stemOf(label); if (!stem) { skipped.no_stem++; continue; } if (stem !== "eng") { skipped.other_stem++; continue; }
+  let stem = label ? stemOf(label) : null;
+  if (label && !stem) { skipped.no_stem++; continue; }
+  if (!label) { stem = infByPath.get(d.path) ?? null; if (!stem) { skipped.no_label++; continue; } }
   if (ONLY && !d.path.startsWith(ONLY)) { skipped.outside_only = (skipped.outside_only ?? 0) + 1; continue; }
   if (size > MAX_BYTES) { skipped.too_large++; continue; }
-  eligible.push({ ...d, label });
+  eligible.push({ ...d, label, stem });
 }
 eligible.sort((a, b) => (a.sha256 < b.sha256 ? -1 : 1));   // a stable, content-addressed order: shards and strides are reproducible
 const mine = eligible.filter((_, i) => i % STRIDE === 0).filter((_, i) => i % SN === SI);
@@ -109,7 +112,7 @@ for (const d of mine) {
   const base = Buffer.byteLength(text.slice(0, a));  // the body's first byte in the file
   const docAddr = `doc:${d.sha256}`;
   try {
-    const w = await readDocument(body, { language: "eng", address: docAddr });   // canonical door; no allowDegraded; the gate writes the read
+    const w = await readDocument(body, { language: d.stem, address: docAddr });   // canonical door; no allowDegraded; the gate writes the read
     // WHOLE DOCUMENTS ONLY (the owner's rule: fewer documents, never segments): a read that took fewer characters than the work has is
     // not recorded as a read of it. The gate has already written its act; the document stays out of the checkpoint and is counted.
     if (w.readCharacters !== body.length) { st.partial.push({ path: d.path, given: body.length, read: w.readCharacters }); continue; }
