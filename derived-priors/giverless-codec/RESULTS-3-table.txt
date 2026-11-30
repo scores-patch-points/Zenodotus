@@ -1,0 +1,30 @@
+language | share of annotated links: adjacency | ground100 | vote | control_freq100 | control_random100 | ground100_fwd | ground100_back | valence_leaf100
+  Chinese-GSD                  0.479 | 0.452 | 0.463 | 0.441 | 0.480 | 0.400 | 0.458 | 0.415   directed 0.306 vs 0.308
+  Classical_Chinese-Kyoto      0.593 | 0.552 | 0.580 | 0.517 | 0.587 | 0.562 | 0.506 | 0.496   directed 0.278 vs 0.317
+  Classical_Armenian-CAVaL     0.523 | 0.559 | 0.559 | 0.577 | 0.523 | 0.535 | 0.436 | 0.516   directed 0.311 vs 0.296
+  Croatian-SET                 0.495 | 0.534 | 0.532 | 0.539 | 0.494 | 0.572 | 0.465 | 0.495   directed 0.314 vs 0.314
+  Czech-CAC                    0.508 | 0.545 | 0.531 | 0.551 | 0.509 | 0.587 | 0.469 | 0.499   directed 0.327 vs 0.338
+  Danish-DDT                   0.469 | 0.515 | 0.519 | 0.531 | 0.470 | 0.557 | 0.427 | 0.498   directed 0.310 vs 0.314
+  Galician-CTG                 0.531 | 0.653 | 0.653 | 0.673 | 0.531 | 0.694 | 0.490 | 0.510   directed 0.296 vs 0.296
+  Haitian_Creole-Adolphe       0.500 | 0.499 | 0.552 | 0.440 | 0.480 | 0.511 | 0.427 | 0.471   directed 0.295 vs 0.256
+  Italian-ISDT                 0.503 | 0.712 | 0.646 | 0.703 | 0.503 | 0.750 | 0.462 | 0.584   directed 0.417 vs 0.350
+  Naija-NSC                    0.486 | 0.576 | 0.549 | 0.490 | 0.483 | 0.601 | 0.439 | 0.561   directed 0.391 vs 0.326
+  Norwegian-Bokmaal            0.477 | 0.556 | 0.547 | 0.566 | 0.479 | 0.607 | 0.424 | 0.556   directed 0.334 vs 0.329
+  Old_Church_Slavonic-PROIEL   0.539 | 0.584 | 0.578 | 0.611 | 0.539 | 0.594 | 0.501 | 0.508   directed 0.283 vs 0.259
+  Old_East_Slavic-TOROT        0.515 | 0.602 | 0.564 | 0.601 | 0.516 | 0.597 | 0.474 | 0.557   directed 0.360 vs 0.315
+  Old_French-PROFITEROLE       0.464 | 0.660 | 0.578 | 0.626 | 0.463 | 0.679 | 0.446 | 0.680   directed 0.469 vs 0.362
+  Scottish_Gaelic-ARCOSG       0.536 | 0.623 | 0.620 | 0.554 | 0.551 | 0.610 | 0.394 | 0.529   directed 0.322 vs 0.289
+  Slovak-SNK                   0.524 | 0.554 | 0.548 | 0.562 | 0.522 | 0.600 | 0.490 | 0.525   directed 0.329 vs 0.349
+  Swedish-LinES                0.475 | 0.547 | 0.514 | 0.560 | 0.479 | 0.603 | 0.425 | 0.543   directed 0.339 vs 0.326
+  Thai-TUD                     0.623 | 0.534 | 0.602 | 0.531 | 0.612 | 0.571 | 0.468 | 0.442   directed 0.169 vs 0.385
+  Urdu-UDTB                    0.555 | 0.528 | 0.540 | 0.513 | 0.554 | 0.403 | 0.589 | 0.465   directed 0.420 vs 0.281
+  Western_Armenian-ArmTDP      0.547 | 0.616 | 0.604 | 0.624 | 0.546 | 0.570 | 0.546 | 0.529   directed 0.436 vs 0.333
+
+means: adjacency 0.517 {'ground100': 0.57, 'vote': 0.564, 'control_freq100': 0.56, 'control_random100': 0.516, 'ground100_fwd': 0.58, 'ground100_back': 0.467, 'valence_leaf100': 0.519} | directed: ground100 0.335 adjacency 0.317
+
+S1 ground tree beats adjacency: 15/20 (bar 15/20) -> MET
+S2 vote tree beats adjacency: 16/20 (bar 17/20) -> NOT MET
+S3 ground tree beats the frequency-only control: 10/20 (bar 13/20) -> NOT MET
+S4 ground tree beats the random-word control: 16/20 (bar 16/20) -> MET
+S6 ground tree's directed score beats adjacency's: 12/20 (bar 15/20) -> NOT MET
+S5 mean gain of the ground tree over adjacency +0.053 (bar +0.030) -> MET
