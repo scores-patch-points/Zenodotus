@@ -144,7 +144,24 @@ Every test file under `native/`, one process per file, old (285 files) and new (
 
 Regex applications in the reader files this change touches (nexus rule 8, counted by pattern, not by a repo gate): 285 → 172.
 
-## Rerun
+## Merged with current main
+
+Throwaway copies: **main** = `origin/main` `b4053e88`; **merged** = `11418620` merged into it (no conflicts). The second commit (missing priors) is **not** in these numbers; it merges cleanly too.
+
+| | main | merged |
+|---|---|---|
+| test files run / with failures | the 56 below / 54 | 288 / 56 |
+| answer ratchet (6) | 6 | 6 |
+| the-fold frozen chat set (30): right / wrong / gap | 22 / 1 / 7 | 21 / 1 / 8 |
+| LAS, EWT dev / EWT test / PUD | 77.46 / 78.52 / 79.93 | 78.06 / 78.83 / 79.72 |
+| claims F1, old extractor's gold reading (same three) | 65.53 / 67.68 / 61.99 | 65.53 / 67.05 / 61.22 |
+| claims F1, new extractor's gold reading | 65.12 / 67.79 / 62.76 | 66.37 / 68.13 / 62.44 |
+
+Every file failing on merged was rerun on main under the same settings: 54 fail identically there. **Only `read-page` (1 check) and `read-framed` (3 checks) are new**, as on the old base. Spanish, French, German and Japanese read identically (500 sentences each).
+
+**The one chat case that got worse.** "Ben lives in Paris." / "Where does Ben live?" The chat turns the question into the two-word probe "Ben lives." and parses that: the new path reads "lives" as a noun (plural of "life"). The retired adapter's verbless re-tag, dropped here, made it a verb. Choices: keep it dropped (measured above: it cost accuracy on EWT dev and test, and helped on PUD), or have the chat read the question itself and not a rewritten probe (the open "question rewrite" item in the chat), or a parser that reads such clauses. That case has now been looked at, so it no longer counts as held out for a fix aimed at it.
+
+
 
 ```bash
 node native/eval/english-codec/parity.mjs --old=<checkout of 86fc14f2> --conllu=<treebank file>
