@@ -1,0 +1,189 @@
+{
+  "schema": "IthkuilCorpus@1",
+  "created": "2026-11-30",
+  "source": "/Users/mlacy/Downloads/Ithkuil IV translations & stuff - Translations.csv",
+  "corpus": {
+    "sentences": 248,
+    "english_lines": 204,
+    "tokens": 2726,
+    "types": 1685,
+    "hapax": 1334,
+    "ttr": 0.618,
+    "versions": {
+      "0.16.0": 136,
+      "0.17.1": 26,
+      "0.17.2": 2,
+      "0.18.4": 14,
+      "0.19.0": 12,
+      "1.0.0": 57,
+      "None": 1
+    }
+  },
+  "suffix_induction": {
+    "top": [
+      [
+        "li",
+        287
+      ],
+      [
+        "la",
+        163
+      ],
+      [
+        "ma",
+        155
+      ],
+      [
+        "lu",
+        147
+      ],
+      [
+        "lo",
+        123
+      ],
+      [
+        "he",
+        116
+      ],
+      [
+        "lá",
+        98
+      ],
+      [
+        "mo",
+        88
+      ],
+      [
+        "the",
+        69
+      ],
+      [
+        "di",
+        68
+      ],
+      [
+        "lendi",
+        66
+      ],
+      [
+        "endi",
+        66
+      ],
+      [
+        "ndi",
+        66
+      ],
+      [
+        "hla",
+        66
+      ],
+      [
+        "an",
+        64
+      ],
+      [
+        "me",
+        64
+      ],
+      [
+        "of",
+        64
+      ],
+      [
+        "mu",
+        56
+      ],
+      [
+        "mi",
+        51
+      ],
+      [
+        "ëi",
+        50
+      ]
+    ],
+    "types_covered": 1420,
+    "types_total": 1685
+  },
+  "version_drift": {
+    "jaccard_top_suffixes": [
+      [
+        "0.17.1",
+        "0.18.4",
+        0.0
+      ],
+      [
+        "0.17.1",
+        "0.16.0",
+        0.09
+      ],
+      [
+        "0.17.1",
+        "0.17.2",
+        0.04
+      ],
+      [
+        "0.17.1",
+        "0.19.0",
+        0.02
+      ],
+      [
+        "0.17.1",
+        "1.0.0",
+        0.06
+      ],
+      [
+        "0.18.4",
+        "0.16.0",
+        0.02
+      ],
+      [
+        "0.18.4",
+        "0.17.2",
+        0.04
+      ],
+      [
+        "0.18.4",
+        "0.19.0",
+        0.02
+      ],
+      [
+        "0.18.4",
+        "1.0.0",
+        0.09
+      ],
+      [
+        "0.16.0",
+        "0.17.2",
+        0.0
+      ],
+      [
+        "0.16.0",
+        "0.19.0",
+        0.09
+      ],
+      [
+        "0.16.0",
+        "1.0.0",
+        0.11
+      ],
+      [
+        "0.17.2",
+        "0.19.0",
+        0.0
+      ],
+      [
+        "0.17.2",
+        "1.0.0",
+        0.06
+      ],
+      [
+        "0.19.0",
+        "1.0.0",
+        0.06
+      ]
+    ]
+  },
+  "cube": "suffix paradigm -> CON·Pattern; segmentation -> SEG·Figure; induced classes -> DEF·Figure; stems -> SIG·Figure",
+  "reading": "From forms alone across versions the system finds an agglutinative suffix system and its drift across versions; it does not assign roles/meaning without a codec or gloss."
+}

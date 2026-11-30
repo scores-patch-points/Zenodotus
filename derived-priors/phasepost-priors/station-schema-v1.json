@@ -1,0 +1,82 @@
+{
+  "schema": "StationSchema@1",
+  "title": "A station = phasepost x level, carrying a function (P) and a measured DMD; ground is computed, not declared",
+  "created": "2026-11-30",
+  "station": {
+    "phasepost": "one of the 27 (operator x grain), the act-type",
+    "level": "one of the 46 unit levels (the operand)",
+    "function": "P — the interpretant the station serves (DEF immediate / EVA dynamical / REC final, or the phasepost's own act)",
+    "dmd": {
+      "candidate": "the ground candidate varied (e.g. the words, the episode)",
+      "perturbed": "the varied value G -> G'",
+      "delta_function": "|P(unit|G) - P(unit|G')|",
+      "margin": "the shuffled-null margin",
+      "moved": "true if delta > margin (figure), false if invariant (ground)"
+    },
+    "ground": {
+      "candidate": "the candidate that left P invariant",
+      "invariant": "true"
+    },
+    "sign": "the codec's visible marker (case ending, preposition, particle, order)",
+    "sign_type": "icon | index | symbol (Peirce)",
+    "object": "the role/referent the sign stands for",
+    "interpretant": "DEF | EVA | REC",
+    "evidence": [
+      "byte-snip address(es) path/text@0#bSTART-END"
+    ],
+    "source": "given | induced",
+    "confidence": "held-out accuracy of the codec behind the station"
+  },
+  "dmd_test": {
+    "steps": [
+      "1. Fix the function P (the interpretant) for the station.",
+      "2. For each candidate ground G (e.g. the words, the episode), perturb G -> G' while holding the unit fixed.",
+      "3. Measure delta P = |P(unit|G) - P(unit|G')| against a shuffled-null margin.",
+      "4. If delta P > margin: G is figure (a difference that makes a difference). If delta P ~ 0: G is ground (the invariant baseline).",
+      "5. Record which candidate is ground. The ground is COMPUTED per station, not declared per level."
+    ],
+    "datum": "Eq_P(s,c|G) <=> no part of Δ(G⊕s, G⊕c) makes a difference to P (the project's equality test).",
+    "null": "a shuffled/permuted perturbation of the same size; a delta that does not beat the null does not move the function."
+  },
+  "example": {
+    "illustrative": true,
+    "unit": "the king sees the elephant",
+    "cases": [
+      {
+        "function": "SIG (reference)",
+        "candidate": "the words",
+        "perturb": "king -> queen",
+        "delta": "reference changes => figure",
+        "ground": "the lexicon"
+      },
+      {
+        "function": "SIG (reference)",
+        "candidate": "the episode",
+        "perturb": "swap surrounding discourse",
+        "delta": "reference same => invariant",
+        "ground": "the episode is ground for SIG"
+      },
+      {
+        "function": "EVA (felicity)",
+        "candidate": "the episode",
+        "perturb": "swap the register/context",
+        "delta": "judgment changes => figure",
+        "ground": "the acceptability norm"
+      },
+      {
+        "function": "EVA (felicity)",
+        "candidate": "the words",
+        "perturb": "king -> queen",
+        "delta": "judgment same => invariant",
+        "ground": "the words are ground for EVA"
+      }
+    ],
+    "note": "Same sentence, different function => different ground. This is the point: ground is per-phasepost and per-function, measured by the DMD."
+  },
+  "history": [
+    {
+      "date": "2026-11-30",
+      "action": "source + confidence added"
+    }
+  ]
+}
