@@ -1,0 +1,62 @@
+---
+title: Worked derivation — √bhū + tip → bhavati (Deva + IAST)
+collection: 11-multi-language/sanskrit-originals
+kind: worked-derivation
+cube_cell: INS·Figure
+source: Siddhāntakaumudī (bhattoji-siddhantakaumudi-devanagari.txt) + Aṣṭādhyāyī (panini-ashtadhyayi.txt, panini-ashtadhyayi-devanagari.txt) + Dhātupāṭha
+source_sha256: SK c8426fb2b45ce024474573e52713c564a8b07810bd9b6eed03c1aab1f12b5438; IAST 3585786e49b3ce8057f4aedd42996a9267ae0a8c570ae1bab1521f2798157f97; Deva 6494a4f9acea1480c57e38e2db6e8e17968b00b88dfa0a46317357daec260def; DH 0f8719a9f35b118ca5b0b7a4e7eedf31f7c9b9591dc6e171c7e988a74f020ebe
+language: sa
+script: Deva + IAST
+note: The step sequence and the result (भवति / bhavati) are stated by the Siddhāntakaumudī at entries 2165–2168; every sūtra is quoted from the files with a byte address. Devanagari Wikisource readings are given verbatim where they differ typographically from the IAST.
+---
+# Worked derivation: bhavati (भवति)
+
+The Siddhāntakaumudī states the whole derivation at entries 2165–2168:
+
+> * (2165) शेषे प्रथमः <1-4-108>  : मध्यमोत्तमयोरविषये प्रथमः स्यात् । <<1>> भू सत्तायाम् ॥ कर्तृविवक्षायां भू ति इति स्थिते ॥
+> — SK byte 1050148
+
+> * (2166) तिङ्शित्सार्वधातुकम् <3-4-113>  : तिङः शितश्च धात्वधिकारोक्ता एतत्संज्ञाः स्युः ॥
+> — SK byte 1050438
+
+> * (2167) कर्तरि शप् <3-1-68>  : कर्त्रर्थे सार्वधातुके परे धातोः शप् स्यात् । शपावितौ ॥
+> — SK byte 1050654
+
+> * (2168) सार्वधातुकार्धातुकयोः <7-3-84>  : अनयोः परयोरिगन्ताङ्गस्य गुणः स्यात् । अवादेशः । भवति । भवतः ॥
+> — SK byte 1050855
+
+## Steps
+
+### 0. The root (Dhātupāṭha, bhvādi gaṇa)
+- Deva: “भू सत्तायाम्”  [panini-dhatupatha-devanagari.txt byte 68682]
+- IAST: bhū (sattāyām) — the root √bhū, "to be"
+
+### 1. 3.4.78 — the tiṅ ending tip (ति)
+- IAST (GRETIL): “tip-tas-jhi-sip-thas-tha-mib-vas-mas-ta-ātāṃ-jha-thās-āthām-dhvam-iḍ-vahi-mahiṅ”  [byte 46675]
+- Deva (Wikisource): “तिप्तस्झि सिप्थस्थ मिप्वस्मः त आताम् झ थासाथांध्वम् इट्वहिमहिङ्”  [byte 95388]
+
+### 2. 3.4.113 — tiṅ is sārvadhātuka
+- IAST (GRETIL): “tiṅ-śit-sārvadhātukam”  [byte 47845]
+- Deva (Wikisource): “तिङ्श्- इत्सार्वधातुकं”  [byte 97559]  ← Wikisource reading (typographic variant)
+
+### 3. 3.1.68 — śap (अ) is added after the root
+- IAST (GRETIL): “kartari śap”  [byte 26154]
+- Deva (Wikisource): “कर्तरि शप्”  [byte 55060]
+
+### 4. 7.3.84 — guṇa of the ik-ending aṅga before a sārvadhātuka
+- IAST (GRETIL): “sārvadhātuka-ārdhadhātukayoḥ”  [byte 132077]
+- Deva (Wikisource): “सार्वधातुक आर्धहातुअयः”  [byte 265555]  ← Wikisource reading (typographic variant)
+
+### 5. 6.1.78 — eco 'y-av-āy-āvaḥ: o + a → ava
+- IAST (GRETIL): “eco 'y-av-āy-āvaḥ”  [byte 96057]
+- Deva (Wikisource): “एचः अयवायावः”  [byte 194103]
+
+## The derivation, step by step
+
+1. √bhū “भू” (bhvādi gaṇa, parasmaipada) + tip “ति” → भू + ति.
+2. 3.1.68 kartari śap adds -a: भू + अ + ति.
+3. 7.3.84 guṇa of ū → o: भो + अ + ति.
+4. 6.1.78 eco 'y-av-āy-āvaḥ: o + a → ava: भव + ति.
+5. Result: **भवति / bhavati** (SK: “अवादेशः । भवति । भवतः ॥”, byte 1051070).
+
+Deva → IAST: भू → bhū · भो → bho · भवति → bhavati
