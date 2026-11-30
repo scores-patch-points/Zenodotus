@@ -30,7 +30,7 @@ const arg = (k, d = null) => { const i = process.argv.indexOf(k); return i > 0 ?
 const DIR = path.resolve(arg("--dir", process.env.PHAROS_DIR ?? path.join(ROOT, "..", "zenodotus-pharos")));
 const ONLY = arg("--only");
 const LIMIT = Number(arg("--limit", 0)) || Infinity;
-const SKIP_DIRS = new Set([".git", "node_modules", "derived-priors", "legacy", "mind-pharos", "scripts", "src", "manifests", "pointers"]);
+const SKIP_DIRS = new Set([".git", "node_modules", "derived-priors", "legacy", "mind-pharos", "scripts", "src", "manifests", "pointers", "native"]);
 const sha256 = (b) => crypto.createHash("sha256").update(b).digest("hex");
 
 // header: a leading `---` block of `key: value` lines, read by line (a file format, not language)
@@ -63,7 +63,7 @@ function countWords(s) {
 
 function* walk(dir, rel = "") {
   for (const e of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
-    if (e.isDirectory()) { if (rel === "" && SKIP_DIRS.has(e.name)) continue; if (SKIP_DIRS.has(e.name) && e.name === ".git") continue; yield* walk(path.join(dir, e.name), path.join(rel, e.name)); }
+    if (e.isDirectory()) { if (SKIP_DIRS.has(e.name) || e.name.startsWith(".")) continue; yield* walk(path.join(dir, e.name), path.join(rel, e.name)); }
     else yield path.join(rel, e.name);
   }
 }
@@ -98,7 +98,7 @@ for (const rel of walk(ROOT)) {
   const collection = claims.collection ?? path.dirname(rel);
   const addr = `doc:${sha}`;
   const basis = { giver: "zenodotus-ingest", source: claims.source ?? null, license: claims.license ?? null, path: rel, sha256: sha };
-  const inputs = [{ cell: "NUL·Figure", kind: "source", addr, body: { path: rel, collection, title: claims.title ?? null, author: claims.author ?? null, language, language_basis, source: claims.source ?? null, source_url: claims.source_url ?? null, license: claims.license ?? null, date: claims.date ?? null, claims, bytes: buf.length, words }, basis }];
+  const inputs = [{ cell: "NUL·Figure", kind: "source", addr, body: { path: rel, collection, sha256: sha, title: claims.title ?? null, author: claims.author ?? null, language, language_basis, source: claims.source ?? null, source_url: claims.source_url ?? null, license: claims.license ?? null, license_tier: claims.license_tier ?? null, script: claims.script ?? null, dedupe_group: claims.dedupe_group ?? null, read_state: "unread", gap: language ? [] : ["no_language"], date: claims.date ?? null, claims, bytes: buf.length, words }, basis }];
   weaveMany(h, inputs);
   fs.appendFileSync(cpFile, JSON.stringify({ sha256: sha, path: rel, words }) + "\n");
   done.add(sha); n++;
