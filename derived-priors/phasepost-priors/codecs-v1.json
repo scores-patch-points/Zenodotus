@@ -1,0 +1,19 @@
+{
+  "schema": "Codecs@1",
+  "title": "Codec registry — every grammar is a computed, stage-bound instrument",
+  "created": "2026-11-30",
+  "rule": "The cube (27) is fixed. Every codec here is data, versioned by stage/region/domain/time, and loaded on demand. A codec with no decoder returns a typed gap, never English.",
+  "codecs": {
+    "san-vedic":      {"family":"san","stage":"vedic","region":"South Asia","domain":"ritual/poetry","time":"c.1500-500 BCE","decode":"registered (Pāṇini only partial)","encode":"stub","status":"gap-prone"},
+    "san-epic":       {"family":"san","stage":"epic","region":"South Asia","domain":"epic","time":"c.400 BCE-400 CE","decode":"registered","encode":"stub","status":"gap-prone"},
+    "san-classical":  {"family":"san","stage":"classical","region":"South Asia","domain":"grammar/literature","time":"c.500 BCE-1500 CE","decode":"khora rowsOfFor('san')","encode":"stub","status":"implemented(decode)"},
+    "san-later":      {"family":"san","stage":"later","region":"South Asia","domain":"scholastic","time":"c.500-1800 CE","decode":"registered","encode":"stub","status":"gap-prone"},
+    "eng":            {"family":"eng","stage":"contemporary","region":"global","domain":"general","time":"2020s","decode":"khora rowsOfFor('eng')","encode":"order (SVO)","status":"implemented(decode,encode)"},
+    "rus":            {"family":"rus","stage":"contemporary","region":"Russia","domain":"general","time":"2020s","decode":"khora rowsOfFor('rus')","encode":"stub","status":"implemented(decode)"},
+    "grc":            {"family":"grc","stage":"classical","region":"Greece","domain":"literature","time":"c.800 BCE-300 CE","decode":"khora rowsOfFor('grc')","encode":"stub","status":"implemented(decode)"},
+    "lat":            {"family":"lat","stage":"classical","region":"Rome","domain":"literature","time":"c.200 BCE-500 CE","decode":"khora rowsOfFor('lat')","encode":"stub","status":"registered"},
+    "cmn":            {"family":"cmn","stage":"contemporary","region":"China","domain":"general","time":"2020s","decode":"khora rowsOfFor('cmn')","encode":"stub","status":"registered"},
+    "bnf":            {"family":"bnf","stage":"standard","region":"none","domain":"metalanguage","time":"1959-2008","decode":"rule parser","encode":"rule printer","status":"registered"},
+    "formal":         {"family":"formal","stage":"class","region":"none","domain":"formal-language","time":"1956-","decode":"class membership","encode":"grammar","status":"registered"}
+  }
+}

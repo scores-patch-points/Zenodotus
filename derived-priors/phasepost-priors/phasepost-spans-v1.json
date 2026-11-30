@@ -1,0 +1,271 @@
+{
+  "schema": "PhasepostSpans@1",
+  "title": "Verbatim spans for the 14 predicted positions",
+  "created": "2026-11-30",
+  "method": "Each cell carries a verbatim span with repo+file+address(offset). Provenance is the span; the falsifier states what would disprove the placement.",
+  "cells": {
+    "NUL·Ground": {
+      "status": "found (Deva)",
+      "supports": "the Śivasūtra sound inventory — the ambient set",
+      "falsifier": "if the sound set is not a closed ordered ground, NUL·Ground is not this",
+      "witnesses": [
+        {
+          "repo": "~/nexus/Zenodotus",
+          "file": "11-multi-language/sanskrit-originals/vamana-jayaditya-kashika-devanagari.txt",
+          "address": "Śivasūtra (Kāśikā)",
+          "offset": 77979,
+          "span": "त्वादेः समुदायस्य यदन्त्यं हल् तदित्संज्ञं भवति । अ इ उ ण्-णकारः । ऋ लृ क् - ककारः । ए ओ ङ्-ङकारः । ऐ औ च् - चकारः । उपदेश इत्येव--अग्निचित् । सोमसुत् । हस्य ल् हलिति द्वितीयमत्र हल्ग्रहणं तन्त्रेणोपात्तं द्रष्टव्यम्, तेन प्रत्याहारपाठे हल् इत्यत्र ल"
+        }
+      ]
+    },
+    "SIG·Ground": {
+      "status": "found",
+      "supports": "the lexical ground named and to be explained",
+      "falsifier": "if no list of names grounds the explanation, SIG·Ground is empty",
+      "witnesses": [
+        {
+          "repo": "~/nexus/Zenodotus",
+          "file": "11-multi-language/sanskrit-originals/yaska-nirukta.txt",
+          "address": "1,1:",
+          "offset": 6,
+          "span": "1,1: samāmnāyaḥ.samāmnātaḥ.sa.vyākhyātavyaḥ 1,1: tam.imam.samāmnāyam.nighaṇṭava.ity.ācakṣate 1,1: nighaṇṭavaḥ.kasmān.nigamā.ime.bhavanti 1,1: chandobhyaḥ.samāhṛtya.samāhṛtya.(samāhatya.ṛ).samāmnātāḥ 1,1: te.nigantava.eva.santo.nigamanān.nighaṇṭava.ucyanta.ity.aupamanyavaḥ 1,1: api.vā.hananād.eva.syuḥ.samāhatā.bhavanti 1,1: yad.vā.samāhṛtā.bhavanti 1,1: tad.yāny.[etāni.bh].catvāri.pada.jātāni.nāma.ākhyāte.ca.upasarga.nipātāś.ca.tāni.imāni.bha"
+        }
+      ]
+    },
+    "INS·Ground": {
+      "status": "partial",
+      "supports": "bhūvādayo dhātavaḥ — roots declared as a class",
+      "falsifier": "if roots are not a closed inventory, INS·Ground fails",
+      "witnesses": [
+        {
+          "repo": "~/nexus/Zenodotus",
+          "file": "11-multi-language/sanskrit-originals/panini-ashtadhyayi.txt",
+          "address": "ps_1,3.1",
+          "offset": 4569,
+          "span": "bhūvādayo dhātavaḥ"
+        },
+        {
+          "repo": "~/nexus/Zenodotus",
+          "file": "11-multi-language/sanskrit-originals/vamana-jayaditya-kashika-devanagari.txt",
+          "address": null,
+          "offset": 318060,
+          "span": "प्रत्येकमादिशब्दः सम्बध्यते। त्रिभ्यो गणेभ्यस्त्रय प्रत्यया यथासङ्ख्यं भवन्ति-नन्द्यादिभ्यो ल्युः, ग्रहादिभ्यो णिनिः, पचादिभ्योऽच्। नन्दिग्रहिपचादयश्च न धातुपाठतः संनिविष्टा गृह्यते, किं तर्हि ? नन्दन रमणेत्येवमादिषु प्रातिपदिकगणेषु अपोद्धृत्य ये पठ्यन्ते ते निर्दिश्यन्ते। * नन्दिवासिमदिदूषिसाधिवर्धिशोभिरोचिभ्यो ण्यन्तेभ्यः संज्ञायाम् *। नन्दनः। वासनः। मदनः। दूषणः। साधनः। वर्धनः। शोभनः। रोचनः। * सहितपिदमेः संज्ञायाम् *(ग.सू.3)। सहनः। तपनः। दमनः। जल्पनः। रमणः। दर्पणः। सङ्क्रन्दनः। सङ्कर्षणः। सम्पर्षणः। जनार्दनः। यवनः। मधुसूदनः। विभीषणः। लवणः। निपातनाण्णत्वम्। वित्तविनाशनः। कुलदमनः। शत्रु"
+        }
+      ]
+    },
+    "CON·Ground": {
+      "status": "found",
+      "supports": "karmaṇi dvitīyā — the default case that links a role",
+      "falsifier": "if no default linking rule, CON·Ground is not this",
+      "witnesses": [
+        {
+          "repo": "~/nexus/Zenodotus",
+          "file": "11-multi-language/sanskrit-originals/panini-ashtadhyayi.txt",
+          "address": "ps_2,3.2",
+          "offset": 16573,
+          "span": "karmaṇi dvitīyā"
+        }
+      ]
+    },
+    "SYN·Ground": {
+      "status": "found",
+      "supports": "kārake — participant roles relative to the verb",
+      "falsifier": "if roles are not relative to the predicate, SYN·Ground is mis-typed",
+      "witnesses": [
+        {
+          "repo": "~/nexus/Zenodotus",
+          "file": "11-multi-language/sanskrit-originals/panini-ashtadhyayi.txt",
+          "address": "ps_1,4.23",
+          "offset": 8818,
+          "span": "kārake"
+        }
+      ]
+    },
+    "DEF·Ground": {
+      "status": "found",
+      "supports": "vṛddhir ād-aic — the first saṃjñā; the category frame begins",
+      "falsifier": "if the grammar has no category-defining terms, DEF·Ground is empty",
+      "witnesses": [
+        {
+          "repo": "~/nexus/Zenodotus",
+          "file": "11-multi-language/sanskrit-originals/panini-ashtadhyayi.txt",
+          "address": "ps_1,1.1",
+          "offset": 0,
+          "span": "vṛddhir ād-aic"
+        }
+      ]
+    },
+    "EVA·Ground": {
+      "status": "found",
+      "supports": "atha śabdānuśāsanam — the normative frame for judging usage",
+      "falsifier": "if there is no acceptability background, EVA·Ground is not this",
+      "witnesses": [
+        {
+          "repo": "~/nexus/Zenodotus",
+          "file": "11-multi-language/sanskrit-originals/patanjali-vyakarana-mahabhashya.txt",
+          "address": "{1/10}",
+          "offset": 41,
+          "span": "(pas_1) ka_i,1.1-5 ro_i,1-4 {1/10} atha śabdānuśāsanam . (pas_1) ka_i,1.1-5 ro_i,1-4 {2/10} atha iti ayam śabdaḥ adhikārārthaḥ prayujyate . (pas_1) ka_i,1.1-5 ro_i,1-4 {3/10} śabdānuśāsanam śāstram adhikṛtam veditavyam . (pas_1) ka_i,1.1-5 ro_i,1-4 {4/10} keṣām śabdānām . (pas_1) ka_i,1.1-5 ro_i,1-4 {5/10} laukikānām vaidikānām ca . (pas_1) ka_i,1.1-5 ro_i,1-4 {6/10} tatra laukikāḥ tāvat : gauḥ aśvaḥ puruṣaḥ hastī śakuniḥ mṛgaḥ brāhmaṇaḥ iti . (pas_1) ka_i,1.1-5 ro_i,1-4 {7/1"
+        }
+      ]
+    },
+    "REC·Ground": {
+      "status": "found",
+      "supports": "sphoṭa — grammar re-grounded in the sentence/meaning",
+      "falsifier": "if meaning is not re-grounded above the word, REC·Ground fails",
+      "witnesses": [
+        {
+          "repo": "~/nexus/Zenodotus",
+          "file": "11-multi-language/sanskrit-originals/bhartrhari-vakyapadiya.txt",
+          "address": "BVaky_1.50",
+          "offset": 5291,
+          "span": "tatpravṛttim ivānveti sa dharmaḥ sphoṭanādayoḥ // BVaky_1.50"
+        }
+      ]
+    },
+    "EVA·Figure": {
+      "status": "found",
+      "supports": "one form judged: non-usage because usage differs",
+      "falsifier": "if it does not judge an individual form, EVA·Figure is mis-placed",
+      "witnesses": [
+        {
+          "repo": "~/nexus/Zenodotus",
+          "file": "11-multi-language/sanskrit-originals/patanjali-vyakarana-mahabhashya.txt",
+          "address": "{1/10}",
+          "offset": 33257,
+          "span": "arthe śabdāḥ prayujyante . (pas_12) ka_i,8.23-10.3 ro_i,35-39 {27/62} santi ca eṣām śabdānām arthāḥ yeṣu artheṣu prayujyante . (pas_12) ka_i,8.23-10.3 ro_i,35-39 {28/62} aprayogaḥ prayogānyatvāt . (pas_12) ka_i,8.23-10.3 ro_i,35-39 {29/62} aprayogaḥ khalu eṣāṃ śabdānām nyāyyaḥ . (pas_12) ka_i,8.23-10.3 ro_i,35-39 {30/62} kutaḥ . (pas_12) ka_i,8.23-10.3 ro_i,35-39 {31/62} prayogānyatvāt . (pas_12) ka_i,8.23-10.3 ro_i,35-39 {32/62} yat eteṣām śabdānām arthe anyān śabdān prayuñjate . (pas_12) ka_i,8.23-10.3 ro_i,35-39 {33/62} tat yathā . (pas_12) ka_i,8.23-10.3 ro_i,35-39 {34/62} ūṣa iti etasya śabdasya ar"
+        }
+      ]
+    },
+    "REC·Figure": {
+      "status": "found",
+      "supports": "atha nirvacanam — etymology re-grounds one word's meaning",
+      "falsifier": "if etymology does not re-ground a single word, REC·Figure fails",
+      "witnesses": [
+        {
+          "repo": "~/nexus/Zenodotus",
+          "file": "11-multi-language/sanskrit-originals/yaska-nirukta.txt",
+          "address": "2,1:",
+          "offset": 19821,
+          "span": "2,1: atha.nirvacanam 2,1: tad.yeṣu.padeṣu.svara.saṃskārau.samarthau.prādeśikena.vikāreṇa.(guṇena.bh).anvitau.syātām.tathā.tāni.nirbrūyād 2,1: atha.ananvite.arthe.aprādeśike.vikāre.artha.nityaḥ.parīkṣeta.kenacid.vṛtti.sāmānyena 2,1: avidyamāne.sāmānye.apy.akṣara.varṇa.sāmānyān.nirbrūyān.na.tv.eva.na.nirbrūyāt 2,1: na.saṃskāram.ādriyeta.viśayavatyo.(hi.bh).vṛttayo.bhavanti 2,1: yathā.artham.vibhaktīḥ.sannamayet 2,1: prattam.avattam.iti.dhātu.ādī.ev"
+        }
+      ]
+    },
+    "NUL·Pattern": {
+      "status": "found",
+      "supports": "tasya lopaḥ — elision (zero) as a defined recurring operation",
+      "falsifier": "if zero is not systematic, NUL·Pattern is not this",
+      "witnesses": [
+        {
+          "repo": "~/nexus/Zenodotus",
+          "file": "11-multi-language/sanskrit-originals/panini-ashtadhyayi.txt",
+          "address": "ps_1,3.9",
+          "offset": 4813,
+          "span": "tasya lopaḥ"
+        }
+      ]
+    },
+    "SIG·Pattern": {
+      "status": "found",
+      "supports": "padabhede 'pi varṇānām ekatvaṃ — stable identity across recurrence",
+      "falsifier": "if the sign does not recur with stable sense, SIG·Pattern fails",
+      "witnesses": [
+        {
+          "repo": "~/nexus/Zenodotus",
+          "file": "11-multi-language/sanskrit-originals/bhartrhari-vakyapadiya.txt",
+          "address": "BVaky_1.71",
+          "offset": 7592,
+          "span": "padabhede 'pi varṇānām ekatvaṃ na nivartate"
+        }
+      ]
+    },
+    "SEG·Pattern": {
+      "status": "found",
+      "supports": "saṃjñā/paribhāṣā — the meta-rule governing rule application",
+      "falsifier": "if the meta-rule does not segment rule application, SEG·Pattern is mis-typed",
+      "witnesses": [
+        {
+          "repo": "~/nexus/Zenodotus",
+          "file": "11-multi-language/sanskrit-originals/nagesha-paribhashendushekhara.txt",
+          "address": "Paribhāṣenduśekhara, intro (saṃjñā-paribhāṣā)",
+          "offset": 952,
+          "span": "tatra saṃjñā paribhāṣā viṣaye pakṣadvayamāha -"
+        }
+      ]
+    },
+    "INS·Figure": {
+      "status": "missing",
+      "supports": "one coinage/derived form — an individual act of making a new unit",
+      "falsifier": "if no single derived form can be quoted, INS·Figure is a rule (Pattern), not a figure",
+      "witnesses": [],
+      "note": "needs one attested instance; Siddhāntakaumudī is Deva and needs transliteration"
+    }
+  },
+  "notation_witnesses": {
+    "SEG·Figure": {
+      "supports": "/ separates alternatives",
+      "witness": {
+        "repo": "eo-frontier/Zenodotus",
+        "file": "09-source-code/notation-standards/rfc5234-abnf.txt",
+        "address": null,
+        "offset": 11288,
+        "span": "Elements separated by a forward slash (\"/\") are alternatives."
+      }
+    },
+    "NUL·Figure": {
+      "supports": "[ ] admits an optional element",
+      "witness": {
+        "repo": "eo-frontier/Zenodotus",
+        "file": "09-source-code/notation-standards/rfc5234-abnf.txt",
+        "address": null,
+        "offset": 15083,
+        "span": "Square brackets enclose an optional element sequence:"
+      }
+    },
+    "INS·Pattern": {
+      "supports": "* indicates repetition",
+      "witness": {
+        "repo": "eo-frontier/Zenodotus",
+        "file": "09-source-code/notation-standards/rfc5234-abnf.txt",
+        "address": null,
+        "offset": 14381,
+        "span": "The operator \"*\" preceding an element indicates repetition. The full"
+      }
+    },
+    "SYN·Figure": {
+      "supports": "( ) groups into one element",
+      "witness": {
+        "repo": "eo-frontier/Zenodotus",
+        "file": "09-source-code/notation-standards/rfc5234-abnf.txt",
+        "address": null,
+        "offset": 13411,
+        "span": "Elements enclosed in parentheses are treated as a single element,"
+      }
+    },
+    "SIG·Figure": {
+      "supports": "quoted literal terminals",
+      "witness": {
+        "repo": "eo-frontier/Zenodotus",
+        "file": "09-source-code/notation-standards/rfc5234-abnf.txt",
+        "address": null,
+        "offset": 8164,
+        "span": "ABNF permits the specification of literal text strings directly,"
+      }
+    },
+    "CON·Figure": {
+      "supports": "concatenation orders values",
+      "witness": {
+        "repo": "eo-frontier/Zenodotus",
+        "file": "09-source-code/notation-standards/rfc5234-abnf.txt",
+        "address": null,
+        "offset": 9851,
+        "span": "A rule can define a simple, ordered string of values (i.e., a"
+      }
+    }
+  },
+  "counts": {
+    "cells": 14,
+    "with_span": 13,
+    "missing": 1
+  }
+}

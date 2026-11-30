@@ -1,0 +1,102 @@
+{
+  "schema": "NotationSourceSet@1",
+  "created": "2026-11-29",
+  "note": "Sources pulled in for the notation/formal-language codecs. Held = vended (open/freely distributable). Pointer = citation + local .pointer-cache reading, never committed (copyrighted/gated/NC). See pointers/README.md and POLICIES.md LP22.",
+  "sources": [
+    {
+      "id": "rfc5234",
+      "title": "RFC 5234 / STD 68 — Augmented BNF for Syntax Specifications: ABNF",
+      "author": "D. Crocker (ed.), P. Overell",
+      "year": "2008",
+      "body": "IETF",
+      "status": "held",
+      "license": "IETF Trust / BCP 78",
+      "url": "https://www.ietf.org/ietf-ftp/rfc/std/std68.txt",
+      "file": "09-source-code/notation-standards/rfc5234-abnf.txt",
+      "bytes": 26602,
+      "sha256": "52a6d296a9add6137a289768790adbfa1ab3e4b1a2b489e9917c2abc9e28dee3",
+      "extraction": "HTTP plain text"
+    },
+    {
+      "id": "w3c-xml-section6",
+      "title": "XML 1.0 (Fifth Edition) — Section 6: Notation",
+      "body": "W3C",
+      "year": "2008",
+      "status": "held",
+      "license": "W3C Document License (distribute freely with notices)",
+      "url": "https://www.w3.org/TR/xml/",
+      "file": "09-source-code/notation-standards/w3c-xml-1.0-section6-notation.txt",
+      "bytes": 31712,
+      "sha256": "e28adaeb17b9aec923a22a13ed26c65a69e3d1e258289a39b9f3c07c40a77b72",
+      "extraction": "HTTP fetch, section excerpt"
+    },
+    {
+      "id": "iso-14977",
+      "title": "ISO/IEC 14977:1996 — Information technology — Syntactic metalanguage — Extended BNF",
+      "body": "ISO/IEC",
+      "year": "1996",
+      "status": "pointer",
+      "license": "ISO copyright (restricted)",
+      "localCache": ".pointer-cache/iso-14977-1996.txt",
+      "bytes": 56662,
+      "sha256": "d9bc091ecd8bf37f73d4d964d67e6d4b435b3bde925139de9661ec41e6b4452f",
+      "extraction": "text layer (mutool)",
+      "machineRead": false
+    },
+    {
+      "id": "algol60-revised",
+      "title": "Revised Report on the Algorithmic Language ALGOL 60",
+      "author": "P. Naur (ed.) et al.",
+      "year": "1963",
+      "status": "pointer",
+      "license": "unverified; held as pointer",
+      "localCache": ".pointer-cache/algol60-revised-1963.ocr.txt",
+      "bytes": 81561,
+      "sha256": "cf9f35325c18de738c9150b279d65974149275066976338855344336932b6aae",
+      "extraction": "OCR via fold ocr-server (Apple Vision + tesseract)",
+      "machineRead": true,
+      "pages": 34
+    },
+    {
+      "id": "hunter-chomsky-hierarchy",
+      "title": "The Chomsky Hierarchy",
+      "author": "Tim Hunter",
+      "year": "2020",
+      "venue": "Blackwell Companion to Chomsky (to appear)",
+      "status": "pointer",
+      "license": "copyrighted chapter",
+      "localCache": ".pointer-cache/hunter-chomsky-hierarchy.txt",
+      "bytes": 60839,
+      "sha256": "37d0870266310510b79597c5dab874b5df3e75284bdbf61e6e43e8bda7c51ff0",
+      "extraction": "text layer (mutool)",
+      "machineRead": false
+    },
+    {
+      "id": "chomsky-1956",
+      "title": "Three Models for the Description of Language",
+      "author": "Noam Chomsky",
+      "year": "1956",
+      "venue": "IRE Transactions on Information Theory",
+      "status": "pointer",
+      "license": "unverified (IRE 1956); held as pointer",
+      "localCache": ".pointer-cache/chomsky-1956-three-models.txt",
+      "bytes": 65442,
+      "sha256": "fceef9e0236154cd9034a3356f3faf47d9cbc045a9b3242aa71b2713105ba389",
+      "extraction": "text layer (mutool)",
+      "machineRead": false
+    },
+    {
+      "id": "foundations-of-computation",
+      "title": "Foundations of Computation",
+      "author": "Carol Critchlow, David Eck",
+      "year": "2011",
+      "status": "pointer",
+      "license": "CC BY-NC-SA 4.0",
+      "localCache": ".pointer-cache/foundations-of-computation.txt",
+      "bytes": 567563,
+      "sha256": "b7aa658eb830855b7bc2d775ff05fd0bc5e6f92db2fb9cb310e58e69f2044def",
+      "extraction": "text layer (mutool)",
+      "machineRead": false
+    }
+  ]
+}

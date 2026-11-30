@@ -1,0 +1,193 @@
+{
+  "schema": "InducedRead@1",
+  "created": "2026-11-30",
+  "codec": "ithkuil-mistborn-v1",
+  "source_codec": "ithkuil-0.16-Menotim",
+  "target_codec": "ithkuil-0.19-Klarijōn",
+  "source_text": "Čalömcör oařzäfsailliurba hla Alendi. Aţxohmolfá ušfera mei, aţkúleo ařzäfsaill. Erčuhmelfá ňëçeu biluřt mřř.",
+  "target_actual": "Čalömcôr Uřzaözyälliurba hla Alendi. Ašfololfahmá uţxera mei, aţkúleö uřzaöläzya. Erčulelfahmá bilurţa ňëçeu mřř.",
+  "english": "Alendi was never the Hero of Ages. At best, I have amplified his virtues, creating a Hero where there was none. At worst, I fear that all we believe may have been corrupted.",
+  "stations": [
+    {
+      "phasepost": "SIG·Figure",
+      "level": "word",
+      "function": "stem",
+      "form": "alömcör",
+      "sign": "alöm",
+      "object": null,
+      "source": "induced",
+      "confidence": 0.25,
+      "gap": {
+        "code": "unmapped_stem",
+        "reason": "stem not in induced map"
+      }
+    },
+    {
+      "phasepost": "SIG·Figure",
+      "level": "word",
+      "function": "stem",
+      "form": "oařzäfsailliurba",
+      "sign": "oařz",
+      "object": null,
+      "source": "induced",
+      "confidence": 0.25,
+      "gap": {
+        "code": "unmapped_stem",
+        "reason": "stem not in induced map"
+      }
+    },
+    {
+      "phasepost": "SIG·Figure",
+      "level": "word",
+      "function": "stem",
+      "form": "hla",
+      "sign": "hla",
+      "object": "hla",
+      "predicted": "hla",
+      "source": "induced",
+      "confidence": 0.25
+    },
+    {
+      "phasepost": "SIG·Figure",
+      "level": "word",
+      "function": "stem",
+      "form": "alendi",
+      "sign": "alen",
+      "object": "alen",
+      "predicted": "alen",
+      "source": "induced",
+      "confidence": 0.25
+    },
+    {
+      "phasepost": "SIG·Figure",
+      "level": "word",
+      "function": "stem",
+      "form": "aţxohmolf",
+      "sign": "aţxo",
+      "object": null,
+      "source": "induced",
+      "confidence": 0.25,
+      "gap": {
+        "code": "unmapped_stem",
+        "reason": "stem not in induced map"
+      }
+    },
+    {
+      "phasepost": "SIG·Figure",
+      "level": "word",
+      "function": "stem",
+      "form": "ušfera",
+      "sign": "ušfe",
+      "object": null,
+      "source": "induced",
+      "confidence": 0.25,
+      "gap": {
+        "code": "unmapped_stem",
+        "reason": "stem not in induced map"
+      }
+    },
+    {
+      "phasepost": "SIG·Figure",
+      "level": "word",
+      "function": "stem",
+      "form": "mei",
+      "sign": "mei",
+      "object": "mei",
+      "predicted": "mei",
+      "source": "induced",
+      "confidence": 0.25
+    },
+    {
+      "phasepost": "SIG·Figure",
+      "level": "word",
+      "function": "stem",
+      "form": "aţkúleo",
+      "sign": "aţkú",
+      "object": null,
+      "source": "induced",
+      "confidence": 0.25,
+      "gap": {
+        "code": "unmapped_stem",
+        "reason": "stem not in induced map"
+      }
+    },
+    {
+      "phasepost": "SIG·Figure",
+      "level": "word",
+      "function": "stem",
+      "form": "ařzäfsaill",
+      "sign": "ařzä",
+      "object": null,
+      "source": "induced",
+      "confidence": 0.25,
+      "gap": {
+        "code": "unmapped_stem",
+        "reason": "stem not in induced map"
+      }
+    },
+    {
+      "phasepost": "SIG·Figure",
+      "level": "word",
+      "function": "stem",
+      "form": "erčuhmelf",
+      "sign": "erču",
+      "object": null,
+      "source": "induced",
+      "confidence": 0.25,
+      "gap": {
+        "code": "unmapped_stem",
+        "reason": "stem not in induced map"
+      }
+    },
+    {
+      "phasepost": "SIG·Figure",
+      "level": "word",
+      "function": "stem",
+      "form": "ňëçeu",
+      "sign": "ňëçe",
+      "object": "ňëçe",
+      "predicted": "ňëçe",
+      "source": "induced",
+      "confidence": 0.25
+    },
+    {
+      "phasepost": "SIG·Figure",
+      "level": "word",
+      "function": "stem",
+      "form": "biluřt",
+      "sign": "bilu",
+      "object": null,
+      "source": "induced",
+      "confidence": 0.25,
+      "gap": {
+        "code": "unmapped_stem",
+        "reason": "stem not in induced map"
+      }
+    },
+    {
+      "phasepost": "SIG·Figure",
+      "level": "word",
+      "function": "stem",
+      "form": "mřř",
+      "sign": "mřř",
+      "object": "mřř",
+      "predicted": "mřř",
+      "source": "induced",
+      "confidence": 0.25
+    }
+  ],
+  "predicted_target_stems": [
+    "hla",
+    "alen",
+    "mei",
+    "ňëçe",
+    "mřř"
+  ],
+  "coverage": {
+    "mapped": 5,
+    "tokens": 13,
+    "rate": 0.38
+  },
+  "confidence": 0.25,
+  "audit": "each station is source:induced with the codec's held-out confidence; unmapped stems are typed gaps, never guessed"
+}
