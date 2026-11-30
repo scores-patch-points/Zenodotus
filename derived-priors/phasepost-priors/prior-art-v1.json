@@ -1,0 +1,687 @@
+{
+  "schema": "PriorArtRegistry@1",
+  "title": "Prior art and the falsifying theory, per phasepost (operator x grain), with codec mapping",
+  "created": "2026-11-30",
+  "scope": "9 operators x 3 grains = 27 phaseposts; the 46 unit levels are the next axis (each level names its own prior art, e.g. the morpheme level's SIG falsifier is A-Morphous Morphology, the clause level's CON falsifier is construction grammar).",
+  "rule": "Every phasepost names (a) the prior art that speaks to it and (b) the strongest theory that would FALSIFY it. A falsifier is 'snipped' only when a byte range from a held source is given; otherwise it is a 'pointer' (citation + where to get it) and is never treated as evidence.",
+  "operators": [
+    {
+      "op": "NUL",
+      "mode": "Differentiate",
+      "domain": "Existence",
+      "question": "what space is marked off / what is absent-but-significant",
+      "prior_art": [
+        {
+          "who": "Pāṇini",
+          "work": "Aṣṭādhyāyī 1.3.9 (tasya lopaḥ)",
+          "year": "c. 4th c. BCE",
+          "says": "elision is a defined operation (lopa)"
+        },
+        {
+          "who": "Leonard Bloomfield",
+          "work": "Language",
+          "year": "1933",
+          "says": "the zero element is a linguistic form"
+        },
+        {
+          "who": "Ferdinand de Saussure",
+          "work": "Cours de linguistique générale",
+          "year": "1916",
+          "says": "the zero sign is as real as the positive sign"
+        },
+        {
+          "who": "Jason Merchant",
+          "work": "The Syntax of Silence (ellipsis)",
+          "year": "2001",
+          "says": "ellipsis is a structured silence"
+        }
+      ],
+      "falsifier": {
+        "who": "Stephen R. Anderson",
+        "work": "A-Morphous Morphology",
+        "year": "1992",
+        "claim": "there are no morphemes and no zero morphemes; morphology is rules over stems, not signs, so a 'zero sign' is not a unit",
+        "status": "pointer",
+        "levels": [
+          "morpheme"
+        ]
+      },
+      "codec": {
+        "san": "lopa (zero affixes)",
+        "eng": "ellipsis / pro",
+        "rus": "zero ending",
+        "grc": "elision",
+        "lat": "zero ending",
+        "cmn": "zero anaphora"
+      },
+      "grains": {
+        "Ground": "the unmarked/default (what is absent at the ambient)",
+        "Figure": "one zero/ellipsis",
+        "Pattern": "a zero or ellipsis paradigm"
+      },
+      "levels": [
+        "morpheme",
+        "word",
+        "clause",
+        "utterance"
+      ],
+      "additional_falsifier": {
+        "who": "Adele Goldberg",
+        "work": "Constructions (Tenet 3)",
+        "year": "2003",
+        "claim": "no underlying levels of syntax or phonologically empty elements are posited",
+        "status": "snipped",
+        "byte_snip": {
+          "source": "zen:.pointer-cache/prior/goldberg2003.txt",
+          "addr": "text@0#b3679-3736",
+          "sha256": "5a14a79c904a314ba9d57d2e33998a3c4f224cc4d0c76b4c3a9839f13db9bff0",
+          "text": "syntactic form is adopted: no underlying levels of syntax"
+        }
+      }
+    },
+    {
+      "op": "SIG",
+      "mode": "Relate",
+      "domain": "Existence",
+      "question": "what must resolve / how a sign names a referent",
+      "prior_art": [
+        {
+          "who": "Yāska",
+          "work": "Nirukta",
+          "year": "c. 5th c. BCE",
+          "says": "names are grounded by etymology/nirvacana"
+        },
+        {
+          "who": "Gottlob Frege",
+          "work": "Über Sinn und Bedeutung",
+          "year": "1892",
+          "says": "sense and reference are distinct"
+        },
+        {
+          "who": "Ferdinand de Saussure",
+          "work": "Cours",
+          "year": "1916",
+          "says": "the sign is signifier + signified, arbitrary"
+        },
+        {
+          "who": "Saul Kripke",
+          "work": "Naming and Necessity",
+          "year": "1980",
+          "says": "names rigidly designate"
+        }
+      ],
+      "falsifier": {
+        "who": "Bhartṛhari",
+        "work": "Vākyapadīya 1.73",
+        "year": "c. 5th c. CE",
+        "claim": "there is no division of the sentence into sounds and words, so a word does not have a referent apart from the sentence; the sign->referent pairing is not a stable primitive",
+        "status": "snipped",
+        "byte_snip": {
+          "source": "nexus:11-multi-language/sanskrit-originals/bhartrhari-vakyapadiya.txt",
+          "addr": "text@0#b9912-9984",
+          "sha256": "39b9e0d0db906004",
+          "text": "vākyaṃ varṇapadābhyāṃ ca pravibhāgo na kaś cana // BVaky_1.73"
+        },
+        "levels": [
+          "word",
+          "sentence"
+        ]
+      },
+      "codec": {
+        "san": "nāman / pada + vibhakti",
+        "eng": "NP reference, deixis",
+        "rus": "case-marked NP",
+        "grc": "article + case",
+        "lat": "case",
+        "cmn": "classifier + position"
+      },
+      "grains": {
+        "Ground": "the lexicon's naming capacity",
+        "Figure": "one sign -> one referent",
+        "Pattern": "a stable sense over recurrence"
+      },
+      "levels": [
+        "morpheme",
+        "word",
+        "phrase",
+        "clause",
+        "sentence"
+      ]
+    },
+    {
+      "op": "INS",
+      "mode": "Generate",
+      "domain": "Existence",
+      "question": "what kind may stand here / what is brought into being",
+      "prior_art": [
+        {
+          "who": "Pāṇini",
+          "work": "dhātupāṭha / gaṇapāṭha; A 1.3.1 (bhūvādayo dhātavaḥ)",
+          "year": "c. 4th c. BCE",
+          "says": "roots and classes are a closed inventory"
+        },
+        {
+          "who": "Wilhelm von Humboldt",
+          "work": "Über die Verschiedenheit des menschlichen Sprachbaues",
+          "year": "1836",
+          "says": "language is an infinite use of finite means"
+        },
+        {
+          "who": "Noam Chomsky",
+          "work": "Syntactic Structures",
+          "year": "1957",
+          "says": "a finite grammar generates an infinite set"
+        },
+        {
+          "who": "Mark Aronoff",
+          "work": "Word Formation in Generative Grammar",
+          "year": "1976",
+          "says": "new words are generated by rules"
+        }
+      ],
+      "falsifier": {
+        "who": "Leonard Bloomfield / Ray Jackendoff",
+        "work": "lexicalist/list hypothesis (Language 1933; lexical entries)",
+        "year": "1933/1975",
+        "claim": "words are listed, not generated; the lexicon is a list, so no productive kind-birth",
+        "status": "pointer",
+        "levels": [
+          "word"
+        ]
+      },
+      "codec": {
+        "san": "gaṇa / dhātu / pratyaya",
+        "eng": "derivation, compounding",
+        "rus": "affixation",
+        "grc": "derivation",
+        "lat": "derivation",
+        "cmn": "compounding"
+      },
+      "grains": {
+        "Ground": "a new kind enters the inventory",
+        "Figure": "one coinage/derived form",
+        "Pattern": "a productive paradigm"
+      },
+      "levels": [
+        "morpheme",
+        "word"
+      ]
+    },
+    {
+      "op": "SEG",
+      "mode": "Differentiate",
+      "domain": "Structure",
+      "question": "the extent and its units / where the boundaries are",
+      "prior_art": [
+        {
+          "who": "Pāṇini",
+          "work": "pada, sandhi (6/8)",
+          "year": "c. 4th c. BCE",
+          "says": "the word is a unit; sandhi marks the boundary"
+        },
+        {
+          "who": "Leonard Bloomfield",
+          "work": "Language (immediate constituents)",
+          "year": "1933",
+          "says": "constituent analysis cuts the sentence"
+        },
+        {
+          "who": "Zellig Harris",
+          "work": "Methods in Structural Linguistics",
+          "year": "1951",
+          "says": "distributional segmentation"
+        },
+        {
+          "who": "Noam Chomsky",
+          "work": "Syntactic Structures",
+          "year": "1957",
+          "says": "phrase-structure rules segment and label"
+        }
+      ],
+      "falsifier": {
+        "who": "Bhartṛhari",
+        "work": "Vākyapadīya 1.73 (akhaṇḍa-vākya)",
+        "year": "c. 5th c. CE",
+        "claim": "the sentence has no division into words and sounds; segmentation is an abstraction, not a fact",
+        "status": "snipped",
+        "byte_snip": {
+          "source": "nexus:11-multi-language/sanskrit-originals/bhartrhari-vakyapadiya.txt",
+          "addr": "text@0#b9912-9984",
+          "sha256": "39b9e0d0db906004",
+          "text": "vākyaṃ varṇapadābhyāṃ ca pravibhāgo na kaś cana // BVaky_1.73"
+        },
+        "levels": [
+          "word",
+          "clause",
+          "sentence"
+        ]
+      },
+      "codec": {
+        "san": "pada / sandhi",
+        "eng": "constituency, word boundaries",
+        "rus": "word + case boundaries",
+        "grc": "word + clitic",
+        "lat": "word boundaries",
+        "cmn": "word segmentation"
+      },
+      "grains": {
+        "Ground": "the boundary inventory",
+        "Figure": "one cut",
+        "Pattern": "the segmentation rule"
+      },
+      "levels": [
+        "morpheme",
+        "word",
+        "phrase",
+        "clause",
+        "sentence"
+      ],
+      "additional_falsifier": {
+        "who": "Adele Goldberg",
+        "work": "Constructions (Tenet 3)",
+        "year": "2003",
+        "claim": "no underlying levels of syntax or phonologically empty elements are posited",
+        "status": "snipped",
+        "byte_snip": {
+          "source": "zen:.pointer-cache/prior/goldberg2003.txt",
+          "addr": "text@0#b3679-3736",
+          "sha256": "5a14a79c904a314ba9d57d2e33998a3c4f224cc4d0c76b4c3a9839f13db9bff0",
+          "text": "syntactic form is adopted: no underlying levels of syntax"
+        }
+      }
+    },
+    {
+      "op": "CON",
+      "mode": "Relate",
+      "domain": "Structure",
+      "question": "what binds a filler to the anchor / the relation",
+      "prior_art": [
+        {
+          "who": "Pāṇini",
+          "work": "kāraka 1.4.23-55; vibhakti 2.3",
+          "year": "c. 4th c. BCE",
+          "says": "roles bind participants to the verb"
+        },
+        {
+          "who": "Lucien Tesnière",
+          "work": "Éléments de syntaxe structurale",
+          "year": "1959",
+          "says": "dependency links head and dependent"
+        },
+        {
+          "who": "Charles Fillmore",
+          "work": "The Case for Case",
+          "year": "1968",
+          "says": "deep cases link nominals to the predicate"
+        },
+        {
+          "who": "Noam Chomsky",
+          "work": "government/binding",
+          "year": "1981",
+          "says": "government and case are structural relations"
+        }
+      ],
+      "falsifier": {
+        "who": "William Croft",
+        "work": "Radical Construction Grammar",
+        "year": "2001",
+        "claim": "there are no syntactic relations or abstract cases as primitives; only constructions and their parts, so CON is not a basic link",
+        "status": "pointer",
+        "levels": [
+          "clause"
+        ]
+      },
+      "codec": {
+        "san": "kāraka + vibhakti",
+        "eng": "order + prepositions",
+        "rus": "case + preposition",
+        "grc": "case",
+        "lat": "case",
+        "cmn": "coverbs + order"
+      },
+      "grains": {
+        "Ground": "default connection",
+        "Figure": "one role bound",
+        "Pattern": "government/agreement rule"
+      },
+      "levels": [
+        "word",
+        "phrase",
+        "clause"
+      ]
+    },
+    {
+      "op": "SYN",
+      "mode": "Generate",
+      "domain": "Structure",
+      "question": "how fillers compose across the extent",
+      "prior_art": [
+        {
+          "who": "Pāṇini",
+          "work": "vākya / samāsa",
+          "year": "c. 4th c. BCE",
+          "says": "composition by rule"
+        },
+        {
+          "who": "Noam Chomsky",
+          "work": "Syntactic Structures",
+          "year": "1957",
+          "says": "generative phrase structure"
+        },
+        {
+          "who": "Richard Montague",
+          "work": "Universal Grammar",
+          "year": "1970",
+          "says": "compositional semantics"
+        },
+        {
+          "who": "M. A. K. Halliday",
+          "work": "Systemic Functional Grammar",
+          "year": "1985",
+          "says": "system networks compose"
+        }
+      ],
+      "falsifier": {
+        "who": "Adele Goldberg",
+        "work": "Constructions: a new theoretical approach to language",
+        "year": "2003",
+        "claim": "constructions, not autonomous compositional rules, are primary; no privileged core syntax",
+        "status": "snipped",
+        "byte_snip": {
+          "source": "zen:.pointer-cache/prior/goldberg2003.txt",
+          "addr": "text@0#b3679-3736",
+          "sha256": "5a14a79c904a314ba9d57d2e33998a3c4f224cc4d0c76b4c3a9839f13db9bff0",
+          "text": "syntactic form is adopted: no underlying levels of syntax"
+        }
+      },
+      "codec": {
+        "san": "vākya / samāsa",
+        "eng": "phrase structure",
+        "rus": "phrase structure",
+        "grc": "phrase structure",
+        "lat": "phrase structure",
+        "cmn": "serial verb / order"
+      },
+      "grains": {
+        "Ground": "composition capacity",
+        "Figure": "one composite",
+        "Pattern": "the construction rule"
+      },
+      "levels": [
+        "phrase",
+        "clause",
+        "sentence",
+        "paragraph"
+      ]
+    },
+    {
+      "op": "DEF",
+      "mode": "Differentiate",
+      "domain": "Interpretation",
+      "question": "what counts as a category / the frame",
+      "prior_art": [
+        {
+          "who": "Aristotle",
+          "work": "Categories",
+          "year": "c. 350 BCE",
+          "says": "things fall into definable categories"
+        },
+        {
+          "who": "Dionysius Thrax",
+          "work": "Téchnē Grammatikē",
+          "year": "c. 2nd c. BCE",
+          "says": "the eight parts of speech"
+        },
+        {
+          "who": "Pāṇini",
+          "work": "saṃjñā rules (1.1)",
+          "year": "c. 4th c. BCE",
+          "says": "technical terms define the grammar's categories"
+        }
+      ],
+      "falsifier": {
+        "who": "Martin Haspelmath",
+        "work": "Pre-established categories don't exist",
+        "year": "2007",
+        "claim": "categories are not pre-established universals; word classes are language-particular, so DEF has no universal frame",
+        "status": "snipped",
+        "byte_snip": {
+          "source": "zen:.pointer-cache/prior/haspelmath2007.txt",
+          "addr": "text@0#b601-834",
+          "sha256": "c31e5f66cc2bd756b6811dd387dc45a71395ae24c6d9837230434ae5922c1614",
+          "text": "but to adopt the Boasian approach of positing special language-particular categories for each language. Theorists often resist it, but the crosslinguistic evidence is not converging on a smallish set of possibly innate categories. On"
+        }
+      },
+      "codec": {
+        "san": "saṃjñā",
+        "eng": "POS tags",
+        "rus": "POS",
+        "grc": "Thrax's 8",
+        "lat": "8 parts",
+        "cmn": "POS (contested)"
+      },
+      "grains": {
+        "Ground": "the category frame",
+        "Figure": "one definition",
+        "Pattern": "the category system"
+      },
+      "levels": [
+        "morpheme",
+        "word",
+        "phrase",
+        "clause",
+        "sentence"
+      ]
+    },
+    {
+      "op": "EVA",
+      "mode": "Relate",
+      "domain": "Interpretation",
+      "question": "the test a candidate must pass / the judgment",
+      "prior_art": [
+        {
+          "who": "Patañjali",
+          "work": "Mahābhāṣya",
+          "year": "c. 2nd c. BCE",
+          "says": "grammaticality and correct usage are adjudicated (saḍbhāva)"
+        },
+        {
+          "who": "Noam Chomsky",
+          "work": "Aspects / grammaticality",
+          "year": "1965",
+          "says": "grammaticality is a property of sentences"
+        },
+        {
+          "who": "William Labov",
+          "work": "What can be learned about language by asking informants?",
+          "year": "1975",
+          "says": "acceptability is gradient and measurable"
+        },
+        {
+          "who": "Carson Schütze",
+          "work": "The Empirical Base of Linguistics",
+          "year": "1996",
+          "says": "grammaticality judgments are data"
+        }
+      ],
+      "falsifier": {
+        "who": "Geoffrey Sampson",
+        "work": "Grammar without grammaticality",
+        "year": "2007",
+        "claim": "the concept of ungrammatical/ill-formed word-sequences is a delusion; only gradient familiarity, so EVA has no binary test",
+        "status": "snipped",
+        "byte_snip": {
+          "source": "zen:.pointer-cache/prior/sampson2007.txt",
+          "addr": "text@0#b2245-2323",
+          "sha256": "74db6571c96879e68c11a04cfcffd183a20cea51a53b4c6a83c206ce85e131d3",
+          "text": "word-sequences is a delusion, based on a false conception of the kind of thing"
+        }
+      },
+      "codec": {
+        "san": "prayoga / ṣaḍbhāva",
+        "eng": "grammaticality judgments",
+        "rus": "norm + judgment",
+        "grc": "usage",
+        "lat": "usage",
+        "cmn": "acceptability"
+      },
+      "grains": {
+        "Ground": "acceptability background",
+        "Figure": "one judgment",
+        "Pattern": "the licensing rule"
+      },
+      "levels": [
+        "word",
+        "clause",
+        "sentence"
+      ]
+    },
+    {
+      "op": "REC",
+      "mode": "Generate",
+      "domain": "Interpretation",
+      "question": "what forces the declaration to be revised / re-grounding",
+      "prior_art": [
+        {
+          "who": "Bhartṛhari",
+          "work": "Vākyapadīya",
+          "year": "c. 5th c. CE",
+          "says": "grammar is re-grounded in the sentence/meaning (sphoṭa)"
+        },
+        {
+          "who": "Antoine Meillet",
+          "work": "L'évolution des formes grammaticales",
+          "year": "1912",
+          "says": "grammaticalization creates new grammar"
+        },
+        {
+          "who": "Paul Hopper & Elizabeth Traugott",
+          "work": "Grammaticalization",
+          "year": "1993",
+          "says": "change is directional (lexical -> grammatical)"
+        },
+        {
+          "who": "David Lightfoot",
+          "work": "Principles of Diachronic Syntax",
+          "year": "1979",
+          "says": "reanalysis drives change"
+        }
+      ],
+      "falsifier": {
+        "who": "Frederick Newmeyer",
+        "work": "Language Form and Language Function",
+        "year": "1998",
+        "claim": "grammaticalization is epiphenomenal, not a distinct process; REC is a re-description of change, not a generative ground-shift",
+        "status": "pointer",
+        "levels": [
+          "grammar",
+          "discourse"
+        ]
+      },
+      "codec": {
+        "san": "reanalysis in the tradition",
+        "eng": "grammaticalization (e.g. be going to)",
+        "rus": "change",
+        "grc": "change",
+        "lat": "change",
+        "cmn": "grammaticalization"
+      },
+      "grains": {
+        "Ground": "frame re-grounding",
+        "Figure": "one form re-grounded",
+        "Pattern": "paradigm change"
+      },
+      "levels": [
+        "word",
+        "clause",
+        "sentence",
+        "discourse"
+      ]
+    }
+  ],
+  "held_falsifiers": [
+    {
+      "phaseposts": [
+        "SIG",
+        "SEG"
+      ],
+      "source": "nexus:11-multi-language/sanskrit-originals/bhartrhari-vakyapadiya.txt",
+      "addr": "text@0#b9912-9984",
+      "sha256": "39b9e0d0db906004",
+      "text": "vākyaṃ varṇapadābhyāṃ ca pravibhāgo na kaś cana // BVaky_1.73"
+    },
+    {
+      "phaseposts": [
+        "DEF"
+      ],
+      "source": "zen:.pointer-cache/prior/haspelmath2007.txt",
+      "addr": "text@0#b601-834",
+      "sha256": "c31e5f66cc2bd756b6811dd387dc45a71395ae24c6d9837230434ae5922c1614",
+      "text": "but to adopt the Boasian approach of positing special language-particular categories for each language. Theorists often resist it, but the crosslinguistic evidence is not converging on a smallish set of possibly innate categories. On"
+    },
+    {
+      "phaseposts": [
+        "EVA"
+      ],
+      "source": "zen:.pointer-cache/prior/sampson2007.txt",
+      "addr": "text@0#b2245-2323",
+      "sha256": "74db6571c96879e68c11a04cfcffd183a20cea51a53b4c6a83c206ce85e131d3",
+      "text": "word-sequences is a delusion, based on a false conception of the kind of thing"
+    },
+    {
+      "phaseposts": [
+        "SYN",
+        "NUL",
+        "SEG"
+      ],
+      "source": "zen:.pointer-cache/prior/goldberg2003.txt",
+      "addr": "text@0#b3679-3736",
+      "sha256": "5a14a79c904a314ba9d57d2e33998a3c4f224cc4d0c76b4c3a9839f13db9bff0",
+      "text": "syntactic form is adopted: no underlying levels of syntax"
+    }
+  ],
+  "pointers_to_fetch": [
+    {
+      "for": "NUL",
+      "who": "Anderson",
+      "work": "A-Morphous Morphology",
+      "note": "no morphemes/zero"
+    },
+    {
+      "for": "INS",
+      "who": "Bloomfield/Jackendoff",
+      "work": "list hypothesis",
+      "note": "lexicon is a list"
+    },
+    {
+      "for": "CON",
+      "who": "Croft",
+      "work": "Radical Construction Grammar",
+      "note": "no relations as primitives"
+    },
+    {
+      "for": "REC",
+      "who": "Newmeyer",
+      "work": "Language Form and Language Function",
+      "note": "grammaticalization is epiphenomenal"
+    },
+    {
+      "for": "SIG",
+      "who": "Quine",
+      "work": "Word and Object (gavagai)",
+      "note": "indeterminacy of reference"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-11-30",
+      "action": "prior-art registry seeded",
+      "note": "9 operators (27 with grains) with prior art, strongest falsifier, and codec mapping. Bhartrhari 1.73 byte-snipped as the held falsifier for SIG/SEG; the rest are named pointers to fetch. The 46-level axis will add per-level prior art next."
+    },
+    {
+      "date": "2026-11-30",
+      "action": "open falsifiers fetched and byte-snipped",
+      "note": "Haspelmath 2007 (DEF), Sampson 2007 (EVA), Goldberg 2003 (SYN; also NUL/SEG via Tenet 3) downloaded from open/hosted sources, extracted, and byte-snipped. Remaining pointers: Anderson (NUL), Bloomfield/Jackendoff (INS), Croft (CON), Newmeyer (REC), Quine (SIG)."
+    }
+  ]
+}

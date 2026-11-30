@@ -1,0 +1,248 @@
+{
+  "schema": "VyakaranaCanon@1",
+  "title": "The vyākaraṇa canon mapped onto the 14 predicted (empty) positions",
+  "created": "2026-11-30",
+  "sourceRoot": "~/nexus/Zenodotus/11-multi-language/sanskrit-originals (origin scores-patch-points/Zenodotus)",
+  "note": "The newly ingested 14-text canon lands on the Ground row the cube predicted empty. Our Sanskrit codec (case-marking-san) is IAST-only (0/228 Devanagari keys), so IAST editions read now; Devanagari-only editions need a Deva->IAST transliteration step (deterministic) before the case reader can use them. 11 of the 14 predicted cells now have a documented filler; 2 are partial; 1 needs an instance.",
+  "texts": [
+    {
+      "id": "panini-ashtadhyayi",
+      "title": "Pāṇini, Aṣṭādhyāyī",
+      "script": "IAST",
+      "words": 17195,
+      "readable": true,
+      "also": "panini-ashtadhyayi-devanagari.txt (18,680, needs transliteration)",
+      "fills": [
+        "DEF·Ground",
+        "CON·Ground",
+        "SYN·Ground",
+        "NUL·Pattern",
+        "SEG·Pattern",
+        "DEF·Figure",
+        "CON·Figure",
+        "EVA·Pattern",
+        "SYN·Pattern"
+      ]
+    },
+    {
+      "id": "patanjali-mahabhashya",
+      "title": "Patañjali, Vyākaraṇa-Mahābhāṣya",
+      "script": "IAST",
+      "words": 496576,
+      "readable": true,
+      "also": "patanjali-vyakarana-mahabhashya-devanagari.txt (265,023)",
+      "fills": [
+        "EVA·Ground",
+        "EVA·Figure",
+        "REC·Ground",
+        "CON·Pattern",
+        "DEF·Pattern"
+      ]
+    },
+    {
+      "id": "bhartrhari-vakyapadiya",
+      "title": "Bhartṛhari, Vākyapadīya",
+      "script": "IAST",
+      "words": 24969,
+      "readable": true,
+      "also": "bhartrhari-vakyapadiya-devanagari.txt (28,314)",
+      "fills": [
+        "SIG·Pattern",
+        "REC·Figure",
+        "REC·Ground"
+      ]
+    },
+    {
+      "id": "yaska-nirukta",
+      "title": "Yāska, Nirukta",
+      "script": "IAST",
+      "words": 9982,
+      "readable": true,
+      "also": "yaska-nirukta-devanagari.txt (31,635)",
+      "fills": [
+        "SIG·Ground",
+        "REC·Figure"
+      ]
+    },
+    {
+      "id": "nagesha-paribhashendushekhara",
+      "title": "Nāgeśa, Paribhāṣenduśekhara",
+      "script": "IAST",
+      "words": 10890,
+      "readable": true,
+      "also": "nagesha-paribhashendushekhara-devanagari.txt (5,469)",
+      "fills": [
+        "SEG·Pattern",
+        "EVA·Ground",
+        "EVA·Figure",
+        "CON·Pattern"
+      ]
+    },
+    {
+      "id": "kudaka-samanvayadi",
+      "title": "Kuḍaka, Samanvayādi",
+      "script": "IAST",
+      "words": 2634,
+      "readable": true,
+      "fills": [
+        "SIG·Ground",
+        "SIG·Pattern"
+      ]
+    },
+    {
+      "id": "bhattoji-siddhantakaumudi",
+      "title": "Bhaṭṭoji Dīkṣita, Siddhāntakaumudī",
+      "script": "Deva",
+      "words": 132952,
+      "readable": false,
+      "fills": [
+        "DEF·Pattern",
+        "SYN·Ground",
+        "INS·Figure"
+      ]
+    },
+    {
+      "id": "varadaraja-laghusiddhantakaumudi",
+      "title": "Varadarāja, Laghusiddhāntakaumudī",
+      "script": "Deva",
+      "words": 21175,
+      "readable": false,
+      "fills": [
+        "DEF·Pattern",
+        "INS·Figure"
+      ]
+    },
+    {
+      "id": "kaunda-vaiyakaranabhushanasara",
+      "title": "Kaunda Bhaṭṭa, Vaiyākaraṇabhūṣaṇasāra",
+      "script": "Deva",
+      "words": 11539,
+      "readable": false,
+      "fills": [
+        "SIG·Pattern",
+        "DEF·Pattern"
+      ]
+    },
+    {
+      "id": "sarvavarman-katantra",
+      "title": "Śarvavarman, Kātantra",
+      "script": "Deva",
+      "words": 101743,
+      "readable": false,
+      "control": "a parallel grammar: same cells in a second tradition (the Mendeleev 'same group, different element' control)"
+    }
+  ],
+  "fills": {
+    "NUL·Ground": {
+      "status": "partial",
+      "sources": [
+        "panini-ashtadhyayi (Śivasūtras, IAST)"
+      ],
+      "gap": "Prātiśākhya/śikṣā standalone sound inventory still missing"
+    },
+    "SIG·Ground": {
+      "status": "available",
+      "sources": [
+        "yaska-nirukta (IAST)",
+        "kudaka-samanvayadi (IAST)"
+      ]
+    },
+    "INS·Ground": {
+      "status": "partial",
+      "sources": [
+        "panini-ashtadhyayi (gaṇa lists, IAST)"
+      ],
+      "gap": "dhātupāṭha/gaṇapāṭha as a separate list not confirmed in the pulled files"
+    },
+    "CON·Ground": {
+      "status": "available",
+      "sources": [
+        "panini-ashtadhyayi (IAST)",
+        "patanjali-mahabhashya (IAST)"
+      ]
+    },
+    "SYN·Ground": {
+      "status": "available",
+      "sources": [
+        "panini-ashtadhyayi (kāraka/valence, IAST)"
+      ]
+    },
+    "DEF·Ground": {
+      "status": "available",
+      "sources": [
+        "panini-ashtadhyayi (saṃjñā, IAST)",
+        "bhattoji-siddhantakaumudi (Deva)"
+      ]
+    },
+    "EVA·Ground": {
+      "status": "available",
+      "sources": [
+        "patanjali-mahabhashya (IAST)",
+        "nagesha-paribhashendushekhara (IAST)"
+      ]
+    },
+    "REC·Ground": {
+      "status": "available",
+      "sources": [
+        "bhartrhari-vakyapadiya (IAST)",
+        "patanjali-mahabhashya (IAST)"
+      ]
+    },
+    "INS·Figure": {
+      "status": "partial",
+      "sources": [
+        "panini-ashtadhyayi (worked derivations, IAST)",
+        "bhattoji-siddhantakaumudi (Deva)"
+      ],
+      "gap": "a single coinage/derived form must be read as an instance; Devanagari edition needs transliteration"
+    },
+    "EVA·Figure": {
+      "status": "available",
+      "sources": [
+        "patanjali-mahabhashya (IAST)",
+        "nagesha-paribhashendushekhara (IAST)"
+      ]
+    },
+    "REC·Figure": {
+      "status": "available",
+      "sources": [
+        "yaska-nirukta (IAST)",
+        "bhartrhari-vakyapadiya (IAST)"
+      ]
+    },
+    "NUL·Pattern": {
+      "status": "available",
+      "sources": [
+        "panini-ashtadhyayi (lopa/zero rules, IAST)"
+      ]
+    },
+    "SIG·Pattern": {
+      "status": "available",
+      "sources": [
+        "bhartrhari-vakyapadiya (IAST)",
+        "kaunda-vaiyakaranabhushanasara (Deva)",
+        "kudaka-samanvayadi (IAST)"
+      ]
+    },
+    "SEG·Pattern": {
+      "status": "available",
+      "sources": [
+        "nagesha-paribhashendushekhara (IAST)",
+        "panini-ashtadhyayi (sandhi, IAST)"
+      ]
+    }
+  },
+  "tally": {
+    "available": 11,
+    "partial": 3,
+    "missing": 0,
+    "of": 14
+  },
+  "history": [
+    {
+      "date": "2026-11-30",
+      "action": "vyākaraṇa canon mapped to predicted cells",
+      "note": "14 texts (Pāṇini, Patañjali, Bhartṛhari, Yāska, Nāgeśa, Bhaṭṭoji, Varadarāja, Kaunda, Śarvavarman, Kuḍaka) mapped onto the 14 formerly-empty positions. 11 available, 3 partial, 0 fully missing. NUL·Ground still needs Prātiśākhya/śikṣā; INS·Ground needs the dhātupāṭha confirmed; INS·Figure needs an instance + Deva transliteration."
+    }
+  ]
+}

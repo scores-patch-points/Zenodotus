@@ -1,0 +1,49 @@
+{
+  "schema": "DuneFearAlignment@1",
+  "created": "2026-11-30",
+  "english_fear_lines": [
+    0,
+    1,
+    2,
+    3,
+    6
+  ],
+  "uakci_fear_root": "ẓgr",
+  "uakci": {
+    "found": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "truth": [
+      0,
+      1,
+      2,
+      3,
+      6
+    ],
+    "precision": 1.0,
+    "recall": 0.8
+  },
+  "quijada_fear_root": "sv-",
+  "quijada": {
+    "found": [
+      0,
+      1,
+      2,
+      3,
+      6
+    ],
+    "truth": [
+      0,
+      1,
+      2,
+      3,
+      6
+    ],
+    "precision": 1.0,
+    "recall": 1.0
+  },
+  "note": "Same concept (fear), two codecs: uakci 0.17.1 marks it ẓgr-, Quijada 2011 marks it sv-. Different forms, same station; uakci misses the line-7 paraphrase."
+}

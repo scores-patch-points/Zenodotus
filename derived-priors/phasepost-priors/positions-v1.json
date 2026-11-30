@@ -1,0 +1,1302 @@
+{
+  "schema": "Positions@1",
+  "title": "The 27 positions, built out and mapped onto the structured grammars we hold",
+  "created": "2026-11-30",
+  "count": 27,
+  "codecs": [
+    "san",
+    "eng",
+    "rus",
+    "grc",
+    "lat",
+    "cmn",
+    "bnf",
+    "formal"
+  ],
+  "note": "Each position is a phasepost (operator x grain). The codec map gives its realization in each structured grammar: Sanskrit (Pāṇini + case-marking-san), English (UD deprels + karaka-map), Russian (case-marking-rus, role-config, frame), Greek, Latin (case priors), Mandarin (UD cmn), BNF (ISO 14977 / RFC 5234 / W3C), and the formal-language classes (Chomsky 0-3). Evidence = byte-snip address; falsifier from prior-art-v1.json.",
+  "positions": [
+    {
+      "cell": "NUL·Ground",
+      "op": "NUL",
+      "grain": "Ground",
+      "mode": "Differentiate",
+      "domain": "Existence",
+      "terrain": "Void",
+      "stance": "Clearing",
+      "function": "clear the ambient absence: establish what is unmarked / default",
+      "codec": {
+        "san": "zero marking / unmarked default",
+        "eng": "default order, no overt marker",
+        "rus": "zero ending",
+        "grc": "zero ending",
+        "lat": "zero ending",
+        "cmn": "no case (zero)",
+        "bnf": "empty alternative",
+        "formal": "ε-production"
+      },
+      "dmd": {
+        "candidates": [
+          "the marked/zero set",
+          "the surrounding context"
+        ],
+        "perturb": "insert or remove the zero/ellipsis",
+        "ground_if": "whichever leaves the reading unchanged"
+      },
+      "levels": [
+        "morpheme",
+        "word",
+        "clause",
+        "utterance"
+      ],
+      "evidence": [
+        {
+          "addr": "nexus:11-multi-language/sanskrit-originals/vamana-jayaditya-kashika-devanagari.txt/text@0#b197261-197662",
+          "sha256": "0363d6fd6ecbdedf"
+        }
+      ],
+      "falsifier": {
+        "who": "Stephen R. Anderson",
+        "work": "A-Morphous Morphology",
+        "year": "1992",
+        "status": "pointer",
+        "claim": "there are no morphemes and no zero morphemes; morphology is rules over stems, not signs, so a 'zero sign' is not a unit"
+      }
+    },
+    {
+      "cell": "NUL·Figure",
+      "op": "NUL",
+      "grain": "Figure",
+      "mode": "Differentiate",
+      "domain": "Existence",
+      "terrain": "Entity",
+      "stance": "Dissecting",
+      "function": "dissect one absence: a single zero, ellipsis or gap",
+      "codec": {
+        "san": "lopa (1.3.9)",
+        "eng": "ellipsis / pro",
+        "rus": "zero ending (one form)",
+        "grc": "elision",
+        "lat": "zero ending",
+        "cmn": "zero anaphora",
+        "bnf": "[ ] optional",
+        "formal": "ε"
+      },
+      "dmd": {
+        "candidates": [
+          "the marked/zero set",
+          "the surrounding context"
+        ],
+        "perturb": "insert or remove the zero/ellipsis",
+        "ground_if": "whichever leaves the reading unchanged"
+      },
+      "levels": [
+        "morpheme",
+        "word",
+        "clause",
+        "utterance"
+      ],
+      "evidence": [
+        {
+          "addr": "zen:09-source-code/notation-standards/rfc5234-abnf.txt/text@0#b15082-15138",
+          "sha256": "6ad7e14dad82aae1"
+        }
+      ],
+      "falsifier": {
+        "who": "Stephen R. Anderson",
+        "work": "A-Morphous Morphology",
+        "year": "1992",
+        "status": "pointer",
+        "claim": "there are no morphemes and no zero morphemes; morphology is rules over stems, not signs, so a 'zero sign' is not a unit"
+      }
+    },
+    {
+      "cell": "NUL·Pattern",
+      "op": "NUL",
+      "grain": "Pattern",
+      "mode": "Differentiate",
+      "domain": "Existence",
+      "terrain": "Kind",
+      "stance": "Unraveling",
+      "function": "unravel a recurring absence: systematic zero / ellipsis",
+      "codec": {
+        "san": "zero paradigm (luk/ślu)",
+        "eng": "pro-drop type",
+        "rus": "zero-ending paradigm",
+        "grc": "systematic elision",
+        "lat": "zero paradigm",
+        "cmn": "systematic zero anaphora",
+        "bnf": "{ } allows zero",
+        "formal": "Kleene star"
+      },
+      "dmd": {
+        "candidates": [
+          "the marked/zero set",
+          "the surrounding context"
+        ],
+        "perturb": "insert or remove the zero/ellipsis",
+        "ground_if": "whichever leaves the reading unchanged"
+      },
+      "levels": [
+        "morpheme",
+        "word",
+        "clause",
+        "utterance"
+      ],
+      "evidence": [
+        {
+          "addr": "nexus:11-multi-language/sanskrit-originals/panini-ashtadhyayi.txt/text@0#b5855-5873",
+          "sha256": "ebc4288107ace0cc"
+        }
+      ],
+      "falsifier": {
+        "who": "Stephen R. Anderson",
+        "work": "A-Morphous Morphology",
+        "year": "1992",
+        "status": "pointer",
+        "claim": "there are no morphemes and no zero morphemes; morphology is rules over stems, not signs, so a 'zero sign' is not a unit"
+      }
+    },
+    {
+      "cell": "SIG·Ground",
+      "op": "SIG",
+      "grain": "Ground",
+      "mode": "Relate",
+      "domain": "Existence",
+      "terrain": "Void",
+      "stance": "Tending",
+      "function": "tend the naming ground: the inventory's naming capacity",
+      "codec": {
+        "san": "nāman / pada (lexicon)",
+        "eng": "lexeme",
+        "rus": "lexeme",
+        "grc": "lexeme",
+        "lat": "lexeme",
+        "cmn": "word",
+        "bnf": "terminal alphabet",
+        "formal": "Σ (alphabet)"
+      },
+      "dmd": {
+        "candidates": [
+          "the lexical item",
+          "the discourse context"
+        ],
+        "perturb": "swap the word/referent",
+        "ground_if": "whichever leaves reference unchanged"
+      },
+      "levels": [
+        "morpheme",
+        "word",
+        "phrase",
+        "clause",
+        "sentence"
+      ],
+      "evidence": [
+        {
+          "addr": "nexus:11-multi-language/sanskrit-originals/yaska-nirukta.txt/text@0#b743-1801",
+          "sha256": "336d5c7ab3784d15"
+        }
+      ],
+      "falsifier": {
+        "who": "Bhartṛhari",
+        "work": "Vākyapadīya 1.73",
+        "year": "c. 5th c. CE",
+        "status": "snipped",
+        "claim": "there is no division of the sentence into sounds and words, so a word does not have a referent apart from the sentence; the sign->referent pairing is not a stable primitive"
+      }
+    },
+    {
+      "cell": "SIG·Figure",
+      "op": "SIG",
+      "grain": "Figure",
+      "mode": "Relate",
+      "domain": "Existence",
+      "terrain": "Entity",
+      "stance": "Binding",
+      "function": "bind a sign to one referent (deixis / naming one thing)",
+      "codec": {
+        "san": "pada + vibhakti (sign→referent)",
+        "eng": "NP / deixis",
+        "rus": "case NP",
+        "grc": "article + case",
+        "lat": "case",
+        "cmn": "classifier + position",
+        "bnf": "literal \"...\"",
+        "formal": "terminal symbol"
+      },
+      "dmd": {
+        "candidates": [
+          "the lexical item",
+          "the discourse context"
+        ],
+        "perturb": "swap the word/referent",
+        "ground_if": "whichever leaves reference unchanged"
+      },
+      "levels": [
+        "morpheme",
+        "word",
+        "phrase",
+        "clause",
+        "sentence"
+      ],
+      "evidence": [
+        {
+          "addr": "zen:09-source-code/notation-standards/rfc5234-abnf.txt/text@0#b8129-8196",
+          "sha256": "38fac4b1eb6e407f"
+        }
+      ],
+      "falsifier": {
+        "who": "Bhartṛhari",
+        "work": "Vākyapadīya 1.73",
+        "year": "c. 5th c. CE",
+        "status": "snipped",
+        "claim": "there is no division of the sentence into sounds and words, so a word does not have a referent apart from the sentence; the sign->referent pairing is not a stable primitive"
+      }
+    },
+    {
+      "cell": "SIG·Pattern",
+      "op": "SIG",
+      "grain": "Pattern",
+      "mode": "Relate",
+      "domain": "Existence",
+      "terrain": "Kind",
+      "stance": "Tracing",
+      "function": "trace a recurring sign -> referent (stable sense / anaphoric chain)",
+      "codec": {
+        "san": "stable sense (śakti)",
+        "eng": "sense / anaphora",
+        "rus": "stable case sense",
+        "grc": "stable sense",
+        "lat": "stable sense",
+        "cmn": "stable word sense",
+        "bnf": "recurring terminal",
+        "formal": "terminal recurrence"
+      },
+      "dmd": {
+        "candidates": [
+          "the lexical item",
+          "the discourse context"
+        ],
+        "perturb": "swap the word/referent",
+        "ground_if": "whichever leaves reference unchanged"
+      },
+      "levels": [
+        "morpheme",
+        "word",
+        "phrase",
+        "clause",
+        "sentence"
+      ],
+      "evidence": [
+        {
+          "addr": "nexus:11-multi-language/sanskrit-originals/bhartrhari-vakyapadiya.txt/text@0#b9744-9794",
+          "sha256": "6ad02a3a8c4f8ef8"
+        }
+      ],
+      "falsifier": {
+        "who": "Bhartṛhari",
+        "work": "Vākyapadīya 1.73",
+        "year": "c. 5th c. CE",
+        "status": "snipped",
+        "claim": "there is no division of the sentence into sounds and words, so a word does not have a referent apart from the sentence; the sign->referent pairing is not a stable primitive"
+      }
+    },
+    {
+      "cell": "INS·Ground",
+      "op": "INS",
+      "grain": "Ground",
+      "mode": "Generate",
+      "domain": "Existence",
+      "terrain": "Void",
+      "stance": "Cultivating",
+      "function": "cultivate a new kind in the ambient (grammaticalize a class)",
+      "codec": {
+        "san": "gaṇa / dhātu (1.3.1)",
+        "eng": "POS inventory",
+        "rus": "POS",
+        "grc": "POS",
+        "lat": "POS",
+        "cmn": "POS (contested)",
+        "bnf": "nonterminal alphabet",
+        "formal": "N (nonterminals)"
+      },
+      "dmd": {
+        "candidates": [
+          "the type inventory",
+          "the context"
+        ],
+        "perturb": "swap the kind/coinage",
+        "ground_if": "whichever leaves category unchanged"
+      },
+      "levels": [
+        "morpheme",
+        "word"
+      ],
+      "evidence": [
+        {
+          "addr": "nexus:11-multi-language/sanskrit-originals/panini-ashtadhyayi.txt/text@0#b5585-5613",
+          "sha256": "26022debbc5a94b1"
+        }
+      ],
+      "falsifier": {
+        "who": "Leonard Bloomfield / Ray Jackendoff",
+        "work": "lexicalist/list hypothesis (Language 1933; lexical entries)",
+        "year": "1933/1975",
+        "status": "pointer",
+        "claim": "words are listed, not generated; the lexicon is a list, so no productive kind-birth"
+      }
+    },
+    {
+      "cell": "INS·Figure",
+      "op": "INS",
+      "grain": "Figure",
+      "mode": "Generate",
+      "domain": "Existence",
+      "terrain": "Entity",
+      "stance": "Making",
+      "function": "make one new unit (coin / derive one form)",
+      "codec": {
+        "san": "pratyaya derivation",
+        "eng": "derivation / coinage",
+        "rus": "affixation",
+        "grc": "derivation",
+        "lat": "derivation",
+        "cmn": "compounding",
+        "bnf": "one production",
+        "formal": "production"
+      },
+      "dmd": {
+        "candidates": [
+          "the type inventory",
+          "the context"
+        ],
+        "perturb": "swap the kind/coinage",
+        "ground_if": "whichever leaves category unchanged"
+      },
+      "levels": [
+        "morpheme",
+        "word"
+      ],
+      "evidence": [],
+      "falsifier": {
+        "who": "Leonard Bloomfield / Ray Jackendoff",
+        "work": "lexicalist/list hypothesis (Language 1933; lexical entries)",
+        "year": "1933/1975",
+        "status": "pointer",
+        "claim": "words are listed, not generated; the lexicon is a list, so no productive kind-birth"
+      }
+    },
+    {
+      "cell": "INS·Pattern",
+      "op": "INS",
+      "grain": "Pattern",
+      "mode": "Generate",
+      "domain": "Existence",
+      "terrain": "Kind",
+      "stance": "Composing",
+      "function": "compose a kind-system (a productive paradigm)",
+      "codec": {
+        "san": "kṛt/tiṅ paradigm",
+        "eng": "productive affix",
+        "rus": "productive paradigm",
+        "grc": "paradigm",
+        "lat": "paradigm",
+        "cmn": "productive pattern",
+        "bnf": "{ } recursive production",
+        "formal": "grammar class"
+      },
+      "dmd": {
+        "candidates": [
+          "the type inventory",
+          "the context"
+        ],
+        "perturb": "swap the kind/coinage",
+        "ground_if": "whichever leaves category unchanged"
+      },
+      "levels": [
+        "morpheme",
+        "word"
+      ],
+      "evidence": [
+        {
+          "addr": "zen:.pointer-cache/iso-14977-1996.txt/text@0#b7384-7460",
+          "sha256": "319fb19c9ac299e7"
+        },
+        {
+          "addr": "zen:09-source-code/notation-standards/rfc5234-abnf.txt/text@0#b14342-14414",
+          "sha256": "5824eb7d32cbd057"
+        }
+      ],
+      "falsifier": {
+        "who": "Leonard Bloomfield / Ray Jackendoff",
+        "work": "lexicalist/list hypothesis (Language 1933; lexical entries)",
+        "year": "1933/1975",
+        "status": "pointer",
+        "claim": "words are listed, not generated; the lexicon is a list, so no productive kind-birth"
+      }
+    },
+    {
+      "cell": "SEG·Ground",
+      "op": "SEG",
+      "grain": "Ground",
+      "mode": "Differentiate",
+      "domain": "Structure",
+      "terrain": "Field",
+      "stance": "Clearing",
+      "function": "clear the field: establish unit boundaries",
+      "codec": {
+        "san": "pada / sandhi boundary",
+        "eng": "word boundary",
+        "rus": "word + case boundary",
+        "grc": "word + clitic",
+        "lat": "word boundary",
+        "cmn": "word segmentation",
+        "bnf": "rule terminator ; / .",
+        "formal": "token"
+      },
+      "dmd": {
+        "candidates": [
+          "the boundary inventory",
+          "the context"
+        ],
+        "perturb": "move or remove a boundary",
+        "ground_if": "whichever leaves segmentation unchanged"
+      },
+      "levels": [
+        "morpheme",
+        "word",
+        "phrase",
+        "clause",
+        "sentence"
+      ],
+      "evidence": [],
+      "falsifier": {
+        "who": "Bhartṛhari",
+        "work": "Vākyapadīya 1.73 (akhaṇḍa-vākya)",
+        "year": "c. 5th c. CE",
+        "status": "snipped",
+        "claim": "the sentence has no division into words and sounds; segmentation is an abstraction, not a fact"
+      }
+    },
+    {
+      "cell": "SEG·Figure",
+      "op": "SEG",
+      "grain": "Figure",
+      "mode": "Differentiate",
+      "domain": "Structure",
+      "terrain": "Link",
+      "stance": "Dissecting",
+      "function": "dissect one unit at its boundary",
+      "codec": {
+        "san": "root / affix cut",
+        "eng": "IC cut",
+        "rus": "stem / ending cut",
+        "grc": "stem / ending",
+        "lat": "stem / ending",
+        "cmn": "morpheme cut",
+        "bnf": "\"/\" alternatives",
+        "formal": "parse cut"
+      },
+      "dmd": {
+        "candidates": [
+          "the boundary inventory",
+          "the context"
+        ],
+        "perturb": "move or remove a boundary",
+        "ground_if": "whichever leaves segmentation unchanged"
+      },
+      "levels": [
+        "morpheme",
+        "word",
+        "phrase",
+        "clause",
+        "sentence"
+      ],
+      "evidence": [
+        {
+          "addr": "zen:09-source-code/notation-standards/rfc5234-abnf.txt/text@0#b11263-11327",
+          "sha256": "f5ce81f8564f8ebb"
+        }
+      ],
+      "falsifier": {
+        "who": "Bhartṛhari",
+        "work": "Vākyapadīya 1.73 (akhaṇḍa-vākya)",
+        "year": "c. 5th c. CE",
+        "status": "snipped",
+        "claim": "the sentence has no division into words and sounds; segmentation is an abstraction, not a fact"
+      }
+    },
+    {
+      "cell": "SEG·Pattern",
+      "op": "SEG",
+      "grain": "Pattern",
+      "mode": "Differentiate",
+      "domain": "Structure",
+      "terrain": "Network",
+      "stance": "Unraveling",
+      "function": "unravel the network: the segmentation rule that recurs",
+      "codec": {
+        "san": "sandhi rule",
+        "eng": "constituency rule",
+        "rus": "segmentation rule",
+        "grc": "segmentation",
+        "lat": "segmentation",
+        "cmn": "segmentation rule",
+        "bnf": "production rules",
+        "formal": "parsing"
+      },
+      "dmd": {
+        "candidates": [
+          "the boundary inventory",
+          "the context"
+        ],
+        "perturb": "move or remove a boundary",
+        "ground_if": "whichever leaves segmentation unchanged"
+      },
+      "levels": [
+        "morpheme",
+        "word",
+        "phrase",
+        "clause",
+        "sentence"
+      ],
+      "evidence": [
+        {
+          "addr": "nexus:11-multi-language/sanskrit-originals/nagesha-paribhashendushekhara.txt/text@0#b1939-1998",
+          "sha256": "9f0ead6d30607330"
+        }
+      ],
+      "falsifier": {
+        "who": "Bhartṛhari",
+        "work": "Vākyapadīya 1.73 (akhaṇḍa-vākya)",
+        "year": "c. 5th c. CE",
+        "status": "snipped",
+        "claim": "the sentence has no division into words and sounds; segmentation is an abstraction, not a fact"
+      }
+    },
+    {
+      "cell": "CON·Ground",
+      "op": "CON",
+      "grain": "Ground",
+      "mode": "Relate",
+      "domain": "Structure",
+      "terrain": "Field",
+      "stance": "Tending",
+      "function": "tend the field: maintain the default connection",
+      "codec": {
+        "san": "default vibhakti (2.3.2)",
+        "eng": "default order",
+        "rus": "default case",
+        "grc": "default case",
+        "lat": "default case",
+        "cmn": "default order",
+        "bnf": "concatenation (order)",
+        "formal": "derivation step"
+      },
+      "dmd": {
+        "candidates": [
+          "the participant set",
+          "the context"
+        ],
+        "perturb": "swap the role/case",
+        "ground_if": "whichever leaves role assignment unchanged"
+      },
+      "levels": [
+        "word",
+        "phrase",
+        "clause"
+      ],
+      "evidence": [
+        {
+          "addr": "nexus:11-multi-language/sanskrit-originals/panini-ashtadhyayi.txt/text@0#b19052-19076",
+          "sha256": "ee1de71504e46c37"
+        }
+      ],
+      "falsifier": {
+        "who": "William Croft",
+        "work": "Radical Construction Grammar",
+        "year": "2001",
+        "status": "pointer",
+        "claim": "there are no syntactic relations or abstract cases as primitives; only constructions and their parts, so CON is not a basic link"
+      }
+    },
+    {
+      "cell": "CON·Figure",
+      "op": "CON",
+      "grain": "Figure",
+      "mode": "Relate",
+      "domain": "Structure",
+      "terrain": "Link",
+      "stance": "Binding",
+      "function": "bind one link: assign one role",
+      "codec": {
+        "san": "kāraka (1.4.23–54)",
+        "eng": "deprel (nsubj/obj/obl)",
+        "rus": "case + role-config",
+        "grc": "case",
+        "lat": "case",
+        "cmn": "coverb + order",
+        "bnf": "sequence ,",
+        "formal": "production application"
+      },
+      "dmd": {
+        "candidates": [
+          "the participant set",
+          "the context"
+        ],
+        "perturb": "swap the role/case",
+        "ground_if": "whichever leaves role assignment unchanged"
+      },
+      "levels": [
+        "word",
+        "phrase",
+        "clause"
+      ],
+      "evidence": [
+        {
+          "addr": "nexus:11-multi-language/sanskrit-originals/panini-ashtadhyayi.txt/text@0#b11783-11807",
+          "sha256": "2c88988a83ce3eed"
+        },
+        {
+          "addr": "zen:09-source-code/notation-standards/rfc5234-abnf.txt/text@0#b9822-9886",
+          "sha256": "d976f2c5ec5e6740"
+        }
+      ],
+      "falsifier": {
+        "who": "William Croft",
+        "work": "Radical Construction Grammar",
+        "year": "2001",
+        "status": "pointer",
+        "claim": "there are no syntactic relations or abstract cases as primitives; only constructions and their parts, so CON is not a basic link"
+      }
+    },
+    {
+      "cell": "CON·Pattern",
+      "op": "CON",
+      "grain": "Pattern",
+      "mode": "Relate",
+      "domain": "Structure",
+      "terrain": "Network",
+      "stance": "Tracing",
+      "function": "trace the network: the government/agreement rule",
+      "codec": {
+        "san": "anabhihita (2.3.1)",
+        "eng": "agreement / government",
+        "rus": "role-config / frame",
+        "grc": "case government",
+        "lat": "case government",
+        "cmn": "particle pattern",
+        "bnf": "recursive rule",
+        "formal": "PDA transition"
+      },
+      "dmd": {
+        "candidates": [
+          "the participant set",
+          "the context"
+        ],
+        "perturb": "swap the role/case",
+        "ground_if": "whichever leaves role assignment unchanged"
+      },
+      "levels": [
+        "word",
+        "phrase",
+        "clause"
+      ],
+      "evidence": [
+        {
+          "addr": "zen:.pointer-cache/hunter-chomsky-hierarchy.txt/text@0#b16953-17053",
+          "sha256": "984ad2c397dcd33a"
+        }
+      ],
+      "falsifier": {
+        "who": "William Croft",
+        "work": "Radical Construction Grammar",
+        "year": "2001",
+        "status": "pointer",
+        "claim": "there are no syntactic relations or abstract cases as primitives; only constructions and their parts, so CON is not a basic link"
+      }
+    },
+    {
+      "cell": "SYN·Ground",
+      "op": "SYN",
+      "grain": "Ground",
+      "mode": "Generate",
+      "domain": "Structure",
+      "terrain": "Field",
+      "stance": "Cultivating",
+      "function": "cultivate the field: the ambient composition capacity",
+      "codec": {
+        "san": "kāraka valence",
+        "eng": "subcategorization",
+        "rus": "valence",
+        "grc": "valence",
+        "lat": "valence",
+        "cmn": "serial/order valence",
+        "bnf": "grammar (N,Σ,R,S)",
+        "formal": "CFG"
+      },
+      "dmd": {
+        "candidates": [
+          "the construction inventory",
+          "the context"
+        ],
+        "perturb": "swap the construction",
+        "ground_if": "whichever leaves composition unchanged"
+      },
+      "levels": [
+        "phrase",
+        "clause",
+        "sentence",
+        "paragraph"
+      ],
+      "evidence": [
+        {
+          "addr": "nexus:11-multi-language/sanskrit-originals/panini-ashtadhyayi.txt/text@0#b10348-10360",
+          "sha256": "31fc3f54b7094730"
+        },
+        {
+          "addr": "zen:.pointer-cache/chomsky-1956-three-models.txt/text@0#b23601-24521",
+          "sha256": "04bce9ba0a56f2b4"
+        }
+      ],
+      "falsifier": {
+        "who": "Adele Goldberg",
+        "work": "Constructions: a new theoretical approach to language",
+        "year": "2003",
+        "status": "snipped",
+        "claim": "constructions, not autonomous compositional rules, are primary; no privileged core syntax"
+      }
+    },
+    {
+      "cell": "SYN·Figure",
+      "op": "SYN",
+      "grain": "Figure",
+      "mode": "Generate",
+      "domain": "Structure",
+      "terrain": "Link",
+      "stance": "Making",
+      "function": "make one larger unit: compose one phrase/clause",
+      "codec": {
+        "san": "vākya / samāsa",
+        "eng": "phrase",
+        "rus": "phrase",
+        "grc": "phrase",
+        "lat": "phrase",
+        "cmn": "phrase",
+        "bnf": "a production RHS",
+        "formal": "derivation tree"
+      },
+      "dmd": {
+        "candidates": [
+          "the construction inventory",
+          "the context"
+        ],
+        "perturb": "swap the construction",
+        "ground_if": "whichever leaves composition unchanged"
+      },
+      "levels": [
+        "phrase",
+        "clause",
+        "sentence",
+        "paragraph"
+      ],
+      "evidence": [
+        {
+          "addr": "zen:09-source-code/notation-standards/rfc5234-abnf.txt/text@0#b13410-13478",
+          "sha256": "221c04ecb913144d"
+        }
+      ],
+      "falsifier": {
+        "who": "Adele Goldberg",
+        "work": "Constructions: a new theoretical approach to language",
+        "year": "2003",
+        "status": "snipped",
+        "claim": "constructions, not autonomous compositional rules, are primary; no privileged core syntax"
+      }
+    },
+    {
+      "cell": "SYN·Pattern",
+      "op": "SYN",
+      "grain": "Pattern",
+      "mode": "Generate",
+      "domain": "Structure",
+      "terrain": "Network",
+      "stance": "Composing",
+      "function": "compose the network: the construction rule",
+      "codec": {
+        "san": "samāsa / vākya rule",
+        "eng": "construction",
+        "rus": "construction",
+        "grc": "construction",
+        "lat": "construction",
+        "cmn": "construction",
+        "bnf": "recursive production",
+        "formal": "CFG rule"
+      },
+      "dmd": {
+        "candidates": [
+          "the construction inventory",
+          "the context"
+        ],
+        "perturb": "swap the construction",
+        "ground_if": "whichever leaves composition unchanged"
+      },
+      "levels": [
+        "phrase",
+        "clause",
+        "sentence",
+        "paragraph"
+      ],
+      "evidence": [
+        {
+          "addr": "zen:.pointer-cache/hunter-chomsky-hierarchy.txt/text@0#b15973-16066",
+          "sha256": "a791901dbf8ae5d7"
+        }
+      ],
+      "falsifier": {
+        "who": "Adele Goldberg",
+        "work": "Constructions: a new theoretical approach to language",
+        "year": "2003",
+        "status": "snipped",
+        "claim": "constructions, not autonomous compositional rules, are primary; no privileged core syntax"
+      }
+    },
+    {
+      "cell": "DEF·Ground",
+      "op": "DEF",
+      "grain": "Ground",
+      "mode": "Differentiate",
+      "domain": "Interpretation",
+      "terrain": "Atmosphere",
+      "stance": "Clearing",
+      "function": "clear the atmosphere: fix the category frame (what counts)",
+      "codec": {
+        "san": "saṃjñā (1.1)",
+        "eng": "POS tagset",
+        "rus": "POS",
+        "grc": "Thrax's 8",
+        "lat": "8 parts",
+        "cmn": "POS",
+        "bnf": "metalanguage categories",
+        "formal": "grammar class"
+      },
+      "dmd": {
+        "candidates": [
+          "the tagset",
+          "the context"
+        ],
+        "perturb": "swap the category label",
+        "ground_if": "whichever leaves the category unchanged"
+      },
+      "levels": [
+        "morpheme",
+        "word",
+        "phrase",
+        "clause",
+        "sentence"
+      ],
+      "evidence": [
+        {
+          "addr": "nexus:11-multi-language/sanskrit-originals/panini-ashtadhyayi.txt/text@0#b459-479",
+          "sha256": "52301ad35c498662"
+        }
+      ],
+      "falsifier": {
+        "who": "Martin Haspelmath",
+        "work": "Pre-established categories don't exist",
+        "year": "2007",
+        "status": "snipped",
+        "claim": "categories are not pre-established universals; word classes are language-particular, so DEF has no universal frame"
+      }
+    },
+    {
+      "cell": "DEF·Figure",
+      "op": "DEF",
+      "grain": "Figure",
+      "mode": "Differentiate",
+      "domain": "Interpretation",
+      "terrain": "Lens",
+      "stance": "Dissecting",
+      "function": "dissect the lens: define one term/feature",
+      "codec": {
+        "san": "a saṃjñā sūtra (1.1.1)",
+        "eng": "a POS label",
+        "rus": "a case label",
+        "grc": "a part of speech",
+        "lat": "a part of speech",
+        "cmn": "a POS label",
+        "bnf": "a rule name",
+        "formal": "a nonterminal"
+      },
+      "dmd": {
+        "candidates": [
+          "the tagset",
+          "the context"
+        ],
+        "perturb": "swap the category label",
+        "ground_if": "whichever leaves the category unchanged"
+      },
+      "levels": [
+        "morpheme",
+        "word",
+        "phrase",
+        "clause",
+        "sentence"
+      ],
+      "evidence": [
+        {
+          "addr": "zen:.pointer-cache/foundations-of-computation.txt/text@0#b430846-430915",
+          "sha256": "f5f61ef5de88bc6d"
+        },
+        {
+          "addr": "zen:09-source-code/notation-standards/rfc5234-abnf.txt/text@0#b6502-6570",
+          "sha256": "f15b45bc28fe972d"
+        }
+      ],
+      "falsifier": {
+        "who": "Martin Haspelmath",
+        "work": "Pre-established categories don't exist",
+        "year": "2007",
+        "status": "snipped",
+        "claim": "categories are not pre-established universals; word classes are language-particular, so DEF has no universal frame"
+      }
+    },
+    {
+      "cell": "DEF·Pattern",
+      "op": "DEF",
+      "grain": "Pattern",
+      "mode": "Differentiate",
+      "domain": "Interpretation",
+      "terrain": "Paradigm",
+      "stance": "Unraveling",
+      "function": "unravel the paradigm: define a category system",
+      "codec": {
+        "san": "the saṃjñā system",
+        "eng": "the tagset",
+        "rus": "the case system",
+        "grc": "the 8 categories",
+        "lat": "the 8",
+        "cmn": "the POS system",
+        "bnf": "the symbol classes",
+        "formal": "the Chomsky type"
+      },
+      "dmd": {
+        "candidates": [
+          "the tagset",
+          "the context"
+        ],
+        "perturb": "swap the category label",
+        "ground_if": "whichever leaves the category unchanged"
+      },
+      "levels": [
+        "morpheme",
+        "word",
+        "phrase",
+        "clause",
+        "sentence"
+      ],
+      "evidence": [
+        {
+          "addr": "zen:.pointer-cache/hunter-chomsky-hierarchy.txt/text@0#b6715-6820",
+          "sha256": "e8f2933f9ea90da8"
+        }
+      ],
+      "falsifier": {
+        "who": "Martin Haspelmath",
+        "work": "Pre-established categories don't exist",
+        "year": "2007",
+        "status": "snipped",
+        "claim": "categories are not pre-established universals; word classes are language-particular, so DEF has no universal frame"
+      }
+    },
+    {
+      "cell": "EVA·Ground",
+      "op": "EVA",
+      "grain": "Ground",
+      "mode": "Relate",
+      "domain": "Interpretation",
+      "terrain": "Atmosphere",
+      "stance": "Tending",
+      "function": "tend the atmosphere: meter acceptability",
+      "codec": {
+        "san": "ṣaḍbāva / prayoga",
+        "eng": "grammaticality norms",
+        "rus": "norm",
+        "grc": "usage",
+        "lat": "usage",
+        "cmn": "acceptability",
+        "bnf": "well-formedness",
+        "formal": "membership test"
+      },
+      "dmd": {
+        "candidates": [
+          "the acceptability norm",
+          "the register/context"
+        ],
+        "perturb": "swap register/context",
+        "ground_if": "whichever leaves the judgment unchanged"
+      },
+      "levels": [
+        "word",
+        "clause",
+        "sentence"
+      ],
+      "evidence": [
+        {
+          "addr": "nexus:11-multi-language/sanskrit-originals/patanjali-vyakarana-mahabhashya.txt/text@0#b649-1569",
+          "sha256": "99cdffe6fc637a61"
+        }
+      ],
+      "falsifier": {
+        "who": "Geoffrey Sampson",
+        "work": "Grammar without grammaticality",
+        "year": "2007",
+        "status": "snipped",
+        "claim": "the concept of ungrammatical/ill-formed word-sequences is a delusion; only gradient familiarity, so EVA has no binary test"
+      }
+    },
+    {
+      "cell": "EVA·Figure",
+      "op": "EVA",
+      "grain": "Figure",
+      "mode": "Relate",
+      "domain": "Interpretation",
+      "terrain": "Lens",
+      "stance": "Binding",
+      "function": "bind the lens: judge one form",
+      "codec": {
+        "san": "a form judged",
+        "eng": "one judgment",
+        "rus": "one judgment",
+        "grc": "one usage",
+        "lat": "one usage",
+        "cmn": "one judgment",
+        "bnf": "accepts/rejects a string",
+        "formal": "accept/reject"
+      },
+      "dmd": {
+        "candidates": [
+          "the acceptability norm",
+          "the register/context"
+        ],
+        "perturb": "swap register/context",
+        "ground_if": "whichever leaves the judgment unchanged"
+      },
+      "levels": [
+        "word",
+        "clause",
+        "sentence"
+      ],
+      "evidence": [
+        {
+          "addr": "nexus:11-multi-language/sanskrit-originals/patanjali-vyakarana-mahabhashya.txt/text@0#b37289-38209",
+          "sha256": "13c85b4d224dd885"
+        }
+      ],
+      "falsifier": {
+        "who": "Geoffrey Sampson",
+        "work": "Grammar without grammaticality",
+        "year": "2007",
+        "status": "snipped",
+        "claim": "the concept of ungrammatical/ill-formed word-sequences is a delusion; only gradient familiarity, so EVA has no binary test"
+      }
+    },
+    {
+      "cell": "EVA·Pattern",
+      "op": "EVA",
+      "grain": "Pattern",
+      "mode": "Relate",
+      "domain": "Interpretation",
+      "terrain": "Paradigm",
+      "stance": "Tracing",
+      "function": "trace the paradigm: the recurring licensing/judgment rule",
+      "codec": {
+        "san": "anabhihita licensing",
+        "eng": "case filter / agreement",
+        "rus": "licensing rule",
+        "grc": "licensing",
+        "lat": "licensing",
+        "cmn": "licensing",
+        "bnf": "derivability",
+        "formal": "the automaton"
+      },
+      "dmd": {
+        "candidates": [
+          "the acceptability norm",
+          "the register/context"
+        ],
+        "perturb": "swap register/context",
+        "ground_if": "whichever leaves the judgment unchanged"
+      },
+      "levels": [
+        "word",
+        "clause",
+        "sentence"
+      ],
+      "evidence": [
+        {
+          "addr": "nexus:11-multi-language/sanskrit-originals/panini-ashtadhyayi.txt/text@0#b19027-19042",
+          "sha256": "bd83b2e2b5b9a4d7"
+        },
+        {
+          "addr": "zen:.pointer-cache/hunter-chomsky-hierarchy.txt/text@0#b15913-15971",
+          "sha256": "a61216a2bb561a49"
+        }
+      ],
+      "falsifier": {
+        "who": "Geoffrey Sampson",
+        "work": "Grammar without grammaticality",
+        "year": "2007",
+        "status": "snipped",
+        "claim": "the concept of ungrammatical/ill-formed word-sequences is a delusion; only gradient familiarity, so EVA has no binary test"
+      }
+    },
+    {
+      "cell": "REC·Ground",
+      "op": "REC",
+      "grain": "Ground",
+      "mode": "Generate",
+      "domain": "Interpretation",
+      "terrain": "Atmosphere",
+      "stance": "Cultivating",
+      "function": "cultivate the atmosphere: re-ground the category frame",
+      "codec": {
+        "san": "reanalysis",
+        "eng": "change",
+        "rus": "change",
+        "grc": "change",
+        "lat": "change",
+        "cmn": "change",
+        "bnf": "grammar revision",
+        "formal": "class change"
+      },
+      "dmd": {
+        "candidates": [
+          "the frame",
+          "the broader context"
+        ],
+        "perturb": "swap the frame",
+        "ground_if": "whichever leaves the re-grounding unchanged"
+      },
+      "levels": [
+        "word",
+        "clause",
+        "sentence",
+        "discourse"
+      ],
+      "evidence": [
+        {
+          "addr": "nexus:11-multi-language/sanskrit-originals/bhartrhari-vakyapadiya.txt/text@0#b7003-7073",
+          "sha256": "00abfe12a113903d"
+        }
+      ],
+      "falsifier": {
+        "who": "Frederick Newmeyer",
+        "work": "Language Form and Language Function",
+        "year": "1998",
+        "status": "pointer",
+        "claim": "grammaticalization is epiphenomenal, not a distinct process; REC is a re-description of change, not a generative ground-shift"
+      }
+    },
+    {
+      "cell": "REC·Figure",
+      "op": "REC",
+      "grain": "Figure",
+      "mode": "Generate",
+      "domain": "Interpretation",
+      "terrain": "Lens",
+      "stance": "Making",
+      "function": "make the lens: re-ground one form",
+      "codec": {
+        "san": "semantic shift",
+        "eng": "a word's shift",
+        "rus": "a form's shift",
+        "grc": "a form's shift",
+        "lat": "a form's shift",
+        "cmn": "a form's shift",
+        "bnf": "a rule's reinterpretation",
+        "formal": "a production's change"
+      },
+      "dmd": {
+        "candidates": [
+          "the frame",
+          "the broader context"
+        ],
+        "perturb": "swap the frame",
+        "ground_if": "whichever leaves the re-grounding unchanged"
+      },
+      "levels": [
+        "word",
+        "clause",
+        "sentence",
+        "discourse"
+      ],
+      "evidence": [
+        {
+          "addr": "nexus:11-multi-language/sanskrit-originals/yaska-nirukta.txt/text@0#b23309-24351",
+          "sha256": "e4c2c64277562c53"
+        }
+      ],
+      "falsifier": {
+        "who": "Frederick Newmeyer",
+        "work": "Language Form and Language Function",
+        "year": "1998",
+        "status": "pointer",
+        "claim": "grammaticalization is epiphenomenal, not a distinct process; REC is a re-description of change, not a generative ground-shift"
+      }
+    },
+    {
+      "cell": "REC·Pattern",
+      "op": "REC",
+      "grain": "Pattern",
+      "mode": "Generate",
+      "domain": "Interpretation",
+      "terrain": "Paradigm",
+      "stance": "Composing",
+      "function": "compose the paradigm: grammaticalization / paradigm change",
+      "codec": {
+        "san": "grammaticalization",
+        "eng": "grammaticalization",
+        "rus": "grammaticalization",
+        "grc": "grammaticalization",
+        "lat": "grammaticalization",
+        "cmn": "grammaticalization",
+        "bnf": "grammar evolution",
+        "formal": "hierarchy movement"
+      },
+      "dmd": {
+        "candidates": [
+          "the frame",
+          "the broader context"
+        ],
+        "perturb": "swap the frame",
+        "ground_if": "whichever leaves the re-grounding unchanged"
+      },
+      "levels": [
+        "word",
+        "clause",
+        "sentence",
+        "discourse"
+      ],
+      "evidence": [
+        {
+          "addr": "zen:.pointer-cache/hunter-chomsky-hierarchy.txt/text@0#b15842-15912",
+          "sha256": "8b8dd2f063b4a259"
+        }
+      ],
+      "falsifier": {
+        "who": "Frederick Newmeyer",
+        "work": "Language Form and Language Function",
+        "year": "1998",
+        "status": "pointer",
+        "claim": "grammaticalization is epiphenomenal, not a distinct process; REC is a re-description of change, not a generative ground-shift"
+      }
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-11-30",
+      "action": "27 positions built out and mapped to grammars",
+      "note": "Each phasepost carries an 8-codec realization map, its evidence byte-snips, and its falsifier."
+    }
+  ]
+}
