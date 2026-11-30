@@ -1,0 +1,43 @@
+forms:  language | pick | F1 pick / wrong-word / best prefix / fixed / first-run / oracle | rank corr
+  Estonian-EDT         rules50s3   0.544 / 0.148 / 0.425 / 0.470 / 0.544 / 0.572 | +0.89
+  Latvian-LVTB         rules50s2   0.600 / 0.190 / 0.470 / 0.650 / 0.598 / 0.650 | +0.89
+  Polish-PDB           rules20s2   0.683 / 0.002 / 0.487 / 0.685 / 0.585 / 0.699 | +0.96
+  Bulgarian-BTB        rules100s4  0.442 / 0.334 / 0.454 / 0.606 / 0.624 / 0.681 | +0.87
+  Irish-IDT            rules20s3~  0.290 / 0.179 / 0.179 / 0.192 / 0.078 / 0.293 | +0.93
+  Icelandic-GC         rules20s4   0.469 / 0.134 / 0.337 / 0.563 / 0.453 / 0.580 | +0.81
+  Dutch-LassySmall     rules10s3   0.471 / 0.270 / 0.269 / 0.398 / 0.458 / 0.481 | +0.83
+  Catalan-AnCora       rules20s3   0.521 / 0.385 / 0.385 / 0.513 / 0.475 / 0.524 | +0.96
+  Greek-GDT            rules5s3    0.625 / 0.644 / 0.508 / 0.613 / 0.190 / 0.644 | +0.92
+  Armenian-ArmTDP      rules20s3   0.653 / 0.009 / 0.410 / 0.659 / 0.616 / 0.666 | +0.93
+  Georgian-GLC         rules50s4   0.670 / 0.482 / 0.535 / 0.763 / 0.687 / 0.763 | +0.84
+  Hebrew-HTB           rules50s3   0.405 / 0.002 / 0.325 / 0.341 / 0.405 / 0.412 | +0.94
+  Ancient_Hebrew-PTNK  rules5s2    0.213 / 0.002 / 0.258 / 0.141 / 0.001 / 0.258 | +0.93
+  Marathi-CMUPAN       rules10s4   0.403 / 0.154 / 0.418 / 0.590 / 0.277 / 0.619 | +0.92
+  Sindhi-Isra          rules50s2   0.009 / 0.004 / 0.010 / 0.014 / 0.006 / 0.015 | +0.80
+  Bororo-BDT           rules20s3~  0.003 / 0.007 / 0.014 / 0.011 / 0.006 / 0.020 | -0.09
+ground: language | AUC vote / freq-or-length / freq_short / fixed / first-run / medoid / next-word score
+  Estonian-EDT         0.716 / 0.750 / 0.760 / 0.711 / 0.812 / 0.703 / 0.672
+  Latvian-LVTB         0.890 / 0.820 / 0.866 / 0.844 / 0.888 / 0.883 / 0.850
+  Polish-PDB           0.848 / 0.778 / 0.786 / 0.811 / 0.798 / 0.819 / 0.778
+  Bulgarian-BTB        0.843 / 0.828 / 0.855 / 0.817 / 0.852 / 0.837 / 0.777
+  Irish-IDT            0.872 / 0.889 / 0.872 / 0.838 / 0.823 / 0.888 / 0.751
+  Icelandic-GC         0.752 / 0.770 / 0.793 / 0.756 / 0.754 / 0.753 / 0.793
+  Dutch-LassySmall     0.925 / 0.778 / 0.828 / 0.921 / 0.856 / 0.913 / 0.873
+  Catalan-AnCora       0.926 / 0.811 / 0.858 / 0.914 / 0.900 / 0.884 / 0.851
+  Greek-GDT            0.904 / 0.858 / 0.877 / 0.881 / 0.885 / 0.885 / 0.813
+  Armenian-ArmTDP      0.826 / 0.803 / 0.842 / 0.815 / 0.844 / 0.820 / 0.803
+  Georgian-GLC         0.828 / 0.847 / 0.845 / 0.804 / 0.886 / 0.807 / 0.807
+  Hebrew-HTB           0.910 / 0.759 / 0.787 / 0.924 / 0.832 / 0.874 / 0.818
+  Ancient_Hebrew-PTNK  0.813 / 0.846 / 0.833 / 0.729 / 0.869 / 0.768 / 0.782
+  Marathi-CMUPAN       0.709 / 0.671 / 0.686 / 0.682 / 0.738 / 0.702 / 0.738
+  Sindhi-Isra          0.864 / 0.788 / 0.764 / 0.885 / 0.759 / 0.853 / 0.774
+  Bororo-BDT           0.678 / 0.599 / 0.604 / 0.666 / 0.594 / 0.651 / 0.548
+
+means: {'f': 0.438, 'null': 0.184, 'prefix': 0.343, 'fixed': 0.451, 'first': 0.375, 'oracle': 0.492, 'cons': 0.831, 'cheap': 0.787, 'fs': 0.803, 'fsmall': 0.812, 'gfirst': 0.818, 'medoid': 0.815, 'lex': 0.777}
+
+P1 self-scored pick beats best prefix: 11/16 (bar 12/16) -> NOT MET
+P3 self-score ranks groupers (corr >= .5): 15/16 (bar 12/16) -> MET
+P4 beats the wrong-word control: 14/16 (bar 13/16) -> MET
+Q1 vote beats frequency and length: 11/16 (bar 12/16) -> NOT MET
+P2 pick within .03 of the fixed grouper chosen with answers (mean F1): 0.438 vs 0.451 -> MET
+Q2 vote within .02 of the fixed ground score chosen with answers (mean AUC): 0.831 vs 0.812 -> MET
