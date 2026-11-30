@@ -1992,6 +1992,116 @@
         "sha256": null
       },
       "falsifying_control": "If the API schema changes the pointer is corrected; it is metadata/judicial text, not victim testimony."
+    },
+    {
+      "id": "iso-14977",
+      "title": "ISO/IEC 14977:1996 — Syntactic metalanguage — Extended BNF",
+      "author": "ISO/IEC",
+      "era": "1996",
+      "tradition": "formal metalanguage",
+      "language": "English",
+      "rights": "copyrighted",
+      "rights_evidence": "ISO standard; ISO holds copyright. Not redistributable.",
+      "vendorable": false,
+      "why_pointer": "ISO copyright; the text was extracted for reading only and kept in .pointer-cache.",
+      "recipe": {
+        "kind": "local",
+        "path": "/Users/mlacy/Downloads/s026153_ISO_IEC_14977_1996(E).pdf",
+        "cache": ".pointer-cache/iso-14977-1996.txt"
+      },
+      "expected": {
+        "minBytes": 20000,
+        "sha256": null
+      },
+      "falsifying_control": "If ISO releases the text openly, it becomes vendorable; otherwise the pointer stands."
+    },
+    {
+      "id": "algol60-revised",
+      "title": "Revised Report on the Algorithmic Language ALGOL 60",
+      "author": "P. Naur (ed.) et al.",
+      "era": "1963",
+      "tradition": "programming-language specification",
+      "language": "English",
+      "rights": "unverified",
+      "rights_evidence": "Widely reproduced; copyright status of this PDF not verified. Treated as copyrighted to be safe.",
+      "vendorable": false,
+      "why_pointer": "Rights unverified; the scan has no text layer, so it was OCR'd on-device via the fold's ocr-server.",
+      "recipe": {
+        "kind": "local",
+        "path": "/Users/mlacy/Downloads/Algol60-RevisedReport (1).pdf",
+        "cache": ".pointer-cache/algol60-revised-1963.ocr.txt"
+      },
+      "expected": {
+        "minBytes": 20000,
+        "sha256": null
+      },
+      "falsifying_control": "If the report is confirmed public domain, it moves to vendored (the OCR text)."
+    },
+    {
+      "id": "hunter-chomsky-hierarchy",
+      "title": "The Chomsky Hierarchy",
+      "author": "Tim Hunter",
+      "era": "2020",
+      "tradition": "formal language theory",
+      "language": "English",
+      "rights": "copyrighted",
+      "rights_evidence": "Chapter to appear in Blackwell Companion to Chomsky; publisher copyright.",
+      "vendorable": false,
+      "why_pointer": "Copyrighted chapter; held for reading in the local cache.",
+      "recipe": {
+        "kind": "local",
+        "path": "/Users/mlacy/Downloads/blackwell-chomsky-hierarchy.pdf",
+        "cache": ".pointer-cache/hunter-chomsky-hierarchy.txt"
+      },
+      "expected": {
+        "minBytes": 20000,
+        "sha256": null
+      },
+      "falsifying_control": "A preprint under an open license would supersede this pointer and be vendored."
+    },
+    {
+      "id": "chomsky-1956-three-models",
+      "title": "Three Models for the Description of Language",
+      "author": "Noam Chomsky",
+      "era": "1956",
+      "tradition": "formal language theory",
+      "language": "English",
+      "rights": "unverified",
+      "rights_evidence": "IRE Transactions on Information Theory, Sept 1956; pre-1964 US works are often PD if not renewed, not verified here.",
+      "vendorable": false,
+      "why_pointer": "Rights unverified; held for reading in the local cache.",
+      "recipe": {
+        "kind": "local",
+        "path": "/Users/mlacy/Downloads/195609-.pdf",
+        "cache": ".pointer-cache/chomsky-1956-three-models.txt"
+      },
+      "expected": {
+        "minBytes": 20000,
+        "sha256": null
+      },
+      "falsifying_control": "If confirmed public domain, it moves to vendored."
+    },
+    {
+      "id": "foundations-of-computation",
+      "title": "Foundations of Computation",
+      "author": "Carol Critchlow, David Eck",
+      "era": "2011",
+      "tradition": "formal language theory / automata",
+      "language": "English",
+      "rights": "cc-by-nc-sa",
+      "rights_evidence": "Front matter: CC BY-NC-SA 4.0. Noncommercial share-alike, so not vendored in this public corpus.",
+      "vendorable": false,
+      "why_pointer": "NC restriction; held for reading in the local cache.",
+      "recipe": {
+        "kind": "local",
+        "path": "/Users/mlacy/Downloads/FoundationsOfComputation_2.3.2_6x9.pdf",
+        "cache": ".pointer-cache/foundations-of-computation.txt"
+      },
+      "expected": {
+        "minBytes": 200000,
+        "sha256": null
+      },
+      "falsifying_control": "A commercially-licensed edition would need the rights holder's terms; the NC text stays a pointer."
     }
   ]
 }

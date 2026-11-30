@@ -1,0 +1,85 @@
+{
+  "schema": "FormalLanguageCodecs@1",
+  "title": "The Chomsky hierarchy as the taxonomy of codecs (generative power)",
+  "created": "2026-11-29",
+  "claim": "The Chomsky hierarchy classifies grammars (codecs) by generative power. BNF, EBNF and ABNF are context-free (Type 2); regular-expression operators and DTD content models are regular (Type 3); feature/agreement checking is context-sensitive (Type 1); unrestricted rewriting is Type 0. The notation codecs sit inside this taxonomy; the hierarchy is the taxonomy itself.",
+  "sources": [
+    "chomsky-1956",
+    "hunter-chomsky-hierarchy",
+    "foundations-of-computation",
+    "rfc5234",
+    "iso-14977",
+    "w3c-xml-section6",
+    "algol60-revised"
+  ],
+  "classes": [
+    {
+      "type": 0,
+      "name": "unrestricted / recursively enumerable",
+      "automaton": "Turing machine",
+      "memory": "unbounded",
+      "production": "α -> β (any)",
+      "notation": "unrestricted rewrite",
+      "codecs": [
+        "natural language (candidate only)"
+      ],
+      "cube": "REC·Pattern"
+    },
+    {
+      "type": 1,
+      "name": "context-sensitive",
+      "automaton": "linear-bounded automaton",
+      "memory": "bounded by input",
+      "production": "αAβ -> αγβ",
+      "notation": "feature / agreement checking",
+      "codecs": [
+        "anabhihita-style licensing (candidate)",
+        "feature agreement"
+      ],
+      "cube": "EVA·Pattern"
+    },
+    {
+      "type": 2,
+      "name": "context-free",
+      "automaton": "pushdown automaton",
+      "memory": "stack (nesting)",
+      "production": "A -> γ",
+      "notation": "BNF / EBNF / ABNF / XML grammar productions",
+      "codecs": [
+        "ALGOL 60 BNF",
+        "ISO/IEC 14977 EBNF",
+        "RFC 5234 ABNF",
+        "W3C XML notation",
+        "Foundations of Computation CFG"
+      ],
+      "cube": "SYN·Pattern"
+    },
+    {
+      "type": 3,
+      "name": "regular",
+      "automaton": "finite-state automaton",
+      "memory": "finite",
+      "production": "A -> aB | a",
+      "notation": "? * + and character classes; DTD content models",
+      "codecs": [
+        "regex quantifiers (? * +)",
+        "W3C XML ? * +",
+        "ABNF core repetition"
+      ],
+      "cube": "CON·Pattern"
+    }
+  ],
+  "insight": "The hierarchy is why 'grammar' and 'codec' are the same object at different powers: every notation in the log is a Type-2 device (or a Type-3 fragment), and the cube's Structure domain (SEG/CON/SYN) is the Type-2 layer. Language beyond context-free (agreement, anabhihita, long-distance dependencies) is where Type 1 shows up.",
+  "provenance": {
+    "note": "Source identity from the owner-supplied PDFs; class assignments and cube placements are nominations, not measurements.",
+    "cube": "khora/native/docs/THE-27-CELLS.md"
+  },
+  "falsifying": "If a notation in this log is shown to require more than context-free power to define its own syntax, its class is wrong. If natural language parses within Type 2 with no loss, the Type 1 placement for agreement is wrong.",
+  "history": [
+    {
+      "date": "2026-11-29",
+      "action": "formal-language sources pulled in",
+      "note": "Chomsky 1956, Hunter 2020, Foundations of Computation added as pointers; their hierarchy mapped to the notation codecs and to cube cells. BNF/EBNF/ABNF placed at Type 2; regex/DTD at Type 3."
+    }
+  ]
+}

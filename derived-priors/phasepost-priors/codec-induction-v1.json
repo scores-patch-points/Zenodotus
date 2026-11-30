@@ -1,0 +1,148 @@
+{
+  "schema": "CodecInduction@1",
+  "created": "2026-11-30",
+  "train_rows": 40,
+  "test_rows": 10,
+  "induced_stem_pairs": 262,
+  "top_rewrite_rules": [
+    {
+      "a": "i",
+      "b": "u",
+      "n": 6
+    },
+    {
+      "a": "g",
+      "b": "č",
+      "n": 2
+    },
+    {
+      "a": "r",
+      "b": "o",
+      "n": 2
+    },
+    {
+      "a": "l",
+      "b": "f",
+      "n": 2
+    },
+    {
+      "a": "a",
+      "b": "ţ",
+      "n": 2
+    },
+    {
+      "a": "š",
+      "b": "g",
+      "n": 2
+    },
+    {
+      "a": "r",
+      "b": "v",
+      "n": 2
+    },
+    {
+      "a": "i",
+      "b": "r",
+      "n": 2
+    },
+    {
+      "a": "z",
+      "b": "s",
+      "n": 2
+    },
+    {
+      "a": "o",
+      "b": "i",
+      "n": 2
+    },
+    {
+      "a": "z",
+      "b": "j",
+      "n": 1
+    },
+    {
+      "a": "i",
+      "b": "ë",
+      "n": 1
+    },
+    {
+      "a": "n",
+      "b": "ň",
+      "n": 1
+    },
+    {
+      "a": "s",
+      "b": "k",
+      "n": 1
+    },
+    {
+      "a": "g",
+      "b": "s",
+      "n": 1
+    }
+  ],
+  "heldout": {
+    "hit": 24,
+    "total": 96,
+    "accuracy": 0.25,
+    "null_accuracy": 0.01,
+    "lift": 0.24
+  },
+  "sample": {
+    "english": "Alendi was never the Hero of Ages. At best, I have amplified his virtues, creating a Hero where there was none. At worst, I fear that all we believe may have been corrupted.",
+    "A": "Čalömcör oařzäfsailliurba hla Alendi. Aţxohmolfá ušfera mei, aţkúleo ařzäfsaill. Erčuhmelfá ňëçeu biluřt mřř.",
+    "B": "Čalömcôr Uřzaözyälliurba hla Alendi. Ašfololfahmá uţxera mei, aţkúleö uřzaöläzya. Erčulelfahmá bilurţa ňëçeu mřř.",
+    "read": [
+      [
+        "čalömcör",
+        null
+      ],
+      [
+        "oařzäfsailliurba",
+        null
+      ],
+      [
+        "hla",
+        "hla"
+      ],
+      [
+        "alendi",
+        "alen"
+      ],
+      [
+        "aţxohmolfá",
+        null
+      ],
+      [
+        "ušfera",
+        null
+      ],
+      [
+        "mei",
+        "mei"
+      ],
+      [
+        "aţkúleo",
+        null
+      ],
+      [
+        "ařzäfsaill",
+        null
+      ],
+      [
+        "erčuhmelfá",
+        null
+      ],
+      [
+        "ňëçeu",
+        "ňëçe"
+      ],
+      [
+        "biluřt",
+        null
+      ]
+    ]
+  },
+  "recipe": "parallel text + giver -> align -> induce stem map + rewrite rules -> held-out test -> codec; giver nominates, usage licenses.",
+  "gap": "stem-level; full forms need suffix/morphology induction and a concept giver."
+}
