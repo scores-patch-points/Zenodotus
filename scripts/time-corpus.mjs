@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(HERE, "..");
-const KHORA = process.env.KHORA_HOME ? path.resolve(process.env.KHORA_HOME) : path.join(ROOT, "..", "khora");
+const KHORA = process.env.KHORA_HOME ? path.resolve(process.env.KHORA_HOME) : ROOT;
 const { periodsIn, monthTable } = await import(path.join(KHORA, "native/adapters/text/figure-period.en.js"));
 const { readFramed } = await import(path.join(KHORA, "native/the-fold/read-framed.mjs"));
 const timePrior = JSON.parse(fs.readFileSync(process.env.KHORA_PRIORS_DIR + "/time-prior.json", "utf8"));
