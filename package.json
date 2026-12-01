@@ -40,6 +40,7 @@
     "pronunciation:serve": "node scripts/pronunciation.mjs serve",
     "pronunciation:coverage": "node scripts/pronunciation.mjs coverage",
     "pronunciation:compare": "node scripts/pronunciation-compare.mjs",
+    "test:wikisource": "node --test scripts/wikisource.test.mjs",
     "test:pronunciation": "node --test scripts/pronunciation.test.mjs scripts/pronunciation-compare.test.mjs",
     "stats": "find . -name '*.txt' -o -name '*.json' | grep -v node_modules | grep -v .git | wc -l && du -sh .",
     "pointers:list": "node scripts/read-pointer.mjs --list",
