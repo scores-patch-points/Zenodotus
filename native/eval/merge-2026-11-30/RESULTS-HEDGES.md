@@ -1,5 +1,7 @@
 # RESULTS: doubted, hedged and attributed sentences are no longer answered as fact (2026-11-30)
 
+**Not merged.** The change measured here is not on main (typed word tables in the engine); `chat/hedges.test.mjs` and the engine edit are kept on a local archive branch.
+
 Pre-registration `PREREG-HEDGES.md`; set `hedges.json` (sha256 0d5f876fa2fac3e1...), unchanged since it was written. Base: the lean branch on 7f73ea1a. One run per arm; **fresh** wordings.
 
 | arm | right | wrong | gap | of | hedged cases answered as fact | controls right |
