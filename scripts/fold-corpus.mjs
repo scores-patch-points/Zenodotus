@@ -11,14 +11,14 @@
 // Re-runnable whenever the fold improves: the encoding is not redone; an unchanged fold writes nothing.
 //
 //   node scripts/fold-corpus.mjs <marks dir>...
-//   env: KHORA_HOME (../khora), PHAROS_HOME (../pharos), KHORA_PRIORS_DIR
+//   env: KHORA_HOME (default: this repository), PHAROS_HOME (../pharos), KHORA_PRIORS_DIR
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(HERE, "..");
 const dirs = process.argv.slice(2).filter((a) => !a.startsWith("--")).map((d) => path.resolve(d));
 if (!dirs.length) { console.error("usage: fold-corpus.mjs <marks dir>..."); process.exit(2); }
-const KHORA = process.env.KHORA_HOME ? path.resolve(process.env.KHORA_HOME) : path.join(ROOT, "..", "khora"), PHAROS = process.env.PHAROS_HOME ? path.resolve(process.env.PHAROS_HOME) : path.join(ROOT, "..", "pharos");
+const KHORA = process.env.KHORA_HOME ? path.resolve(process.env.KHORA_HOME) : ROOT, PHAROS = process.env.PHAROS_HOME ? path.resolve(process.env.PHAROS_HOME) : path.join(ROOT, "..", "pharos");
 process.env.PHAROS_HOME = PHAROS; process.env.PHAROS_FORMAT ??= "phb";
 const { writeFoldReferents, CANONICAL_FOLD } = await import(path.join(KHORA, "native/the-fold/pharos-fold.mjs")); const P = await import(path.join(PHAROS, "lib", "pharos.mjs")); const { bodyOf } = await import("./encode-corpus.mjs");
 const paths = new Map(fs.readFileSync(path.join(ROOT, "..", "zenodotus-pharos", "ingest-checkpoint.jsonl"), "utf8").split("\n").filter(Boolean).map((l) => { const d = JSON.parse(l); return [d.sha256, d.path]; }));
