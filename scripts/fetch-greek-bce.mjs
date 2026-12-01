@@ -7,34 +7,45 @@
 // tragedians, Herodotus, Thucydides, Plato, Aristotle) was the surface; this
 // fills the canonical holes inside it.
 //
+// Each work declares the `author` its Wikisource page headers must name (null:
+// anonymous, so no page may name one). The Rahlfs pages put the collection in
+// the header's author slot, so that is what they declare. A work with a wrong author, or with any
+// page missing, is rejected and nothing is written (see lib/wikisource.mjs).
+//
 //   node scripts/fetch-greek-bce.mjs
 //   node scripts/fetch-greek-bce.mjs --only hesiod-theogony,lxx-genesis
 
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { wordsIn, sleep } from './lib/corpus-util.mjs';
+import { wordsIn } from './lib/corpus-util.mjs';
+import { mediaWikiApi, listAll, gatherWork, WorkRejected } from './lib/wikisource.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, '11-multi-language', 'greek-originals');
 const API = 'https://el.wikisource.org/w/api.php';
 
+const EUCLID_BOOKS = ['α', 'β', 'γ', 'δ', 'ε', 'ϛ', 'ζ', 'η', 'θ', 'ι', 'ια', 'ιβ', 'ιγ'];
+const RAHLFS = 'Παλαιά Διαθήκη (Rahlfs)';
+
 const WORKS = [
   // Hesiod — Theogony and Works and Days (c. 700 BCE)
-  { slug: 'hesiod-theogony', title: 'Ἡσίοδος, Θεογονία (Theogony, Ancient Greek)', page: 'Θεογονία' },
-  { slug: 'hesiod-works-and-days', title: 'Ἡσίοδος, Ἔργα καὶ Ἡμέραι (Works and Days, Ancient Greek)', page: 'Έργα και ημέραι' },
+  { slug: 'hesiod-theogony', title: 'Ἡσίοδος, Θεογονία (Theogony, Ancient Greek)', page: 'Θεογονία', author: 'Ησίοδος' },
+  { slug: 'hesiod-works-and-days', title: 'Ἡσίοδος, Ἔργα καὶ Ἡμέραι (Works and Days, Ancient Greek)', page: 'Έργα και ημέραι', author: 'Ησίοδος' },
 
   // Homeric Hymns — one short hymn per page; aggregated into the corpus the
   // way Sappho's fragments are, so the collection clears the 600-word floor
   // while every hymn is preserved whole.
-  { slug: 'homeric-hymns', title: 'Ὁμηρικοὶ Ὕμνοι (Homeric Hymns, Ancient Greek)', prefix: 'Ομηρικοί Ύμνοι/' },
+  { slug: 'homeric-hymns', title: 'Ὁμηρικοὶ Ὕμνοι (Homeric Hymns, Ancient Greek)', prefix: 'Ομηρικοί Ύμνοι/', author: null },
 
   // Xenophon — Anabasis, 7 books (c. 370 BCE)
-  { slug: 'xenophon-anabasis', title: 'Ξενοφῶν, Κύρου Ἀνάβασις (Anabasis, Ancient Greek)', prefix: 'Κύρου Ανάβασις/' },
+  { slug: 'xenophon-anabasis', title: 'Ξενοφῶν, Κύρου Ἀνάβασις (Anabasis, Ancient Greek)', prefix: 'Κύρου Ανάβασις/', author: 'Ξενοφών' },
 
   // Euclid — Elements, the 13-book pre-0 math canon (c. 300 BCE)
-  { slug: 'euclid-elements', title: 'Εὐκλείδης, Στοιχεῖα (Elements, Ancient Greek)', prefix: 'Στοιχεία/' },
+  { slug: 'euclid-elements', title: 'Εὐκλείδης, Στοιχεῖα (Elements, Ancient Greek)', prefix: 'Στοιχεία/', order: EUCLID_BOOKS, author: 'Ευκλείδης',
+    // "Στοιχεία/1" is a Modern Greek translation of book α.
+    skip: ['Στοιχεία/1'] },
 
   // Septuagint (Rahlfs) — the Greek Old Testament, 3rd–1st c. BCE. Slugs are
   // derived BY LIVE ENUMERATION of Wikisource's own category
@@ -58,43 +69,7 @@ function cleanHtml(html) {
     .trim();
 }
 
-async function apiGet(params, retries = 4) {
-  const url = `${API}?${new URLSearchParams({ format: 'json', ...params })}`;
-  for (let attempt = 0; attempt < retries; attempt++) {
-    try {
-      const res = await fetch(url, { headers: { 'User-Agent': 'live_priors corpus builder (educational corpus)' } });
-      if (res.status === 429) { await sleep(5000 * (attempt + 1)); continue; }
-      if (res.ok) return await res.json();
-    } catch { /* retry */ }
-    await sleep(2000);
-  }
-  return null;
-}
-
-async function parsePage(page) {
-  const data = await apiGet({ action: 'parse', page, prop: 'text', redirects: '1' });
-  const html = data?.parse?.text?.['*'];
-  if (!html) {
-    // one more patient pass — Wikisource rate-limits the parse action hard
-    for (let i = 0; i < 4; i++) {
-      await sleep(12000 * (i + 1));
-      const again = await apiGet({ action: 'parse', page, prop: 'text', redirects: '1' });
-      if (again?.parse?.text?.['*']) return cleanHtml(again.parse.text['*']) || null;
-    }
-    return null;
-  }
-  const text = cleanHtml(html);
-  return text.length ? text : null;
-}
-
-async function subpages(prefix) {
-  for (let attempt = 0; attempt < 4; attempt++) {
-    const data = await apiGet({ action: 'query', list: 'allpages', apprefix: prefix, aplimit: '500' });
-    if (data) return (data.query?.allpages || []).map(p => p.title);
-    await sleep(8000 * (attempt + 1));
-  }
-  return null;
-}
+const apiGet = mediaWikiApi(API, { userAgent: 'live_priors corpus builder (educational corpus)', pauseMs: 2500 });
 
 async function pull(work, manifest) {
   const existing = path.join(OUT, `${work.slug}.txt`);
@@ -105,38 +80,19 @@ async function pull(work, manifest) {
     return;
   }
   process.stdout.write(`  ${work.slug}... `);
-  let parts = [];
-  if (work.page) {
-    const t = await parsePage(work.page);
-    if (t) parts = [{ title: work.page, text: t }];
-    else {
-      console.log(`PAGE MISSING`);
-      manifest.rejected.push({ slug: work.slug, title: work.title, reason: 'page_missing', page: work.page });
-      return;
-    }
-    await sleep(600);
-  } else {
-    const titles = await subpages(work.prefix);
-    if (!titles) {
-      console.log(`RATE-LIMITED, skipping`);
-      manifest.rejected.push({ slug: work.slug, title: work.title, reason: 'rate_limited', prefix: work.prefix });
-      return;
-    }
-    if (!titles.length) {
-      console.log(`NO SUBPAGES for prefix "${work.prefix}"`);
-      manifest.rejected.push({ slug: work.slug, title: work.title, reason: 'no_subpages', prefix: work.prefix });
-      return;
-    }
-    for (const title of titles) {
-      const t = await parsePage(title);
-      if (t) parts.push({ title, text: t });
-      await sleep(450);
-    }
+  let parts;
+  try {
+    parts = await gatherWork(apiGet, work, cleanHtml);
+  } catch (e) {
+    if (!(e instanceof WorkRejected)) throw e;
+    console.log(`REJECTED: ${e.reason} ${JSON.stringify(e.detail)}`);
+    manifest.rejected.push({ slug: work.slug, title: work.title, reason: e.reason, ...e.detail });
+    return;
   }
 
   const body = parts.map(p => `${p.title}\n\n${p.text}`).join('\n\n' + '─'.repeat(60) + '\n\n');
   const words = wordsIn(body);
-  if (!parts.length || words < 600) {
+  if (words < 600) {
     console.log(`too short (${words} words)`);
     manifest.rejected.push({ slug: work.slug, title: work.title, reason: 'under_600_words', words });
     return;
@@ -168,34 +124,12 @@ async function pull(work, manifest) {
  *  book (e.g. "Γένεσις (Rahlfs)") become page-fetches; "Ψαλμοί του Δαβίδ
  *  (Rahlfs)" aggregates its per-psalm subpages. */
 async function enumerateSeptuagint() {
-  const CAT = 'Παλαιά Διαθήκη (Rahlfs)';
-  const pages = [];
-  let next = null;
-  for (let pass = 0; pass < 3; pass++) {
-    const params = {
-      action: 'query',
-      format: 'json',
-      list: 'categorymembers',
-      cmtitle: `Category:${CAT}`,
-      cmtype: 'page',
-      cmlimit: '500',
-    };
-    if (next) params.cmcontinue = next;
-    const data = await apiGet(params);
-    if (!data) break;
-    pages.push(...(data.query?.categorymembers || []).map(m => m.title));
-    next = data.continue?.['cmcontinue'] ?? null;
-    if (!next) break;
-    await sleep(3000);
-  }
-  const slugify = t => t
-    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-    .replace(/['ʼ]/g, '')
-    .replace(/Α|Ά|Ἀ|Ἁ/gi, '')
-    // map the LXX Greek names to canonical English book slugs
-    .replace('Γένεσις (Rahlfs)', 'g')
-    .replace('Έξοδος (Rahlfs)', 'g')
-    .replace('Λευιτικόν (Rahlfs)', 'g');
+  const pages = (await listAll(apiGet, {
+    list: 'categorymembers',
+    cmtitle: `Category:${RAHLFS}`,
+    cmtype: 'page',
+    cmlimit: '500',
+  })).map(m => m.title);
   const slugMap = {
     'Γένεσις (Rahlfs)': 'genesis',
     'Έξοδος (Rahlfs)': 'exodus',
@@ -209,8 +143,8 @@ async function enumerateSeptuagint() {
     'Ρουθ (Rahlfs)': 'ruth',
     'Βασιλειών Α\' (Rahlfs)': '1basileion',
     'Βασιλειών Β\' (Rahlfs)': '2basileion',
-    'Βασιλειών Γ\' (Rahlfs)': '1basileion',
-    'Βασιλειών Δ\' (Rahlfs)': '2basileion',
+    'Βασιλειών Γ\' (Rahlfs)': '3basileion',
+    'Βασιλειών Δ\' (Rahlfs)': '4basileion',
     'Παραλειπομένων Α\' (Rahlfs)': '1paraleipomena',
     'Παραλειπομένων Β\' (Rahlfs)': '2paraleipomena',
     'Έσδρας Α\' (Rahlfs)': '1esdras',
@@ -264,9 +198,9 @@ async function enumerateSeptuagint() {
     const slug = slugMap[title];
     if (!slug) continue;
     if (title === 'Ψαλμοί του Δαβίδ (Rahlfs)') {
-      works.push({ slug: 'lxx-psalms', title: 'Ψαλμοὶ (Septuagint, Rahlfs)', prefix: title, era: 'pre-0 (BCE, Septuagint 3rd–1st c. BCE)' });
+      works.push({ slug: 'lxx-psalms', title: 'Ψαλμοὶ (Septuagint, Rahlfs)', prefix: `${title}/`, author: null, era: 'pre-0 (BCE, Septuagint 3rd–1st c. BCE)' });
     } else {
-      works.push({ slug: `lxx-${slug}`, title: `${title} (Septuagint, Rahlfs)`, page: title, era: 'pre-0 (BCE, Septuagint 3rd–1st c. BCE)' });
+      works.push({ slug: `lxx-${slug}`, title: `${title} (Septuagint, Rahlfs)`, page: title, author: RAHLFS, era: 'pre-0 (BCE, Septuagint 3rd–1st c. BCE)' });
     }
   }
   return works;
@@ -288,7 +222,15 @@ async function main() {
     rejected: [],
   };
 
-  const works = [...WORKS, ...(await enumerateSeptuagint())];
+  let septuagint = [];
+  try {
+    septuagint = await enumerateSeptuagint();
+  } catch (e) {
+    if (!(e instanceof WorkRejected)) throw e;
+    console.log(`  Septuagint... REJECTED: ${e.reason}`);
+    manifest.rejected.push({ slug: 'lxx', reason: e.reason, ...e.detail });
+  }
+  const works = [...WORKS, ...septuagint];
 
   for (const w of works) {
     if (only && !only.has(w.slug)) continue;
