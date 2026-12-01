@@ -1,0 +1,269 @@
+{
+ "schema": "ReadingBaseline@1",
+ "about": "What the canonical read was MEASURED at, and the reading code it was measured with. A reading change must re-record this (record.mjs --note) in the same commit; native/tests/reading-baseline.test.mjs fails otherwise.",
+ "metrics": {
+  "english_pronoun_binding": {
+   "evidence": "identity/novels/NOVELS-RESULTS-ROUND10.md; native/docs/PRONOUN-BINDING-STATUS.md; GUM master sha256 4672bc446b6f516877b023384d2e33952bb012aca052506b197c92ddba67b78e",
+   "dials": "PRONOUN_PRESENCE_DEFAULT (window 4, boost 2, feed 1, floor 2, margin 0.3); the control line above is without any non-personal ruling; the canonical read now ALSO applies the name ruling (adapters/text/name-prior.js)",
+   "slices": {
+    "E": {
+     "documents": 30,
+     "answerable": 329,
+     "right": 101,
+     "wrong": 40
+    },
+    "C": {
+     "documents": 30,
+     "answerable": 254,
+     "right": 95,
+     "wrong": 47
+    },
+    "D": {
+     "documents": 30,
+     "answerable": 369,
+     "right": 123,
+     "wrong": 52
+    },
+    "F": {
+     "documents": 35,
+     "answerable": 347,
+     "right": 124,
+     "wrong": 61
+    }
+   },
+   "pooled": {
+    "documents": 125,
+    "answerable": 1299,
+    "bound": 643,
+    "right": 443,
+    "wrong": 200,
+    "precision": 0.689,
+    "coverageOfAnswerable": 0.495,
+    "coverageOfHeShe": 0.6
+   },
+   "why_wrong": {
+    "evidence": "identity/novels/gum-errors.mjs on E, C, D, F (replica of the rung matched it on 1,350 of 1,350 pronouns)",
+    "nonPersonalBound": 137,
+    "rightAntecedentLostToMoreSalient": 50,
+    "rightAntecedentNotAvailable": 10,
+    "otherGenderPerson": 3,
+    "shareOfErrorsNonPersonal": 0.685,
+    "precisionIfNonPersonalRefused": 0.875,
+    "coverageIfNonPersonalRefused": 0.39
+   },
+   "with_name_ruling": {
+    "evidence": "identity/novels/NOVELS-RESULTS-ROUND14.md (preregistered, frozen, one run; centroid-free word table built without these documents)",
+    "confirmatory_set": "66 GUM train documents in no slice (identity/novels/U-IDS-ROUND14.txt)",
+    "answerable": 552,
+    "default": {
+     "right": 305,
+     "wrong": 44,
+     "precision": 0.874,
+     "coverage": 0.632
+    },
+    "with_ruling": {
+     "right": 319,
+     "wrong": 31,
+     "precision": 0.911,
+     "coverage": 0.634
+    },
+    "precision_gain_95pct": [
+     0.002,
+     0.11
+    ],
+    "exploratory_sighted": {
+     "dev": {
+      "default": [
+       96,
+       27
+      ],
+      "ruling": [
+       119,
+       18
+      ]
+     },
+     "test": {
+      "default": [
+       130,
+       15
+      ],
+      "ruling": [
+       146,
+       15
+      ]
+     }
+    },
+    "caveat": "the lower end of the precision interval is near zero; the table knows only words GUM has seen",
+    "with_ruling_soft_in_canonical_read": {
+     "right": 321,
+     "wrong": 30,
+     "precision": 0.915,
+     "coverage": 0.636,
+     "note": "the overcomeable (soft) ruling is the default in the read (PREREG-ROUND20 NOTE-1); the hard ruling was 319/31"
+    }
+   },
+   "always_answering_guess": {
+    "evidence": "identity/novels/NOVELS-RESULTS-ROUND23.md (PREREG-ROUND23, dials chosen on development data only: LitBank train + GUM E C D F)",
+    "dials": "PRONOUN_GUESS_DIALS window 12 boost 1 feed 0 floor 0 margin 0",
+    "LitBank_dev_fresh": {
+     "answerable": 604,
+     "right": 399,
+     "wrong": 204,
+     "resolved": 0.661,
+     "default_resolved": 0.518
+    },
+    "GUM": {
+     "U": {
+      "answerable": 552,
+      "right": 403,
+      "resolved": 0.73,
+      "default": 0.576
+     },
+     "dev": {
+      "answerable": 199,
+      "right": 130,
+      "resolved": 0.653,
+      "default": 0.538
+     },
+     "test": {
+      "answerable": 219,
+      "right": 169,
+      "resolved": 0.772,
+      "default": 0.667
+     }
+    },
+    "pooled_resolved": 0.699,
+    "bar": 0.94,
+    "note": "pronounsGuess rides the entry; pronounsPresence (the confident bindings) is unchanged"
+   }
+  },
+  "languages_measured": {
+   "eng": "see english_pronoun_binding",
+   "note": "a language other than English binds pronouns only if its register carries its own evaluation (adapters/text/pronoun-registers.js: no unmeasured binding ships)",
+   "grc": {
+    "evidence": "identity/pronouns-multilingual/grc/RESULTS-GRC.md; identity/novels/PREREG-ROUND19.md",
+    "gold": "PROIEL gospels, held-out MATT MARK LUKE, 1181 answerable",
+    "shipped_register_and_fold": {
+     "precision": 0.53,
+     "coverage": 0.573,
+     "nullPrecision": 0.4
+    },
+    "case_roles_mode_default": "off",
+    "roles_arms_test": {
+     "off": [
+      0.53,
+      0.573
+     ],
+     "subject": [
+      0.573,
+      0.567
+     ],
+     "subject+coarg": [
+      0.555,
+      0.574
+     ]
+    },
+    "roles_arms_JOHN_dev": {
+     "off": [
+      0.741,
+      0.769
+     ],
+     "subject": [
+      0.729,
+      0.761
+     ],
+     "subject+coarg": [
+      0.775,
+      0.709
+     ]
+    },
+    "note": "the canonical read gives grc 64 clauses per 1,000 characters of sample text where it gave 0 (the Chomsky seam, case-marked-clauses.js); roles into the pronoun rung ship dark by the preregistered rule"
+   },
+   "san": {
+    "evidence": "identity/pronouns-multilingual/san/RESULTS-SAN.md; identity/novels/PREREG-ROUND19.md",
+    "gold": "none exists; gold-free falsifier only",
+    "shipped_register": {
+     "coverage_of_found": 0.154,
+     "falsifier": "12.2% against a 18.3% permuted null on the agent's fresh Pancatantra slices"
+    },
+    "local_texts_gita_upanishads": {
+     "bound": "424 of 1107 found (38.3%)",
+     "falsifier_beats_null": "only Brihadaranyaka"
+    },
+    "case_roles_mode_default": "off",
+    "note": "clauses now read by the case-marked seam (null subjects recorded); roles changed nothing measurable on these texts"
+   },
+   "fra": {
+    "evidence": "identity/novels/NOVELS-RESULTS-ROUND22.md",
+    "gold": "CorefUD 1.3 French-Democrat dev, 204 answerable",
+    "test": {
+     "precision": 0.547,
+     "coverage": 0.368,
+     "nullPrecision": 0.312,
+     "resolved_correctly": 0.201
+    },
+    "development_8_train_docs": {
+     "precision": 0.703,
+     "coverage": 0.426
+    },
+    "note": "register from UD French-GSD; le and la not in the register; expletive il binds; no non-personal ruling, no morphology prior; the bar (94%) is not met"
+   }
+  }
+ },
+ "files": {
+  "native/reading.js": "8200a5ca9af95417ca64126c514b3835c11682c94755cd982a9c8b49a001846f",
+  "native/the-fold/pharos-gate.mjs": "8ba05c5a119684caa4cdef0827797687347423bcf399f632f85b786743c02488",
+  "native/the-fold/fold-door.mjs": "630b45c5b966d315b2ae1079ba5d6b6f6d6cf8c47c308af2eeaa246460c6c23d",
+  "native/the-fold/pharos-fold.mjs": "06f37bd9b7bd8fc6c6356d49994821fad6dc097e7a1bb3c8ee630fca546852d8",
+  "native/the-fold/fold-coref.mjs": "686c79aafc4bba83050a4a72d83981281d9202c6b96a4b68181d8f4059b2f17b",
+  "native/the-fold/fold-names.mjs": "c287770c55762c697f95a6e1438e9c768d55afa6aad04823874967734ebbde81",
+  "native/the-fold/pharos-reading.mjs": "545abdc54e73531029df7c4ec9a13edb42132dc444ccabbf80f0e3a242e3d6ed",
+  "native/the-fold/reading-pack.mjs": "3589944e95ac5f3942d2bd48db6996f625f614c95b08b49f82f91220e2989ec1",
+  "holon.json": "298357fb1047105d96c6fde9dbe51c81a1d69cb92e04731431479246a1d8032f",
+  "native/tests/door-allowlist.json": "6bd9ece610624f428e1485082f276aa56034c7cbab2b4f361f4a4d9a4baabfec",
+  "native/the-fold/read-process.mjs": "a93906d36bfb7d56af02f0353859b1082bea3262724fcfd5cbdaf584c6b4355d",
+  "native/the-fold/read-core.mjs": "07a822d02b55a37fc34b1de502341887b04966bbd6d9bf6b33ac139d79e27013",
+  "native/the-fold/language-grammar.js": "f1daca89877115065f7da24896a76e58cd51fadbdb89776e7a77e186ec5d1131",
+  "native/the-fold/language-names.js": "cff0de2097bc1279ccd16f506957ae2c963afe86273aa148b845b2fe81ff8522",
+  "native/the-fold/language-names.data.js": "a2acaaf1f6c5652c4246584800d3cebca0bb7d144a7da6fcf6b1516c9e77dbd2",
+  "native/adapters/text/pronouns.js": "38c575b621b76d353a04c525990161a9dc676a979e65dec018e137985d31bc2e",
+  "native/adapters/text/pronoun-registers.js": "968e9942dbd609e5ba2f065ad049ca325fcf8a6d6c96cc8a951545793f08b379",
+  "native/adapters/text/pronoun-presence-chosen.js": "bcaf349e381f705d30b6b6afa27c1fdcdda3450e45946f61855cd1201d6ce0e9",
+  "native/adapters/text/clause-attach.js": "0450fdf6f38cc65b12735c2c60d9a631c8bf82ca10ff865379eebdad57d00035",
+  "native/adapters/text/non-personal.js": "707515503ceecb0cb69f250041a0f2759597819110fd9e66640a61f166120f95",
+  "native/adapters/text/name-prior.js": "65d4feaa58a23026bdfc65ac63afc1ce9f97d4f239a6ab31109f58300938e139",
+  "native/adapters/text/name-prior/eng.json": "da9749ec29c90e78119dd5208a3c643b5fa370a97ab6d8d731e0eb269b656621",
+  "native/adapters/text/case-marked-clauses.js": "b9d1e8b8d60545469ad076205d4d7c9052bbb65321490b1c74a59298ee11c8d0",
+  "native/adapters/text/greek-seam.js": "116ba2d41011514e0e441e563cd8166d1e6a3a8e09149dcb83af3303baa89e1f",
+  "native/the-fold/prior-source.mjs": "5c7f83c5dbc568f8c615d2674de415bfc6cbb68d1ecef8fbe782f693a8db6993",
+  "native/adapters/text/pronoun-registers/grc.json": "1bf7ac99690f99af7a3c864c4bd65f739e721a5117d15b05ffe0270e072de5ce",
+  "native/adapters/text/pronoun-registers/san.json": "696e7f5347c1c8461940df140b493edce6cd5e3c8d053f18f1f154c379510ac5",
+  "native/priors-shipped/frame-san.json": "a77aa7301bd35fca3af3bb61b8ed32aa20590f1d38eadc7aa1074731fc5d83c0",
+  "native/adapters/text/language-competency.js": "49910f85b5114c17f993a2139ef093cb1efd0f78b80eb033b4eb5c4b8d2ae300",
+  "native/adapters/text/karaka-total.mjs": "14a13db23ec91649b239854c73c51a3abc32d03b6c659c18763d3ea336c7ab76",
+  "native/adapters/text/text-mereology.mjs": "ec7a865099d4d2b07b689feec1be485045b447fba507d26a25cbce4756dac3d9",
+  "native/reading-in-order.mjs": "24e14dd0a8e4f2bbd87e406101a1a893e9466fa08fabc133615e03b1355c5b11",
+  "native/reading-in-order.worker.mjs": "677b222d7fa847d77eeb9c910033115725ff627b49db2eefb85b96ea0ce8fb21",
+  "native/adapters/text/referents-in-order.mjs": "6c02259f81968237089a7a26b9f1e307206ebc98fbe17fb06708907ba030c217",
+  "native/adapters/text/gender-from-corpus.js": "bf500d233236e19b8c0dea838c620b438dafec2b2aa7b9e176842e21b49d1c0f",
+  "native/adapters/text/name-convention.js": "253eb1808263c1578cd7814fcd5e40ad40e756fe7f08d315950d7f14c1942a34",
+  "native/priors-shipped/convention-spread-eng.json": "77b752d015d9d3c569b8dc3c83cc1b02e68cc93ff8388bccfb9f0088f2605ecc",
+  "native/adapters/text/role-collapse.js": "c4c50068d67d61b87735d9ce566ef2ba53dc8bcfc6c9cb6609c1b3fa4477e2e9",
+  "native/priors-shipped/role-collapse-eng.json": "fbe1662572122c4f9652f51149f64844e9810f1d0460a4c38f2c6df0a6913c09",
+  "native/priors-shipped/language-aliases.json": "5fbdb5aeed301654f7a4e3f2a059e0b6f7b8491ef8ce5909aea2ecad1f4e6859",
+  "native/adapters/text/recase.mjs": "fc7af6422555c996b42d6d16fb14a9ea2f6ec848bea5809fcba9b236b85d175f",
+  "native/adapters/text/language-gate.mjs": "81bcdfb9be7f7699d7e07f253dc308c0e4d7e1ea15ed83c673c7422f2140b738",
+  "native/priors-shipped/truecase-eng.json": "5c5ded4aaeae23222924a222cdda510233f547b17e9fb86db6fddf49ccfd4b7e",
+  "native/adapters/text/gender-chain.js": "6ee418b30f65efaab59eafc97a49df6d35a5dedfc95616037e0ca1d7bf7b6def",
+  "native/adapters/text/gender-of-words.js": "4fab0721485bc9dd3d516712724a26a9946c88b3554e397f45b2010eb719e984",
+  "native/adapters/text/name-gender/dictionary-en.json": "0ae55d2772543f1af91f107b187d73321a651b9e9d23ac65369b251141ecbe4c",
+  "identity/givers/wikidata-given-names-en.json": "c522b09d9be8d8acb38ed7b5352cda2673c93446a51eb557e3fbe33bdd4f3aae",
+  "native/adapters/text/speakers.js": "c1dbe7ef2562deabea22e0a341ab3e13ec7126622953bf42c37ccaeb145e5aed",
+  "native/adapters/text/panini-roles.mjs": "216e1f081cf086adb78e891516ab7a085e160c5f89c44ff4440dd879058fcba1",
+  "native/adapters/text/panini-doc.mjs": "97ad3740c5ad1e99b0a3500da4880f01936feadf378d0cdf86dccf4076b9ff09",
+  "native/adapters/text/panini-wikt.mjs": "73461a49a826c458cbb71cc4a1aadcdcbab56fdbcdb1d8e6fc7f62099d6657c3",
+  "native/priors-shipped/verbnet-classes-en.json": "7a283a82c879e47d65700d55637a6e1fa587699ba461d5e9956fc4553c8f3f96",
+  "native/priors-shipped/noun-class-en.json": "a356da32991fd1e745082d197629d103330baf45874363d51aedde0d25390c15"
+ },
+ "recorded": "2026-11-29"
+}
