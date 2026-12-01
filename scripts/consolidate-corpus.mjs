@@ -27,7 +27,7 @@ import { fileURLToPath } from "node:url";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..");
-const KHORA = process.env.KHORA_HOME ? path.resolve(process.env.KHORA_HOME) : path.join(ROOT, "..", "khora");
+const KHORA = process.env.KHORA_HOME ? path.resolve(process.env.KHORA_HOME) : ROOT;
 const PHAROS = process.env.PHAROS_HOME ? path.resolve(process.env.PHAROS_HOME) : path.join(ROOT, "..", "pharos");
 const { open, entries, weave, weaveMany } = await import(path.join(PHAROS, "lib", "pharos.mjs"));
 const { projectField } = await import(path.join(KHORA, "native/organs/consolidation.js"));

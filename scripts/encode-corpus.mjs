@@ -15,7 +15,7 @@
 // to be: the gate's read act is not written; the entry's basis says what ran. WHOLE DOCUMENTS ONLY. Resumable, sharded, bounded.
 //
 //   node scripts/encode-corpus.mjs --shard 0/4 [--only <collection>] [--stride N] [--budget-sec S] [--max-bytes B] [--dir <out>]
-//   env: KHORA_HOME (../khora), PHAROS_HOME (../pharos), KHORA_PRIORS_DIR (the priors: janus/priors)
+//   env: KHORA_HOME (default: this repository), PHAROS_HOME (../pharos), KHORA_PRIORS_DIR (the priors: janus/priors)
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -25,7 +25,7 @@ const arg = (k, d = null) => { const i = process.argv.indexOf(k); return i > 0 ?
 const [SI, SN] = arg("--shard", "0/1").split("/").map(Number);
 const BUDGET = Number(arg("--budget-sec", 0)) || Infinity, MAX_BYTES = Number(arg("--max-bytes", 0)) || Infinity, STRIDE = Number(arg("--stride", 1)), LIMIT = Number(arg("--limit", 0)) || Infinity, ONLY = arg("--only");
 const OUT = path.resolve(arg("--dir", path.join(ROOT, "..", "zenodotus-pharos", `marks-${SI}of${SN}`))); fs.mkdirSync(OUT, { recursive: true });
-const KHORA = process.env.KHORA_HOME ? path.resolve(process.env.KHORA_HOME) : path.join(ROOT, "..", "khora");
+const KHORA = process.env.KHORA_HOME ? path.resolve(process.env.KHORA_HOME) : ROOT;
 const PHAROS = process.env.PHAROS_HOME ? path.resolve(process.env.PHAROS_HOME) : path.join(ROOT, "..", "pharos");
 process.env.PHAROS_HOME = PHAROS; process.env.PHAROS_FORMAT ??= "phb";
 const { writeMarks, CANONICAL_FOLD } = await import(path.join(KHORA, "native/the-fold/pharos-fold.mjs"));
