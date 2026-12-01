@@ -137,7 +137,8 @@ async function main() {
     const t = Date.now();
     const entry = readToWeft(b.body, { address: b.file, category: b.category });
     if (entry.skipped || entry.error) { skipped.push({ file: b.file, why: entry.skipped ?? "read_error", detail: entry.error }); console.log(`  SKIP ${path.basename(b.file)} — ${entry.skipped ?? entry.error}`); continue; }
-    const addressed = addressEntry(entry, { file: b.file, text: b.text, prefixChars: b.prefixChars });
+    const { eot, ...kept } = entry;   // the EOT records stay out of the persisted weft: they make an entry several times larger
+    const addressed = addressEntry(kept, { file: b.file, text: b.text, prefixChars: b.prefixChars });
     // append-only: seq continues from the weft's own length; the line is the pass, as appendPass would make it
     const seq = existing.length + out.length;
     const pass = { schema: "WeftEntry@4", seq, ...addressed };
