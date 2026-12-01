@@ -1,6 +1,6 @@
 # RESULTS: placing short messages by the other languages' priors, on main's thread (2026-11-30)
 
-Pre-registration `PREREG-MAIN.md`. Base 4c1eebc8 plus the outcomes commit; real janus priors; one thread per message, no givers; sets **reused** (written 2026-11-24 for the source checkout).
+Pre-registration `PREREG-MAIN.md`. Run on 4c1eebc8 plus the outcomes commit, then **rerun on 7f73ea1a** (main after the English codec change) against main itself: every count in the table is the same in both runs. Real janus priors; one thread per message, no givers; sets **reused** (written 2026-11-24 for the source checkout).
 Counts per set of foreign messages: handled or refused naming their own language (gold), naming another (other), a gap naming none (unnamed), read as English (english).
 
 | set | arm | n | gold | other | unnamed | english |
@@ -16,7 +16,7 @@ English and one-word messages: no change in either split (A 22/22 and 6/6 read a
 
 - Bar 1 (fewer foreign messages read as English): met in A, B and C.
 - Bar 2 (no English or one-word message moves): met.
-- Bar 3, real English chat (NUS SMS, 2,500 of 3,018 by hash order, no language labels, counts only): 891 left undecided by the gate, 357 of those already refused by the thread's count rule, 5 newly treated as not English (4 of them naming one language). Run once, with the rule's code unchanged by Deviation 1.
+- Bar 3, real English chat (NUS SMS, 2,500 of 3,018 by hash order, no language labels, counts only): 891 left undecided by the gate, 5 newly treated as not English (4 of them naming one language); the thread's count rule already refused 357 of the 891 on 4c1eebc8 and 338 on 7f73ea1a.
 - Bar 4: see `../merge-2026-11-30/CHAT-PORT.md`.
 
 Kept failures: two messages gain a wrong language name ("aap kaise hain", romanised Hindi, named Estonian; "tu es mon ami", French, named Spanish). Both are gaps and nothing is read. "no sé" is read in the Irish fold in both arms (the identifier's own answer, not this rule).
@@ -25,7 +25,7 @@ First wiring (before Deviation 1): the same counts, but "tu es mon ami" was read
 
 ## Learned kāraka tables on main's per-language thread: NOT WIRED
 
-One run per arm (set-H spa, fra, ita, reused; the installed `karaka-spa/fra/ita.json`; the tables applied to the reader's rows after the kāraka labels, in a scratch copy):
+One run per arm, on the 4c1eebc8-based tree, not rerun on 7f73ea1a (set-H spa, fra, ita, reused; the installed `karaka-spa/fra/ita.json`; the tables applied to the reader's rows after the kāraka labels, in a scratch copy):
 
 | arm | right | wrong | gap |
 |---|---|---|---|
