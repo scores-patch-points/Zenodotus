@@ -1,5 +1,7 @@
 # The 27 cells — what each one is, and how it is used
 
+> **2026-11-30:** these 27 are the core phaseposts of the grammatical hypercube and recur at every holonic level of meaning, so "no third free axis" below holds within one level: `native/docs/THE-GRAMMATICAL-HYPERCUBE.md`.
+
 A reference, assembled 2026-08-29 under the same discipline as
 `CHAT-POLICIES.md` and its three siblings: **summarize and point, never
 re-derive**. `POLICIES.md` wins on any conflict (P58 for the move space,

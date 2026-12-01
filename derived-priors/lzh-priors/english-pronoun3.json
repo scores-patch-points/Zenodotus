@@ -1,0 +1,128 @@
+{
+ "schema": "EnglishPronoun3@1",
+ "declared": {
+  "singular": "Neut|Sing",
+  "plural": "|Plur"
+ },
+ "classes": {
+  "Neut|Sing": 2011,
+  "|Plur": 1875,
+  "Masc|Sing": 1504,
+  "Fem|Sing": 488,
+  "|Sing": 21
+ },
+ "contexts": {
+  "|Plur": {
+   "subject": {
+    "lemma": "they",
+    "feats": "Case=Nom|Number=Plur|Person=3|PronType=Prs",
+    "n": 1093,
+    "of": 1111
+   },
+   "oblique": {
+    "lemma": "they",
+    "feats": "Case=Acc|Number=Plur|Person=3|PronType=Prs",
+    "n": 339,
+    "of": 343
+   },
+   "possessive": {
+    "lemma": "their",
+    "feats": "Case=Gen|Number=Plur|Person=3|Poss=Yes|PronType=Prs",
+    "n": 407,
+    "of": 421
+   }
+  },
+  "Masc|Sing": {
+   "subject": {
+    "lemma": "he",
+    "feats": "Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs",
+    "n": 827,
+    "of": 832
+   },
+   "possessive": {
+    "lemma": "his",
+    "feats": "Case=Gen|Gender=Masc|Number=Sing|Person=3|Poss=Yes|PronType=Prs",
+    "n": 381,
+    "of": 386
+   },
+   "oblique": {
+    "lemma": "he",
+    "feats": "Case=Acc|Gender=Masc|Number=Sing|Person=3|PronType=Prs",
+    "n": 284,
+    "of": 286
+   }
+  },
+  "Neut|Sing": {
+   "subject": {
+    "lemma": "it",
+    "feats": "Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs",
+    "n": 950,
+    "of": 953
+   },
+   "oblique": {
+    "lemma": "it",
+    "feats": "Case=Acc|Gender=Neut|Number=Sing|Person=3|PronType=Prs",
+    "n": 633,
+    "of": 883
+   },
+   "possessive": {
+    "lemma": "its",
+    "feats": "Case=Gen|Gender=Neut|Number=Sing|Person=3|Poss=Yes|PronType=Prs",
+    "n": 164,
+    "of": 175
+   }
+  },
+  "Fem|Sing": {
+   "oblique": {
+    "lemma": "she",
+    "feats": "Case=Acc|Gender=Fem|Number=Sing|Person=3|PronType=Prs",
+    "n": 108,
+    "of": 112
+   },
+   "subject": {
+    "lemma": "she",
+    "feats": "Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs",
+    "n": 270,
+    "of": 272
+   },
+   "possessive": {
+    "lemma": "her",
+    "feats": "Case=Gen|Gender=Fem|Number=Sing|Person=3|Poss=Yes|PronType=Prs",
+    "n": 102,
+    "of": 104
+   }
+  },
+  "|Sing": {
+   "oblique": {
+    "lemma": "one",
+    "feats": "Number=Sing|Person=3|PronType=Prs",
+    "n": 4,
+    "of": 4
+   },
+   "subject": {
+    "lemma": "one",
+    "feats": "Number=Sing|Person=3|PronType=Prs",
+    "n": 17,
+    "of": 17
+   }
+  }
+ },
+ "default": {
+  "number": "Sing",
+  "counts": {
+   "Sing": 2011,
+   "Plur": 1875
+  },
+  "why": "the commoner of the two named classes among the treebank's third-person personal pronouns; used when the source leaves the antecedent's number unmarked"
+ },
+ "provenance": {
+  "giver": "UD_English-EWT, train split: personal, non-reflexive third-person pronouns, their agreement class and the form each takes as subject, possessive and elsewhere; measured on the train split only",
+  "license": "Attribution-ShareAlike 4.0 International",
+  "source": "https://github.com/UniversalDependencies/UD_English-EWT",
+  "source_file": "en_ewt-ud-train.conllu",
+  "source_sha256": "fa6b2c9fc048273ee52f9609bcdc5880df366b6b72847e01a353259ea78c2a37",
+  "sentences": 12544,
+  "builder": "native/scripts/build-english-pronoun3.mjs",
+  "built_at": "2026-11-25T05:26:26.473Z"
+ }
+}
