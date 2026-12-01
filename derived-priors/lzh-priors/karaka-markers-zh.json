@@ -1,0 +1,41 @@
+{
+ "schema": "KarakaMarkers@1",
+ "table": "zh",
+ "case": {
+  "之": [
+   "sambandha"
+  ]
+ },
+ "mark": {},
+ "evidence": {
+  "之": {
+   "gloss": "'s",
+   "deprel": "case",
+   "upos": "SCONJ",
+   "n": 8072,
+   "allGlosses": [
+    [
+     "'s",
+     8072
+    ]
+   ],
+   "possessive": true
+  }
+ },
+ "provenance": {
+  "giver": "Kyoto University, Classical Chinese UD treebank (UD_Classical_Chinese-Kyoto), the Gloss= of case and mark tokens; the entries are the forms glossed \"'s\" more often than anything else; the mapping possessive -> sambandha is DECLARED (Pāṇini 2.3.50); DECLARED, not measured",
+  "license": "The treebank is licensed under the Creative Commons License Attribution-ShareAlike 4.0 International",
+  "source": "https://github.com/UniversalDependencies/UD_Classical_Chinese-Kyoto",
+  "source_file": "lzh_kyoto-ud-train.conllu",
+  "source_sha256": "1f9b1933c7dea46c720bd4f94ec61188e2c5c2551660e439ed3fd3cc74b52749",
+  "split": "train only",
+  "applies_to_stems": [
+   "lzh",
+   "zh",
+   "cmn",
+   "zho"
+  ],
+  "builder": "khora native/scripts/build-karaka-markers.mjs",
+  "built_at": "2026-11-25T04:32:25.881Z"
+ }
+}
