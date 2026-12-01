@@ -7,7 +7,7 @@
 // grammar whose rowsOf answers from the entry), and the sentences before it are its page, so a pronoun or a dropped subject takes the page's topic exactly as readAtoms
 // does. It holds no parser. A sentence the entry carries no rows for is a typed gap (`no_rows`), and a text the entry's cut does not hold is `cut_disagrees`; neither is
 // silently re-parsed, because a second parse is the very thing this exists to remove (THE-READING-PIPELINE.md: "nothing assembles a second reader").
-// `claimsOf` is the language's grammar's claim extractor (grammar-en / grammar-ud), the one organ the entry does not carry.
+// `claimsOf` is the language's grammar's claim extractor (grammar-ud.js), the one organ the entry does not carry.
 import { readAtoms, cleanText, mapAtoms } from "../organs/read-atoms.js";
 import { resolvePage } from "../organs/coref.js";
 import { resolveWithModel } from "../organs/coref-learned.js";

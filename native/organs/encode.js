@@ -2,7 +2,7 @@
 // Handle: Chomsky, reversed (kernel/eot-realize.js): a deep structure is universal; a language projects it back into speech.
 //
 // encodeCopula({ frame, value, language }) → { text, gaps, by } — a copular fact ("<frame> is <value>") said in `language`:
-//   DECODE the frame with the language's own codec (grammar-en / grammar-ud: UD rows, the frame's words exactly as the asker wrote them —
+//   DECODE the frame with the language's own codec (grammar-ud: UD rows, the frame's words exactly as the asker wrote them —
 //   copied bytes are never translated), ATTACH it as the subject (nsubj) of a clause whose root is the grounded value, take the COPULA from
 //   the language's marker table (UDGrammar@1 `markers`: cop|<value's class>, else cop) and its finite third-person present form from the
 //   language's form table (`forms`), and PLACE every word by the language's measured order parameters (`order`, eot-rich.js::linearize).
@@ -46,12 +46,11 @@ export function formOf(g, upos, lemma, want = {}) {
   return best;
 }
 
-/** The frame's UD rows by the language's own codec (grammar-en for English, grammar-ud for any language whose codec is held), or null. */
+/** The frame's UD rows by the language's own codec (grammar-ud, for any language whose codec is held), or null. */
 async function frameRows(frame, language) {
   const code = /^[a-z]{3}$/.test(String(language ?? "")) ? language : stemOf(language);
-  if (code === "eng") { const GE = await import("../adapters/text/grammar-en.js"); return GE.rowsOf(frame); }
   const { loadGrammar } = await import("../adapters/text/grammar-ud.js");
-  const G = await loadGrammar(iso1Of(code) ?? code, {});
+  const G = await loadGrammar(iso1Of(code) ?? code);
   return G ? G.rowsOf(frame) : null;
 }
 

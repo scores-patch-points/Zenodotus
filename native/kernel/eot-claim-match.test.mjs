@@ -1,10 +1,11 @@
-// eot-claim-match.test.mjs — NL → grammar → EOT → verdict: meaning, not wording. English through grammar-en.js; the matcher sees no words.
+// eot-claim-match.test.mjs — NL → grammar → EOT → verdict: meaning, not wording. English through grammar-ud.js; the matcher sees no words.
 //   node --test native/kernel/eot-claim-match.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
-import { claimsOf } from "../adapters/text/grammar-en.js";
+import { loadGrammar } from "../adapters/text/grammar-ud.js";
 import { verdict, linked } from "./eot-claim-match.js";
 import { janusContradictions } from "../organs/eot-janus.js";
+const EN = await loadGrammar("en"), claimsOf = (t) => EN.claimsOf(t);
 const v = (claim, source) => verdict(claimsOf(claim), claimsOf(source)).v;
 
 test("the same proposition in the other voice is supported; the roles swapped are contradicted", () => {

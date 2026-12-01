@@ -14,7 +14,7 @@
 //
 // MEASURED 2026-10-21, and NOT wired: on UD_English-EWT test gold trees fail these checks about as often as greedy parses (nominal-root 74 vs
 // 80, no-predicate 61 vs 63, verb-modifier 31 vs 58), so a tree-shape gate cannot tell a wrong parse from a right one in web text; revising
-// through it moved UAS 84.52 → 84.40 (20 sentences better, 36 worse). grammar-en.js's claimsOfGated (the gate one layer up, on claims) never
+// through it moved UAS 84.52 → 84.40 (20 sentences better, 36 worse). The same gate one layer up, on claims (claimsOfGated, in the English adapter retired 2026-11-30) never
 // fired on the meaning sets. Kept as the measured negative, so the next gate is built from the layer the errors are in.
 import { analyse, tagWithMargins } from "./ud-parser.js";
 
