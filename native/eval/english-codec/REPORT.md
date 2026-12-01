@@ -2,7 +2,7 @@
 
 `adapters/text/grammar-en.js` is retired. English is read by `grammar-ud.js` `loadGrammar`, like every other language.
 Base commit: `86fc14f2`. "Old" below is that commit, "new" is this branch.
-`origin/main` has since moved to `04542538`: through `b4053e88` a punctuation rule in `ud-parser.js` and `native/chat` changes (tested merged, below), then `karaka-total.mjs` and `eot-rich.js` (a trial merge is clean; **not tested**). **None of that is in the branch, or in any number here except the merged section.**
+Main has moved since; the branch now holds `origin/main` `04c1b58a`. Sections up to "Merged with main" compare against the base; the two merged sections compare against main.
 
 ## What English now needs
 
@@ -144,7 +144,7 @@ Every test file under `native/`, one process per file, old (285 files) and new (
 
 Regex applications in the reader files this change touches (nexus rule 8, counted by pattern, not by a repo gate): 285 → 172.
 
-## Merged with current main
+## Merged with main `b4053e88` (first commit)
 
 Throwaway copies: **main** = `origin/main` `b4053e88`; **merged** = `11418620` merged into it (no conflicts). The second commit (missing priors) is **not** in these numbers; it merges cleanly too.
 
@@ -161,7 +161,27 @@ Every file failing on merged was rerun on main under the same settings: 54 fail 
 
 **The one chat case that got worse.** "Ben lives in Paris." / "Where does Ben live?" The chat turns the question into the two-word probe "Ben lives." and parses that: the new path reads "lives" as a noun (plural of "life"). The retired adapter's verbless re-tag, dropped here, made it a verb. Choices: keep it dropped (measured above: it cost accuracy on EWT dev and test, and helped on PUD), or have the chat read the question itself and not a rewritten probe (the open "question rewrite" item in the chat), or a parser that reads such clauses. That case has now been looked at, so it no longer counts as held out for a fix aimed at it.
 
+## The whole branch merged with main `04542538`
 
+**merged** = branch head `feb06b02` (every commit, including missing priors); **main** = `04542538`. Main's only later commit (`04c1b58a`) changes `CLAUDE.md`.
+
+| | main | merged |
+|---|---|---|
+| test files run / with failures | 56 rerun / 54 | 290 / 56 |
+| answer ratchet (6) | 6 | 6 |
+| the-fold frozen chat set (30): right / wrong / gap | 22 / 1 / 7 | 21 / 1 / 8 |
+| LAS, EWT dev / EWT test / PUD | 77.46 / 78.52 / 79.93 | 78.06 / 78.83 / 79.72 |
+| claims F1, old extractor's gold reading | 65.53 / 67.68 / 61.99 | 65.53 / 67.05 / 61.22 |
+| claims F1, new extractor's gold reading | 65.12 / 67.79 / 62.76 | 66.37 / 68.13 / 62.44 |
+
+Every file failing on merged was rerun on main: 54 fail there with the same counts. **Only `read-page` (1 check) and `read-framed` (3 checks) are new.** The one chat case that got worse is the same ("Where does Ben live?"). Spanish, French, German and Japanese read identically (500 sentences each).
+The test run was interrupted by an application restart after 219 files and finished by a second process (two files at a time, `CHAT_CORPUS=off`), on the same checkout.
+
+## Lines typed in (nexus rule 13)
+
+The suffix-clitic learner in `ud-tokenize.js` uses three typed numbers: at least 5 different stems, cut in at least 0.9 of the words that end that way, at most 4 characters. Varied one at a time on UD_English-EWT train: the length (3 to 8) and the share (0.5 to 0.95) make no difference to what is learned; **the stem count does** (2 or 3 adds `'re`, 6 drops `'ve`, 10 or more leaves fewer). It is declared a typed gap, not derived.
+
+## Rerun
 
 ```bash
 node native/eval/english-codec/parity.mjs --old=<checkout of 86fc14f2> --conllu=<treebank file>
