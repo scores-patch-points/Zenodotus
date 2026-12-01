@@ -1,5 +1,7 @@
 # The wheel: Void / Beings / Fold — the conceptual names
 
+> **2026-11-30:** the three grains named here sit within one holonic level of the grammatical hypercube; a grain is never a level: `native/docs/THE-GRAMMATICAL-HYPERCUBE.md`.
+
 **Standing: nomination.** The one act, named three ways. Written 2026-09-13
 at the user's direction; every line cites the code or law it names, and
 both win any disagreement with it. This is not a new mechanism — it is the
