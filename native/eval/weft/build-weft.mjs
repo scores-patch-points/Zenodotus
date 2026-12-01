@@ -19,7 +19,7 @@ const DEFAULT_ROOT = "/Users/mlacy/Documents/3.0/Zenodotus";
 const CAT = /^(\d\d|derived|legacy|scripts)/;
 
 function argv() {
-  const o = { root: DEFAULT_ROOT, out: path.join(HERE, "weft.jsonl"), shard: null, limit: Infinity, exclude: new Set() };
+  const o = { root: DEFAULT_ROOT, out: path.join(HERE, "weft.jsonl"), shard: null, limit: Infinity, exclude: new Set(), eot: false };
   const a = process.argv.slice(2);
   for (let i = 0; i < a.length; i++) {
     if (a[i] === "--root") o.root = a[++i];
@@ -27,6 +27,7 @@ function argv() {
     else if (a[i] === "--shard") { const [x, n] = a[++i].split("/"); o.shard = { i: Number(x), n: Number(n) }; }
     else if (a[i] === "--limit") o.limit = Number(a[++i]);
     else if (a[i] === "--exclude") o.exclude = new Set(a[++i].split(","));
+    else if (a[i] === "--eot") o.eot = true;   // keep each entry's EOT records in the weft (they make an entry several times larger); left out unless asked
   }
   o.progress = o.out + ".progress.json";
   return o;
@@ -80,7 +81,8 @@ for (const { f, rel } of todo) {
   edges += (entry.edges ?? []).length;
   figures += entry.surprise?.figures ?? 0;               // SEG+EVA: the canonical cycle's surprise gate (read, never implied)
   entry.seq = done.size + n;
-  fs.writeSync(fd, JSON.stringify(entry) + "\n");
+  const { eot, ...kept } = entry;
+  fs.writeSync(fd, JSON.stringify(o.eot ? entry : kept) + "\n");
   n += 1; chars += entry.readCharacters || 0; if (entry.error) errors += 1;
   writeProgress(entry.address, n === todo.length);        // every document — the page moves at once
   if (n % 5 === 0) {
