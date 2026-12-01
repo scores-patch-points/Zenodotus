@@ -181,6 +181,11 @@ The test run was interrupted by an application restart after 219 files and finis
 
 The suffix-clitic learner in `ud-tokenize.js` uses three typed numbers: at least 5 different stems, cut in at least 0.9 of the words that end that way, at most 4 characters. Varied one at a time on UD_English-EWT train: the length (3 to 8) and the share (0.5 to 0.95) make no difference to what is learned; **the stem count does** (2 or 3 adds `'re`, 6 drops `'ve`, 10 or more leaves fewer). It is declared a typed gap, not derived.
 
+## Last check before merging, with main `fee36825`
+
+Since the full run above, main gained `scripts/`, `package.json`, `CLAUDE.md`, a study-and-Classical-Chinese port (new files, and 17 lines in `karaka-total.mjs`). On the merged tree: the 9 test files main added pass; 17 reader test files show only the known failures (`read-page` 1, `read-framed` 3, and `eot-claim-match` 1 that fails on the base too); ratchet 6 of 6; the-fold frozen chat set 21 / 1 / 8. **The full suite was not rerun.**
+`eval/priors-need/measure.mjs`, added by that port, imported the retired adapter: its `system` arm now reads through the generic codec (its REPORT's `system` rows were measured with the old one).
+
 ## Rerun
 
 ```bash

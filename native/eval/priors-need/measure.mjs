@@ -3,7 +3,8 @@
 //     counts                      the word-counts guess
 //     train <N|all> <lex|nolex>   a parser trained here on N sentences
 //     shipped                     ud-parser-eng-ewt + unimorph, no repairs
-//     system                      grammar-en rowsOf, the priors in KHORA_PRIORS_DIR
+//     system                      the reader's English rows (grammar-ud.js loadGrammar), the priors in KHORA_PRIORS_DIR. REPORT.md's "system"
+//                                 rows were measured at 4c1eebc8 with the English adapter since retired (grammar-en.js): a run now is a new row
 //     reader <label>              reading.js readDocument edges, the priors in KHORA_PRIORS_DIR
 //     lang <code> <testfile>      the codec on this machine for a language
 import fs from "node:fs";
@@ -96,8 +97,8 @@ if (arm === "counts") {
   }
   for (const [set, file] of Object.entries(SETS)) report(label, set, score(gold(file), (s) => withOffsets(s.text, (forms) => U.analyse(model, forms))), extra);
 } else if (arm === "system") {
-  const G = await at("adapters/text/grammar-en.js");
-  for (const [set, file] of Object.entries(SETS)) report(`system parser (${G.READER})`, set, score(gold(file), (s) => G.rowsOf(s.text)));
+  const G = await (await at("adapters/text/grammar-ud.js")).loadGrammar("en");
+  for (const [set, file] of Object.entries(SETS)) report("system parser (grammar-ud:en)", set, G ? score(gold(file), (s) => G.rowsOf(s.text)) : { failed: "no English codec" });
 } else if (arm === "reader") {
   const R = await at("reading.js"); const label = args[0];
   for (const [set, file] of Object.entries(SETS)) {
