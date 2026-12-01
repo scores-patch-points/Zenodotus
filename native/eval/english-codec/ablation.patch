@@ -1,0 +1,55 @@
+--- native/adapters/text/grammar-en.js	2026-11-30 11:08:42
++++ native/adapters/text/grammar-en-ablate.js	2026-11-30 11:30:19
+@@ -39,14 +39,14 @@
+ // -est spelling (happiest → happy, saddest → sad, largest → large) whose base the treebank attests as an adjective.
+ const estBases = (f) => [...(/iest$/.test(f) ? [`${f.slice(0, -4)}y`] : []), ...(/([bdgmnprt])\1est$/.test(f) ? [f.slice(0, -4)] : []), f.slice(0, -3), f.slice(0, -2)];
+ function superlativeLemma(r) {
+-  const f = r.form.toLowerCase();
++  const f = r.form.toLowerCase(); if (globalThis.OFF?.has("superlative")) return r;
+   if (r.upos !== "ADJ" || f.length < 5 || !f.endsWith("est") || /Degree=Sup/.test(r.feats ?? "") || String(r.lemma).toLowerCase() !== f || UM.lexicon.form[`${f}|ADJ`]) return r;
+   const base = P.priorLemma({ morphology: { forms: MORPH.forms }, lexicon: UM.lexicon }, r.form, "ADJ") ?? estBases(f).find((b) => UM.lexicon.form[`${b}|ADJ`]);
+   return base ? { ...r, lemma: base, feats: /Degree=/.test(r.feats ?? "") ? r.feats.replace(/Degree=\w+/, "Degree=Sup") : "Degree=Sup" } : r;
+ }
+ const build = (forms, tags) => {
+   // a number and a name are their own lemma ("Jan" is not "January")
+-  if (UM) return U.analyse(UM, forms, tags).map((r) => (r.upos === "NUM" ? { ...r, lemma: r.form.toLowerCase() } : r.upos === "PROPN" ? { ...r, lemma: r.form } : superlativeLemma(r)));
++  if (UM) return U.analyse(UM, forms, tags).map((r) => (r.upos === "NUM" ? { ...r, lemma: r.form.toLowerCase() } : r.upos === "PROPN" && !globalThis.OFF?.has("propnLemma") ? { ...r, lemma: r.form } : superlativeLemma(r)));
+   const words = ["ROOT", ...forms], T = ["ROOT", ...tags];
+   const heads = P.parseSentence(enModel().parser, words, T), labels = P.labelSentence(enModel().labeller, heads, words, T);
+   return forms.map((form, k) => { const { lemma, feats } = P.lemmaAndFeats(enModel().lexicon, form, tags[k]); return { id: k + 1, form, lemma: tags[k] === "NUM" ? form.toLowerCase() : lemma, upos: tags[k], feats, head: heads[k + 1], deprel: labels[k + 1] }; });
+@@ -64,12 +64,12 @@
+   const forms = tk.map((t) => t.form);
+   const tags = UM ? (U.tagWith ? (UM.meta?.lexicon !== undefined ? U.tagWith(UM.tagger, forms, UM.lex, UM.clusters) : P.tagSentence(UM.tagger, forms)) : P.tagSentence(UM.tagger, forms)) : P.tagSentence(enModel().tagger, forms);
+   let fixed = false;
+-  tags.forEach((t, i) => { if (t !== "NUM" && CARDINAL[forms[i].toLowerCase()] != null && /^(VERB|ADJ|NOUN)$/.test(t) && i + 1 < forms.length && /^\p{L}/u.test(forms[i + 1])) { tags[i] = "NUM"; fixed = true; repairs.cardinal++; } });
++  tags.forEach((t, i) => { if (!globalThis.OFF?.has("cardinal") && t !== "NUM" && CARDINAL[forms[i].toLowerCase()] != null && /^(VERB|ADJ|NOUN)$/.test(t) && i + 1 < forms.length && /^\p{L}/u.test(forms[i + 1])) { tags[i] = "NUM"; fixed = true; repairs.cardinal++; } });
+   // 3. "have/has/had" tagged as an auxiliary with no verb after it in the clause is the main verb ("spiders have eight legs")
+-  tags.forEach((t, i) => { if (t === "AUX" && /^(have|has|had)$/i.test(forms[i])) { const next = tags.slice(i + 1).findIndex((x) => /^(VERB|PUNCT)$/.test(x)); if (next < 0 || tags[i + 1 + next] === "PUNCT") { tags[i] = "VERB"; repairs.have = (repairs.have ?? 0) + 1; } } });
+-  hyphenVerbTags(forms, tags);
++  tags.forEach((t, i) => { if (!globalThis.OFF?.has("have") && t === "AUX" && /^(have|has|had)$/i.test(forms[i])) { const next = tags.slice(i + 1).findIndex((x) => /^(VERB|PUNCT)$/.test(x)); if (next < 0 || tags[i + 1 + next] === "PUNCT") { tags[i] = "VERB"; repairs.have = (repairs.have ?? 0) + 1; } } });
++  if (!globalThis.OFF?.has("hyphenVerb")) hyphenVerbTags(forms, tags);
+   let rows = build(forms, tags);
+-  if (!rows.some((r) => /^(VERB|AUX)$/.test(r.upos))) {
++  if (!globalThis.OFF?.has("verbless") && !rows.some((r) => /^(VERB|AUX)$/.test(r.upos))) {
+     const firstNoun = tags.findIndex((t) => /^(NOUN|PROPN|PRON)$/.test(t));
+     const j = firstNoun < 0 ? -1 : forms.findIndex((f, i) => i > firstNoun && /^(NOUN|ADJ)$/.test(tags[i]) && VERBISH.has(f.toLowerCase()) && /(s|ed)$/i.test(f));
+     if (j >= 0) { tags[j] = "VERB"; rows = build(forms, tags); repairs.verb++; fixed = true; }
+@@ -80,15 +80,15 @@
+ // a hyphenated verb the lexicon does not know keeps its prefix and takes its last part's lemma ("out-licensed" → "out-license")
+ const lemmaHyphen = (rows) => { for (const r of rows) if (r.upos === "VERB" && /\p{L}-\p{L}/u.test(r.form) && r.lemma.toLowerCase() === r.form.toLowerCase()) { const i = r.form.lastIndexOf("-"), tail = r.form.slice(i + 1); const t = UM ? U.analyse(UM, [tail], ["VERB"])[0]?.lemma : P.lemmaAndFeats(enModel().lexicon, tail, "VERB").lemma; if (t) r.lemma = `${r.form.slice(0, i + 1).toLowerCase()}${String(t).toLowerCase()}`; } return rows; };
+ function repairRelcl(rows, tk) {
+-  lemmaHyphen(rows);
++  if (!globalThis.OFF?.has("lemmaHyphen")) lemmaHyphen(rows);
+   // 4. a verb with its own auxiliary hung as a relative clause under a nominal root ("Marie Curie was born in 1867" parsed as a name modified
+   //    by "born") is the sentence's verb: a relative clause has a relative pronoun or none, never a finite "was" of its own after the name
+   const root = rows.find((r) => r.head === 0);
+-  if (root && /^(NOUN|PROPN)$/.test(root.upos)) {
++  if (!globalThis.OFF?.has("relcl") && root && /^(NOUN|PROPN)$/.test(root.upos)) {
+     const v = rows.find((r) => r.head === root.id && r.deprel === "acl:relcl" && r.upos === "VERB" && rows.some((a) => a.head === r.id && /^aux/.test(a.deprel)) && !rows.some((a) => a.head === r.id && /^(nsubj|nsubj:pass)$/.test(a.deprel)));
+     if (v) { const pass = rows.some((a) => a.head === v.id && a.deprel === "aux:pass"); v.head = 0; v.deprel = "root"; root.head = v.id; root.deprel = pass ? "nsubj:pass" : "nsubj"; repairs.relcl = (repairs.relcl ?? 0) + 1; }
+   }
+-  repairShape(rows);
++  repairShape(rows, ["doubleObj","reducedRelative"].filter((x) => !globalThis.OFF?.has(x)));
+   rows.forEach((r, k) => { r.start = tk[k].start; r.end = tk[k].end; });
+   return rows;
+ }
