@@ -88,7 +88,7 @@ test("the checker counts point years only: a since-year or a report date is not 
 });
 
 test("the reader gives a figure the sense of the clause it sits in", async () => {
-  const GE = await import("../adapters/text/grammar-en.js");
+  const GE = await (await import("../adapters/text/grammar-ud.js")).loadGrammar("en");
   const fig1 = (t) => GE.claimsOf(t).find((c) => c.rel === "fig" && c.fig.measure !== "date");   // "In 1900 ..." has the year itself as a date figure first
   const past = fig1("Mercury had a radius of 2,440 kilometres in 1900.");
   assert.deepEqual([past.tense, past.time, past.polarity, past.asserted], ["past", ["1900"], "+", true]);
@@ -99,7 +99,7 @@ test("the reader gives a figure the sense of the clause it sits in", async () =>
 });
 
 test("only a bare POINT year is a time of the fact; every other year-bearing phrase is unstated", async () => {
-  const GE = await import("../adapters/text/grammar-en.js");
+  const GE = await (await import("../adapters/text/grammar-ud.js")).loadGrammar("en");
   const figs = (t) => GE.claimsOf(t).filter((c) => c.rel === "fig" && c.fig.measure !== "date");
   const times = (t) => figs(t).map((c) => c.time);
   // points
