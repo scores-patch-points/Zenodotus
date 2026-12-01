@@ -1,0 +1,82 @@
+{
+ "schema": "VoiceSet@1",
+ "split": "H_fresh_fra",
+ "language": "fra",
+ "written": "2026-11-25",
+ "note": "Where- and when-questions about a told place or time, written BEFORE the learned kāraka tables were applied to the voices; measured once without the table and once with it (--attune). Fresh verbs and names. Run with --yes-to-asks.",
+ "threads": [
+  {
+   "id": "vit",
+   "turns": [
+    {
+     "say": "Marie vit dans une maison.",
+     "expect": [
+      "Noté."
+     ]
+    },
+    {
+     "ask": "Où vit Marie ?",
+     "expect": [
+      "Dans une maison.",
+      "Une maison."
+     ]
+    },
+    {
+     "ask": "Qui vit dans une maison ?",
+     "expect": [
+      "Marie."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "arrive",
+   "turns": [
+    {
+     "say": "Luc est arrivé pendant la nuit.",
+     "expect": [
+      "Noté."
+     ]
+    },
+    {
+     "ask": "Quand est arrivé Luc ?",
+     "expect": [
+      "Pendant la nuit.",
+      "La nuit."
+     ]
+    },
+    {
+     "ask": "Qui est arrivé pendant la nuit ?",
+     "expect": [
+      "Luc."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dort",
+   "turns": [
+    {
+     "say": "Paul dort dans le salon.",
+     "expect": [
+      "Noté."
+     ]
+    },
+    {
+     "ask": "Où dort Paul ?",
+     "expect": [
+      "Dans le salon.",
+      "Le salon."
+     ]
+    },
+    {
+     "ask": "Où dort Anne ?",
+     "expect": [
+      "On ne m'a pas dit cela."
+     ]
+    }
+   ]
+  }
+ ],
+ "self": []
+}
