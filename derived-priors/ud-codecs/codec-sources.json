@@ -1,0 +1,82 @@
+{
+ "schema": "CodecSources@1",
+ "law": "A codec is COMPUTED from sources (janus DESIGN-COMPUTED-CODEC.md): each source is one learned codec with its giver, scope and standing. These are the Ancient Greek seeds; a codec is chosen at read time, never by default beyond the one the owner installed.",
+ "sources": [
+  {
+   "id": "grc-combined",
+   "material": "text",
+   "language": "grc",
+   "variety": "mixed",
+   "varietyBasis": "New Testament, Herodotus, poetry, and prose and verse from the Pedalion trees: what the treebanks hold",
+   "period": null,
+   "periodBasis": "not stated by the sources: unknown, never assumed",
+   "giver": {
+    "kind": "treebanks",
+    "name": "UD_Ancient_Greek-PROIEL + UD_Ancient_Greek-Perseus + Pedalion trees",
+    "licence": "CC BY-NC-SA 3.0 / CC BY-NC-SA 2.5 / MIT file, read-me says CC BY-SA 4.0 probably"
+   },
+   "standing": "candidate",
+   "standingBasis": "learned from a corpus: a nomination, never given",
+   "grammar": {
+    "code": "grc"
+   },
+   "dataHash": "dc55c2fb78a88de4319a223278477118b7a2e2896a0149dd8f02be564453ba4b",
+   "dataFile": "the files in trainingFiles, joined in order",
+   "trainingFiles": [
+    "ud/UD_Ancient_Greek-PROIEL/grc_proiel-ud-train.conllu",
+    "ud/UD_Ancient_Greek-Perseus/grc_perseus-ud-train.conllu",
+    "converted/pedalion-train.conllu"
+   ]
+  },
+  {
+   "id": "grc-proiel",
+   "material": "text",
+   "language": "grc",
+   "variety": "new-testament-and-herodotus",
+   "varietyBasis": "the treebank's own contents",
+   "period": null,
+   "periodBasis": "not stated by the sources: unknown, never assumed",
+   "giver": {
+    "kind": "treebank",
+    "name": "UD_Ancient_Greek-PROIEL",
+    "licence": "CC BY-NC-SA 3.0"
+   },
+   "standing": "candidate",
+   "standingBasis": "learned from a corpus: a nomination, never given",
+   "grammar": {
+    "code": "grc",
+    "cacheDir": "grc-proiel"
+   },
+   "dataHash": "216ad9f521adc8230761ef18cbb75f284adb5757ddfcd050eec9ec01ea913d0f",
+   "dataFile": "ud/UD_Ancient_Greek-PROIEL/grc_proiel-ud-train.conllu",
+   "trainingFiles": [
+    "ud/UD_Ancient_Greek-PROIEL/grc_proiel-ud-train.conllu"
+   ]
+  },
+  {
+   "id": "grc-pedalion",
+   "material": "text",
+   "language": "grc",
+   "variety": "pedalion-mixture",
+   "varietyBasis": "named by its source, not by a dialect: the Pedalion trees hold classical to late prose and a good share of verse",
+   "period": null,
+   "periodBasis": "not stated by the sources: unknown, never assumed",
+   "giver": {
+    "kind": "treebank",
+    "name": "Pedalion trees, converted by grc/convert",
+    "licence": "MIT file, read-me says CC BY-SA 4.0 probably; no non-commercial collection in training"
+   },
+   "standing": "candidate",
+   "standingBasis": "learned from a corpus: a nomination, never given",
+   "grammar": {
+    "code": "grc",
+    "cacheDir": "grc-pedalion"
+   },
+   "dataHash": "50da21dfe0bbd20bd942450788ba5c531b85a2852c64f5ded4eaeb7a13eb4be6",
+   "dataFile": "converted/pedalion-train-clean.conllu",
+   "trainingFiles": [
+    "converted/pedalion-train-clean.conllu"
+   ]
+  }
+ ]
+}

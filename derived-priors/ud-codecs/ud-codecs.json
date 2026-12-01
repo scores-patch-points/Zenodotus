@@ -1,0 +1,43 @@
+{
+ "schema": "UDCodecManifest@1",
+ "note": "Zenodotus holds the codecs (the owner, 2026-11-30: a codec lives in Zenodotus; khora is the perception engine). A codec whose sources forbid redistribution is pointed at here and built on the machine that uses it. Only Ancient Greek is filed so far; the other languages' rows are still in janus priors/ud-codecs.json.",
+ "codecs": {
+  "grc": {
+   "code": "grc",
+   "treebank": "UD_Ancient_Greek-Combined",
+   "licence": "includes UD PROIEL (CC BY-NC-SA 3.0) and UD Perseus (CC BY-NC-SA 2.5); Pedalion trees (MIT file, read-me says CC BY-SA 4.0 probably)",
+   "licenceSource": "the sources' own licence files and read-mes, read 2026-11-30",
+   "redistribute": false,
+   "builder": "derived-priors/ud-codecs/grc/build.mjs --variant=combined",
+   "builderNote": "janus scripts/vendor-ud-codec.mjs builds one UD treebank and is not the builder of this codec",
+   "source": {
+    "repo": "UniversalDependencies/UD_Ancient_Greek-PROIEL",
+    "ref": "67c85ccd0db2cf19106a20691e4475b8e1e88047",
+    "file": "grc_proiel-ud-train.conllu",
+    "sha256": "216ad9f521adc8230761ef18cbb75f284adb5757ddfcd050eec9ec01ea913d0f",
+    "lexicon": null
+   },
+   "sources": [
+    "ud-proiel",
+    "ud-perseus",
+    "pedalion",
+    "euthyphro (test only)"
+   ],
+   "variants": [
+    "grc-proiel",
+    "grc-pedalion"
+   ],
+   "variantsRegistry": "derived-priors/ud-codecs/codec-sources.json",
+   "files": [
+    "ud-parser-grc-ancient-greek-combined.json.gz",
+    "ud-tokenizer-grc.json.gz",
+    "ud-grammar-grc.json.gz",
+    "ud-summary-grc.json"
+   ],
+   "scores": {
+    "see": "grc/SCORES.md",
+    "parser": null
+   }
+  }
+ }
+}
