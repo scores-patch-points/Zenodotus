@@ -1,0 +1,80 @@
+{
+ "schema": "GlossGiversManifest@1",
+ "language": "lzh",
+ "built_at": "2026-11-25T04:03:07.297Z",
+ "builder": "khora native/scripts/build-gloss-givers.mjs",
+ "givers": [
+  {
+   "id": "kyoto-gloss",
+   "order": 1,
+   "url": "https://github.com/UniversalDependencies/UD_Classical_Chinese-Kyoto",
+   "license": "The treebank is licensed under the Creative Commons License Attribution-ShareAlike 4.0 International.",
+   "fetched": "2026-11-25",
+   "source_file": "lzh_kyoto-ud-train.conllu",
+   "source_sha256": "1f9b1933c7dea46c720bd4f94ec61188e2c5c2551660e439ed3fd3cc74b52749",
+   "derived": {
+    "file": "gloss-kyoto-lzh.json",
+    "sha256": "9a2f25f8aa8282abaa483d216b9d12f7ce3b7fc9a1da6836b80bcb087dea304f",
+    "bytes": 507508,
+    "entries": 8825
+   },
+   "status": "declared"
+  },
+  {
+   "id": "unihan",
+   "order": 2,
+   "url": "https://www.unicode.org/Public/UCD/latest/ucd/Unihan.zip",
+   "license": "Unicode Terms of Use (https://www.unicode.org/terms_of_use.html)",
+   "fetched": "2026-11-25",
+   "source_files": [
+    {
+     "file": "Unihan_Readings.txt",
+     "sha256": "9d39995b5de714e8ce93716ed5d15eaa0792d68e407cdf8a0add2893b8f4150b"
+    },
+    {
+     "file": "Unihan_NumericValues.txt",
+     "sha256": "ea986cec09192efa3b527049fca964682b394d42b0ce0e15dbe1321dec2dc7e6"
+    },
+    {
+     "file": "Unihan_Variants.txt",
+     "sha256": "4ccfd34b08ac7b9c14353f6668ba43e3796d85c4cdce7952b635be16015aafa2"
+    }
+   ],
+   "derived": {
+    "file": "gloss-unihan.json",
+    "sha256": "b915b43b06a5d3f2287aa3ffb0b2a044ef2c92d73d93994df7c5e2f11e366ded",
+    "bytes": 1114456,
+    "entries": 23310
+   },
+   "status": "declared"
+  },
+  {
+   "id": "cc-cedict",
+   "order": 3,
+   "url": "https://www.mdbg.net/chinese/export/cedict/cedict_1_0_ts_utf-8_mdbg.zip",
+   "license": "CC BY-SA 4.0",
+   "fetched": "2026-11-25",
+   "source_file": "cedict_ts.u8",
+   "source_sha256": "503a4ff582151982e26cec50e6988403614a3e48975f88a293b2c50b624ca243",
+   "derived": {
+    "file": "gloss-cedict.json",
+    "sha256": "7edd5bf40895e487b0427d70022ac38c41f2741010eab5fb7966f2685d81bd53",
+    "bytes": 12721387,
+    "entries": 122892
+   },
+   "status": "declared"
+  },
+  {
+   "id": "wiktionary",
+   "order": 4,
+   "note": "English Wiktionary through native/organs/wikt-slim.js; the slim pack of 2026-10-01 holds no Chinese entries (checked for lzh, och, zh, cmn on 2026-11-25), so it is ASKED and answers nothing until a pack with Chinese is installed",
+   "status": "asked, empty"
+  },
+  {
+   "id": "shuowen",
+   "order": 5,
+   "note": "optional, later: Xu Shen, Shuowen Jiezi (public domain), read recursively through the same codec; the corpus copy is in Zenodotus 11-multi-language/chinese-originals",
+   "status": "not built"
+  }
+ ]
+}
