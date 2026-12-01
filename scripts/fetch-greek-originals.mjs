@@ -6,86 +6,97 @@
 //
 // Wikisource splits the epics, histories and long prose works into one subpage
 // per book; those are enumerated live with list=allpages and concatenated in
-// Greek alphabetical order. A work that is a single page is fetched directly.
+// book order. A work that is a single page is fetched directly.
+//
+// Each work declares the `author` its Wikisource page headers must name. A work
+// with a wrong author, or with any page missing, is rejected and its file left
+// as it was (see lib/wikisource.mjs).
 //
 //   node scripts/fetch-greek-originals.mjs
 
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { wordsIn, sleep, slugify } from './lib/corpus-util.mjs';
+import { wordsIn } from './lib/corpus-util.mjs';
+import { mediaWikiApi, gatherWork, WorkRejected } from './lib/wikisource.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, '11-multi-language', 'greek-originals');
 const API = 'https://el.wikisource.org/w/api.php';
 
-// Greek alphabet order, used to sort enumerated subpages.
+// Books Wikisource names by letter or by title, listed in reading order. The
+// list is also the completeness check.
 const GREEK_UPPER = 'ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ'.split('');
 const GREEK_LOWER = 'αβγδεζηθικλμνξοπρστυφχψω'.split('');
+const HERODOTUS_BOOKS = ['Κλειώ', 'Ευτέρπη', 'Θάλεια', 'Μελπομένη', 'Τερψιχόρη', 'Ερατώ', 'Πολύμνια', 'Ουρανία', 'Καλλιόπη'];
+const METAPHYSICS_BOOKS = ['Α', 'α', 'Β', 'Γ', 'Δ', 'Ε', 'Ζ', 'Η', 'Θ', 'Ι', 'ΙΑ', 'ΙΒ', 'ΙΓ', 'ΙΔ'];
 
 const WORKS = [
   // Epics — one file per work, 24 books each
-  { slug: 'homer-iliad', title: 'Ὅμηρος, Ἰλιάς (Iliad, Ancient Greek)', prefix: 'Ιλιάς/', order: GREEK_UPPER },
-  { slug: 'homer-odyssey', title: 'Ὅμηρος, Ὀδύσσεια (Odyssey, Ancient Greek)', prefix: 'Οδύσσεια/', order: GREEK_LOWER },
+  { slug: 'homer-iliad', title: 'Ὅμηρος, Ἰλιάς (Iliad, Ancient Greek)', prefix: 'Ιλιάς/', order: GREEK_UPPER, author: 'Όμηρος' },
+  { slug: 'homer-odyssey', title: 'Ὅμηρος, Ὀδύσσεια (Odyssey, Ancient Greek)', prefix: 'Οδύσσεια/', order: GREEK_LOWER, author: 'Όμηρος' },
 
   // Tragedy — single pages
-  { slug: 'aeschylus-agamemnon', title: 'Αἰσχύλος, Ἀγαμέμνων', page: 'Αγαμέμνων' },
-  { slug: 'aeschylus-choephori', title: 'Αἰσχύλος, Χοηφόροι', page: 'Χοηφόροι' },
-  { slug: 'aeschylus-eumenides', title: 'Αἰσχύλος, Εὐμενίδες', page: 'Ευμενίδες' },
-  { slug: 'aeschylus-prometheus-bound', title: 'Αἰσχύλος, Προμηθεὺς Δεσμώτης', page: 'Προμηθεύς_Δεσμώτης' },
-  { slug: 'sophocles-oedipus-rex', title: 'Σοφοκλῆς, Οἰδίπους Τύραννος', page: 'Οιδίπους_Τύραννος' },
-  { slug: 'sophocles-oedipus-colonus', title: 'Σοφοκλῆς, Οἰδίπους ἐπὶ Κολωνῷ', page: 'Οιδίπους_επί_Κολωνώ' },
-  { slug: 'sophocles-antigone', title: 'Σοφοκλῆς, Ἀντιγόνη', page: 'Αντιγόνη' },
-  { slug: 'sophocles-philoctetes', title: 'Σοφοκλῆς, Φιλοκτήτης', page: 'Φιλοκτήτης' },
-  { slug: 'sophocles-ajax', title: 'Σοφοκλῆς, Αἴας', page: 'Αίας' },
-  { slug: 'euripides-hippolytus', title: 'Εὐριπίδης, Ἱππόλυτος', page: 'Ιππόλυτος' },
-  { slug: 'euripides-bacchae', title: 'Εὐριπίδης, Βάκχαι', page: 'Βάκχαι' },
-  { slug: 'euripides-medea', title: 'Εὐριπίδης, Μήδεια', page: 'Μήδεια' },
-  { slug: 'aristophanes-clouds', title: 'Ἀριστοφάνης, Νεφέλαι', page: 'Νεφέλαι' },
-  { slug: 'aristophanes-birds', title: 'Ἀριστοφάνης, Ὄρνιθες', page: 'Όρνιθες' },
-  { slug: 'aristophanes-frogs', title: 'Ἀριστοφάνης, Βάτραχοι', page: 'Βάτραχοι' },
+  { slug: 'aeschylus-agamemnon', title: 'Αἰσχύλος, Ἀγαμέμνων', page: 'Αγαμέμνων', author: 'Αισχύλος' },
+  { slug: 'aeschylus-choephori', title: 'Αἰσχύλος, Χοηφόροι', page: 'Χοηφόροι', author: 'Αισχύλος' },
+  { slug: 'aeschylus-eumenides', title: 'Αἰσχύλος, Εὐμενίδες', page: 'Ευμενίδες', author: 'Αισχύλος' },
+  { slug: 'aeschylus-prometheus-bound', title: 'Αἰσχύλος, Προμηθεὺς Δεσμώτης', page: 'Προμηθεύς_Δεσμώτης', author: 'Αισχύλος' },
+  { slug: 'sophocles-oedipus-rex', title: 'Σοφοκλῆς, Οἰδίπους Τύραννος', page: 'Οιδίπους_Τύραννος', author: 'Σοφοκλής' },
+  { slug: 'sophocles-oedipus-colonus', title: 'Σοφοκλῆς, Οἰδίπους ἐπὶ Κολωνῷ', page: 'Οιδίπους_επί_Κολωνώ', author: 'Σοφοκλής' },
+  { slug: 'sophocles-antigone', title: 'Σοφοκλῆς, Ἀντιγόνη', page: 'Αντιγόνη', author: 'Σοφοκλής' },
+  { slug: 'sophocles-philoctetes', title: 'Σοφοκλῆς, Φιλοκτήτης', page: 'Φιλοκτήτης', author: 'Σοφοκλής' },
+  { slug: 'sophocles-ajax', title: 'Σοφοκλῆς, Αἴας', page: 'Αίας', author: 'Σοφοκλής' },
+  { slug: 'euripides-hippolytus', title: 'Εὐριπίδης, Ἱππόλυτος', page: 'Ιππόλυτος', author: 'Ευριπίδης' },
+  { slug: 'euripides-bacchae', title: 'Εὐριπίδης, Βάκχαι', page: 'Βάκχαι', author: 'Ευριπίδης' },
+  { slug: 'euripides-medea', title: 'Εὐριπίδης, Μήδεια', page: 'Μήδεια', author: 'Ευριπίδης' },
+  { slug: 'aristophanes-clouds', title: 'Ἀριστοφάνης, Νεφέλαι', page: 'Νεφέλαι', author: 'Αριστοφάνης' },
+  { slug: 'aristophanes-birds', title: 'Ἀριστοφάνης, Ὄρνιθες', page: 'Όρνιθες', author: 'Αριστοφάνης' },
+  { slug: 'aristophanes-frogs', title: 'Ἀριστοφάνης, Βάτραχοι', page: 'Βάτραχοι', author: 'Αριστοφάνης' },
 
   // History — subpages
-  { slug: 'herodotus-histories', title: 'Ἡρόδοτος, Ἱστορίαι', prefix: 'Ιστορίαι/', order: null },
-  { slug: 'thucydides-history', title: 'Θουκυδίδης, Ἱστορία τοῦ Πελοποννησιακοῦ Πολέμου', prefix: 'Ιστορία του Πελοποννησιακού Πολέμου/', order: GREEK_UPPER },
+  { slug: 'herodotus-histories', title: 'Ἡρόδοτος, Ἱστορίαι', prefix: 'Ιστορίαι (Ηροδότου)/', order: HERODOTUS_BOOKS, author: 'Ηρόδοτος' },
+  // The bare title "Ιστορίαι" is Polybius.
+  { slug: 'polybius-histories', title: 'Πολύβιος, Ἱστορίαι', prefix: 'Ιστορίαι/', author: 'Πολύβιος' },
+  { slug: 'thucydides-history', title: 'Θουκυδίδης, Ἱστορία τοῦ Πελοποννησιακοῦ Πολέμου', prefix: 'Ιστορία του Πελοποννησιακού Πολέμου/', author: 'Θουκυδίδης' },
 
   // Plato — Republic as subpages, dialogues as single pages
-  { slug: 'plato-republic', title: 'Πλάτων, Πολιτεία', prefix: 'Πολιτεία/', order: GREEK_UPPER },
-  { slug: 'plato-meno', title: 'Πλάτων, Μένων', page: 'Μένων' },
-  { slug: 'plato-apology', title: 'Πλάτων, Ἀπολογία Σωκράτους', page: 'Απολογία' },
-  { slug: 'plato-crito', title: 'Πλάτων, Κρίτων', page: 'Κρίτων' },
-  { slug: 'plato-phaedo', title: 'Πλάτων, Φαίδων', page: 'Φαίδων' },
-  { slug: 'plato-phaedrus', title: 'Πλάτων, Φαῖδρος', page: 'Φαίδρος' },
-  { slug: 'plato-theaetetus', title: 'Πλάτων, Θεαίτητος', page: 'Θεαίτητος' },
-  { slug: 'plato-sophist', title: 'Πλάτων, Σοφιστής', page: 'Σοφιστής' },
-  { slug: 'plato-timaeus', title: 'Πλάτων, Τίμαιος', page: 'Τίμαιος' },
-  { slug: 'plato-gorgias', title: 'Πλάτων, Γοργίας', page: 'Γοργίας_(Πλάτων)' },
-  { slug: 'plato-symposium', title: 'Πλάτων, Συμπόσιον', page: 'Συμπόσιον_(Πλάτων)' },
-  { slug: 'plato-parmenides', title: 'Πλάτων, Παρμενίδης', page: 'Παρμενίδης_(Πλάτων)' },
+  { slug: 'plato-republic', title: 'Πλάτων, Πολιτεία', prefix: 'Πολιτεία/', author: 'Πλάτων' },
+  { slug: 'plato-meno', title: 'Πλάτων, Μένων', page: 'Μένων', author: 'Πλάτων' },
+  { slug: 'plato-apology', title: 'Πλάτων, Ἀπολογία Σωκράτους', page: 'Απολογία_Σωκράτους_(Πλάτων)', author: 'Πλάτων' },
+  { slug: 'plato-crito', title: 'Πλάτων, Κρίτων', page: 'Κρίτων', author: 'Πλάτων' },
+  { slug: 'plato-phaedo', title: 'Πλάτων, Φαίδων', page: 'Φαίδων', author: 'Πλάτων' },
+  { slug: 'plato-phaedrus', title: 'Πλάτων, Φαῖδρος', page: 'Φαίδρος', author: 'Πλάτων' },
+  { slug: 'plato-theaetetus', title: 'Πλάτων, Θεαίτητος', page: 'Θεαίτητος', author: 'Πλάτων' },
+  { slug: 'plato-sophist', title: 'Πλάτων, Σοφιστής', page: 'Σοφιστής', author: 'Πλάτων' },
+  { slug: 'plato-timaeus', title: 'Πλάτων, Τίμαιος', page: 'Τίμαιος', author: 'Πλάτων' },
+  { slug: 'plato-gorgias', title: 'Πλάτων, Γοργίας', page: 'Γοργίας_(Πλάτων)', author: 'Πλάτων' },
+  { slug: 'plato-symposium', title: 'Πλάτων, Συμπόσιον', page: 'Συμπόσιον_(Πλάτων)', author: 'Πλάτων' },
+  { slug: 'plato-parmenides', title: 'Πλάτων, Παρμενίδης', page: 'Παρμενίδης_(Πλάτων)', author: 'Πλάτων' },
 
   // Aristotle — what Greek Wikisource carries
-  { slug: 'aristotle-categories', title: 'Ἀριστοτέλης, Κατηγορίαι', page: 'Κατηγορίαι' },
-  { slug: 'aristotle-poetics', title: 'Ἀριστοτέλης, Περὶ Ποιητικῆς', page: 'Περί_Ποιητικής' },
-  { slug: 'aristotle-metaphysics', title: 'Ἀριστοτέλης, Μεταφυσικά', prefix: 'Μεταφυσικά/Βιβλίο ', order: null },
-  { slug: 'aristotle-nicomachean-ethics', title: 'Ἀριστοτέλης, Ἠθικὰ Νικομάχεια', prefix: 'Ηθικά_Νικομάχεια/', order: null },
-  { slug: 'aristotle-politics', title: 'Ἀριστοτέλης, Πολιτικά', prefix: 'Πολιτικά/', order: GREEK_UPPER },
-  { slug: 'aristotle-de-anima', title: 'Ἀριστοτέλης, Περὶ Ψυχῆς', prefix: 'Περί_ψυχής/', order: GREEK_UPPER },
+  { slug: 'aristotle-categories', title: 'Ἀριστοτέλης, Κατηγορίαι', page: 'Κατηγορίαι', author: 'Αριστοτέλης' },
+  { slug: 'aristotle-poetics', title: 'Ἀριστοτέλης, Περὶ Ποιητικῆς', page: 'Περί_Ποιητικής', author: 'Αριστοτέλης' },
+  { slug: 'aristotle-metaphysics', title: 'Ἀριστοτέλης, Μεταφυσικά', prefix: 'Μεταφυσικά/Βιβλίο ', order: METAPHYSICS_BOOKS, author: 'Αριστοτέλης' },
+  { slug: 'aristotle-nicomachean-ethics', title: 'Ἀριστοτέλης, Ἠθικὰ Νικομάχεια', prefix: 'Ηθικά_Νικομάχεια/', author: 'Αριστοτέλης' },
+  { slug: 'aristotle-politics', title: 'Ἀριστοτέλης, Πολιτικά', prefix: 'Πολιτικά/', author: 'Αριστοτέλης' },
+  { slug: 'aristotle-de-anima', title: 'Ἀριστοτέλης, Περὶ Ψυχῆς', prefix: 'Περί_ψυχής/', author: 'Αριστοτέλης' },
 
   // Lyric poetry — the Greek poetry the seminar reads. Sappho's poems are
   // short individual lyrics; they are combined into one document (the way a
   // fragmentary corpus is read) so the collection clears the 600-word floor
   // while every poem is preserved whole.
-  { slug: 'sappho-poems', title: 'Σαπφώ, ποιήματα καὶ ἀποσπάσματα (Sappho, poems and fragments)', pages: ['Ύμνος_προς_την_Αφροδίτη', 'Ύμνοι_και_Επιθαλάμια', 'Επιγράμματα_Σαπφούς', 'Άλλος_θεός_μου_φαίνεται_εκείνος'] },
-  { slug: 'pindar-olympian-odes', title: 'Πίνδαρος, Ὀλυμπιόνικοι', page: 'Ολυμπιόνικοι' },
-  { slug: 'pindar-pythian-odes', title: 'Πίνδαρος, Πυθιόνικαι', page: 'Πυθιόνικοι' },
-  { slug: 'pindar-nemean-odes', title: 'Πίνδαρος, Νεμεόνικοι', page: 'Νεμεόνικοι' },
-  { slug: 'pindar-isthmian-odes', title: 'Πίνδαρος, Ἰσθμιόνικοι', page: 'Ισθμιόνικοι' },
+  { slug: 'sappho-poems', title: 'Σαπφώ, ποιήματα καὶ ἀποσπάσματα (Sappho, poems and fragments)', pages: ['Ύμνος_προς_την_Αφροδίτη', 'Ύμνοι_και_Επιθαλάμια', 'Επιγράμματα_Σαπφούς', 'Άλλος_θεός_μου_φαίνεται_εκείνος'], author: 'Σαπφώ' },
+  { slug: 'pindar-olympian-odes', title: 'Πίνδαρος, Ὀλυμπιόνικοι', page: 'Ολυμπιόνικοι', author: 'Πίνδαρος' },
+  { slug: 'pindar-pythian-odes', title: 'Πίνδαρος, Πυθιόνικαι', page: 'Πυθιόνικοι', author: 'Πίνδαρος' },
+  { slug: 'pindar-nemean-odes', title: 'Πίνδαρος, Νεμεόνικοι', page: 'Νεμεόνικοι', author: 'Πίνδαρος' },
+  { slug: 'pindar-isthmian-odes', title: 'Πίνδαρος, Ἰσθμιόνικοι', page: 'Ισθμιόνικοι', author: 'Πίνδαρος' },
 
-  // Hellenistic / Roman-era Greek
-  { slug: 'epictetus-enchiridion', title: 'Ἐπίκτητος, Ἐγχειρίδιον', page: 'Εγχειρίδιον' },
-  { slug: 'epictetus-discourses', title: 'Ἐπίκτητος, Διατριβαί', prefix: 'Διατριβαί/', order: null },
-  { slug: 'plotinus-enneads', title: 'Πλωτῖνος, Ἐννεάδες', prefix: 'Εννεάδες/', order: null },
+  // Hellenistic / Roman-era Greek. Arrian wrote the Discourses down, and the
+  // page headers name him.
+  { slug: 'epictetus-enchiridion', title: 'Ἐπίκτητος, Ἐγχειρίδιον', page: 'Εγχειρίδιον', author: 'Επίκτητος' },
+  { slug: 'epictetus-discourses', title: 'Ἐπίκτητος, Διατριβαί', prefix: 'Διατριβαί/', author: 'Αρριανός' },
+  { slug: 'plotinus-enneads', title: 'Πλωτῖνος, Ἐννεάδες', prefix: 'Εννεάδες/', author: 'Πλωτίνος' },
 ];
 
 function cleanHtml(html) {
@@ -108,73 +119,23 @@ function cleanHtml(html) {
     .trim();
 }
 
-async function apiGet(params, retries = 4) {
-  const url = `${API}?${new URLSearchParams({ format: 'json', ...params })}`;
-  for (let attempt = 0; attempt < retries; attempt++) {
-    try {
-      const res = await fetch(url, { headers: { 'User-Agent': 'live_priors corpus builder (educational corpus)' } });
-      if (res.status === 429) { await sleep(4000 * (attempt + 1)); continue; }
-      if (res.ok) return await res.json();
-    } catch { /* retry */ }
-    await sleep(1500);
-  }
-  return null;
-}
-
-async function parsePage(page) {
-  const data = await apiGet({ action: 'parse', page, prop: 'text', redirects: '1' });
-  const html = data?.parse?.text?.['*'];
-  if (!html) return null;
-  const text = cleanHtml(html);
-  return text.length ? text : null;
-}
-
-async function subpages(prefix) {
-  const data = await apiGet({ action: 'query', list: 'allpages', apprefix: prefix, aplimit: '500' });
-  return (data?.query?.allpages || []).map(p => p.title);
-}
-
-function sortSubpages(titles, order) {
-  if (!order) return titles.slice().sort((a, b) => a.localeCompare(b, 'el'));
-  const key = t => {
-    const last = t.split('/').filter(Boolean).pop() || '';
-    const ch = last[0];
-    const i = order.indexOf(ch);
-    return i === -1 ? 999 : i;
-  };
-  return titles.slice().sort((a, b) => key(a) - key(b) || a.localeCompare(b, 'el'));
-}
+const apiGet = mediaWikiApi(API, { userAgent: 'live_priors corpus builder (educational corpus)' });
 
 async function pull(work, manifest) {
   process.stdout.write(`  ${work.slug}... `);
-  let parts = [];
-  if (work.pages) {
-    for (const p of work.pages) {
-      const t = await parsePage(p);
-      if (t) parts.push({ title: p, text: t });
-      await sleep(450);
-    }
-  } else if (work.page) {
-    const t = await parsePage(work.page);
-    if (t) parts = [{ title: work.page, text: t }];
-    await sleep(500);
-  } else {
-    const titles = sortSubpages(await subpages(work.prefix), work.order);
-    if (!titles.length) {
-      console.log(`NO SUBPAGES for prefix "${work.prefix}"`);
-      manifest.rejected.push({ slug: work.slug, title: work.title, reason: 'no_subpages', prefix: work.prefix });
-      return;
-    }
-    for (const title of titles) {
-      const t = await parsePage(title);
-      if (t) parts.push({ title, text: t });
-      await sleep(450);
-    }
+  let parts;
+  try {
+    parts = await gatherWork(apiGet, work, cleanHtml);
+  } catch (e) {
+    if (!(e instanceof WorkRejected)) throw e;
+    console.log(`REJECTED: ${e.reason} ${JSON.stringify(e.detail)}`);
+    manifest.rejected.push({ slug: work.slug, title: work.title, reason: e.reason, ...e.detail });
+    return;
   }
 
   const body = parts.map(p => `${p.title}\n\n${p.text}`).join('\n\n' + '─'.repeat(60) + '\n\n');
   const words = wordsIn(body);
-  if (!parts.length || words < 600) {
+  if (words < 600) {
     console.log(`too short (${words} words)`);
     manifest.rejected.push({ slug: work.slug, title: work.title, reason: 'under_600_words', words });
     return;
