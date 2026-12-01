@@ -5,9 +5,9 @@
   "tag": "priors-v1"
  },
  "audited": "2026-12-01",
- "note": "Only files whose licence allows redistribution. Each keeps its own licence (see NOTICE.md). A row with \"modified\" differs from the source copy: entries holding e-mail addresses were removed, other contact details redacted (Microsoft Presidio), or a local path shortened.",
+ "note": "Only files whose licence allows redistribution. Each keeps its own licence (see NOTICE.md). A row with \"modified\" differs from the copy it was built into: entries holding e-mail addresses or runs of 9 or more digits were removed, other contact details redacted (Microsoft Presidio), or a local path shortened. A row with \"rebuilt\" is not the file of the source folder: it was built again from shareable data for this release.",
  "redaction": {
-  "method": "Microsoft Presidio (analyzer and anonymizer) with spaCy en_core_web_sm, run with network access denied. Every key and string value outside the kept provenance fields was analyzed. An entry (a key or value, with what it holds) containing an e-mail address (the EMAIL_ADDRESS entity, or the added EMAIL_SHAPED recognizer for any local@label.label token), or a piece with its \"@\" of such an address, was removed whole; every other remaining hit was replaced by \"<ENTITY_n>\", one number per distinct value. PERSON, LOCATION, DATE_TIME and NRP were not asked for: names are word-list content. No score threshold; the false-positive filters are listed under \"filters\".",
+  "method": "Microsoft Presidio (analyzer and anonymizer) with spaCy en_core_web_sm, run with network access denied. Every key and string value outside the kept provenance fields was analyzed. An entry (a key or value, with what it holds) containing an e-mail address (the EMAIL_ADDRESS entity, or the added EMAIL_SHAPED recognizer for any local@label.label token), or a piece with its \"@\" of such an address, was removed whole; so was an entry holding a run of 9 or more digits (the added LONG_DIGITS recognizer; the 9 is typed in, taken from an earlier scrub rule of this project), content addresses excepted; every other remaining hit was replaced by \"<ENTITY_n>\", one number per distinct value. PERSON, LOCATION, DATE_TIME and NRP were not asked for: names are word-list content. No score threshold; the false-positive filters are listed under \"filters\".",
   "versions": {
    "presidio-analyzer": "2.2.366",
    "presidio-anonymizer": "2.2.366",
@@ -30,7 +30,8 @@
    "CRYPTO",
    "MEDICAL_LICENSE",
    "HANDLE",
-   "EMAIL_SHAPED"
+   "EMAIL_SHAPED",
+   "LONG_DIGITS"
   ],
   "keptFields": [
    "provenance",
@@ -50,36 +51,36 @@
   "filters": {
    "HANDLE | F5 \"@name\" in a source-code vocabulary (a Ruby instance variable or a decorator, not a person's handle)": 24,
    "IP_ADDRESS | F4 the bare token \"::\" (IPv6 unspecified address)": 45,
+   "LONG_DIGITS | F10 a run of digits inside a content address (a SHA-256 or a 16-hex-digit node id) that cites source bytes": 350,
    "MEDICAL_LICENSE | F2 begins or ends inside a longer run of letters or digits": 28,
    "PHONE_NUMBER | F2 begins or ends inside a longer run of letters or digits": 30,
-   "PHONE_NUMBER | F8 a telephone hit with fewer than 7 digits (years, decimals, counts). The 7 is typed in": 528,
+   "PHONE_NUMBER | F8 a telephone hit with fewer than 7 digits (years, decimals, counts). The 7 is typed in": 567,
    "PHONE_NUMBER | F9 a telephone hit that is a range of two years or a day.month.year date": 38,
    "URL | F1 inside a parser feature-template name": 1664254,
-   "URL | F2 begins or ends inside a longer run of letters or digits": 60323,
+   "URL | F2 begins or ends inside a longer run of letters or digits": 60707,
    "URL | F6 an abbreviation written with dots: no scheme, \"www\" or path, and either in a list of abbreviations, or with a one-letter part and not ending .com, .net or .org (those three are typed in)": 220,
-   "US_BANK_NUMBER | F3 a pattern Presidio itself names weak or very weak for US licence, bank, passport or SSN numbers (any bare number or code)": 1506,
-   "US_DRIVER_LICENSE | F1 inside a parser feature-template name": 607111,
-   "US_DRIVER_LICENSE | F3 a pattern Presidio itself names weak or very weak for US licence, bank, passport or SSN numbers (any bare number or code)": 16867,
-   "US_PASSPORT | F3 a pattern Presidio itself names weak or very weak for US licence, bank, passport or SSN numbers (any bare number or code)": 99,
-   "US_SSN | F3 a pattern Presidio itself names weak or very weak for US licence, bank, passport or SSN numbers (any bare number or code)": 81
+   "US_BANK_NUMBER | F3 a pattern Presidio itself names weak or very weak for US licence, bank, passport or SSN numbers (any bare number or code)": 1152,
+   "US_DRIVER_LICENSE | F1 inside a parser feature-template name": 613171,
+   "US_DRIVER_LICENSE | F3 a pattern Presidio itself names weak or very weak for US licence, bank, passport or SSN numbers (any bare number or code)": 17198,
+   "US_SSN | F3 a pattern Presidio itself names weak or very weak for US licence, bank, passport or SSN numbers (any bare number or code)": 65
   }
  },
  "assets": [
   {
    "name": "priors-v1-core.tar.gz",
    "set": "core",
-   "sha256": "f9bcda23ab223640a1d67c541a077062f02f00ac45e47df7be4f4175fcaa89bb",
-   "bytes": 16083044,
-   "files": 52,
-   "unpackedBytes": 37443591
+   "sha256": "87120dd18c8280546ada17d2f638bfd995ec176b0faa4232d7adb0dd6e8b11c4",
+   "bytes": 20027658,
+   "files": 53,
+   "unpackedBytes": 53512007
   },
   {
    "name": "priors-v1-rest.tar.gz",
    "set": "rest",
-   "sha256": "cee27a63de456f92b56708bc0d1e341ef47d91042335e62c2791d8c17158f417",
-   "bytes": 254634925,
+   "sha256": "11d7030526fbcc934975cc2d510cbce69a888e0fc39f01e079d480e69cd1d115",
+   "bytes": 254632321,
    "files": 618,
-   "unpackedBytes": 276758027
+   "unpackedBytes": 276755078
   }
  ],
  "files": [
@@ -1100,6 +1101,34 @@
    "asset": "priors-v1-rest.tar.gz"
   },
   {
+   "path": "parser-eng-ewt.json",
+   "sha256": "b90edb48cc404c5d34f87ff1bc7dc5c5713b57548bd8a432cfb4e8dbd5301f2a",
+   "bytes": 16070120,
+   "licence": "CC BY-SA 4.0",
+   "giver": "Universal Dependencies UD_English-EWT (train split only): retrained 2026-12-01 for this release",
+   "asset": "priors-v1-core.tar.gz",
+   "note": "rebuilt: replaces the parser of the same name in the source folder, which is not shared (480 of its training sentences could not be traced); the record of the build is in meta.provenanceRecord",
+   "rebuilt": {
+    "builtSha256": "b65caa92dde78e18290b8cba9f8f7e213ade5bae24a9f14e294dbedb14229228",
+    "replacesSourceSha256": "d4a089fc19d1b27ca06e0992598814d193dc8c12bcf8d6a0a59f2dea84441fbc",
+    "record": "meta.provenanceRecord inside the file"
+   },
+   "modified": {
+    "sourceSha256": "b65caa92dde78e18290b8cba9f8f7e213ade5bae24a9f14e294dbedb14229228",
+    "redacted": {
+     "HANDLE": 20,
+     "PHONE_NUMBER": 613,
+     "URL": 654
+    },
+    "stringsRedacted": 1286,
+    "removedEntries": {
+     "entry holding a piece (with its \"@\") of a removed address": 27,
+     "entry holding a run of 9 or more digits": 55,
+     "entry holding an e-mail address": 483
+    }
+   }
+  },
+  {
    "path": "person-lexicon-ru.json",
    "sha256": "0731e331ae6e54b5c50eb08f182cd3b676d090eeed0b65b7c418b8c2220b3fde",
    "bytes": 18508,
@@ -1142,19 +1171,19 @@
   },
   {
    "path": "pos-afr.json",
-   "sha256": "2b2d354d420287b4d2099a649463b0989c9754f45c716195f2d93022c18ff1ec",
-   "bytes": 109992,
+   "sha256": "b67b53fdca18d75a1084ecf54eb1e946697dcec73131e48bdea40d984cc8201e",
+   "bytes": 109878,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_Afrikaans-AfriBooms",
    "asset": "priors-v1-core.tar.gz",
    "modified": {
     "sourceSha256": "ab4cdb7e12f8e7cfa98fcdafcd48c793728c106da4dc397dce30a66bbb4e261d",
     "redacted": {
-     "PHONE_NUMBER": 4,
      "URL": 4
     },
-    "stringsRedacted": 8,
+    "stringsRedacted": 4,
     "removedEntries": {
+     "entry holding a run of 9 or more digits": 4,
      "entry holding an e-mail address": 1
     }
    }
@@ -1253,8 +1282,8 @@
   },
   {
    "path": "pos-bel.json",
-   "sha256": "f9f08609714f1360457eef309c24ab7f9841bea184e7c945f962915aa44f6725",
-   "bytes": 1334723,
+   "sha256": "d1603129ddefcfd6afa2066774bae2e016909798ad3e3e4b93035ff17e94c101",
+   "bytes": 1334847,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_Belarusian-HSE",
    "asset": "priors-v1-rest.tar.gz",
@@ -1321,8 +1350,8 @@
   },
   {
    "path": "pos-cat.json",
-   "sha256": "25c4293f16195c261f34928bd4e70d8178579d29362ab35c3aed5d76b8b844c1",
-   "bytes": 663175,
+   "sha256": "a56b27a68e529cde026416796bbcb88631a1456136d7f3f4e177de2570115504",
+   "bytes": 663087,
    "licence": "CC BY 4.0",
    "giver": "Universal Dependencies UD_Catalan-AnCora",
    "asset": "priors-v1-core.tar.gz",
@@ -1334,6 +1363,7 @@
     },
     "stringsRedacted": 29,
     "removedEntries": {
+     "entry holding a run of 9 or more digits": 4,
      "entry holding an e-mail address": 3
     }
    }
@@ -1406,8 +1436,8 @@
   },
   {
    "path": "pos-cmn-hans.json",
-   "sha256": "906af9c65033b6f077405ffdbbdf12389f1349d5e03a2e580fdef3d2502d0c6a",
-   "bytes": 370262,
+   "sha256": "df2028f07f649b240ab93ac08ba801c78d6d68500086a4727ca58e80c09b072f",
+   "bytes": 370202,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_Chinese-GSDSimp",
    "asset": "priors-v1-core.tar.gz",
@@ -1416,13 +1446,16 @@
     "redacted": {
      "URL": 5
     },
-    "stringsRedacted": 5
+    "stringsRedacted": 5,
+    "removedEntries": {
+     "entry holding a run of 9 or more digits": 2
+    }
    }
   },
   {
    "path": "pos-cmn.json",
-   "sha256": "6684163d931da119eb4bbc0af6b2a66764d68916a940154c7c88fac96b8d09be",
-   "bytes": 371677,
+   "sha256": "933e78883482127b0a9dcd1e1655cbb5988438e7b2f36e858bf9d39172afbb8b",
+   "bytes": 371617,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_Chinese-GSD",
    "asset": "priors-v1-core.tar.gz",
@@ -1431,7 +1464,10 @@
     "redacted": {
      "URL": 5
     },
-    "stringsRedacted": 5
+    "stringsRedacted": 5,
+    "removedEntries": {
+     "entry holding a run of 9 or more digits": 2
+    }
    }
   },
   {
@@ -1494,8 +1530,8 @@
   },
   {
    "path": "pos-deu.json",
-   "sha256": "948c315bd1b53f5f573eab08e91ad12214de475b507eebdc03f800382682d966",
-   "bytes": 1163764,
+   "sha256": "ccfe961705e1c94c952af3ce0b1685ed30f5040508837b7795bdc9894e68f628",
+   "bytes": 1163745,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_German-GSD",
    "asset": "priors-v1-core.tar.gz",
@@ -1507,6 +1543,7 @@
     },
     "stringsRedacted": 17,
     "removedEntries": {
+     "entry holding a run of 9 or more digits": 1,
      "entry holding an e-mail address": 1
     }
    }
@@ -1540,8 +1577,8 @@
   },
   {
    "path": "pos-en.json",
-   "sha256": "543e12000759a83e7f7e4a34075e5b558499e9ba98e759335432626b821c79ea",
-   "bytes": 406141,
+   "sha256": "954658b4e58ab2da2f5d91207aba48c38f2c0de8d0b66c3402eb745c0e8a4933",
+   "bytes": 405477,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_English-EWT",
    "asset": "priors-v1-rest.tar.gz",
@@ -1549,19 +1586,20 @@
     "sourceSha256": "b85a034821b466a29d3e5dbc6327f32d3ac30b384bf8e6cce1ba6f0c72d2eff9",
     "redacted": {
      "HANDLE": 2,
-     "PHONE_NUMBER": 92,
-     "URL": 189
+     "PHONE_NUMBER": 89,
+     "URL": 169
     },
-    "stringsRedacted": 283,
+    "stringsRedacted": 260,
     "removedEntries": {
      "entry holding a piece (with its \"@\") of a removed address": 4,
+     "entry holding a run of 9 or more digits": 25,
      "entry holding an e-mail address": 87
     }
    }
   },
   {
    "path": "pos-eng-lexicon.json",
-   "sha256": "0a17ea28b0ab5223871a6a90bffe1252a88e25d46c24645e69af54d54005726b",
+   "sha256": "fffcfc9a7092f06fcd7d0686bd6a438cf6ea1bf8a4c6cf2c38e34c057cfad8dc",
    "bytes": 5996808,
    "licence": "CC BY-SA 3.0",
    "giver": "UniMorph English (github.com/unimorph/eng) plus a short declared closed class",
@@ -1577,8 +1615,8 @@
   },
   {
    "path": "pos-eng.json",
-   "sha256": "58b035a1357628b2289453d8fc19e9acdb28b1b8f426450fda98bdb6991d2d5d",
-   "bytes": 375478,
+   "sha256": "1d2fa226d5cc289301d4b98f35cd6abde2d5970a1536e62a15cb70cbc35a9566",
+   "bytes": 375072,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_English-EWT",
    "asset": "priors-v1-core.tar.gz",
@@ -1586,12 +1624,13 @@
     "sourceSha256": "ae005bc5438ab05c912578ff8b591c49515f41595cb2fb887c1e15e898f42d55",
     "redacted": {
      "HANDLE": 2,
-     "PHONE_NUMBER": 80,
-     "URL": 143
+     "PHONE_NUMBER": 77,
+     "URL": 134
     },
-    "stringsRedacted": 225,
+    "stringsRedacted": 213,
     "removedEntries": {
      "entry holding a piece (with its \"@\") of a removed address": 3,
+     "entry holding a run of 9 or more digits": 14,
      "entry holding an e-mail address": 62
     }
    }
@@ -1647,7 +1686,7 @@
   },
   {
    "path": "pos-fas.json",
-   "sha256": "6e72cdcaa97e799f897c2c5d73bde2030652ebf89aa0fb0c3d3481a155dda1ae",
+   "sha256": "69426cf7985e0509480f485e17d4f0ec3eeb36bbc5609666f5c1b0d965094852",
    "bytes": 914841,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_Persian-PerDT",
@@ -1670,7 +1709,7 @@
   },
   {
    "path": "pos-fin.json",
-   "sha256": "2f0b2c5da01636f4f52fda9f2014160e996d0f6ba8cb23c693a7171fb052654c",
+   "sha256": "eb0728f38db31ea709819f126aee728c10b66be43a672c6594b523fad7bc424f",
    "bytes": 1139777,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_Finnish-TDT",
@@ -1707,8 +1746,8 @@
   },
   {
    "path": "pos-fra.json",
-   "sha256": "8a4630ea689c19d9fc5597278015b455b6bb2ce55a308bfe945fbb71de21c7d2",
-   "bytes": 909763,
+   "sha256": "8e44f3c50587749851e56e9f122b615bfc73966284a769a721c09b493e93580a",
+   "bytes": 909737,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_French-GSD",
    "asset": "priors-v1-core.tar.gz",
@@ -1720,6 +1759,7 @@
     },
     "stringsRedacted": 20,
     "removedEntries": {
+     "entry holding a run of 9 or more digits": 1,
      "entry holding an e-mail address": 1
     }
    }
@@ -1775,19 +1815,20 @@
   },
   {
    "path": "pos-gle.json",
-   "sha256": "4188f2ff7392ff7a21332cf368d906db25502abecee04822763904c05d907d95",
-   "bytes": 293944,
+   "sha256": "95901bd061876994fe9d2b85d644613e02e22c0a183902719abb0ea5668041cf",
+   "bytes": 293913,
    "licence": "CC BY-SA 3.0",
    "giver": "Universal Dependencies UD_Irish-IDT",
    "asset": "priors-v1-core.tar.gz",
    "modified": {
     "sourceSha256": "6f03d4e6c8c308f81fe2b616f1ef3324937f2715285201b5344fadc5518ea075",
     "redacted": {
-     "PHONE_NUMBER": 2,
+     "PHONE_NUMBER": 1,
      "URL": 13
     },
-    "stringsRedacted": 15,
+    "stringsRedacted": 14,
     "removedEntries": {
+     "entry holding a run of 9 or more digits": 1,
      "entry holding an e-mail address": 4
     }
    }
@@ -1836,7 +1877,7 @@
   },
   {
    "path": "pos-hat.json",
-   "sha256": "ece6f5991760064d6e0dda4b0a39280c2c72a4d228dc0fcebf67720d38759d75",
+   "sha256": "de60a461e98387ef5a0fd0bc3d6664e24dcd81b0275f8faafc0f0941319f4521",
    "bytes": 54448,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_Haitian_Creole-Adolphe",
@@ -1884,7 +1925,7 @@
   },
   {
    "path": "pos-hrv.json",
-   "sha256": "eae6dc876607c2960d75f5a77a1cbd2cb48c568de3cc15fe18c3b505504a0206",
+   "sha256": "edd9bd190384eae2ddb29eefe49f105add74a54ff6c610a075081b1c05ee799a",
    "bytes": 672844,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_Croatian-SET",
@@ -1910,8 +1951,8 @@
   },
   {
    "path": "pos-hye.json",
-   "sha256": "f497495b24d077f3cbaf3e2254a29beaaba012fa4aefc5d485d1a4c05f5ed0df",
-   "bytes": 591046,
+   "sha256": "a2a33382e79ad7b0565237a7e0875094f3f179d84c24b7792ab153e1bb2c83d3",
+   "bytes": 591022,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_Armenian-ArmTDP",
    "asset": "priors-v1-core.tar.gz",
@@ -1921,7 +1962,10 @@
      "PHONE_NUMBER": 2,
      "URL": 4
     },
-    "stringsRedacted": 6
+    "stringsRedacted": 6,
+    "removedEntries": {
+     "entry holding a run of 9 or more digits": 1
+    }
    }
   },
   {
@@ -1950,8 +1994,8 @@
   },
   {
    "path": "pos-ind.json",
-   "sha256": "8fa94fcc6a27121f0bb27a68443f533158a1e4e1f8d7dc2fdd11a06509f75e0a",
-   "bytes": 381752,
+   "sha256": "d64555ad97c5ed40e691a7ae2a119125e347a0332bfbf901c8a3217ecc4ec1f8",
+   "bytes": 381730,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_Indonesian-GSD",
    "asset": "priors-v1-core.tar.gz",
@@ -1960,12 +2004,15 @@
     "redacted": {
      "URL": 3
     },
-    "stringsRedacted": 3
+    "stringsRedacted": 3,
+    "removedEntries": {
+     "entry holding a run of 9 or more digits": 1
+    }
    }
   },
   {
    "path": "pos-isl.json",
-   "sha256": "2224a0024e0e108969a70824ac075aa83d5cb7afccea7fa8b1198a2c22c8cc11",
+   "sha256": "54ebf9bcec8f15231723df619991721f9ff86c3e60a592bc0cea42e6ff26d3a8",
    "bytes": 407093,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_Icelandic-GC",
@@ -1980,7 +2027,7 @@
   },
   {
    "path": "pos-jav.json",
-   "sha256": "7d5a5215311a18e0f1ba0d07dcd2239c09f2edacc45df89ba266013becf978e3",
+   "sha256": "498f3a1f52b54bd5808179b9de475bf78949fd1f8957a9afe90dcae37e6769ee",
    "bytes": 80938,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_Javanese-CSUI",
@@ -2117,7 +2164,7 @@
   },
   {
    "path": "pos-kor.json",
-   "sha256": "e3a695f6a3d4f3fed5219c7f8e9d89cdfe8d0405bc96e5a5418ce4374d77980f",
+   "sha256": "8fe8a887069204339d2a6bd4cad71b4bf28b4ee50c8d805f2b7eed1a34109983",
    "bytes": 678956,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_Korean-GSD",
@@ -2133,7 +2180,7 @@
   },
   {
    "path": "pos-krl.json",
-   "sha256": "f07c1f759008ec5eac78f54df59499a895be3e9f007cef05735a59c2983e5bb2",
+   "sha256": "f53d75edb6ea14573cffba2e155981f1324e5eac0f2288d7329b8d84e3bf2965",
    "bytes": 32564,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_Karelian-KKPP",
@@ -2148,7 +2195,7 @@
   },
   {
    "path": "pos-lad.json",
-   "sha256": "c3692e62248fa46a181c0deb7822d1bc16a8c54a9cbb4e2140f2573718b16c78",
+   "sha256": "3b20ea0ac59b734bd4b13d75dfb03739f7616b27e0b7dd2ca74e08b4152c5216",
    "bytes": 46715,
    "licence": "CC BY-SA 4.0",
    "giver": "kaikki.org Wiktionary dump — https://kaikki.org/dictionary/Ladino/kaikki.org-dictionary-Ladino.jsonl",
@@ -2163,7 +2210,7 @@
   },
   {
    "path": "pos-lav.json",
-   "sha256": "79787fdad84c5778b4f48be13cd2345dfc321d336f5bbaed8ee1bd74f5b1fd2c",
+   "sha256": "3478021be1839e283c40442ac4ef8e0432dc85ab78015a19292e8232f883dcf0",
    "bytes": 1084940,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_Latvian-LVTB",
@@ -2398,8 +2445,8 @@
   },
   {
    "path": "pos-nld.json",
-   "sha256": "d1b1b9bea1d63175b9bb90ed0fe524a2b7748ab9408a5f32d9ebac5ffabaad8d",
-   "bytes": 587112,
+   "sha256": "a845c1247878552a8df60bafea40803cbcefad683e0425dfcac416f692cec0f9",
+   "bytes": 587090,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_Dutch-Alpino",
    "asset": "priors-v1-core.tar.gz",
@@ -2408,7 +2455,10 @@
     "redacted": {
      "PHONE_NUMBER": 1
     },
-    "stringsRedacted": 1
+    "stringsRedacted": 1,
+    "removedEntries": {
+     "entry holding a run of 9 or more digits": 1
+    }
    }
   },
   {
@@ -2421,7 +2471,7 @@
   },
   {
    "path": "pos-nob.json",
-   "sha256": "26e9471ddadc8f265e23737218e29af2533ec2e377c16b349fa35dae369a7527",
+   "sha256": "6b666f1056bbb502fb6ce9b453bcc2609b11717a1907d393eff282886fb323cf",
    "bytes": 656418,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_Norwegian-Bokmaal",
@@ -2516,7 +2566,7 @@
   },
   {
    "path": "pos-por.json",
-   "sha256": "0dc4d97b65e08c748084f03eb87427254431a05c2481897e3b63fce8ca9c68de",
+   "sha256": "d64b846868dd345f2ef907bfa5fbfe0921a4408e3fec78c64f69385ee74186e8",
    "bytes": 629872,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_Portuguese-GSD",
@@ -2604,7 +2654,7 @@
   },
   {
    "path": "pos-ron.json",
-   "sha256": "3a165191665a84146e082e581d15c284532849b438e141745dcb71030daec090",
+   "sha256": "09bd6170ed7e2b2a4592a91d9c63b4817d2b1595377ef2f565dd08b40ce68521",
    "bytes": 652792,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_Romanian-RRT",
@@ -2624,18 +2674,20 @@
   },
   {
    "path": "pos-rus.json",
-   "sha256": "45cd7b0ec736518cb096f6ccfada2ee63b7b26f4b7f25ccbc0832333c71a90bd",
-   "bytes": 733274,
+   "sha256": "7d4ac6c980561268f7d160f926c95f68e3655c5000f7f1036bdffe7ff724fd0f",
+   "bytes": 732917,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_Russian-GSD",
    "asset": "priors-v1-core.tar.gz",
    "modified": {
     "sourceSha256": "92bc492f49c846a0c749f577d47723e105a26ce3b7b71cbb522c73abd80093d3",
     "redacted": {
-     "PHONE_NUMBER": 7,
      "URL": 1
     },
-    "stringsRedacted": 8
+    "stringsRedacted": 1,
+    "removedEntries": {
+     "entry holding a run of 9 or more digits": 13
+    }
    }
   },
   {
@@ -2672,7 +2724,7 @@
   },
   {
    "path": "pos-shp.json",
-   "sha256": "a33e285bb81bc72465a05e6e9140acfb11dc3dfe5d0648b9c6755080ed33cb0c",
+   "sha256": "daca056ed7b958883189c89535cd12f2b953b3f398fd4a285ff663e2115c8eb3",
    "bytes": 168013,
    "licence": "CC BY-SA 3.0",
    "giver": "UniMorph shp (github.com/unimorph/shp)",
@@ -2711,18 +2763,21 @@
   },
   {
    "path": "pos-slv.json",
-   "sha256": "550322876668527351374a5abb53af7f68330d85c11d27859660952ac5c634d2",
-   "bytes": 928035,
+   "sha256": "6692b3fdd43d62885df91fd8ebb8cfc4a581b5324a3cc0606fba2fe203065cec",
+   "bytes": 927849,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_Slovenian-SSJ",
    "asset": "priors-v1-core.tar.gz",
    "modified": {
     "sourceSha256": "12b6f858b9e8d48b425c11c933976f2095dc0a2fa47dc8b960bab72f50a9914a",
     "redacted": {
-     "PHONE_NUMBER": 7,
+     "PHONE_NUMBER": 1,
      "URL": 5
     },
-    "stringsRedacted": 12
+    "stringsRedacted": 6,
+    "removedEntries": {
+     "entry holding a run of 9 or more digits": 6
+    }
    }
   },
   {
@@ -2767,7 +2822,7 @@
   },
   {
    "path": "pos-spa.json",
-   "sha256": "c9ece009c35bb25b53e19670bd67bfde146c21fbebb97660678592a26c8cfe87",
+   "sha256": "e024f78af09caee960292cc4f0a93454f853ed20a792c19aa7018a479965b873",
    "bytes": 805953,
    "licence": "CC BY 4.0",
    "giver": "Universal Dependencies UD_Spanish-AnCora",
@@ -2783,7 +2838,7 @@
   },
   {
    "path": "pos-srp.json",
-   "sha256": "34929231712de3ddea742311ffb8f51eca4e3ae55fb4e388100280b33f8db781",
+   "sha256": "b73764f301feac94977b3d2ae97dbd37481c69fbc47abf7e7905a457564bf53c",
    "bytes": 343132,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_Serbian-SET",
@@ -2816,7 +2871,7 @@
   },
   {
    "path": "pos-swe.json",
-   "sha256": "2aed27ef5e7be70c7a028436c7e7a0cf2610c4409d03a0203394be44585d4b9e",
+   "sha256": "b434b4620bfd842c087ec2457e8dae78b05b55a5708d2064d4679baaabb93b88",
    "bytes": 282631,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_Swedish-Talbanken",
@@ -2938,8 +2993,8 @@
   },
   {
    "path": "pos-vie.json",
-   "sha256": "c2c58aa33fbe9d929d856ea8274e26e5a4df4f1a57498fce01d0f72674a0da6a",
-   "bytes": 80319,
+   "sha256": "9a4ef3e9a88cc85f812883b4508dd536d4ca072f4086cf8fc0677e95769de994",
+   "bytes": 80297,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_Vietnamese-VTB",
    "asset": "priors-v1-core.tar.gz",
@@ -2948,7 +3003,10 @@
     "redacted": {
      "URL": 1
     },
-    "stringsRedacted": 1
+    "stringsRedacted": 1,
+    "removedEntries": {
+     "entry holding a run of 9 or more digits": 1
+    }
    }
   },
   {
@@ -2994,7 +3052,7 @@
   },
   {
    "path": "pos-yor.json",
-   "sha256": "04fda0bad2ec0dd011aa9bfaceb078874fb62e9e484e5fe99472df8ae409d186",
+   "sha256": "c09d8443b92217496d93c6dac131e3b40e7ebc5661657593e2e3aeb7e27b8c68",
    "bytes": 32253,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_Yoruba-YTB",
@@ -3448,19 +3506,19 @@
   },
   {
    "path": "ud-grammar-afr.json.gz",
-   "sha256": "fdbcfd0c61465f191ea7e3d3f8b8f40d44ef1a81163c0f22ae4e2639fab29252",
-   "bytes": 53584,
+   "sha256": "59ecb89b7969159eabd8d562a200815eda1cd12ed2c082623ea260760296daf9",
+   "bytes": 53537,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_Afrikaans-AfriBooms",
    "asset": "priors-v1-rest.tar.gz",
    "modified": {
     "sourceSha256": "bea1327c9ae282b07268b8a2dc17e7e55fbc45ba20801a61569d4f18cd0b67d3",
     "redacted": {
-     "PHONE_NUMBER": 8,
      "URL": 8
     },
-    "stringsRedacted": 16,
+    "stringsRedacted": 8,
     "removedEntries": {
+     "entry holding a run of 9 or more digits": 4,
      "entry holding an e-mail address": 1
     }
    }
@@ -3483,8 +3541,8 @@
   },
   {
    "path": "ud-grammar-bel.json.gz",
-   "sha256": "e4ae6ad166222e1c532cf8bbf8eea4a888168d29d2180eb929b6e66ffba43519",
-   "bytes": 346264,
+   "sha256": "11e2364da4dd22d6e20f515b29d5cffad7377e0be7c559f6aa6ef6efc3a22331",
+   "bytes": 346249,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_Belarusian-HSE",
    "asset": "priors-v1-rest.tar.gz",
@@ -3492,9 +3550,12 @@
     "sourceSha256": "035f5e1bb299011d3326bedc9ba76aa62cfc32ffbb06238f1dc5fc1f99f6da9d",
     "redacted": {
      "HANDLE": 28,
-     "URL": 3082
+     "URL": 3066
     },
-    "stringsRedacted": 3110
+    "stringsRedacted": 3094,
+    "removedEntries": {
+     "entry holding a run of 9 or more digits": 8
+    }
    }
   },
   {
@@ -3523,8 +3584,8 @@
   },
   {
    "path": "ud-grammar-cat.json.gz",
-   "sha256": "679bba08706f5d2000b88ac0acfb34700c65592d80abeeed1711df6cabdd033f",
-   "bytes": 254214,
+   "sha256": "9d2af2d041b1b655dcf9d6ae891c674dbb845c496b9909068b33f248b0c363c8",
+   "bytes": 254026,
    "licence": "CC BY 4.0",
    "giver": "Universal Dependencies UD_Catalan-AnCora",
    "asset": "priors-v1-rest.tar.gz",
@@ -3536,6 +3597,7 @@
     },
     "stringsRedacted": 50,
     "removedEntries": {
+     "entry holding a run of 9 or more digits": 10,
      "entry holding an e-mail address": 3
     }
    }
@@ -3558,8 +3620,8 @@
   },
   {
    "path": "ud-grammar-cmn.json.gz",
-   "sha256": "227041196cbb46f6f6aa8e31fd503edfd1a4f9fa11f74a561e4d8ff3e5507e9f",
-   "bytes": 161933,
+   "sha256": "8bb84fd2f92737215ce3b7f637f914eee4307aa4a7252f9f07afced109f9d61c",
+   "bytes": 161891,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_Chinese-GSDSimp",
    "asset": "priors-v1-rest.tar.gz",
@@ -3568,7 +3630,10 @@
     "redacted": {
      "URL": 10
     },
-    "stringsRedacted": 10
+    "stringsRedacted": 10,
+    "removedEntries": {
+     "entry holding a run of 9 or more digits": 2
+    }
    }
   },
   {
@@ -3589,20 +3654,21 @@
   },
   {
    "path": "ud-grammar-eng.json.gz",
-   "sha256": "ce5157a9a01ffc4a551305b333622605189ddb704d83c46e7df9ae6d834495d0",
-   "bytes": 161447,
+   "sha256": "6dc36efe20b2c101499cbe4961710203a8b32e867e558d04b62685fc25bb664d",
+   "bytes": 161322,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_English-EWT",
    "asset": "priors-v1-rest.tar.gz",
    "modified": {
     "sourceSha256": "d8f08def4fc00cd7eb69aaeec6ff37b6ac92e09fa64bc1c2c609a8fdfb50a0d1",
     "redacted": {
-     "PHONE_NUMBER": 158,
-     "URL": 190
+     "PHONE_NUMBER": 152,
+     "URL": 182
     },
-    "stringsRedacted": 348,
+    "stringsRedacted": 334,
     "removedEntries": {
      "entry holding a piece (with its \"@\") of a removed address": 2,
+     "entry holding a run of 9 or more digits": 13,
      "entry holding an e-mail address": 63
     }
    }
@@ -3625,7 +3691,7 @@
   },
   {
    "path": "ud-grammar-fin.json.gz",
-   "sha256": "b7d24493e196134aeaa8c6ec8885073d4d43916a8bd8a74a4c35d1818b4e214d",
+   "sha256": "6c230dee013e3c98a9463f3f0dcf1cefdf5a160c1ddfa9d6dce6f338ea3347bd",
    "bytes": 394362,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_Finnish-TDT",
@@ -3644,8 +3710,8 @@
   },
   {
    "path": "ud-grammar-fra.json.gz",
-   "sha256": "2259c72c0f5b7776a8e8b9420c033a8202037caa5fc5d7728f25ed7a4035a092",
-   "bytes": 319892,
+   "sha256": "aea66a01a9be4714563c98453f3ffb83196a5a696662ce4c9e3880f0b419bb2a",
+   "bytes": 319875,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_French-GSD",
    "asset": "priors-v1-rest.tar.gz",
@@ -3655,7 +3721,10 @@
      "PHONE_NUMBER": 2,
      "URL": 22
     },
-    "stringsRedacted": 24
+    "stringsRedacted": 24,
+    "removedEntries": {
+     "entry holding a run of 9 or more digits": 1
+    }
    }
   },
   {
@@ -3668,19 +3737,20 @@
   },
   {
    "path": "ud-grammar-gle.json.gz",
-   "sha256": "586d008d3933db9c32c7da48ec4d08875ee276f2458a34b2b50a9b51fab871df",
-   "bytes": 188878,
+   "sha256": "2126f4aee585b5b687e167941e9a5598ded1bb119ba62a474cfd4c9652a94c29",
+   "bytes": 188851,
    "licence": "CC BY-SA 3.0",
    "giver": "Universal Dependencies UD_Irish-IDT",
    "asset": "priors-v1-rest.tar.gz",
    "modified": {
     "sourceSha256": "7a2d939e3da1b80b0006b8c516abfe5fc14219727d24145e688f8aade8892d4c",
     "redacted": {
-     "PHONE_NUMBER": 4,
+     "PHONE_NUMBER": 2,
      "URL": 30
     },
-    "stringsRedacted": 34,
+    "stringsRedacted": 32,
     "removedEntries": {
+     "entry holding a run of 9 or more digits": 1,
      "entry holding an e-mail address": 4
     }
    }
@@ -3719,7 +3789,7 @@
   },
   {
    "path": "ud-grammar-hat.json.gz",
-   "sha256": "fa6382391ac7d1eadeafbc46c3b1ab2204ad2685be71e8d9f01944496d7d6a9f",
+   "sha256": "6c0c169544b7d9d969d6a76c4981610be534acae300703df4bc1dad51ac7ef3b",
    "bytes": 28847,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_Haitian_Creole-Adolphe",
@@ -3742,8 +3812,8 @@
   },
   {
    "path": "ud-grammar-hrv.json.gz",
-   "sha256": "fadbc563fa276f7179d4e8415f04c25954ba72de7f790c7f4a80368cfafcffbf",
-   "bytes": 396258,
+   "sha256": "7e90f5a9361a983d0ed4e432e22accada6531766be293389aa9e3133a4f163b7",
+   "bytes": 396256,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_Croatian-SET",
    "asset": "priors-v1-rest.tar.gz",
@@ -3768,8 +3838,8 @@
   },
   {
    "path": "ud-grammar-hye.json.gz",
-   "sha256": "a30c36c26cec6b8ac6294c93e15516c991c6809a745d0b19b76b6012caef7b4d",
-   "bytes": 248823,
+   "sha256": "f7c81c7f40e9a32745911561c1d23e4d02398bd0c5476685aa8102f7a25073d7",
+   "bytes": 248803,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_Armenian-ArmTDP",
    "asset": "priors-v1-rest.tar.gz",
@@ -3779,13 +3849,16 @@
      "PHONE_NUMBER": 4,
      "URL": 8
     },
-    "stringsRedacted": 12
+    "stringsRedacted": 12,
+    "removedEntries": {
+     "entry holding a run of 9 or more digits": 1
+    }
    }
   },
   {
    "path": "ud-grammar-ind.json.gz",
-   "sha256": "e9789c2572de076a72c11fa5f3ea2ca982b33c4fa522e9ba3e341ce51499064b",
-   "bytes": 163016,
+   "sha256": "b7c9534e180d43cb6f8952ad8f2a15c778b0104fd47bd541da8f9136a4dcc446",
+   "bytes": 163006,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_Indonesian-GSD",
    "asset": "priors-v1-rest.tar.gz",
@@ -3794,7 +3867,10 @@
     "redacted": {
      "URL": 6
     },
-    "stringsRedacted": 6
+    "stringsRedacted": 6,
+    "removedEntries": {
+     "entry holding a run of 9 or more digits": 1
+    }
    }
   },
   {
@@ -3807,8 +3883,8 @@
   },
   {
    "path": "ud-grammar-jav.json.gz",
-   "sha256": "affc89c7fbd114627d3615b47dafd65d5c4a9e012cb3db58de11f1e9da1e3fca",
-   "bytes": 36184,
+   "sha256": "884a5b5380ad7e47027209fc27f29fda01236c84a538b3946d53d60c20bd9f18",
+   "bytes": 36185,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_Javanese-CSUI",
    "asset": "priors-v1-rest.tar.gz",
@@ -3870,8 +3946,8 @@
   },
   {
    "path": "ud-grammar-krl.json.gz",
-   "sha256": "706c2e5ac2fd32d9e3174d1008f244a75a57945083dc45377391ee36553083f1",
-   "bytes": 17624,
+   "sha256": "ef77f46fb285ee30dbdb6b78292c956bc54f411e055f439b04bb725e2e6ca45d",
+   "bytes": 17622,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_Karelian-KKPP",
    "asset": "priors-v1-rest.tar.gz",
@@ -3885,8 +3961,8 @@
   },
   {
    "path": "ud-grammar-lav.json.gz",
-   "sha256": "13d20fc973d6508998dd78670935bad957325bb9be4dee60f851ac726c11d06e",
-   "bytes": 366314,
+   "sha256": "48ec1c5611499554d99a00dc74e03b09637f7a358c298e09a3fa15d118d888f0",
+   "bytes": 366312,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_Latvian-LVTB",
    "asset": "priors-v1-rest.tar.gz",
@@ -3924,17 +4000,20 @@
   },
   {
    "path": "ud-grammar-mar.json.gz",
-   "sha256": "400854fa137b0f5ae501118dd83356f3a494bf865e9dcc8fa5d7509d162de793",
-   "bytes": 269871,
+   "sha256": "7c7e7fe4e891010f77a8f2927c633d7d318553e7b316d5dae41d5366d209453f",
+   "bytes": 269829,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_Marathi-CMUPAN",
    "asset": "priors-v1-rest.tar.gz",
    "modified": {
     "sourceSha256": "25f9e0d724b6ef023cdcce2308a36959cc74a2d58e74054eeedc1bd097395899",
     "redacted": {
-     "PHONE_NUMBER": 4
+     "PHONE_NUMBER": 2
     },
-    "stringsRedacted": 4
+    "stringsRedacted": 2,
+    "removedEntries": {
+     "entry holding a run of 9 or more digits": 1
+    }
    }
   },
   {
@@ -3995,7 +4074,7 @@
   },
   {
    "path": "ud-grammar-pes.json.gz",
-   "sha256": "cccea5b989807f266a55e340134fb3b88e99d5a6f04e013bed572a6c14fec6e4",
+   "sha256": "f6dfdb7af8d15f03489ba914573a346ff10e68dcb899c28b1c9450c157c41626",
    "bytes": 165424,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_Persian-PerDT",
@@ -4026,18 +4105,20 @@
   },
   {
    "path": "ud-grammar-rus.json.gz",
-   "sha256": "9ac0bed2dbef54a17570d55d86fda001d384dc944bece18e26170f13170cfe58",
-   "bytes": 359337,
+   "sha256": "bc7c093ea63d76abc68449601f2bd4394b90d6b658e79d9721fa8d6a23fa4502",
+   "bytes": 358998,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_Russian-GSD",
    "asset": "priors-v1-rest.tar.gz",
    "modified": {
     "sourceSha256": "9ad89c265a4609af7903025910b3c2107d189f39bb4d37a64bf34f2cba32fd27",
     "redacted": {
-     "PHONE_NUMBER": 14,
      "URL": 2
     },
-    "stringsRedacted": 16
+    "stringsRedacted": 2,
+    "removedEntries": {
+     "entry holding a run of 9 or more digits": 13
+    }
    }
   },
   {
@@ -4074,18 +4155,20 @@
   },
   {
    "path": "ud-grammar-slv.json.gz",
-   "sha256": "0f403bb944ce7502ddd3a7c4cb7a4ad4ed48c9714f92b00994a2322b30eaa833",
-   "bytes": 453131,
+   "sha256": "1e9c4198292a7ad14a5da6225ff96d49ded3657735a41c6f6846130a8016b65f",
+   "bytes": 453037,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_Slovenian-SSJ",
    "asset": "priors-v1-rest.tar.gz",
    "modified": {
     "sourceSha256": "46355c701168bdc34b8e64ec870922b395c7e9be21b511d7b285c11a95ce4a3b",
     "redacted": {
-     "PHONE_NUMBER": 12,
      "URL": 10
     },
-    "stringsRedacted": 22
+    "stringsRedacted": 10,
+    "removedEntries": {
+     "entry holding a run of 9 or more digits": 6
+    }
    }
   },
   {
@@ -4098,23 +4181,26 @@
   },
   {
    "path": "ud-grammar-spa.json.gz",
-   "sha256": "ee91f091a0a30518c6bc651ba56e5aeb2d795a0cf3a4371f6c2650b042867a85",
-   "bytes": 299021,
+   "sha256": "67932763bedf9a461c6dd88dbbeb11f4f3e9db8cea05da1cfd7181b25c7225d2",
+   "bytes": 298989,
    "licence": "CC BY 4.0",
    "giver": "Universal Dependencies UD_Spanish-AnCora",
    "asset": "priors-v1-rest.tar.gz",
    "modified": {
     "sourceSha256": "117b452bfbad6a14eb2fdd7f38427d4a81cfa2952527ebcbc791e4ba424937d7",
     "redacted": {
-     "PHONE_NUMBER": 4,
+     "PHONE_NUMBER": 2,
      "URL": 5
     },
-    "stringsRedacted": 9
+    "stringsRedacted": 7,
+    "removedEntries": {
+     "entry holding a run of 9 or more digits": 2
+    }
    }
   },
   {
    "path": "ud-grammar-swe.json.gz",
-   "sha256": "f495a2d49cf155cccb3008b61c0cf7b778e96de0650858dc9b480e7fbe0015c8",
+   "sha256": "dae1c6b1aae32e9e851ea137af8681e8f7af3b5c9f0db991e61ef340986a4c03",
    "bytes": 138782,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_Swedish-Talbanken",
@@ -4169,17 +4255,20 @@
   },
   {
    "path": "ud-grammar-tur.json.gz",
-   "sha256": "5f8cfc98480dbd6ac87cedc76c8e8f993e9bda72b9dd44618e41121c429e27b7",
-   "bytes": 218985,
+   "sha256": "2d550185881e3a9fbe85ffcb1ce400795af87891bb609b566bf7039342afd9d9",
+   "bytes": 218795,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_Turkish-Penn",
    "asset": "priors-v1-rest.tar.gz",
    "modified": {
     "sourceSha256": "9545ab5f50f34bb5ebbcdb73f77481ae85af90b4652b68bbb9778a58e08b7c38",
     "redacted": {
-     "PHONE_NUMBER": 6
+     "PHONE_NUMBER": 2
     },
-    "stringsRedacted": 6
+    "stringsRedacted": 2,
+    "removedEntries": {
+     "entry holding a run of 9 or more digits": 13
+    }
    }
   },
   {
@@ -4192,8 +4281,8 @@
   },
   {
    "path": "ud-grammar-vie.json.gz",
-   "sha256": "d9a0f61b808eea375403ebc42df32f54ca9fe1fd46f534987ca7e5b0f39b9925",
-   "bytes": 35805,
+   "sha256": "2e6a2aa8271d8b55182cf58229db8375925b3ca51207adf5582e7b704c781f20",
+   "bytes": 35793,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_Vietnamese-VTB",
    "asset": "priors-v1-rest.tar.gz",
@@ -4202,7 +4291,10 @@
     "redacted": {
      "URL": 2
     },
-    "stringsRedacted": 2
+    "stringsRedacted": 2,
+    "removedEntries": {
+     "entry holding a run of 9 or more digits": 1
+    }
    }
   },
   {
@@ -4231,7 +4323,7 @@
   },
   {
    "path": "ud-grammar-yor.json.gz",
-   "sha256": "f53fe5d5efc4680c7db69f98f2b3a17b021d3b7e98ee6697a597a3b0de3588c2",
+   "sha256": "e5031669f17c244391b730cfcf3eda6f5d1ab7abf685c69570340a56f75bf7be",
    "bytes": 16583,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_Yoruba-YTB",
@@ -4270,19 +4362,19 @@
   },
   {
    "path": "ud-parser-afr-afrikaans-afribooms.json.gz",
-   "sha256": "b4a2af67375f7e28fd48efe98b3895148782910503770c1982174156d23f1c15",
-   "bytes": 1885194,
+   "sha256": "77ba5a50d79eafcf16aa9a3fc4f3d59836dc2652d2b44fe1c8f3bc52280bb72e",
+   "bytes": 1885149,
    "licence": "CC BY-SA 4.0 (treebank) + CC BY-SA 3.0 (UniMorph afr)",
    "giver": "Universal Dependencies UD_Afrikaans-AfriBooms and UniMorph afr",
    "asset": "priors-v1-rest.tar.gz",
    "modified": {
     "sourceSha256": "d0519c5e1e6c9a8c4509b605fcfb25d0fe7d99d8ed93c4b607e69bece4c88d73",
     "redacted": {
-     "PHONE_NUMBER": 8,
      "URL": 50
     },
-    "stringsRedacted": 58,
+    "stringsRedacted": 50,
     "removedEntries": {
+     "entry holding a run of 9 or more digits": 4,
      "entry holding an e-mail address": 21
     }
    }
@@ -4305,8 +4397,8 @@
   },
   {
    "path": "ud-parser-bel-belarusian-hse.json.gz",
-   "sha256": "8af56ad755615bd31471080fcdc81798be3e09d80dec3c66ecbc105a0e706146",
-   "bytes": 6913842,
+   "sha256": "9d2092cf46cd5c2e2e6b7d54b71febd2d35f27831ed186ff814f287459ff5186",
+   "bytes": 6913835,
    "licence": "CC BY-SA 4.0 (treebank) + CC BY-SA 3.0 (UniMorph bel)",
    "giver": "Universal Dependencies UD_Belarusian-HSE and UniMorph bel",
    "asset": "priors-v1-rest.tar.gz",
@@ -4314,9 +4406,12 @@
     "sourceSha256": "62d4c9e10704269d15cb8f7f0cbeaa13cd265c92fe5e13ae4d780ac5d775ad2a",
     "redacted": {
      "HANDLE": 212,
-     "URL": 6963
+     "URL": 6947
     },
-    "stringsRedacted": 7151
+    "stringsRedacted": 7135,
+    "removedEntries": {
+     "entry holding a run of 9 or more digits": 8
+    }
    }
   },
   {
@@ -4345,8 +4440,8 @@
   },
   {
    "path": "ud-parser-cat-catalan-ancora.json.gz",
-   "sha256": "a465130cde64ef9ef8f794adcee3f2d028ee885f076054647e0a4037c6014236",
-   "bytes": 10988533,
+   "sha256": "75a6ccefcccaae31f23747e9bdb677b19cf1faa457812c8aaa3cdaebed71358f",
+   "bytes": 10988337,
    "licence": "CC BY 4.0 (treebank) + CC BY-SA 3.0 (UniMorph cat)",
    "giver": "Universal Dependencies UD_Catalan-AnCora and UniMorph cat",
    "asset": "priors-v1-rest.tar.gz",
@@ -4358,6 +4453,7 @@
     },
     "stringsRedacted": 247,
     "removedEntries": {
+     "entry holding a run of 9 or more digits": 10,
      "entry holding an e-mail address": 42
     }
    }
@@ -4380,8 +4476,8 @@
   },
   {
    "path": "ud-parser-cmn-chinese-gsdsimp.json.gz",
-   "sha256": "34fa2a341c68f0413194b002753f62427699410cf1574011fd05dd0f96d1ec28",
-   "bytes": 9480688,
+   "sha256": "267a07e027c3f2daeee243ab6b4c0a65e673a5d5493441ee4cf50dceb9ce7f08",
+   "bytes": 9480642,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_Chinese-GSDSimp",
    "asset": "priors-v1-rest.tar.gz",
@@ -4390,7 +4486,10 @@
     "redacted": {
      "URL": 76
     },
-    "stringsRedacted": 76
+    "stringsRedacted": 76,
+    "removedEntries": {
+     "entry holding a run of 9 or more digits": 2
+    }
    }
   },
   {
@@ -4403,8 +4502,8 @@
   },
   {
    "path": "ud-parser-deu-gsd.json.gz",
-   "sha256": "ab45dd99b976df10eac58c3e31473eca31da88e5bc47bd112f5a12c673bd46b8",
-   "bytes": 9619344,
+   "sha256": "952ba781643a964d993502f98fad58338d0aa1ab7bdbdad8953bc2fe02e07e53",
+   "bytes": 9619329,
    "licence": "CC BY-SA 4.0 (treebank) + CC BY-SA 3.0 (UniMorph deu)",
    "giver": "Universal Dependencies UD_German-GSD and UniMorph deu",
    "asset": "priors-v1-rest.tar.gz",
@@ -4417,6 +4516,7 @@
     },
     "stringsRedacted": 238,
     "removedEntries": {
+     "entry holding a run of 9 or more digits": 1,
      "entry holding an e-mail address": 28
     },
     "pathsShortened": 1
@@ -4424,8 +4524,8 @@
   },
   {
    "path": "ud-parser-eng-ewt.json.gz",
-   "sha256": "deacb4626f414c5dd4c1396a62ad0adaeb0249862ca2ed5ab2166ae620e8beeb",
-   "bytes": 6393139,
+   "sha256": "123043199b65bdd550fbcf436b6948ddca4b6dd3679c1e5d82f6186b5913e34e",
+   "bytes": 6392873,
    "licence": "CC BY-SA 4.0 (treebank) + CC BY-SA 3.0 (UniMorph eng)",
    "giver": "Universal Dependencies UD_English-EWT and UniMorph eng",
    "asset": "priors-v1-core.tar.gz",
@@ -4433,12 +4533,13 @@
     "sourceSha256": "6da650f8169eac15106716a49aad90de2324c74d1335c121436cd2eab51e5dbd",
     "redacted": {
      "HANDLE": 55,
-     "PHONE_NUMBER": 160,
-     "URL": 982
+     "PHONE_NUMBER": 154,
+     "URL": 964
     },
-    "stringsRedacted": 1192,
+    "stringsRedacted": 1168,
     "removedEntries": {
      "entry holding a piece (with its \"@\") of a removed address": 21,
+     "entry holding a run of 9 or more digits": 19,
      "entry holding an e-mail address": 716
     }
    }
@@ -4461,8 +4562,8 @@
   },
   {
    "path": "ud-parser-fin-finnish-tdt.json.gz",
-   "sha256": "c06c4b2557025b8c7481aa27e41e473591abcb549fa69cc60c4674688bcfb265",
-   "bytes": 10879112,
+   "sha256": "5e9769913c242cd6bcd3dc04fc7fbfa5527d5ec4c05129825e215241a2a6fd68",
+   "bytes": 10879113,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_Finnish-TDT",
    "asset": "priors-v1-rest.tar.gz",
@@ -4481,8 +4582,8 @@
   },
   {
    "path": "ud-parser-fra-gsd.json.gz",
-   "sha256": "35eb4feab241b70b4630700891cf4b7a7ccd85e903aac0304af8237e5e25b2f4",
-   "bytes": 8769566,
+   "sha256": "d13d5547486cdc6f9f4235fa88db8cc66f55d964ea020f5dcabc9b3f4789db38",
+   "bytes": 8769542,
    "licence": "CC BY-SA 4.0 (treebank) + CC BY-SA 3.0 (UniMorph fra)",
    "giver": "Universal Dependencies UD_French-GSD and UniMorph fra",
    "asset": "priors-v1-rest.tar.gz",
@@ -4495,6 +4596,7 @@
     },
     "stringsRedacted": 316,
     "removedEntries": {
+     "entry holding a run of 9 or more digits": 1,
      "entry holding an e-mail address": 1
     },
     "pathsShortened": 1
@@ -4502,19 +4604,20 @@
   },
   {
    "path": "ud-parser-gle-irish-idt.json.gz",
-   "sha256": "79af6a6f44161872c8de65a6489b98f98d5d9173c967805e554f460c5bb967cf",
-   "bytes": 5697013,
+   "sha256": "fc1dd029efc2b84c14266d56415de2cf92643fc105bd0fce6dd11745d512515a",
+   "bytes": 5696974,
    "licence": "CC BY-SA 3.0 (treebank) + CC BY-SA 3.0 (UniMorph gle)",
    "giver": "Universal Dependencies UD_Irish-IDT and UniMorph gle",
    "asset": "priors-v1-rest.tar.gz",
    "modified": {
     "sourceSha256": "1ffae217ef281e4af49c4c5ece5a491623e4f99ad2c0cf3ff2307f6d0a704f19",
     "redacted": {
-     "PHONE_NUMBER": 4,
+     "PHONE_NUMBER": 2,
      "URL": 243
     },
-    "stringsRedacted": 247,
+    "stringsRedacted": 245,
     "removedEntries": {
+     "entry holding a run of 9 or more digits": 1,
      "entry holding an e-mail address": 70
     }
    }
@@ -4529,7 +4632,7 @@
   },
   {
    "path": "ud-parser-gsw-alemannic-divital.json.gz",
-   "sha256": "0fe977b23893b2e0a44ac4530057e38dc2d21f34f1a2b0ef0aa144c09ee9a7ed",
+   "sha256": "20ea26aac8931df69884d19fe042f3c34b7f416d76be0bac45621a15fd05d4d3",
    "bytes": 2060668,
    "licence": "CC BY-SA 4.0 (treebank) + CC BY-SA 3.0 (UniMorph gsw)",
    "giver": "Universal Dependencies UD_Alemannic-DIVITAL and UniMorph gsw",
@@ -4560,8 +4663,8 @@
   },
   {
    "path": "ud-parser-hat-haitian-creole-adolphe.json.gz",
-   "sha256": "824b4a116b9614902ef994c7772d7d1839347d83e77818f2ca8acd9864a0fbd1",
-   "bytes": 4431796,
+   "sha256": "e9fb72ea6e9f44c68f97d60aec632a3530888611ac4c27b781a08c87a80053a0",
+   "bytes": 4431797,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_Haitian_Creole-Adolphe",
    "asset": "priors-v1-rest.tar.gz",
@@ -4583,8 +4686,8 @@
   },
   {
    "path": "ud-parser-hrv-croatian-set.json.gz",
-   "sha256": "364dcd887f2bcfa9fec7012300e33f426e53c8e551f1e8dac2272b03c2e42ef2",
-   "bytes": 10199889,
+   "sha256": "17381e9e370229a8291f168e15c77d86c47e045f5b799ba37550b9f2e265dfe0",
+   "bytes": 10199900,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_Croatian-SET",
    "asset": "priors-v1-rest.tar.gz",
@@ -4602,8 +4705,8 @@
   },
   {
    "path": "ud-parser-hye-armenian-armtdp.json.gz",
-   "sha256": "cb5ee5ed0cf40e9986940d990fa0c95b9f0ac95e88d967e68164ccebdb604ca2",
-   "bytes": 7294756,
+   "sha256": "91aa0d9f6722b86be5baac8e67057d323e9016d4b5c9ecc30624fd814d267213",
+   "bytes": 7294698,
    "licence": "CC BY-SA 4.0 (treebank) + CC BY-SA 3.0 (UniMorph hye)",
    "giver": "Universal Dependencies UD_Armenian-ArmTDP and UniMorph hye",
    "asset": "priors-v1-rest.tar.gz",
@@ -4613,13 +4716,16 @@
      "PHONE_NUMBER": 4,
      "URL": 40
     },
-    "stringsRedacted": 44
+    "stringsRedacted": 44,
+    "removedEntries": {
+     "entry holding a run of 9 or more digits": 5
+    }
    }
   },
   {
    "path": "ud-parser-ind-indonesian-gsd.json.gz",
-   "sha256": "327b790d4300dc8c30b60f23e5d5fe18ebdbd9d2990fda2a9d4db7699980459d",
-   "bytes": 7389870,
+   "sha256": "237cd54fa8b6e2b2f8cfa5d0f5a3b1a31d847936d28f726ed738d487bad9882b",
+   "bytes": 7389849,
    "licence": "CC BY-SA 4.0 (treebank) + CC BY-SA 3.0 (UniMorph ind)",
    "giver": "Universal Dependencies UD_Indonesian-GSD and UniMorph ind",
    "asset": "priors-v1-rest.tar.gz",
@@ -4628,7 +4734,10 @@
     "redacted": {
      "URL": 71
     },
-    "stringsRedacted": 71
+    "stringsRedacted": 71,
+    "removedEntries": {
+     "entry holding a run of 9 or more digits": 1
+    }
    }
   },
   {
@@ -4641,7 +4750,7 @@
   },
   {
    "path": "ud-parser-jav-javanese-csui.json.gz",
-   "sha256": "43f81aaca206d51a5e35a36af4f01aa4ac760c485504a69af33cacbc0ee62854",
+   "sha256": "3f99e82450dd9ec5c658b1e19e12eb97aeda4cc3fb46dce35c8bb0640b2e08d6",
    "bytes": 1637729,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_Javanese-CSUI",
@@ -4689,7 +4798,7 @@
   },
   {
    "path": "ud-parser-krl-karelian-kkpp.json.gz",
-   "sha256": "df969cd1f02fb99db040346c759a7f4aebc0a234272393cb9597372724965d3f",
+   "sha256": "b117a7d3d0d98882acc4aa8d799a2cbaca7b80cdd91cb3774c08daf6e9983f6b",
    "bytes": 501428,
    "licence": "CC BY-SA 4.0 (treebank) + CC BY-SA 3.0 (UniMorph krl)",
    "giver": "Universal Dependencies UD_Karelian-KKPP and UniMorph krl",
@@ -4704,8 +4813,8 @@
   },
   {
    "path": "ud-parser-lav-latvian-lvtb.json.gz",
-   "sha256": "e3a3c8f24d1c228009c3f317a6345453e7e7e5031b2ce4b67e1606df6b918f38",
-   "bytes": 10510733,
+   "sha256": "a1a3bcd3864aff505d00741732207a53213c11b50332e94ebb3c8e389b35e90d",
+   "bytes": 10510730,
    "licence": "CC BY-SA 4.0 (treebank) + CC BY-SA 3.0 (UniMorph lav)",
    "giver": "Universal Dependencies UD_Latvian-LVTB and UniMorph lav",
    "asset": "priors-v1-rest.tar.gz",
@@ -4743,17 +4852,20 @@
   },
   {
    "path": "ud-parser-mar-marathi-cmupan.json.gz",
-   "sha256": "edb6b7a2748fb0a6f1a224abb132f9c62f183926370c0536e9a196cb88e0aed7",
-   "bytes": 9046023,
+   "sha256": "468e4e5fba8aaa310339da80d00c8b6e58319f9182c56567487d9484392bc5b4",
+   "bytes": 9045934,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_Marathi-CMUPAN",
    "asset": "priors-v1-rest.tar.gz",
    "modified": {
     "sourceSha256": "c182d1e2d467ed1b4c538e8312add5a9f03e354a7bbf88f8615006518501a6ec",
     "redacted": {
-     "PHONE_NUMBER": 23
+     "PHONE_NUMBER": 17
     },
-    "stringsRedacted": 23
+    "stringsRedacted": 17,
+    "removedEntries": {
+     "entry holding a run of 9 or more digits": 5
+    }
    }
   },
   {
@@ -4814,7 +4926,7 @@
   },
   {
    "path": "ud-parser-pes-persian-perdt.json.gz",
-   "sha256": "b3242e2dd2dc99796a7cd24af0b0576df2ef92b553adc98576843ea5ed168508",
+   "sha256": "ca42872273c96ffa409a1fa2a010966c4d3cddbe34c8afbaacfbc6bbce20abe6",
    "bytes": 8729252,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_Persian-PerDT",
@@ -4845,18 +4957,20 @@
   },
   {
    "path": "ud-parser-rus-russian-gsd.json.gz",
-   "sha256": "6429d3ab10a5ec5e30cde40cacaf38b521376018992d95884c9ce01b505dae21",
-   "bytes": 6150897,
+   "sha256": "6b9cae25bb57fd6776ee79d7dfd43e9c2261d19089ccfbfeb76a7848d9c76912",
+   "bytes": 6150559,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_Russian-GSD",
    "asset": "priors-v1-rest.tar.gz",
    "modified": {
     "sourceSha256": "ddf84a8ec075b2f0b3189a47132195e6823af6e9ecc2a4bf6e198d13c11fc584",
     "redacted": {
-     "PHONE_NUMBER": 14,
      "URL": 5
     },
-    "stringsRedacted": 19
+    "stringsRedacted": 5,
+    "removedEntries": {
+     "entry holding a run of 9 or more digits": 13
+    }
    }
   },
   {
@@ -4885,8 +4999,8 @@
   },
   {
    "path": "ud-parser-spa-ancora.json.gz",
-   "sha256": "4438826c94ddd092ed7da6b73331f3a359ca7622fd94a7645f8270d4e22ea04d",
-   "bytes": 12010498,
+   "sha256": "18783153b1f025018df262eca8a5752f4a9c64d0a787b10ca70e8e9a77d19471",
+   "bytes": 12010403,
    "licence": "CC BY 4.0 (treebank) + CC BY-SA 3.0 (UniMorph spa)",
    "giver": "Universal Dependencies UD_Spanish-AnCora and UniMorph spa",
    "asset": "priors-v1-rest.tar.gz",
@@ -4894,16 +5008,19 @@
    "modified": {
     "sourceSha256": "16549e0a5b802a4aa82df72f020d7d8ea65f753e1b9765da1d6319cb9dcf9c32",
     "redacted": {
-     "PHONE_NUMBER": 4,
+     "PHONE_NUMBER": 2,
      "URL": 115
     },
-    "stringsRedacted": 119,
+    "stringsRedacted": 117,
+    "removedEntries": {
+     "entry holding a run of 9 or more digits": 5
+    },
     "pathsShortened": 1
    }
   },
   {
    "path": "ud-parser-swe-swedish-talbanken.json.gz",
-   "sha256": "0ae7580ae10fcf843abb76a58d9cfa028c28ee22c004ec01b92e8aa862d07461",
+   "sha256": "215e5ec35f10d19719e3df51c6bea646ac66b46d972ec87f783a4c3bf1bc0879",
    "bytes": 4291348,
    "licence": "CC BY-SA 4.0 (treebank) + CC BY-SA 3.0 (UniMorph swe)",
    "giver": "Universal Dependencies UD_Swedish-Talbanken and UniMorph swe",
@@ -4926,18 +5043,20 @@
   },
   {
    "path": "ud-parser-tha-thai-tud.json.gz",
-   "sha256": "0e91ed3f3caf4ee2dd70c97187731fd6758de79fe59ead712e9309b34581ba8f",
-   "bytes": 5749064,
+   "sha256": "af0c73ce9b4f65626c7ee5be4c66d7bbb3680f3ed9c262cea8d358927129e79a",
+   "bytes": 5749031,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_Thai-TUD",
    "asset": "priors-v1-rest.tar.gz",
    "modified": {
     "sourceSha256": "337ea606a587432144ee0da3a116d381aee73175fadf5e1b15cbc317cf5f4754",
     "redacted": {
-     "PHONE_NUMBER": 1,
      "URL": 15
     },
-    "stringsRedacted": 16
+    "stringsRedacted": 15,
+    "removedEntries": {
+     "entry holding a run of 9 or more digits": 1
+    }
    }
   },
   {
@@ -4950,17 +5069,20 @@
   },
   {
    "path": "ud-parser-tur-turkish-penn.json.gz",
-   "sha256": "b2b4fcdf45b58f21cf6bb7994ebe6fbb05aae626fa970ca37221bfac4caefd7f",
-   "bytes": 6037689,
+   "sha256": "3182a6f75239e9e04211701a206aef3e1dbfedf98974a497c8f37f77c19ae7d7",
+   "bytes": 6037495,
    "licence": "CC BY-SA 4.0 (treebank) + CC BY-SA 3.0 (UniMorph tur)",
    "giver": "Universal Dependencies UD_Turkish-Penn and UniMorph tur",
    "asset": "priors-v1-rest.tar.gz",
    "modified": {
     "sourceSha256": "98d4114c12de64b010ce6fa0ff439d00f542c78cc9f8977419bc4fcd97689da5",
     "redacted": {
-     "PHONE_NUMBER": 6
+     "PHONE_NUMBER": 2
     },
-    "stringsRedacted": 6
+    "stringsRedacted": 2,
+    "removedEntries": {
+     "entry holding a run of 9 or more digits": 14
+    }
    }
   },
   {
@@ -4973,8 +5095,8 @@
   },
   {
    "path": "ud-parser-vie-vietnamese-vtb.json.gz",
-   "sha256": "b4334082c479c24a95638341aa8ffd0b08fd4c8c2f0359c46c1c7e97d01db85f",
-   "bytes": 2886864,
+   "sha256": "018a7ff8475d2608977276227a029d4e2027a59caaad886320daba867f81f31f",
+   "bytes": 2886850,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_Vietnamese-VTB",
    "asset": "priors-v1-rest.tar.gz",
@@ -4983,7 +5105,10 @@
     "redacted": {
      "URL": 16
     },
-    "stringsRedacted": 16
+    "stringsRedacted": 16,
+    "removedEntries": {
+     "entry holding a run of 9 or more digits": 1
+    }
    }
   },
   {
@@ -5012,7 +5137,7 @@
   },
   {
    "path": "ud-parser-yor-yoruba-ytb.json.gz",
-   "sha256": "278ec596dadd26a51caf07fb5e7afd29c65826deb5e26843b8678f7726d338e1",
+   "sha256": "b422f55213c4f825e5a93a4bbc42ff02ba07d43da015b205c56a370e969e4556",
    "bytes": 1029369,
    "licence": "CC BY-SA 4.0",
    "giver": "Universal Dependencies UD_Yoruba-YTB",
@@ -6303,8 +6428,8 @@
   },
   {
    "path": "unimorph-eng-pos.json.gz",
-   "sha256": "ba727dc9bdd33dd1adc96226e9172a859ebbce36d9861c49962aeea690ed19db",
-   "bytes": 2755371,
+   "sha256": "f6741a37aea662e9ad51993053ddc0d63d7f0a48d9074155beee073cde188dff",
+   "bytes": 2755370,
    "licence": "CC BY-SA 3.0",
    "giver": "UniMorph eng",
    "asset": "priors-v1-core.tar.gz",
