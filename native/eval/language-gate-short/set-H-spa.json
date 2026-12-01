@@ -1,0 +1,82 @@
+{
+ "schema": "VoiceSet@1",
+ "split": "H_fresh_spa",
+ "language": "spa",
+ "written": "2026-11-25",
+ "note": "Where- and when-questions about a told place or time, written BEFORE the learned kāraka tables were applied to the voices; measured once without the table and once with it (--attune). Fresh verbs and names. Run with --yes-to-asks.",
+ "threads": [
+  {
+   "id": "trabaja",
+   "turns": [
+    {
+     "say": "Ana trabaja en Sevilla.",
+     "expect": [
+      "Anotado."
+     ]
+    },
+    {
+     "ask": "¿Dónde trabaja Ana?",
+     "expect": [
+      "En Sevilla.",
+      "Sevilla."
+     ]
+    },
+    {
+     "ask": "¿Quién trabaja en Sevilla?",
+     "expect": [
+      "Ana."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "llego",
+   "turns": [
+    {
+     "say": "Luis llegó durante la noche.",
+     "expect": [
+      "Anotado."
+     ]
+    },
+    {
+     "ask": "¿Cuándo llegó Luis?",
+     "expect": [
+      "Durante la noche.",
+      "La noche."
+     ]
+    },
+    {
+     "ask": "¿Quién llegó durante la noche?",
+     "expect": [
+      "Luis."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "duerme",
+   "turns": [
+    {
+     "say": "Marta duerme en una cabaña.",
+     "expect": [
+      "Anotado."
+     ]
+    },
+    {
+     "ask": "¿Dónde duerme Marta?",
+     "expect": [
+      "En una cabaña.",
+      "Una cabaña."
+     ]
+    },
+    {
+     "ask": "¿Dónde duerme Rosa?",
+     "expect": [
+      "No me han dicho eso."
+     ]
+    }
+   ]
+  }
+ ],
+ "self": []
+}
