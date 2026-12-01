@@ -2,7 +2,7 @@
 
 `adapters/text/grammar-en.js` is retired. English is read by `grammar-ud.js` `loadGrammar`, like every other language.
 Base commit: `86fc14f2`. "Old" below is that commit, "new" is this branch.
-`origin/main` has since moved to `7f990e48` (a punctuation rule in `ud-parser.js`, and `native/chat` changes). **None of that is in this branch or in any number here.**
+`origin/main` has since moved to `04542538`: through `b4053e88` a punctuation rule in `ud-parser.js` and `native/chat` changes (tested merged, below), then `karaka-total.mjs` and `eot-rich.js` (a trial merge is clean; **not tested**). **None of that is in the branch, or in any number here except the merged section.**
 
 ## What English now needs
 
