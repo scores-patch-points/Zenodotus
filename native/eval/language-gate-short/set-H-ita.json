@@ -1,0 +1,82 @@
+{
+ "schema": "VoiceSet@1",
+ "split": "H_fresh_ita",
+ "language": "ita",
+ "written": "2026-11-25",
+ "note": "Where- and when-questions about a told place or time, written BEFORE the learned kāraka tables were applied to the voices; measured once without the table and once with it (--attune). Fresh verbs and names. Run with --yes-to-asks.",
+ "threads": [
+  {
+   "id": "lavora",
+   "turns": [
+    {
+     "say": "Anna lavora in una banca.",
+     "expect": [
+      "Annotato."
+     ]
+    },
+    {
+     "ask": "Dove lavora Anna?",
+     "expect": [
+      "In una banca.",
+      "Una banca."
+     ]
+    },
+    {
+     "ask": "Chi lavora in una banca?",
+     "expect": [
+      "Anna."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "arriva",
+   "turns": [
+    {
+     "say": "Marco è arrivato durante la notte.",
+     "expect": [
+      "Annotato."
+     ]
+    },
+    {
+     "ask": "Quando è arrivato Marco?",
+     "expect": [
+      "Durante la notte.",
+      "La notte."
+     ]
+    },
+    {
+     "ask": "Chi è arrivato durante la notte?",
+     "expect": [
+      "Marco."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dorme",
+   "turns": [
+    {
+     "say": "Carlo dorme in una capanna.",
+     "expect": [
+      "Annotato."
+     ]
+    },
+    {
+     "ask": "Dove dorme Carlo?",
+     "expect": [
+      "In una capanna.",
+      "Una capanna."
+     ]
+    },
+    {
+     "ask": "Dove dorme Rosa?",
+     "expect": [
+      "Questo non mi è stato detto."
+     ]
+    }
+   ]
+  }
+ ],
+ "self": []
+}

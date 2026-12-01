@@ -1,0 +1,58 @@
+{
+  "schema": "LabelledSet@1",
+  "purpose": "short, accent-less foreign messages vs English shapes the language gate protects (native/chat/thread.mjs turn(); reading.js readerFor). Written BEFORE any output was looked at.",
+  "written": "2026-11-24",
+  "expect": {
+    "foreign": "refused: type unread (any typed gap: language_not_english, no_codec or no_language); 'placed' = the reply names the right language",
+    "romanised": "refused: type unread (no codec, no script marker: the gate's existing protection)",
+    "english": "read: type is not unread",
+    "one_word": "read: type is not unread (one word cannot be placed)"
+  },
+  "splits": {
+    "A_dev": {
+      "note": "dev: the set the design was looked at on",
+      "items": {
+        "foreign": [
+          ["quien eres?", "spa", "noaccent"], ["como estas?", "spa", "noaccent"], ["hola, como estas?", "spa", "noaccent"], ["donde vives?", "spa", "noaccent"],
+          ["que quieres?", "spa", "noaccent"], ["gracias por todo", "spa", "noaccent"], ["no entiendo nada", "spa", "noaccent"], ["buenos dias amigo", "spa", "noaccent"],
+          ["cuantos anos tienes?", "spa", "noaccent"], ["yo tengo un perro", "spa", "noaccent"], ["tu eres mi amigo", "spa", "noaccent"], ["donde esta mi casa?", "spa", "noaccent"],
+          ["¿quién eres?", "spa", "accent"], ["¿cómo estás?", "spa", "accent"], ["Quién eres tú?", "spa", "accent"], ["dónde vives?", "spa", "accent"], ["muchas gracias, adiós", "spa", "accent"], ["no sé qué hacer", "spa", "accent"],
+          ["comment ca va?", "fra", "noaccent"], ["je ne comprends pas", "fra", "noaccent"], ["merci beaucoup mon ami", "fra", "noaccent"], ["ou habites tu?", "fra", "noaccent"], ["je suis tres content", "fra", "noaccent"], ["tu parles francais?", "fra", "noaccent"],
+          ["où habites-tu ?", "fra", "accent"], ["ça va très bien", "fra", "accent"], ["je suis désolé", "fra", "accent"], ["à bientôt mon ami", "fra", "accent"],
+          ["voce fala portugues?", "por", "noaccent"], ["bom dia, tudo bem?", "por", "noaccent"], ["eu nao entendo", "por", "noaccent"], ["obrigado pela ajuda", "por", "noaccent"], ["onde voce mora?", "por", "noaccent"], ["eu tenho um cachorro", "por", "noaccent"],
+          ["você fala português?", "por", "accent"], ["não entendo nada", "por", "accent"], ["até logo amigo", "por", "accent"],
+          ["come stai?", "ita", "noaccent"], ["chi sei?", "ita", "noaccent"], ["non capisco", "ita", "noaccent"], ["grazie mille", "ita", "noaccent"], ["dove abiti?", "ita", "noaccent"], ["buon giorno amico", "ita", "noaccent"], ["io ho un cane", "ita", "noaccent"],
+          ["perché no?", "ita", "accent"], ["è già tardi", "ita", "accent"], ["così è la vita", "ita", "accent"]
+        ],
+        "romanised": [["kal milte hai yaar", "hin"], ["mujhe nahi pata", "hin"], ["aap kaise hain", "hin"]],
+        "english": [
+          "Who smiled?", "hmm", "Hahaha", "Zelko met Brannoc.", "Mina gave Jonathan a book.", "who are you?", "what is your name?", "yes", "okay", "thanks", "lol",
+          "hope u r bak frm baba", "zelko met brannoc", "Okafor met Defarge.", "Brannoc smiled at Zelko.", "mhm", "i am tired", "what time is it?", "who is Brannoc?", "Zelko", "nope", "thx bro"
+        ],
+        "one_word": ["si", "hola", "gracias", "ok", "oui", "grazie"]
+      }
+    },
+    "B_fresh": {
+      "note": "fresh: written in the same sitting as A, never run before the design was frozen; run ONCE against the frozen code",
+      "items": {
+        "foreign": [
+          ["que haces?", "spa", "noaccent"], ["donde estas?", "spa", "noaccent"], ["quien es ella?", "spa", "noaccent"], ["cuanto cuesta?", "spa", "noaccent"], ["yo no se", "spa", "noaccent"],
+          ["mi casa es tu casa", "spa", "noaccent"], ["por que no vienes?", "spa", "noaccent"], ["me gusta mucho", "spa", "noaccent"], ["buenas noches a todos", "spa", "noaccent"], ["tienes hermanos?", "spa", "noaccent"],
+          ["¿qué haces?", "spa", "accent"], ["¿dónde estás?", "spa", "accent"], ["no sé", "spa", "accent"], ["está bien", "spa", "accent"], ["¿cuánto cuesta?", "spa", "accent"],
+          ["qui est elle?", "fra", "noaccent"], ["ou est la gare?", "fra", "noaccent"], ["je voudrais un cafe", "fra", "noaccent"], ["tu es mon ami", "fra", "noaccent"], ["comment tu t'appelles?", "fra", "noaccent"], ["il fait tres froid", "fra", "noaccent"],
+          ["où est la gare ?", "fra", "accent"], ["j'ai très faim", "fra", "accent"], ["c'est déjà fini", "fra", "accent"], ["quelle heure est-il ?", "fra", "accent"],
+          ["como voce esta?", "por", "noaccent"], ["quem e voce?", "por", "noaccent"], ["eu gosto muito", "por", "noaccent"], ["onde fica a estacao?", "por", "noaccent"], ["nos somos amigos", "por", "noaccent"], ["voce tem irmaos?", "por", "noaccent"],
+          ["quem é você?", "por", "accent"], ["estou com fome", "por", "accent"], ["são três horas", "por", "accent"],
+          ["dove sei?", "ita", "noaccent"], ["chi e lei?", "ita", "noaccent"], ["mi piace molto", "ita", "noaccent"], ["che cosa vuoi?", "ita", "noaccent"], ["noi siamo amici", "ita", "noaccent"], ["quanto costa?", "ita", "noaccent"],
+          ["cos'è questo?", "ita", "accent"], ["più tardi", "ita", "accent"], ["sono già qui", "ita", "accent"]
+        ],
+        "romanised": [["tum kaise ho", "hin"], ["mera naam raj hai", "hin"], ["kya kar rahe ho", "hin"]],
+        "english": [
+          "Who left?", "Who is Okafor?", "Mina smiled.", "Defarge met Zelko at noon.", "hmm ok", "heh", "what is two plus two?", "who gave Jonathan a book?", "ok thx", "are you a person?",
+          "tell me a joke", "brannoc smiled", "Where is Zelko?", "wow", "lmao", "no", "i dont know", "cuz idk", "r u there?", "gonna go now"
+        ],
+        "one_word": ["no", "non", "obrigado", "bonjour", "hello"]
+      }
+    }
+  }
+}

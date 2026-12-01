@@ -60,6 +60,9 @@ const body = (req, max = 40000) => new Promise((ok) => { let b = ""; req.setEnco
 http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://localhost:${PORT}`);
   if (req.method === "GET" && (url.pathname === "/" || url.pathname === "/index.html")) { res.writeHead(200, { "content-type": "text/html; charset=utf-8" }); return res.end(fs.readFileSync(path.join(HERE, "app.html"), "utf8")); }
+  // THE DISCOURSE PANEL (discourse.mjs, discourse-panel.js): the chat's theory of the conversation, read off the thread's own ledger; the panel script is a file of this folder
+  if (req.method === "GET" && url.pathname === "/api/discourse") return json(res, 200, thread.discourse());
+  if (req.method === "GET" && url.pathname === "/discourse-panel.js") { res.writeHead(200, { "content-type": "text/javascript; charset=utf-8", "cache-control": "no-cache" }); return res.end(fs.readFileSync(path.join(HERE, "discourse-panel.js"), "utf8")); }
   if (req.method === "GET" && url.pathname === "/api/state") return json(res, 200, { ...thread.state(), pharos: LOG_DIR, givers: !!know, math: MATH, persona: personaCard() });
   // PERSONAS: the list is the collection's file tree (names only); choosing one fetches that ONE prompt (size-capped, cached, read as text, never run)
   if (req.method === "POST" && url.pathname === "/api/new") { thread = await makeThread({ hl: HL, know, janus, log }); if (personaNow) await thread.setPersona(personaNow); return json(res, 200, { id: thread.id }); }
@@ -95,7 +98,7 @@ http.createServer(async (req, res) => {
         weaveQuestion(log, r);
         // a sentence a giver supplied (Wikidata, Wikipedia) went into the thread as the giver's: it is written as such, never as the user's
         for (const g of r.introduced ?? []) weaveSay(log, thread.id, g.text, g.read, thread.engine.S.read?.cast, { given: g.source });
-        payload = { role: "assistant", kind: r.type, handled: r.handled, text: r.text, evidence: r.evidence ?? [], trace: r.trace ?? [], tools: r.tools ?? [], from: r.from ?? null, gap: r.gap ?? null, persona: r.persona ?? null, thought: r.thought ?? null, cites, personaOn: card, calc: r.calc ?? null, working: r.working ?? null, retry: !!r.research, taken: r.taken ?? null, acts: r.acts ?? null };
+        payload = { role: "assistant", kind: r.type, handled: r.handled, text: r.text, evidence: r.evidence ?? [], trace: r.trace ?? [], tools: r.tools ?? [], from: r.from ?? null, gap: r.gap ?? null, persona: r.persona ?? null, thought: r.thought ?? null, cites, personaOn: card, calc: r.calc ?? null, working: r.working ?? null, retry: !!r.research, taken: r.taken ?? null, acts: r.acts ?? null, ...(r.detail ? { detail: r.detail } : {}) };
       }
       if (stream) { res.write(`${JSON.stringify({ reply: payload })}\n`); return res.end(); }
       return json(res, 200, payload);
