@@ -6,6 +6,6 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", ".
 export async function readerStamp() {
   const ps = await import("file://" + ROOT + "/native/the-fold/prior-source.mjs"), home = ps.priorsHome();
   let files = null; try { files = fs.readdirSync(home.dir).length; } catch { files = null; }
-  const g = await import("file://" + ROOT + "/native/adapters/text/grammar-en.js").catch(() => null);
-  return { priorsHome: home.dir, priorsFiles: files, KHORA_PRIORS_DIR: process.env.KHORA_PRIORS_DIR ?? null, parser: g?.READER ?? "unknown" };
+  const g = await import("file://" + ROOT + "/native/reading.js").then((R) => R.rowsOfFor("eng")).catch(() => null);
+  return { priorsHome: home.dir, priorsFiles: files, KHORA_PRIORS_DIR: process.env.KHORA_PRIORS_DIR ?? null, parser: g?.by ?? "unknown" };
 }
