@@ -22,3 +22,14 @@ English and one-word messages: no change in either split (A 22/22 and 6/6 read a
 Kept failures: two messages gain a wrong language name ("aap kaise hain", romanised Hindi, named Estonian; "tu es mon ami", French, named Spanish). Both are gaps and nothing is read. "no sé" is read in the Irish fold in both arms (the identifier's own answer, not this rule).
 
 First wiring (before Deviation 1): the same counts, but "tu es mon ami" was read into the Spanish fold.
+
+## Learned kāraka tables on main's per-language thread: NOT WIRED
+
+One run per arm (set-H spa, fra, ita, reused; the installed `karaka-spa/fra/ita.json`; the tables applied to the reader's rows after the kāraka labels, in a scratch copy):
+
+| arm | right | wrong | gap |
+|---|---|---|---|
+| no table | 6 | 0 | 12 |
+| table | 6 | 0 | 12 |
+
+Bar 1 (more right) not met: the falsifier fired. The 12 gaps are on the question side, not the statement side: 'where' questions end `no_role` and 'when' questions `no_question_word`. The engine maps only English question words to a role (`engine.mjs`, WH_KARAKA), so a role learned for "en Sevilla" has no question that asks for it. Typed gap: question words of another language to roles, in the engine or the codec.
