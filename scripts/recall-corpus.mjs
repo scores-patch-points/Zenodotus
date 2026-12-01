@@ -13,7 +13,7 @@ import { fileURLToPath } from "node:url";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..");
-const KHORA = process.env.KHORA_HOME ? path.resolve(process.env.KHORA_HOME) : path.join(ROOT, "..", "khora");
+const KHORA = process.env.KHORA_HOME ? path.resolve(process.env.KHORA_HOME) : ROOT;
 const PHAROS = process.env.PHAROS_HOME ? path.resolve(process.env.PHAROS_HOME) : path.join(ROOT, "..", "pharos");
 process.env.PHAROS_HOME = PHAROS; process.env.PHAROS_FORMAT = "phb";
 process.env.PHAROS ??= fs.mkdtempSync(path.join(os.tmpdir(), "recall-gate-"));   // the cue's own read is logged by the gate, apart from the corpus

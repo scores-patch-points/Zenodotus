@@ -13,7 +13,7 @@
 // A probe whose competency stem differs from the stem asked for is `refused_substituted`.
 //
 //   node scripts/plan-corpus-reading.mjs [checkpoint.jsonl]       -> manifests/corpus-reading-plan.json
-//   env: KHORA_HOME (default ../khora), PHAROS_HOME (default ../pharos), PHAROS (gate log dir; default a temp dir)
+//   env: KHORA_HOME (default: this repository), PHAROS_HOME (default ../pharos), PHAROS (gate log dir; default a temp dir)
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -21,7 +21,7 @@ import { fileURLToPath } from "node:url";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..");
-const KHORA = process.env.KHORA_HOME ? path.resolve(process.env.KHORA_HOME) : path.join(ROOT, "..", "khora");
+const KHORA = process.env.KHORA_HOME ? path.resolve(process.env.KHORA_HOME) : ROOT;
 process.env.PHAROS_HOME ??= path.join(ROOT, "..", "pharos");
 process.env.PHAROS ??= fs.mkdtempSync(path.join(os.tmpdir(), "plan-reading-gate-"));
 const { readToWeft } = await import(path.join(KHORA, "native/the-fold/read-process.mjs"));

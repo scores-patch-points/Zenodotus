@@ -16,7 +16,7 @@
 // (--max-bytes defers whole documents, never cuts one; a read whose readCharacters differs from the work's length is not recorded).
 //
 //   node scripts/read-corpus.mjs --shard 0/4 --budget-sec 2400 [--max-bytes 1500000] [--stride 1] [--dir <out>]
-//   env: KHORA_HOME (../khora), PHAROS_HOME (../pharos), HL_DOOR (http://127.0.0.1:11450)
+//   env: KHORA_HOME (default: this repository), PHAROS_HOME (../pharos), HL_DOOR (http://127.0.0.1:11450)
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
@@ -35,7 +35,7 @@ const MAX_SHARD_BYTES = Number(arg("--max-shard-bytes", 200e6));   // declared d
 const OUT = path.resolve(arg("--dir", path.join(ROOT, "..", "zenodotus-pharos", `model-${SI}of${SN}`)));
 fs.mkdirSync(OUT, { recursive: true });
 
-const KHORA = process.env.KHORA_HOME ? path.resolve(process.env.KHORA_HOME) : path.join(ROOT, "..", "khora");
+const KHORA = process.env.KHORA_HOME ? path.resolve(process.env.KHORA_HOME) : ROOT;
 const PHAROS = process.env.PHAROS_HOME ? path.resolve(process.env.PHAROS_HOME) : path.join(ROOT, "..", "pharos");
 process.env.PHAROS = OUT; process.env.PHAROS_FORMAT = "phb"; process.env.PHAROS_HOME = PHAROS;   // the gate writes binary, into this shard's directory
 const DOOR = (process.env.HL_DOOR || "http://127.0.0.1:11450").replace(/\/$/, "");
