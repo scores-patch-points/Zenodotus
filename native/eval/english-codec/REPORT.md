@@ -2,7 +2,7 @@
 
 `adapters/text/grammar-en.js` is retired. English is read by `grammar-ud.js` `loadGrammar`, like every other language.
 Base commit: `86fc14f2`. "Old" below is that commit, "new" is this branch.
-Main has moved since; the branch now holds `origin/main` `04c1b58a`. Sections up to "Merged with main" compare against the base; the two merged sections compare against main.
+Main has moved since; the branch now holds `origin/main` `4c1eebc8`. Sections up to "Merged with main" compare against the base; the two merged sections compare against main.
 
 ## What English now needs
 
@@ -163,7 +163,7 @@ Every file failing on merged was rerun on main under the same settings: 54 fail 
 
 ## The whole branch merged with main `04542538`
 
-**merged** = branch head `feb06b02` (every commit, including missing priors); **main** = `04542538`. Main's only later commit (`04c1b58a`) changes `CLAUDE.md`.
+**merged** = branch head `feb06b02` (every commit, including missing priors); **main** = `04542538`. The branch has since also merged main up to `4c1eebc8`: `CLAUDE.md`, `package.json` and `scripts/` only, nothing under `native/`, so no test was rerun. (Merge commit `5b69f26f` says "04c1b58a, CLAUDE.md only"; it took `4c1eebc8`, which another process had fetched.)
 
 | | main | merged |
 |---|---|---|
