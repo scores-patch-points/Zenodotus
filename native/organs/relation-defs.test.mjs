@@ -3,8 +3,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { makeRelationDefs, headsOf, verbIndexFromWiktextract, verbSensesOf } from "./relation-defs.js";
-import { claimsOf, rowsOf } from "../adapters/text/grammar-en.js";
+import { loadGrammar } from "../adapters/text/grammar-ud.js";
 import { verdict } from "../kernel/eot-claim-match.js";
+const EN = await loadGrammar("en"), claimsOf = (t) => EN.claimsOf(t), rowsOf = (t) => EN.rowsOf(t);
 // definition payloads in the shape of Wiktionary's REST API (short paraphrases of each entry's first senses)
 const P = (...defs) => ({ en: [{ partOfSpeech: "Verb", definitions: defs.map((d) => ({ definition: d })) }] });
 const DEFS = {
@@ -52,7 +53,10 @@ test("a two-sided verb joins a relation as the same one, and its case marking gi
   assert.equal(v("We licensed rights to Vanda.", "We granted rights to Vanda."), "E");
 });
 
-test("shape repairs: two objects make the first the recipient; a reduced relative is not the main verb", () => {
+// The retired English adapter rewrote these three parses after the parser. Its tree repairs were dropped on 2026-11-30 (eval/english-codec/
+// REPORT.md: on raw UD_English-EWT dev, test and PUD, two-objects moved LAS by -1, +1 and -2 tokens and the reduced-relative repair changed no
+// sentence), so what these sentences need is a better parser.
+test("known reader gap: two objects and a reduced relative are read as the parser reads them", { todo: "parser: 'Centessa' is a second obj, the participle 'achieved' is the root, 'out-licensed' is cut at its hyphen" }, () => {
   const r = rowsOf("We paid Centessa an upfront cash payment of $4.0 million.");
   assert.equal(r.find((x) => x.form === "Centessa").deprel, "iobj");
   const q = rowsOf("The $50.0 million milestone, achieved when sales exceeded $750.0 million was paid to Sagard.");

@@ -99,10 +99,12 @@ export async function read(input, opts = {}) {
       allowDegraded: opts.allowDegraded === true,
       admitNominals: opts.admitNominals === true,
       speakers: opts.speakers === true,
-      ...(parser?.rowsOf ? { rowsOf: parser.rowsOf } : {}),
+      // bare rows (a gap parser's) are not a parse: `parse` holds parsed sentences only
+      ...(parser?.rowsOf && !parser.gap ? { rowsOf: parser.rowsOf } : {}),
     });
     if (!w.aliasReport?.nonPersonal) noteMissingRuling(w, opts.readerOptions ?? {});
     if (parser?.gap) (w.gaps ??= []).push({ gap: "no_parser", stem, detail: parser.gap });
+    for (const g of parser?.gaps ?? []) if (!(w.gaps ??= []).some((x) => x.gap === g.gap)) w.gaps.push(g);
     // VARIETY DETECTION: detect genre/variety from kāraka distribution (kind induction)
     if (w.parse && opts.variety !== false) {
       try {

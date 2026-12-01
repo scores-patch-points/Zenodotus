@@ -26,6 +26,20 @@ test("a treebank that cuts words at their hyphens is followed, one that keeps th
   assert.deepEqual(forms(keep, "A long-term plan."), ["A", "long-term", "plan", "."]);
 });
 
+test("an ending the treebank cuts off many words, and nearly always, is cut off a word it never saw; an ending that only often ends words is not", () => {
+  const names = ["dog", "cat", "man", "car", "son", "pen"];
+  const tb = names.map((w) => S(`The ${w}'s hat.`, ["The", w, "'s", "hat", "."], [{ range: "2-3", form: `${w}'s` }]));
+  // "lo" ends many words and is cut off only some: never productive
+  tb.push(...["ver", "dar", "hacer", "decir", "poner"].map((w) => S(`Quiero ${w}lo.`, ["Quiero", w, "lo", "."], [{ range: "2-3", form: `${w}lo` }])));
+  tb.push(S("El cielo solo.", ["El", "cielo", "solo", "."]), S("Un pelo malo.", ["Un", "pelo", "malo", "."]));
+  const json = trainTokenizer(tb);
+  assert.deepEqual(json.suffixClitics, ["'s"]);
+  const tok = loadTokenizer(json);
+  assert.deepEqual(forms(tok, "Arafat's aide."), ["Arafat", "'s", "aide", "."]);
+  assert.deepEqual(forms(tok, "Arafat’s aide."), ["Arafat", "’s", "aide", "."]);
+  assert.deepEqual(forms(tok, "Un hielo."), ["Un", "hielo", "."]);
+});
+
 test("an unspaced script is cut by a segmenter trained on the treebank's own word boundaries", () => {
   const ws = [["光合成", "は", "葉", "で", "行わ", "れる", "。"], ["葉", "は", "緑", "で", "ある", "。"], ["根", "で", "行わ", "れる", "。"], ["光合成", "は", "根", "で", "ある", "。"]];
   const tok = loadTokenizer(trainTokenizer(Array.from({ length: 20 }, (_, i) => S(ws[i % 4].join(""), ws[i % 4])), { iterations: 8 }));
