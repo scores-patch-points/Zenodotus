@@ -65,6 +65,7 @@ import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 
 import { hyperedge } from "../kernel/hypergraph.js";
+import { recordWork } from "./pharos-gate.mjs";
 import { createHyperlexicon, giveHyperlexiconAffordance } from "../kernel/hyperlexicon.js";
 import { createReactionSubstrate, closureAffordances } from "../kernel/reaction.js";
 
@@ -75,7 +76,6 @@ const REPO_ROOT = path.join(HERE, "..", "..");
 // are the physics field's charter — see loadPhysicsGround() below.
 const PHYSICS_FILE = path.join(REPO_ROOT, "antistrauss-physics.txt");
 // Append-only audit trail, one JSON row per gate decision and per review.
-const LOG_FILE = path.join(REPO_ROOT, "antistrauss-log.jsonl");
 
 // ── disclosed controls. Never silent: every mode is reported in every
 // verdict and every log row.
@@ -620,17 +620,16 @@ export function status() {
       binding: "law rows bound to the ground digest (ethos-in-the-core)",
     },
     laws: SAFETY_LAWS.map((l) => ({ id: l.id, label: l.label })),
-    log: LOG_FILE.split("/").pop(),
+    log: "pharos: kind work, what antistrauss.audit",
   };
 }
 
 function appendLog(row) {
+  // THE AUDIT TRAIL IS IN THE SHARED PHAROS LOG (owner 2026-12-01: every repo's work goes straight to the pharos), not in a file of its own. A safety gate that cannot write its trail must never fail the call, and
+  // must never pretend: when there is no pharos to write to, or the write fails, the row is dropped and stderr names it.
   try {
-    fs.appendFileSync(LOG_FILE, JSON.stringify(row) + "\n");
+    if (recordWork({ writer: "zenodotus.antistrauss", what: "antistrauss.audit", body: row }) == null) throw new Error("no pharos to write to");
   } catch {
-    // A safety gate that cannot write its audit trail must never fail the
-    // call — but it also must never pretend. The row is dropped and the
-    // process stderr names it.
     process.stderr.write(`[antistrauss] audit log write failed — row not recorded (${row.act})\n`);
   }
 }
