@@ -33,6 +33,12 @@ re-measures the same read text appends a new dated entry rather than
 overwriting the first one, so the record shows how the verdict moved, not
 just where it currently stands.
 
+## `ud-codecs/`
+
+The language codecs: what each was learned from, its licence, how to build it and what it scored. A codec whose sources
+forbid redistribution is pointed at and built on the machine that uses it, never committed. Every act there is recorded in
+pharos. See `ud-codecs/README.md`.
+
 ## `code-priors/`
 
 Two measurements over the retained source corpus (`09-source-code/`) and the
