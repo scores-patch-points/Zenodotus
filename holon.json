@@ -16,7 +16,7 @@
       "contains": [
         "pos-eng.json"
       ],
-      "how": "Clone janus beside khora: gh repo clone scores-patch-points/janus ../janus"
+      "how": "Fetch them: run `node scripts/fetch-priors.mjs` in this repo (release priors-v1; every sha256 is checked; installs into KHORA_PRIORS_DIR, else ../janus/priors; --all for languages beyond the English core)"
     }
   ],
   "rules": "cb3522964cc3f4cd7fa72dea3e1a76a2f843d66eb8ae8ee7a874c3dd8bbfd949",
