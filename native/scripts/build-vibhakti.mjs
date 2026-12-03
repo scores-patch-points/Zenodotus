@@ -22,7 +22,11 @@ import { MARKER_TABLES } from "../adapters/text/karaka-total.mjs";
 const CASES = { nominative: "Nom", accusative: "Acc", genitive: "Gen", dative: "Dat", instrumental: "Ins", locative: "Loc", prepositional: "Loc", ablative: "Abl", partitive: "Par" };
 // regex-ok throughout: the dictionary's own metalanguage (case headers, tags, labels) and the punctuation of its English glosses, never the language read
 const HEADER = /^\s*[\[(]?\s*(?:with|\+)\s*(?:the\s+)?([a-z]+)(?:\s+case)?\s*[\])]?\s*$/i;
-const LABELS = [[/\bof (the )?agent\b/i, "kartṛ"], [/\bof time\b|\(time\)|\btemporal\b/i, "kāla"], [/\bof cause\b|\bcausal\b|\(cause\)/i, "hetu"]];
+// the dictionary's labels for a sense that names the DOER: "indicating agency", "of the agent", "of cause or agency"
+const AGENCY = /\b(?:indicating|denoting|expressing|of|of the|of cause or)\s+(?:agency|(?:the )?agent)\b/i;
+const saidOf = (sense) => [...(sense.raw_tags ?? []), (sense.glosses ?? []).filter((g) => !HEADER.test(g)).at(-1) ?? ""].join(" ; ");
+export const isAgency = (sense) => AGENCY.test(saidOf(sense));
+const LABELS = [[AGENCY, "kartṛ"], [/\bof time\b|\(time\)|\btemporal\b/i, "kāla"], [/\bof cause\b|\bcausal\b|\(cause\)/i, "hetu"]];
 
 export function caseOf(sense) {
   for (const g of sense.glosses ?? []) { const m = HEADER.exec(g); if (m && CASES[m[1].toLowerCase()]) return CASES[m[1].toLowerCase()]; }
@@ -33,7 +37,7 @@ export function caseOf(sense) {
 export function rolesOf(sense) {
   const gloss = (sense.glosses ?? []).filter((g) => !HEADER.test(g)).at(-1);
   if (!gloss) return [];
-  const said = [...(sense.raw_tags ?? []), gloss].join(" ; ");
+  const said = saidOf(sense);
   const labelled = LABELS.filter(([re]) => re.test(said)).map(([, r]) => r);
   if (labelled.length) return labelled;
   const eng = MARKER_TABLES.eng;
@@ -47,7 +51,7 @@ const lemmaKey = (w) => w.normalize("NFD").replace(/[̄̆]/g, "").normalize("NFC
 
 /** entries (wiktextract objects) -> { case: { "marker|Case": roles, "marker": roles }, evidence } */
 export function vibhaktiTable(entries) {
-  const votes = new Map(); let senses = 0, cased = 0, silent = 0;
+  const votes = new Map(), agents = new Set(); let senses = 0, cased = 0, silent = 0;
   const vote = (key, roles) => { let m = votes.get(key); if (!m) votes.set(key, (m = new Map())); roles.forEach((r, i) => { const v = m.get(r) ?? { first: 0, all: 0, order: m.size }; v.all++; if (!i) v.first++; m.set(r, v); }); };
   for (const e of entries) {
     if (e.pos !== "prep" && e.pos !== "postp") continue;
@@ -57,6 +61,7 @@ export function vibhaktiTable(entries) {
       senses++; if (!roles.length) { silent++; continue; }
       const k = lemmaKey(e.word), c = caseOf(s);
       vote(k, roles); if (c) { cased++; vote(`${k}|${c}`, roles); }
+      if (isAgency(s)) agents.add(c ? `${k}|${c}` : k);
     }
   }
   const table = {}, evidence = {};
@@ -64,7 +69,7 @@ export function vibhaktiTable(entries) {
     const r = [...m].sort((a, b) => a[1].order - b[1].order);
     table[k] = r.map(([role]) => role); evidence[k] = Object.fromEntries(r.map(([role, v]) => [role, [v.first, v.all]]));
   }
-  return { case: table, evidence, counts: { senses, nominating: senses - silent, underACase: cased, silent } };
+  return { case: table, evidence, agents: [...agents].sort(), counts: { senses, nominating: senses - silent, underACase: cased, silent } };
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
@@ -75,6 +80,6 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   for await (const line of createInterface({ input: createReadStream(extract, "utf8"), crlfDelay: Infinity })) if (line.includes('"prep"') || line.includes('"postp"')) { const e = JSON.parse(line); if (e.pos === "prep" || e.pos === "postp") entries.push(e); }
   const t = vibhaktiTable(entries);
   writeFileSync(out, JSON.stringify({ schema: "Vibhakti@1", language: lang, slot: "(marker | Case of the governed word) -> roles, most nominated first", standing: "candidate: nominated through English glosses; not scored against gold roles; not ratified",
-    giver: "English Wiktionary extract (wiktextract, kaikki.org), CC BY-SA 4.0; roles by karaka-total's declared English marker table and the dictionary's own labels", source: { file: basename(extract), sha256: createHash("sha256").update(readFileSync(extract)).digest("hex") }, counts: t.counts, case: t.case, mark: {}, evidence: t.evidence }) + "\n");
-  console.log(JSON.stringify({ markers: Object.keys(t.case).filter((k) => !k.includes("|")).length, markerAndCase: Object.keys(t.case).filter((k) => k.includes("|")).length, ...t.counts }));
+    giver: "English Wiktionary extract (wiktextract, kaikki.org), CC BY-SA 4.0; roles by karaka-total's declared English marker table and the dictionary's own labels", source: { file: basename(extract), sha256: createHash("sha256").update(readFileSync(extract)).digest("hex") }, counts: t.counts, case: t.case, mark: {}, agents: t.agents, evidence: t.evidence }) + "\n");
+  console.log(JSON.stringify({ agents: t.agents, markers: Object.keys(t.case).filter((k) => !k.includes("|")).length, markerAndCase: Object.keys(t.case).filter((k) => k.includes("|")).length, ...t.counts }));
 }
