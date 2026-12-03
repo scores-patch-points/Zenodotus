@@ -98,3 +98,22 @@ test("karakaOf (row-local) reaches the subtype entries and no longer makes a nam
   assert.equal(karakaOf({ form: "x", upos: "NOUN", feats: "_", deprel: "nmod:poss" }), null);
   assert.equal(karakaOf({ form: "Smith", upos: "PROPN", feats: "_", deprel: "flat" }), null);
 });
+
+test("vibhakti slot: the marker and the governed Case are asked first, the marker alone otherwise (any language)", async () => {
+  const { setPriorSource } = await import("../../the-fold/prior-source.mjs");
+  const files = { "vibhakti-xx.json": { case: { "in": ["adhikaraṇa"], "in|Acc": ["karman"], "in|Abl": ["adhikaraṇa", "kāla"] }, mark: {} } };
+  setPriorSource({ read: (n) => files[n] ?? null, list: () => Object.keys(files) });
+  try {
+    const rows = (feats) => karakaRows([R(1, "it", "it", "VERB", 0, "root"), R(2, "in", "in", "ADP", 3, "case"), R(3, "urbem", "urbs", "NOUN", 1, "obl", feats)], { stem: "xx" });
+    assert.equal(by(rows("Case=Acc"), "urbem").karaka, "karman"); assert.equal(by(rows("Case=Acc"), "urbem").karakaVia, "marker:in|Acc");
+    assert.equal(by(rows("Case=Abl"), "urbem").karaka, "adhikaraṇa"); assert.deepEqual(by(rows("Case=Abl"), "urbem").karakaContested, ["kāla"]);
+    assert.equal(by(rows("Case=Dat"), "urbem").karakaVia, "marker:in"); assert.equal(by(rows("_"), "urbem").karakaVia, "marker:in");
+  } finally { setPriorSource(null); }
+});
+
+test("vibhakti builder: a sense is filed under the dictionary's case header; its roles come from the English gloss or the dictionary's own label", async () => {
+  const { vibhaktiTable } = await import("../../scripts/build-vibhakti.mjs");
+  const t = vibhaktiTable([{ word: "zz", pos: "prep", senses: [
+    { glosses: ["[with genitive]", "about; concerning"] }, { glosses: ["[with accusative]", "to, as far as"] }, { glosses: ["[with accusative]", "for a while"], raw_tags: ["of time"] }, { glosses: ["[with dative]"] } ] }]);
+  assert.deepEqual(t.case["zz|Gen"], ["adhikaraṇa"]); assert.equal(t.case["zz|Acc"][0], "sampradāna"); assert.ok(t.case["zz|Acc"].includes("kāla")); assert.equal(t.case["zz|Dat"], undefined);
+});
