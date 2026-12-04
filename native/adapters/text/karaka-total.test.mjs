@@ -98,3 +98,37 @@ test("karakaOf (row-local) reaches the subtype entries and no longer makes a nam
   assert.equal(karakaOf({ form: "x", upos: "NOUN", feats: "_", deprel: "nmod:poss" }), null);
   assert.equal(karakaOf({ form: "Smith", upos: "PROPN", feats: "_", deprel: "flat" }), null);
 });
+
+test("vibhakti slot: the marker and the governed Case are asked first, the marker alone otherwise (any language)", async () => {
+  const { setPriorSource } = await import("../../the-fold/prior-source.mjs");
+  const files = { "vibhakti-xx.json": { case: { "in": ["adhikaraṇa"], "in|Acc": ["karman"], "in|Abl": ["adhikaraṇa", "kāla"] }, mark: {} } };
+  setPriorSource({ read: (n) => files[n] ?? null, list: () => Object.keys(files) });
+  try {
+    const rows = (feats) => karakaRows([R(1, "it", "it", "VERB", 0, "root"), R(2, "in", "in", "ADP", 3, "case"), R(3, "urbem", "urbs", "NOUN", 1, "obl", feats)], { stem: "xx" });
+    assert.equal(by(rows("Case=Acc"), "urbem").karaka, "karman"); assert.equal(by(rows("Case=Acc"), "urbem").karakaVia, "marker:in|Acc");
+    assert.equal(by(rows("Case=Abl"), "urbem").karaka, "adhikaraṇa"); assert.deepEqual(by(rows("Case=Abl"), "urbem").karakaContested, ["kāla"]);
+    assert.equal(by(rows("Case=Dat"), "urbem").karakaVia, "marker:in"); assert.equal(by(rows("_"), "urbem").karakaVia, "marker:in");
+  } finally { setPriorSource(null); }
+});
+
+test("vibhakti builder: a sense is filed under the dictionary's case header; its roles come from the English gloss or the dictionary's own label", async () => {
+  const { vibhaktiTable } = await import("../../scripts/build-vibhakti.mjs");
+  const t = vibhaktiTable([{ word: "zz", pos: "prep", senses: [
+    { glosses: ["[with genitive]", "about; concerning"] }, { glosses: ["[with accusative]", "to, as far as"] }, { glosses: ["[with accusative]", "for a while"], raw_tags: ["of time"] }, { glosses: ["[with dative]"] } ] }]);
+  assert.deepEqual(t.case["zz|Gen"], ["adhikaraṇa"]); assert.equal(t.case["zz|Acc"][0], "sampradāna"); assert.ok(t.case["zz|Acc"].includes("kāla")); assert.equal(t.case["zz|Dat"], undefined);
+});
+
+test("vibhakti agents: the dictionary's agency label marks the doer, only under a passive head and only for that case", async () => {
+  const { setPriorSource } = await import("../../the-fold/prior-source.mjs");
+  const { vibhaktiTable } = await import("../../scripts/build-vibhakti.mjs");
+  const t = vibhaktiTable([{ word: "ab", pos: "prep", senses: [{ glosses: ["from"], tags: ["with-ablative"] }, { glosses: ["by"], tags: ["with-ablative"], raw_tags: ["indicating agency"] }] }]);
+  assert.deepEqual(t.agents, ["ab|Abl"]); assert.deepEqual(t.case["ab|Abl"], ["apādāna", "kartṛ"]);
+  const files = { "vibhakti-yy.json": { case: t.case, mark: {}, agents: t.agents } };
+  setPriorSource({ read: (n) => files[n] ?? null, list: () => Object.keys(files) });
+  try {
+    const rows = (voice, c) => karakaRows([R(1, "amatur", "amo", "VERB", 0, "root", voice), R(2, "a", "ab", "ADP", 3, "case"), R(3, "patre", "pater", "NOUN", 1, "obl", `Case=${c}`)], { stem: "yy" });
+    assert.equal(by(rows("Voice=Pass", "Abl"), "patre").karaka, "kartṛ");
+    assert.equal(by(rows("Voice=Act", "Abl"), "patre").karaka, "apādāna");
+    assert.notEqual(by(rows("Voice=Pass", "Acc"), "patre").karaka, "kartṛ");
+  } finally { setPriorSource(null); }
+});
