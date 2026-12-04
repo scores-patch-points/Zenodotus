@@ -165,10 +165,11 @@ test("the committed manifest is sound: a core set holding what holon.json needs,
   const m = loadManifest();
   assert.equal(m.release.repo, "scores-patch-points/Zenodotus");
   assert.equal(m.release.tag, "priors-v1");
-  assert.deepEqual(m.assets.map((a) => a.set).sort(), ["core", "rest"]);
+  assert.deepEqual([...new Set(m.assets.map((a) => a.set))].sort(), ["core", "rest"], "every asset is core or rest, and both exist");
   for (const a of m.assets) assert.ok(a.bytes < 1.9e9, a.name);
   for (const f of m.files) { assert.ok(f.licence && f.giver, `${f.path} has no licence or giver`); assert.ok(!f.licence.includes("-NC") && !f.licence.includes("-ND"), `${f.path}: ${f.licence}`); }
-  const core = new Set(m.files.filter((f) => f.asset === m.assets.find((a) => a.set === "core").name).map((f) => f.path));
+  const coreAssets = new Set(m.assets.filter((a) => a.set === "core").map((a) => a.name));
+  const core = new Set(m.files.filter((f) => coreAssets.has(f.asset)).map((f) => f.path));
   const holon = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "holon.json"), "utf8"));
   for (const need of holon.needs) for (const file of need.contains) assert.ok(core.has(file), `the core set lacks ${file}`);
 });
