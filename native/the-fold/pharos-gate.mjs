@@ -3,7 +3,7 @@
 // acknowledged). `assertPharos()` runs that gate at the door and REFUSES when it fails: no pharos found, a missing need, a stale acknowledgement. A refusal also leaves a chatter line in pharos (SAY-WHEN-REFUSED).
 //   Where pharos is: PHAROS_HOME (authoritative when set), else a `pharos` checkout beside this repo, else <repo>/pharos, else ~/Documents/pharos.
 //   Off (for a test or a one-off run that knows what it is doing): KHORA_NO_PHAROS_GATE=1. A page has no pharos and no gate: it is not a door.
-import { IS_NODE } from "./prior-source.mjs";
+import { IS_NODE, onNeedRefused, homesReport } from "./prior-source.mjs";
 import { loadNamePrior } from "../adapters/text/name-prior.js";
 import { genderPriorChainFor } from "../adapters/text/gender-chain.js";
 import { nestFromRead, containmentFromKarakas } from "../adapters/text/nest-from-read.js";
@@ -26,6 +26,12 @@ if (IS_NODE) {
     try { GATE = await import(N.url.pathToFileURL(f).href); break; } catch (e) { loadError = `${f} did not load: ${String(e?.message ?? e).slice(0, 160)}`; }
   }
 }
+// A REFUSED NEED IS IN THE LOG (owner 2026-12-01: everything's work goes straight to the pharos log). The priors door (prior-source.mjs) knows nothing of pharos; it calls this sink, which leaves the refusal as a chatter line.
+let CHATTER = null;
+if (IS_NODE) {
+  for (const p of tried) { const f = N.path.join(p, "lib", "chatter.mjs"); if (!N.fs.existsSync(f)) continue; try { CHATTER = await import(N.url.pathToFileURL(f).href); break; } catch { /* no chatter: the refusal still throws */ } }
+  onNeedRefused((r) => { try { CHATTER?.chatter({ level: "error", where: "khora", what: "need_missing", detail: r }, { writer: "khora", dir: dirs().chatterDir }); } catch { /* a failed note must not hide the refusal */ } });
+}
 // the pharos lib itself, for weaving the FULL READ (the parse, not just the summary) — khora writes its own entries.
 let P = null;
 if (IS_NODE) {
@@ -37,16 +43,24 @@ if (IS_NODE) {
 }
 
 // janus's link-gate (Structure link entries: karaka, identity, binding). The owner rule: khora computes these transiently for its own
-// read but does NOT write them; janus owns the entries. Loaded the same resilient way as pharos's lib (a sibling beside khora); absent
-// janus is a silent skip for this read (the pre-existing pattern when P itself is absent above), never a crash and never khora writing
-// Structure. (Stage 1: khora hands computed values to janus's weaver; the computation moves once khora's pipeline reads janus's entries back.)
-let JANUS_LINKS = null;
+// read but does NOT write them; janus owns the entries. Loaded as a sibling beside this repo (KHORA_JANUS_HOME is authoritative when set). WITHOUT IT THOSE ENTRIES ARE
+// NOT WRITTEN, AND THAT IS SAID (2026-12-03): it was a silent skip, and public janus main had no link-gate from 2026-11-29 on. The read still returns; it carries the typed
+// gap `no_link_writer` (so its pharos entry names it) and the log gets one chatter line per process. A writer that throws is the gap `link_weave_failed`.
+let JANUS_LINKS = null, linkLoadError = null;
+const linkTried = IS_NODE ? (process.env.KHORA_JANUS_HOME ? [process.env.KHORA_JANUS_HOME] : [N.path.join(ROOT, "..", "janus"), N.path.join(ROOT, "janus"), N.path.join(N.os.homedir(), "Documents", "janus")]).map((x) => N.path.resolve(x)) : [];
 if (IS_NODE) {
-  for (const p of [N.path.join(ROOT, "..", "janus"), N.path.join(ROOT, "janus"), N.path.join(N.os.homedir(), "Documents", "janus")].map((x) => N.path.resolve(x))) {
+  for (const p of linkTried) {
     const f = N.path.join(p, "native", "organs", "link-gate.mjs");
     if (!N.fs.existsSync(f)) continue;
-    try { JANUS_LINKS = await import(N.url.pathToFileURL(f).href); break; } catch { /* absent or unloadable janus: skip the link weaves for this read */ }
+    try { JANUS_LINKS = await import(N.url.pathToFileURL(f).href); break; } catch (e) { linkLoadError = `${f} did not load: ${String(e?.message ?? e).slice(0, 160)}`; }
   }
+}
+const noLinkWriter = () => ({ gap: "no_link_writer", detail: `karaka, binding and identity entries are not written: no janus native/organs/link-gate.mjs. Looked in: ${linkTried.join(", ")}${linkLoadError ? `. ${linkLoadError}` : ""}. Clone janus beside this repo: gh repo clone scores-patch-points/janus ../janus (or set KHORA_JANUS_HOME)` });
+const linkWeaveFailed = (what, e) => ({ gap: "link_weave_failed", detail: `janus link-gate ${what}: ${String(e?.message ?? e).slice(0, 160)}` });
+const NOTED = new Set();
+function noteLinkGap(g) {
+  const k = `${g.gap}|${dirs().chatterDir ?? ""}`; if (g.gap === "no_link_writer") { if (NOTED.has(k)) return; NOTED.add(k); }
+  try { CHATTER?.chatter({ level: "error", where: "khora", what: g.gap, detail: g.detail }, { writer: "khora", dir: dirs().chatterDir }); } catch { /* a failed note must not fail the read */ }
 }
 
 // where the log and the chatter go: PHAROS / PHAROS_CHATTER when set; under `node --test` a temp directory (tests never write to the real ~/.pharos); otherwise pharos' own default.
@@ -96,6 +110,15 @@ export function refuseUnlessFull({ door, stem, used, allowDegraded = false }) {
   const missing = capacitiesFor(stem).filter((c) => !used.includes(c));
   if (missing.length && !allowDegraded) { const { chatterDir } = dirs(); GATE.record(ROOT, { door, addr: "refused", degraded: false, chatterDir, writer: "khora", capacities: { available: capacitiesFor(stem), used } }); }
 }
+/** recordWork({ writer, what, body }) -> the entry, or null when there is no pharos to write to (gate off, or a page). The one function every repo's little log of work calls (pharos lib/gate.mjs `work`); a caller
+ *  that must not lose the line (an audit trail) says so itself when this returns null. A write that fails throws, as every write at this gate does. */
+export function recordWork({ writer, what, body = {} }) {
+  if (!IS_NODE || process.env.KHORA_NO_PHAROS_GATE === "1") return null;
+  assertPharos();
+  if (typeof GATE.work !== "function") return null;   // an older pharos without work(): the caller keeps its own record and says so
+  const { pharosDir, chatterDir } = dirs();
+  return GATE.work(ROOT, { writer, what, body, pharosDir, chatterDir });
+}
 export function recordAct({ door, text, stem, parse = null, used, body = {}, allowDegraded = false }) {
   if (!IS_NODE || process.env.KHORA_NO_PHAROS_GATE === "1") return null;
   assertPharos();
@@ -120,9 +143,39 @@ export function weaveReferents({ text, referents, edges = [] }) {
     proformForms: b.proformForms ?? [], pronouns: (b.pronouns ?? []).slice(0, 12), proform: b.proform ? { cls: b.proform.cls, contested: !!b.proform.contested, p: b.proform.p ?? null } : null, source: "reading-in-order.mjs (rows)" } });
   // identity edges are janus's (Structure, SYN·Pattern — never merges): khora hands the edges to janus's link-gate, which declares + weaves them as janus.
   let nLinks = 0;
-  if (JANUS_LINKS) { try { nLinks = JANUS_LINKS.weaveIdentityLinks({ P, pharosDir, log: "khora", doc, edges }); } catch { /* janus failing on this read is a gap, never a crash */ } }
+  if (!JANUS_LINKS) { if (edges.length) noteLinkGap(noLinkWriter()); }
+  else { try { nLinks = JANUS_LINKS.weaveIdentityLinks({ P, pharosDir, log: "khora", doc, edges }); } catch (e) { noteLinkGap(linkWeaveFailed("weaveIdentityLinks", e)); } }
   if (typeof P.weaveMany === "function") P.weaveMany(h, batch); else for (const x of batch) P.weave(h, x);
   return batch.length + nLinks;
+}
+
+// THE LANGUAGE LOOP OF EVERY READ (2026-12-03, owner "Yes, wire it"; the-fold/language-loop.mjs). GROUND: the expectation the last read left in the log (kind `activation`, the channel Panini
+// reading/codec-activation.mjs declared, at the cell it declared). FIGURE and PATTERN: each word's surprisal and how far it moved the expectation. The read carries it as `languageLoop` (off
+// the wire), a sentence heard as another language than the one it was read as is the typed gap `language_not_as_read`, and the moved expectation is left for the next read. It switches no codec.
+// KHORA_NO_LANGUAGE_LOOP=1 turns it off (the control).
+const LOOP = IS_NODE ? await import("./language-loop.mjs") : null;
+let LOOP_LOG = null;
+function hearRead(w, str, pharosDir) {
+  if (!LOOP || !P || process.env.KHORA_NO_LANGUAGE_LOOP === "1") return null;
+  try {
+    const key = pharosDir || process.env.PHAROS || "";
+    if (LOOP_LOG?.key !== key) LOOP_LOG = { key, h: P.open("khora", { dir: pharosDir, writer: "khora" }) };
+    const last = P.recent(LOOP_LOG.h, { kinds: ["activation"], limit: 1 })[0] ?? null;
+    const from = last?.body?.shares ? { shares: last.body.shares, switches: last.body.switches ?? 0, seen: last.body.seen ?? 0, at: Date.parse(last.at), id: last.id } : null;
+    const sentences = w?.sentences?.length ? w.sentences.map((x) => x.text) : [str];
+    const r = LOOP.languageLoop(sentences, { assumed: w?.language?.stem ?? "eng", from });
+    Object.defineProperty(w, "languageLoop", { value: r, enumerable: false, configurable: true });
+    const gap = r.gap ?? (r.away.length ? { gap: "language_not_as_read", detail: `read as ${r.assumed}; heard otherwise: ${r.away.slice(0, 12).map((a) => `sentence ${a.order} ${a.heard}`).join(", ")}${r.away.length > 12 ? ` and ${r.away.length - 12} more` : ""}` } : null);
+    if (gap) (w.gaps ??= []).push(gap);
+    return r;
+  } catch (e) { (w.gaps ??= []).push({ gap: "language_loop_failed", detail: String(e?.message ?? e).slice(0, 160) }); return null; }
+}
+function leaveExpectation(r, addr, { door, pharosDir, chatterDir }) {
+  if (!r || r.gap || !r.words) return;
+  GATE.record(ROOT, { door, addr, cell: "NUL·Pattern", kind: "language.loop", writer: "khora", pharosDir, chatterDir,
+    body: { assumed: r.assumed, words: r.words, expected: r.expected, surpriseBits: r.surpriseBits, movedBits: r.movedBits, startles: r.startles, away: r.away.slice(0, 50), awayCount: r.away.length, typed: r.typed } });
+  GATE.record(ROOT, { door, addr: "activation:codec", cell: "SIG·Figure", kind: "activation", writer: "khora", pharosDir, chatterDir,
+    body: { shares: r.state.shares, switches: r.state.switches, seen: r.state.seen, words: r.words, at_ms: Date.now() } });
 }
 
 // WRITES-TO-PHAROS + FULL-CAPACITY at the moment of acting: write ONE entry for this read into pharos (what was read by content hash, never the text; the capacities; the competency tier) and refuse when a capacity was left out.
@@ -131,16 +184,22 @@ export function weaveReferents({ text, referents, edges = [] }) {
 // writer here; the gate imports nothing of it). So whichever door a text entered by, the pharos holds the best reading khora has of it, by kind, for whoever comes next. KHORA_NO_FOLD=1 turns it off (the control).
 let FOLD_WRITER = null;
 export const setFoldWriter = (fn) => { FOLD_WRITER = typeof fn === "function" ? fn : null; };
+// which homes this read was made from, as the log keeps them (where, how chosen, whether held), so "it read worse" is findable in the entry that did it
+const compactHomes = () => { try { const h = homesReport(); return h.kind === "fs" ? { priors: { dir: h.priors.dir, chose: h.priors.chose, held: h.priors.held }, tables: { held: h.tables.held, from: h.tables.dirs.find((d) => d.held)?.dir ?? null } } : null; } catch { return null; } };
 export function recordRead(w, text, { door, allowDegraded = false } = {}) {
   if (!IS_NODE || process.env.KHORA_NO_PHAROS_GATE === "1") return w;
   assertPharos();
   const { pharosDir, chatterDir } = dirs();
   const str = String(text ?? ""); const c = w?.competency;
+  const sha = `sha256:${N.crypto.createHash("sha256").update(str).digest("hex")}`;
+  const heard = hearRead(w, str, pharosDir);   // before the read's own entry, so that entry names its language gap
+  if (P && !JANUS_LINKS) { const g = noLinkWriter(); if (!(w.gaps ??= []).some((x) => x?.gap === g.gap)) w.gaps.push(g); noteLinkGap(g); }   // likewise
   GATE.record(ROOT, {
-    door, addr: `sha256:${N.crypto.createHash("sha256").update(str).digest("hex")}`, degraded: allowDegraded, pharosDir, chatterDir, writer: "khora",
+    door, addr: sha, degraded: allowDegraded, pharosDir, chatterDir, writer: "khora",
     capacities: capacitiesOf(w),
-    body: { chars: str.length, language: c?.stem ?? w?.language?.stem ?? null, tier: c?.tier ?? null, skipped: w?.skipped ?? null, gaps: [...new Set((w?.gaps ?? []).map((g) => g?.gap ?? g))].slice(0, 20), pronounsBound: Array.isArray(w?.pronounsPresence) ? w.pronounsPresence.length : null },
+    body: { chars: str.length, language: c?.stem ?? w?.language?.stem ?? null, tier: c?.tier ?? null, skipped: w?.skipped ?? null, homes: compactHomes(), gaps: [...new Set((w?.gaps ?? []).map((g) => g?.gap ?? g))].slice(0, 20), pronounsBound: Array.isArray(w?.pronounsPresence) ? w.pronounsPresence.length : null },
   });
+  leaveExpectation(heard, sha, { door, pharosDir, chatterDir });
   weaveFullRead(w, str, { door, pharosDir });
   if (FOLD_WRITER && process.env.KHORA_NO_FOLD !== "1") { try { FOLD_WRITER(w, str, { P, pharosDir, door }); } catch (e) { try { Object.defineProperty(w, "fold", { value: { gap: "fold_failed", why: String(e?.message ?? e).slice(0, 200) }, enumerable: false, configurable: true }); } catch { /* a frozen entry keeps what it has */ } } }
   return w;
@@ -211,8 +270,9 @@ export function weaveFullRead(w, text, { door, pharosDir } = {}) {
   // Structure link entries (karaka, binding) are janus's writer: khora computed them transiently above for its own read and hands the
   // values to janus's link-gate, which declares + weaves them as janus (same cell/kind/addr/body khora wove, only the writer changes).
   if (JANUS_LINKS) {
-    try { JANUS_LINKS.weaveKarakaEdges({ P, pharosDir, log: "khora", doc, edges: [...edges.values()] }); } catch { /* janus failing on this read is a gap, never a crash */ }
-    try { JANUS_LINKS.weaveBindings({ P, pharosDir, log: "khora", doc, bindings }); } catch { /* janus failing on this read is a gap, never a crash */ }
+    const failed = (what, e) => { const g = linkWeaveFailed(what, e); (w.gaps ??= []).push(g); noteLinkGap(g); };
+    try { JANUS_LINKS.weaveKarakaEdges({ P, pharosDir, log: "khora", doc, edges: [...edges.values()] }); } catch (e) { failed("weaveKarakaEdges", e); }
+    try { JANUS_LINKS.weaveBindings({ P, pharosDir, log: "khora", doc, bindings }); } catch (e) { failed("weaveBindings", e); }
   }
   // weave() wrote an identical entry once (a re-weave of the same content is a no-op); the bulk path keeps that: an entry repeated within this read
   // (a confident binding is also in the guesses; a gender the chain gives twice) is written once. Measured on 8 documents: the same 6,120 distinct entries.

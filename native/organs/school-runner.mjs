@@ -14,11 +14,14 @@
  * and a seam that fails the bar on its own reading is refused, not shipped.
  */
 import fs from "node:fs";
+import { recordWork } from "../the-fold/pharos-gate.mjs";
 import { fileURLToPath } from "node:url";
 const KHOR = "/Users/mlacy/Documents/3.0/khora";
 const ZENO = "/Users/mlacy/Documents/3.0/Zenodotus";
 const SCENE = `${KHOR}/native/eval/the-fold/scene`;
-const LEDGER = `${KHOR}/native/organs/school-verdicts.jsonl`;
+// THE SCHOOL'S VERDICTS ARE IN THE SHARED PHAROS LOG (owner 2026-12-01), as `work` entries by writer zenodotus.school: school-verdicts.jsonl was read by nothing but this file's own writes. With no pharos to write to,
+// the verdict is still returned; the line is said on stderr, never silently dropped.
+const note = (what, row) => { let e = null; try { e = recordWork({ writer: "zenodotus.school", what, body: row }); } catch (err) { process.stderr.write(`[school] verdict not written to pharos: ${String(err?.message ?? err).slice(0, 120)}\n`); return; } if (e == null) process.stderr.write(`[school] no pharos: ${what} not recorded\n`); };
 
 // THE SEAM FAMILIES — each is a reader that emits EO clauses from a native
 // grammar. A new language is fitted by trying the family whose PRIOR it
@@ -103,7 +106,7 @@ export async function learnFromText(text, { truths = [], falsehoods = [], prefer
         tried.push({ family, reader, code: CODE_OF[reader], ...sc });
         if (passesBar(sc.gates)) {
           const verdict = { event: "learned", at: new Date().toISOString(), label, family, reader, code: CODE_OF[reader], score: sc.score, gates: sc.gates, ...aud };
-          fs.appendFileSync(LEDGER, JSON.stringify(verdict) + "\n");
+          note("school.learned", verdict);
           return { learned: true, verdict };
         }
       } catch (e) { tried.push({ family, reader, error: e.message.slice(0, 120) }); }
@@ -112,7 +115,7 @@ export async function learnFromText(text, { truths = [], falsehoods = [], prefer
   // NOTHING CLEARED THE BAR — a loud, filed refusal, never a silent ship.
   const best = tried.filter((t) => t.score !== undefined).sort((a, b) => b.score - a.score)[0];
   const verdict = { event: "refused", at: new Date().toISOString(), label, truth: truths.slice(0, 3), falsehoods: falsehoods.slice(0, 3), tried: tried.map((t) => ({ family: t.family, reader: t.reader, score: t.score, error: t.error })).slice(0, 5), best };
-  fs.appendFileSync(LEDGER, JSON.stringify(verdict) + "\n");
+  note("school.refused", verdict);
   return { learned: false, verdict, tried };
 }
 
@@ -126,7 +129,7 @@ export async function runSchoolLoop({ texts = {}, truthsByLabel = {}, falsehoods
     console.log(`  ${label.padEnd(14)} ${res.learned ? "LEARNED ✓" : "REFUSED ✗"} ${res.verdict?.family ?? ""} (${res.verdict?.reader ?? ""}) score ${res.verdict?.score ?? "—"} | EO ${g?.EO ?? "—"} idem ${res.verdict?.idempotent ?? "—"} cast [${(g?.cast ?? []).join(", ")}]`);
     results.push(res);
   }
-  fs.appendFileSync(LEDGER, JSON.stringify({ event: "school-run", at: new Date().toISOString(), learned: results.filter((r) => r.learned).length, refused: results.filter((r) => !r.learned).length }) + "\n");
+  note("school.run", { event: "school-run", at: new Date().toISOString(), learned: results.filter((r) => r.learned).length, refused: results.filter((r) => !r.learned).length });
   return results;
 }
 
