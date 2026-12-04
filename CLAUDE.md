@@ -20,8 +20,8 @@ Level `L2-satellite`. Default branch `main`.
 ## Doors, gate, siblings
 - Doors:
   - TYPED GAP: no door is declared for this repo yet. Say so; do not guess one.
-- Gate (run it before you finish): TYPED GAP (not verified on 2026-11-18). Say so; do not claim it passes.
-- Siblings: none declared
+- Gate (run it before you finish): `node --test native/tests/reading-baseline.test.mjs native/tests/link-writer-gap.test.mjs`
+- Siblings: `pharos`
 
 ## Rules in every repo of the nexus
 1. Respect the boundary. If a repo's "Doesn't include" names your thing, it belongs in another holon: put it in the smallest holon whose boundary includes it.
