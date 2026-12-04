@@ -78,7 +78,7 @@ The owner's rulings govern the three matters named at the top. For what the code
 | `kernel/hyperlexicon-abstraction.js` | `cell:CON·Pattern@world` | there `@` tags a universe, not a level |
 | `adapters/text/same-for-text.js` | one level is named `ground` | the name collides with the grain Ground |
 | `adapters/text/unit-karaka.mjs` | a paragraph's phasepost is its sentences' most frequent one | carries a lower level's value upward; not a position of the higher holon |
-| `adapters/text/phasepost-sniffer.mjs` | 27 role labels, with grain assigned by language | not the core phaseposts |
+| ~~`adapters/text/phasepost-sniffer.mjs`~~ | removed 2026-12-04: nothing imported it; its case-to-kāraka copy duplicated karaka-total.mjs, which now holds one learned role table | — |
 | `derived-priors/phasepost-priors/engine/engine.mjs` | level names typed in; an unplaced relation falls to `CON·Figure` or `SYN·Figure` | hand-set levels and a guessed cell, against law 4 and against "a typed gap beats a guess" |
 | `organs/creativity-table.js` | another "27 positions", on other axes | not grammatical hypercube positions |
 | `the-fold/spiral-contract.js`, `the-fold/paradigm.js`, `organs/essay-shape-register.js` | low and high as two gates; two bars, one of them a majority; a fixed tag per cell | other uses of the words, not the hypercube's low and high |
