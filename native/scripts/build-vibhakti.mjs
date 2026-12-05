@@ -12,6 +12,7 @@
 // ROLES: an entry is a nomination through English, and says how many senses stand behind each role.
 //
 //   node native/scripts/build-vibhakti.mjs --lang grc --extract kaikki.org-dictionary-AncientGreek.jsonl --out vibhakti-grc.json
+// An input made another way (scripts/fetch-adposition-glosses.py) says who gave it: --giver "<name, licence>".
 import { createReadStream, writeFileSync, readFileSync } from "node:fs";
 import { createInterface } from "node:readline";
 import { createHash } from "node:crypto";
@@ -80,6 +81,6 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   for await (const line of createInterface({ input: createReadStream(extract, "utf8"), crlfDelay: Infinity })) if (line.includes('"prep"') || line.includes('"postp"')) { const e = JSON.parse(line); if (e.pos === "prep" || e.pos === "postp") entries.push(e); }
   const t = vibhaktiTable(entries);
   writeFileSync(out, JSON.stringify({ schema: "Vibhakti@1", language: lang, slot: "(marker | Case of the governed word) -> roles, most nominated first", standing: "candidate: nominated through English glosses; not scored against gold roles; not ratified",
-    giver: "English Wiktionary extract (wiktextract, kaikki.org), CC BY-SA 4.0; roles by karaka-total's declared English marker table and the dictionary's own labels", source: { file: basename(extract), sha256: createHash("sha256").update(readFileSync(extract)).digest("hex") }, counts: t.counts, case: t.case, mark: {}, agents: t.agents, evidence: t.evidence }) + "\n");
+    giver: arg("giver") ?? "English Wiktionary extract (wiktextract, kaikki.org), CC BY-SA 4.0; roles by karaka-total's declared English marker table and the dictionary's own labels", source: { file: basename(extract), sha256: createHash("sha256").update(readFileSync(extract)).digest("hex") }, counts: t.counts, case: t.case, mark: {}, agents: t.agents, evidence: t.evidence }) + "\n");
   console.log(JSON.stringify({ agents: t.agents, markers: Object.keys(t.case).filter((k) => !k.includes("|")).length, markerAndCase: Object.keys(t.case).filter((k) => k.includes("|")).length, ...t.counts }));
 }
