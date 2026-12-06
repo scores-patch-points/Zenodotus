@@ -211,6 +211,15 @@ export function mereologyBuilder(text, { address = null } = {}) {
     const sentence = add({ id: `s${k}`, level: "sentence", parent: paraId, order: k, ...addr(sentSpan), head: root ? tokId(root) : null, panini: root?.panini ?? null });
     if (sentSpan && pIdx >= 0 && sentSpan[1] > paras[pIdx][1]) { sentence.crossesParagraph = true; crossing++; }
 
+    const ownNode = new Map();
+    const LEAVES_OUT = (c, host) => /^(conj|cc|acl|csubj|parataxis)(:|$)/.test(c.deprel ?? "") || (host === root && (c.deprel === "cop" || c.deprel === "expl" || c.deprel === "punct" || (/^nsubj/.test(c.deprel ?? "") && String(c.lemma ?? c.form).toLowerCase() === "it" && c.upos === "PRON")));   // regex-ok: dependency labels, not language
+    const ownExcluded = (r) => (kids.get(r.id) ?? []).some((c) => LEAVES_OUT(c, r)) && (r !== root || (kids.get(r.id) ?? []).some((c) => c.deprel === "cop"));
+    const ownProj = (r) => {
+      let s = Infinity, e = -Infinity; const ids = [r.id];
+      const sp = spans.get(`${k}:${r.id}`); if (sp) { s = sp[0]; e = sp[1]; }
+      for (const c of kids.get(r.id) ?? []) { if (LEAVES_OUT(c, r)) continue; const q = projOf(c); if (!q) continue; ids.push(...q.ids); if (q.span) { s = Math.min(s, q.span[0]); e = Math.max(e, q.span[1]); } }
+      return { span: s <= e ? [s, e] : null, ids };
+    };
     for (const r of rows) {
       const inTree = reach.has(r.id);
       if (!inTree) orphans++;
@@ -220,6 +229,14 @@ export function mereologyBuilder(text, { address = null } = {}) {
         const contiguous = q.ids.length === (q.ids.length ? Math.max(...q.ids) - Math.min(...q.ids) + 1 : 0);
         if (!contiguous) discontinuous++;
         add({ id: phraseId(r), level: "phrase", parent: null, ...addr(q.span), head: tokId(r), panini: r.panini ?? null, karaka: r.karaka ?? null, ...(r.karakaContested ? { contested: r.karakaContested } : {}), ...(contiguous ? {} : { discontinuous: true }) });
+      }
+      // the OWN phrase of a head that carries a coalition or a clause of its own ("the farmer" in "the farmer and the sailor", "the horse" in "the horse that the farmer sold" and in the host of a cleft):
+      // the head with the dependents that belong to it, without its conjuncts and their conjunction, a relative or cleft clause, a subject clause, and (for a cleft host) the copula and the expletive.
+      // The role of a participant is filled by this node, so each conjunct and each relativized nominal names itself (found 2026-12-06 by the paraphrase test).
+      if (inTree && ownExcluded(r)) {
+        const q = ownProj(r); const o = `s${k}.o${r.id}`;
+        add({ id: o, level: "phrase", parent: r === root ? sentence.id : phraseId(r), ...addr(q.span), head: tokId(r), panini: r.panini ?? null, karaka: r.karaka ?? null, own: true });
+        ownNode.set(r.id, o);
       }
       const sp = spans.get(`${k}:${r.id}`) ?? null;
       add({ id: tokId(r), level: "token", parent: null, ...addr(sp), form: r.form, lemma: r.lemma ?? null, upos: r.upos ?? null, deprel: r.deprel ?? null, panini: r.panini ?? null, karaka: r.karaka ?? null, via: r.karakaVia ?? null, ...(r.karakaContested ? { contested: r.karakaContested } : {}), ...(sp ? {} : { unaligned: true }), ...(inTree ? {} : { orphan: true }) });
@@ -237,15 +254,34 @@ export function mereologyBuilder(text, { address = null } = {}) {
     }
 
     // frames: every head with participants (and every root) is an action; conj-chains of a participant share its role
+    const lowOf = (x) => String(x?.lemma ?? x?.form ?? "").toLowerCase();
+    const ofKids = (x) => kids.get(x.id) ?? [];
+    // a RELATIVE or CLEFT clause hangs on the nominal it says something of: "the horse that the farmer sold", "It was the horse that the farmer sold." The relativizer ("that", "which", "who") is no
+    // participant of its own: it IS that nominal, so the clause's role is filled by the nominal (found 2026-12-06 by the paraphrase test: the cleft lost its patient). A cleft that this reader's parser
+    // hangs as a subject clause (csubj) with a "that" mark has the same gap: the nominal fills the clause verb's missing core role.
+    const isRel = (c) => c.upos === "PRON" && (String(c.feats ?? "").split("|").includes("PronType=Rel") || ["that", "which", "who", "whom"].includes(String(c.form).toLowerCase()));
+    const hostOf = (v) => { const h = rowById.get(v.head); return h && ["NOUN", "PROPN", "PRON"].includes(h.upos) && /^(acl|csubj)(:|$)/.test(v.deprel ?? "") ? h : null; };   // regex-ok: a dependency label, not language
+    const isCleftHost = (x) => ofKids(x).some((c) => c.deprel === "cop") && ofKids(x).some((c) => c.deprel === "expl" || (/^nsubj/.test(c.deprel ?? "") && lowOf(c) === "it" && c.upos === "PRON")) && ofKids(x).some((c) => hostOf(c) === x && (ofKids(c).some(isRel) || /^csubj/.test(c.deprel ?? "")));   // regex-ok: a dependency label
     for (const v of rows) {
       if (!reach.has(v.id)) continue;
+      if (isCleftHost(v)) continue;   // "It was the horse ...": the host says which thing, it is not an action of its own
       const roles = {};
-      const put = (label, r) => { (roles[label] ??= []).push(nodeOf(r)); };
+      const put = (label, r) => { (roles[label] ??= []).push(ownNode.get(r.id) ?? nodeOf(r)); };
+      const host = hostOf(v);
       for (const c of kids.get(v.id) ?? []) {
         if (!isParticipant(c.panini) || c.karakaVia === "conj") continue;
+        if (host && isRel(c)) { put(c.panini, host); continue; }
         put(c.panini, c);
         const st = [...(kids.get(c.id) ?? [])];
         while (st.length) { const x = st.shift(); if (x.karakaVia === "conj") { put(x.panini, x); st.push(...(kids.get(x.id) ?? [])); } }
+      }
+      if (host && /^csubj/.test(v.deprel ?? "") && isCleftHost(host) && !ofKids(v).some(isRel)) { const hasAgent = (roles["kartṛ"] ?? []).length > 0, hasObj = (roles["karman"] ?? []).length > 0; if (hasAgent && !hasObj) put("karman", host); else if (!hasAgent) put("kartṛ", host); }   // regex-ok: a dependency label
+      // a verb that has no subject of its own and hangs as an open complement ("tried TO PAINT the fence", "asked him TO LEAVE") is done by the one the main verb names: the main verb's object
+      // if it has one, else its subject. The unspoken doer points back to a thing already there (SIG·Entity, Binding), and is not left empty (found 2026-12-06 by the cube-derived suite, SYN·Figure).
+      // DECLARED, English: this is the default control rule (the nearest controller); a verb whose control differs from it ("promised her to leave") is read the default way until a table says otherwise.
+      if (v.upos === "VERB" && /^xcomp(:|$)/.test(v.deprel ?? "") && !(roles["kartṛ"] ?? []).length && !ofKids(v).some((c) => /^(nsubj|csubj|expl)/.test(c.deprel ?? ""))) {   // regex-ok: dependency labels, not language
+        const m = rowById.get(v.head), mk = m ? ofKids(m) : [], ctl = mk.find((c) => /^(obj|iobj)$/.test(c.deprel ?? "")) ?? mk.find((c) => /^nsubj(:|$)/.test(c.deprel ?? "") && !/pass/.test(c.deprel ?? ""));   // regex-ok: dependency labels
+        if (ctl && ctl.id !== v.id) put("kartṛ", ctl);
       }
       if (!Object.keys(roles).length && v !== root) continue;
       const passive = (kids.get(v.id) ?? []).some((c) => c.deprel === "aux:pass" || c.deprel === "nsubj:pass");
