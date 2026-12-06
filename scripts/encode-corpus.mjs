@@ -44,7 +44,7 @@ export const workExtent = (text, from) => {   // the work inside a Project Guten
 export const bodyOf = (text) => { const h = header(text), [a, b] = workExtent(text, h.bodyStart); return { claims: h.claims, extent: [a, b], body: text.slice(a, b).split("\r").join("") }; };
 
 if (process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href) {
-  const all = fs.readFileSync(path.join(ROOT, "..", "zenodotus-pharos", "ingest-checkpoint.jsonl"), "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l));
+  const all = fs.readFileSync(arg("--checkpoint", path.join(ROOT, "..", "zenodotus-pharos", "ingest-checkpoint.jsonl")), "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l));
   all.sort((a, b) => (a.sha256 < b.sha256 ? -1 : 1));   // a stable, content-addressed order: shards and strides are reproducible
   const mine = all.filter((d) => !ONLY || d.path.startsWith(ONLY)).filter((_, i) => i % STRIDE === 0).filter((_, i) => i % SN === SI);
   const done = new Set(), dcp = path.join(OUT, "encode-checkpoint.jsonl"); if (fs.existsSync(dcp)) for (const l of fs.readFileSync(dcp, "utf8").split("\n")) if (l) done.add(JSON.parse(l).sha256);
@@ -54,6 +54,8 @@ if (process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).
     if (done.has(d.sha256)) continue;
     const file = path.join(ROOT, d.path); if (fs.statSync(file).size > MAX_BYTES) { st.gaps.too_large++; continue; }
     const text = fs.readFileSync(file, "utf8"), { claims, extent, body } = bodyOf(text);
+    // a Project Gutenberg file carries its language in its own header ("Language: English"), a format marker like the START line: used only where no `---` label says it
+    if (!claims.language) { const m = /^Language:[ \t]*(.+?)[ \t]*$/im.exec(text.slice(0, 6000)); if (m) claims.language = m[1]; }
     if (!claims.language) { st.gaps.no_label++; continue; }
     const stem = stemOf(claims.language); if (!stem) { st.gaps.no_stem++; continue; }
     try {   // khora's own door for the encoding (writeMarks): the canonical codec for English (round 35: clitics, lexicon); another language's codec as filed, its options unmeasured
