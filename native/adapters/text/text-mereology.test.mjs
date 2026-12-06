@@ -78,3 +78,30 @@ test("an orphaned row (a head cycle) is kept, flagged and placed in its sentence
 test("paragraphs are runs between blank lines (CRLF too)", () => {
   assert.deepEqual(paragraphSpans("a b\r\n\r\nc\n \n\nd"), [[0, 3], [7, 8], [12, 13]]);
 });
+
+// the paraphrase tests of 2026-12-06: the same meaning in another wording gives the same participants
+const textOf = (m, src, id) => { const n = m.nodes.find((x) => x.id === id); return n?.span ? src.slice(n.span[0], n.span[1]) : null; };
+const rolesOf = (m, src, kriya) => { const f = m.frames.find((x) => x.kriya === kriya); return Object.fromEntries(Object.entries(f?.roles ?? {}).map(([k, ids]) => [k, ids.map((i) => textOf(m, src, i))])); };
+
+test("a cleft and a relative clause give the relativized nominal its role, whole and without the clause; the cleft host is no action", () => {
+  const src = "It was the horse that the farmer sold.";
+  const m = textMereology(src, [sent(0, 0, src, [R(1, "It", "it", "PRON", 4, "nsubj"), R(2, "was", "be", "AUX", 4, "cop"), R(3, "the", "the", "DET", 4, "det"), R(4, "horse", "horse", "NOUN", 0, "root"), R(5, "that", "that", "PRON", 8, "obj", "PronType=Rel"), R(6, "the", "the", "DET", 7, "det"), R(7, "farmer", "farmer", "NOUN", 8, "nsubj"), R(8, "sold", "sell", "VERB", 4, "acl:relcl"), R(9, ".", ".", "PUNCT", 4, "punct")])]);
+  assert.deepEqual(rolesOf(m, src, "sell"), { "kartṛ": ["the farmer"], karman: ["the horse"] });
+  assert.equal(m.frames.some((f) => f.kriya === "horse"), false, "the clefted nominal is not an action of its own");
+});
+
+test("a conjunct names itself: each member of a coordination is its own filler, in either order", () => {
+  const one = (src, x, y) => textMereology(src, [sent(0, 0, src, [R(1, "The", "the", "DET", 2, "det"), R(2, x, x, "NOUN", 6, "nsubj"), R(3, "and", "and", "CCONJ", 5, "cc"), R(4, "the", "the", "DET", 5, "det"), R(5, y, y, "NOUN", 2, "conj"), R(6, "met", "meet", "VERB", 0, "root"), R(7, "the", "the", "DET", 8, "det"), R(8, "doctor", "doctor", "NOUN", 6, "obj"), R(9, ".", ".", "PUNCT", 6, "punct")])]);
+  const a = "The farmer and the sailor met the doctor.", b = "The sailor and the farmer met the doctor.";
+  assert.deepEqual(rolesOf(one(a, "farmer", "sailor"), a, "meet")["kartṛ"].sort(), ["The farmer", "the sailor"]);
+  assert.deepEqual(rolesOf(one(b, "sailor", "farmer"), b, "meet")["kartṛ"].sort(), ["The sailor", "the farmer"]);
+});
+
+test("a verb with no subject of its own, hung as an open complement, is done by the main verb's object, else its subject", () => {
+  const a = "The farmer tried to paint the fence.";
+  const m = textMereology(a, [sent(0, 0, a, [R(1, "The", "the", "DET", 2, "det"), R(2, "farmer", "farmer", "NOUN", 3, "nsubj"), R(3, "tried", "try", "VERB", 0, "root"), R(4, "to", "to", "PART", 5, "mark"), R(5, "paint", "paint", "VERB", 3, "xcomp"), R(6, "the", "the", "DET", 7, "det"), R(7, "fence", "fence", "NOUN", 5, "obj"), R(8, ".", ".", "PUNCT", 3, "punct")])]);
+  assert.deepEqual(rolesOf(m, a, "paint"), { "kartṛ": ["The farmer"], karman: ["the fence"] });
+  const b = "The farmer asked the sailor to paint the fence.";
+  const n = textMereology(b, [sent(0, 0, b, [R(1, "The", "the", "DET", 2, "det"), R(2, "farmer", "farmer", "NOUN", 3, "nsubj"), R(3, "asked", "ask", "VERB", 0, "root"), R(4, "the", "the", "DET", 5, "det"), R(5, "sailor", "sailor", "NOUN", 3, "obj"), R(6, "to", "to", "PART", 7, "mark"), R(7, "paint", "paint", "VERB", 3, "xcomp"), R(8, "the", "the", "DET", 9, "det"), R(9, "fence", "fence", "NOUN", 7, "obj"), R(10, ".", ".", "PUNCT", 3, "punct")])]);
+  assert.deepEqual(rolesOf(n, b, "paint")["kartṛ"], ["the sailor"], "object control: the one asked paints");
+});
