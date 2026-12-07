@@ -11,6 +11,9 @@ import { existsSync, readdirSync, readFileSync, mkdirSync, writeFileSync } from 
 import { createHash } from "node:crypto";
 import { gunzipSync } from "node:zlib";
 import { join } from "node:path";
+import { assertCore } from "../../the-fold/core.mjs";
+import { examined } from "../../the-fold/examination.mjs";
+import { deniesByGrown, grownFor, marked } from "../../the-fold/negation-marks.mjs";
 import { homedir } from "node:os";
 import { stemOf, iso1Of } from "../../the-fold/language-grammar.js";
 import { analyse, analyseK, loadModel, openModelFile, loadLexiconFile, loadClustersFile, readJsonMaybeGz } from "./ud-parser.js";
@@ -345,6 +348,7 @@ const codeOf = (lang) => {
 };
 const findCodecFile = (dirs, pred) => { for (const d of dirs) { try { const f = readdirSync(d).find(pred); if (f) return join(d, f); } catch { /* an absent dir holds nothing */ } } return null; };
 const _codecManifests = new Map();
+const _refused = new Map();   // codes whose codec the Declaration did not pass, with the figures
 /** codecStatus(lang) → what this machine holds for the language's codec, which file is missing, and where its source is when it is pointed at
  *  (never fetched here). Held means it can read: a parser AND a tokenizer. */
 export function codecStatus(lang, { priors, shipped, cache = codecCache() } = {}) {
@@ -358,7 +362,7 @@ export function codecStatus(lang, { priors, shipped, cache = codecCache() } = {}
   const why = held ? null
     : parser ? `${code} has a UD parser but no tokenizer (ud-tokenizer-${code}.json.gz): its text is not cut into words, so it is read bare; native/scripts/train-ud-tokenizer.mjs builds one from the treebank`
     : row && !row.redistribute ? `${code}'s codec is pointed at (${row.licence}, not redistributed): vendor it with janus scripts/vendor-ud-codec.mjs ${code} (janus nl-eot.mjs does on first use)` : `no UD codec is filed for ${code}`;
-  return { code, held, pointed: row ? !row.redistribute : null, licence: row?.licence ?? null, source: row?.source?.repo ?? null, why };
+  return { code, held, unexamined: _refused.get(code)?.why ?? null, pointed: row ? !row.redistribute : null, licence: row?.licence ?? null, source: row?.source?.repo ?? null, why };
 }
 
 // one grammar per set of files: a model is tens of megabytes of weights, loaded once a process
@@ -376,6 +380,7 @@ async function fetchFeatPlace(code, cache) {
   } catch { return null; }
 }
 export async function loadGrammar(lang, { priors, shipped, cache = codecCache(), glossary = null } = {}) {
+  assertCore();   // no Declaration, no codec: nothing is parsed (the-fold/core.mjs)
   const code = codeOf(lang); if (!code) return null;
   const P = UD_PRIORS[lang] ?? Object.values(UD_PRIORS).find((x) => x.code === code) ?? null;
   const dirs = dirsOf({ priors, shipped, cache });
@@ -384,7 +389,7 @@ export async function loadGrammar(lang, { priors, shipped, cache = codecCache(),
   const t = named(`ud-tokenizer-${code}.json.gz`), lx = named(`unimorph-${code}-pos.json.gz`), cl = named(`clusters-${code}.json.gz`), mo = named(`morphology-${code}.json`);
   if (!m || !t) return null;
   const pack = PACKS[lang] ? lang : iso1Of(code) ?? lang;
-  const id = JSON.stringify([pack, m, t, lx, cl, mo]);
+  const id = JSON.stringify([pack, m, t, lx, cl, mo, cache]);
   if (!glossary && _loaded.has(id)) return _loaded.get(id);
   // openModelFile keeps the parser's index in a compiled cache; the clusters are read only by a model trained with them
   const file = await openModelFile(m);
@@ -405,6 +410,25 @@ export async function loadGrammar(lang, { priors, shipped, cache = codecCache(),
     ...(g.packGap ? [{ gap: "no_pack", stem: code, detail: g.packGap }] : []),
     ...(!model.featPlace ? [{ gap: "no_feature_place", stem: code, detail: `ud-featctx-${code}.json.gz not found in ${featctxDirs().join(", ")}: a plain past tense may be read as a participle. Panini publishes it where the treebank's licence allows: gh repo clone scores-patch-points/Panini ../Panini, or set FOLD_FEATCTX_DIR / FOLD_FEATCTX_URL` }] : []),
   ]);
+  // THE DECLARATION DECIDES WHAT THIS READING MAY ASSERT (the-fold/examination.mjs). Every codec parses. Its rows say what negates (negation-marks.mjs: its own
+  // marks, PartType=Neg, and words the Declaration grew for it), it is examined on those rows, and where it still cannot tell a prohibition from a right its
+  // claims are NOT asserted and the gap says so: it may read, it may not say yes or no.
+  const raw = { rowsOf: g.rowsOf, rowsOfK: g.rowsOfK, claimsOf: g.claimsOf };
+  // examined on its OWN marks only: words the Declaration taught it can never pass it, or they would examine themselves and buy it the right to say yes
+  g.examination = examined(code, m, (x) => marked(raw.rowsOf(x)), cache);
+  // WHAT IT GREW (scripts/udhr-core/grow-negators.mjs) is held only where it failed. It is right when it speaks and its silence means nothing: it may DENY.
+  const grown = g.examination.passed ? { words: new Set(), held: null } : grownFor(code, cache);
+  g.grown = grown.held;
+  g.rowsOf = (x) => marked(raw.rowsOf(x), grown.words);
+  g.rowsOfK = (x, k) => raw.rowsOfK(x, k).map((rows) => marked(rows, grown.words));
+  g.claimsOf = (x, opt = null) => {
+    const rows = (Array.isArray(opt) ? opt : opt?.rows) ?? g.rowsOf(x);
+    const claims = raw.claimsOf(x, Array.isArray(opt) ? rows : { ...(opt ?? {}), rows });
+    if (g.examination.passed) return claims;
+    return claims.map((c) => (deniesByGrown(rows, c.vid) ? { ...c, polarity: "-", basis: "grown_negator" } : { ...c, asserted: false, unexamined: "negation" }));
+  };
+  if (g.examination.passed) _refused.delete(code);
+  else { _refused.set(code, g.examination); g.gaps = Object.freeze([...g.gaps, { gap: "negation_not_examined", stem: code, detail: `${g.examination.why}${grown.held ? `; it may say a thing is denied, by ${grown.words.size} word(s) the Declaration taught it, never that it is affirmed` : ""}` }]); }
   if (!glossary) _loaded.set(id, g);
   return g;
 }

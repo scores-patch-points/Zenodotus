@@ -35,6 +35,7 @@ import * as OUT from "./outcomes.mjs";   // what the person does after an answer
 import { theoryOf } from "./discourse.mjs";   // the chat's theory of the conversation, read off the ledger below (the Discourse panel)
 import { rowsOfFor } from "../reading.js";
 import { recordAct } from "../the-fold/pharos-gate.mjs";
+import { assertCore } from "../the-fold/core.mjs";
 import * as READING from "../reading.js";   // readerFor (the language gate and the recaser: Parsing fixes) is optional here: a namespace import does not fail where it is not there yet
 import { splitSentences } from "../adapters/text/spans.js";
 import { priorsFor, abbreviationsFor } from "../the-fold/read-core.mjs";
@@ -172,6 +173,7 @@ const sha = (s) => createHash("sha256").update(String(s)).digest("hex").slice(0,
 const PARTICIPANT_FORMS = Object.freeze({ you: Object.freeze({ nom: "you", acc: "you", det: "your", ind: "yours", refl: "yourself" }), me: Object.freeze({ nom: "I", acc: "me", det: "my", ind: "mine", refl: "myself" }) });
 /** makeThread({ hl, know, now }) → { say, ask, state }.  know: the givers (demo/knowledge.mjs makeKnowledge) or null (typed gaps). */
 export async function makeThread({ hl, know = null, now = () => new Date(), janus = null, log = null, getJson = undefined, verbEmbed = null, codeRouter = undefined, compare = process.env.CHAT_COMPARE === "1", compareRead = null } = {}) {
+  assertCore();   // no Declaration, no chat (the-fold/core.mjs)
   // ON THE RECORD (pharos WRITES-TO-PHAROS): rowsOfFor parses and writes nothing, so what a turn parsed is noted here by hash and written as one entry when the turn ends
   const read0 = await rowsOfFor("eng"), parsed = [];
   const parser0 = { ...read0, rowsOf: (t, o) => { parsed.push(createHash("sha256").update(String(t ?? "")).digest("hex")); return read0.rowsOf(t, o); } };
