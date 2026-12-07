@@ -3,6 +3,7 @@
 // acknowledged). `assertPharos()` runs that gate at the door and REFUSES when it fails: no pharos found, a missing need, a stale acknowledgement. A refusal also leaves a chatter line in pharos (SAY-WHEN-REFUSED).
 //   Where pharos is: PHAROS_HOME (authoritative when set), else a `pharos` checkout beside this repo, else <repo>/pharos, else ~/Documents/pharos.
 //   Off (for a test or a one-off run that knows what it is doing): KHORA_NO_PHAROS_GATE=1. A page has no pharos and no gate: it is not a door.
+import { assertCore } from "./core.mjs";
 import { IS_NODE, onNeedRefused, homesReport } from "./prior-source.mjs";
 import { loadNamePrior } from "../adapters/text/name-prior.js";
 import { genderPriorChainFor } from "../adapters/text/gender-chain.js";
@@ -67,6 +68,7 @@ function noteLinkGap(g) {
 const dirs = () => { const test = !!process.env.NODE_TEST_CONTEXT; return { pharosDir: process.env.PHAROS ? undefined : test ? N.path.join(N.os.tmpdir(), "khora-test-pharos") : undefined, chatterDir: process.env.PHAROS_CHATTER ? undefined : test ? N.path.join(N.os.tmpdir(), "khora-test-chatter") : undefined }; };
 let verdict = null;
 export function assertPharos({ fresh = false } = {}) {
+  assertCore();   // the Declaration first: no switch below reaches it (core.mjs)
   if (!IS_NODE || process.env.KHORA_NO_PHAROS_GATE === "1") return { ok: true, skipped: true };
   if (verdict && !fresh) { if (!verdict.ok) throw verdict.error; return verdict; }
   if (!GATE) {
@@ -123,7 +125,7 @@ export function recordAct({ door, text, stem, parse = null, used, body = {}, all
   if (!IS_NODE || process.env.KHORA_NO_PHAROS_GATE === "1") return null;
   assertPharos();
   const { pharosDir, chatterDir } = dirs(); const str = String(text ?? "");
-  return GATE.record(ROOT, { door, addr: `sha256:${N.crypto.createHash("sha256").update(str).digest("hex")}`, degraded: allowDegraded, pharosDir, chatterDir, writer: "khora", capacities: { available: capacitiesFor(stem, parse), used }, body: { chars: str.length, language: stem, ...body } });
+  return GATE.record(ROOT, { door, addr: `sha256:${N.crypto.createHash("sha256").update(str).digest("hex")}`, degraded: allowDegraded, pharosDir, chatterDir, writer: "khora", capacities: { available: capacitiesFor(stem, parse), used }, body: { chars: str.length, language: stem, ...body, core: assertCore().root } });
 }
 
 // THE CAST OF AN ORDERED READ, WOVEN (kind `referent`, INS·Figure): each being by the text's hash and its ref, with every written form,
@@ -199,7 +201,7 @@ export function recordRead(w, text, { door, allowDegraded = false } = {}) {
   GATE.record(ROOT, {
     door, addr: sha, degraded: allowDegraded, pharosDir, chatterDir, writer: "khora",
     capacities: capacitiesOf(w),
-    body: { chars: str.length, language: c?.stem ?? w?.language?.stem ?? null, tier: c?.tier ?? null, skipped: w?.skipped ?? null, homes: compactHomes(), gaps: [...new Set((w?.gaps ?? []).map((g) => g?.gap ?? g))].slice(0, 20), pronounsBound: Array.isArray(w?.pronounsPresence) ? w.pronounsPresence.length : null },
+    body: { core: assertCore().root, chars: str.length, language: c?.stem ?? w?.language?.stem ?? null, tier: c?.tier ?? null, skipped: w?.skipped ?? null, homes: compactHomes(), gaps: [...new Set((w?.gaps ?? []).map((g) => g?.gap ?? g))].slice(0, 20), pronounsBound: Array.isArray(w?.pronounsPresence) ? w.pronounsPresence.length : null },
   });
   leaveExpectation(heard, sha, { door, pharosDir, chatterDir });
   weaveFullRead(w, str, { door, pharosDir });
