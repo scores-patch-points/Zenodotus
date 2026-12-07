@@ -262,3 +262,6 @@ files changed since the last record: native/adapters/text/karaka-total.mjs, nati
 
 ## 2026-12-07: Re-record for reading.js and pharos-gate.mjs (9aaa385c, the reader's outcome loop; PR 57, the language loop reads the log it writes). Measured against the files last recorded (6706b000), same priors (~/nexus/priors-data/janus), GUM train sha256 4672bc44: gum-falsify3 on E, C, D, F (125 documents, 1299 answerable, reused slices) is identical document by document (name-ruling line 495/108; control line 443/200). No pronoun metric moved. NOT measured: the FOLD_READER=layered/kosa rows path that 9aaa385c changes, which this gold check does not run.
 files changed since the last record: native/reading.js, native/the-fold/pharos-gate.mjs
+
+## 2026-12-07: pharos-gate.mjs gains readerCorrections(), a read of the logged parse corrections for the trainer export (native/scripts/reader-corrections.mjs). No line of the file is removed or changed and no reading path calls it. Metrics NOT re-measured.
+files changed since the last record: native/the-fold/pharos-gate.mjs
