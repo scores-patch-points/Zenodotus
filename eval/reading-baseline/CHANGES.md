@@ -262,3 +262,6 @@ files changed since the last record: native/adapters/text/karaka-total.mjs, nati
 
 ## 2026-12-07: Re-record for reading.js and pharos-gate.mjs (9aaa385c, the reader's outcome loop; PR 57, the language loop reads the log it writes). Measured against the files last recorded (6706b000), same priors (~/nexus/priors-data/janus), GUM train sha256 4672bc44: gum-falsify3 on E, C, D, F (125 documents, 1299 answerable, reused slices) is identical document by document (name-ruling line 495/108; control line 443/200). No pronoun metric moved. NOT measured: the FOLD_READER=layered/kosa rows path that 9aaa385c changes, which this gold check does not run.
 files changed since the last record: native/reading.js, native/the-fold/pharos-gate.mjs
+
+## 2026-12-07: The Declaration as core: every door verifies the pinned 516 editions (core.mjs), records carry the fingerprint, and codecs that fail the Declaration's examination may not assert (branch udhr-core-gate). Measured against main ab6284a0, same priors, GUM train sha256 4672bc44: gum-falsify3 on E, C, D, F (125 documents, 1299 answerable, reused slices) identical document by document. No pronoun metric moved. NOT measured: claims of languages that do not pass the examination, which change by design.
+files changed since the last record: native/reading.js, native/the-fold/pharos-gate.mjs
