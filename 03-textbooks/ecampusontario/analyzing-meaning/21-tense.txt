@@ -1,0 +1,902 @@
+Analyzing Meaning: An Introduction to Semantics and Pragmatics — 21-tense
+Author: Paul R. Kroeger
+Source: eCampusOntario Open Library, https://openlibrary.ecampusontario.ca/item-details/?id=f0794769-b6f0-4218-8781-fd002e6aa038
+Rights: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+
+21 Tense
+21.1 Introduction
+As we discussed in Chapter 20, tense markers are frequently described as locating
+a situation in time relative to the time of speaking (or some other reference time).
+However, we argued (following Klein and others) that tense actually indicates the
+location of the topic time (the time span which is currently under discussion),
+rather than the time of the situation itself. In this chapter we explore the kinds
+of meanings that can be expressed by tense markers.
+In §21.2 we will compare Klein’s theory of tense with some other well-known
+approaches. In §21.3 we discuss in some detail the simple present tense in English.
+This turns out to be a useful case study, because it illustrates how a wide range
+of uses can be explained in terms of a single basic sense plus coercion effects
+triggered by selectional restrictions, etc.
+§21.4 discusses the difference between absolute tense, which defines past,
+present, or future relative to the time of speaking, from relative tense, in which
+the reference point for tense marking is some time other than the time of speaking. Some languages also have complex tense forms, which combine absolute
+with relative time reference. In sentence (1), for example, the first clause specifies
+a topic time (3:15 pm) that is in the past relative to the time of speaking. That time
+becomes the reference point for the tense marking in the second clause, which
+specifies a new topic time (3:00 pm) that is in the past relative to this reference
+point. The form had left is an example of a complex tense, namely “past-in-thepast”.
+(1) I managed to get to the station at 3:15 pm, but the train had left promptly
+at 3:00.
+Most languages that have grammatical tense markers distinguish only relative
+order: past is before the time of speaking, future is after the time of speaking.
+Some, however, make finer distinctions. §21.5 briefly illustrates some of these
+metrical tense systems, in which various degrees of past or future time are
+grammatically distinguished.
+
+
+21 Tense
+
+21.2 Tense relates Topic Time to the Time of Utterance
+In Chapter 20 we quoted the following standard definitions of tense:
+(2)
+
+a. “Tense is grammaticalised expression of location in time… [T]enses
+locate situations either at the same time as the present moment…, or
+prior to the present moment, or subsequent to the present moment.”
+(Comrie 1985: 9, 14)
+b. “Tense refers to the grammatical expression of the time of the
+situation described in the proposition, relative to some other time.”
+(Bybee 1992: 144)
+
+An important feature of these definitions is that they are restricted to “grammatical(ized) expressions” of location in time. Every language has a variety of
+content words which can be used to specify the time of an event. These may
+include NPs (last year, that week, the next day), PPs (in the morning, after the
+election), temporal adverbs (soon, later, then), adverbial clauses (While Hitler was
+in Vienna, …), etc. But not all languages have tense markers. The traditional use
+of the term tense in linguistics has been restricted to grammatical morphemes:
+inflectional affixes, auxiliary verbs, particles, etc.
+One way to represent the “location” of a situation in time is to define logical
+operators (e.g. past and future) which will add tense information to a basic
+proposition. These tense operators can be defined as existential quantifiers over
+times, as suggested in (3).1 This definition says that past(p) will be true at the
+time of speaking just in case there was some time prior to the time of speaking
+when p was true; and similarly for future(p). (The letter t stands for ‘time’, and
+“<” in this context means ‘prior to’. TU represents the time of speaking; this is
+typically the time for which the truth value of a statement is evaluated.)
+(3)
+
+past(p) is true at TU iff ∃t [t < TU ∧ (p is true at time t)]
+future(p) is true at TU iff ∃t [TU < t ∧ (p is true at time t)]
+
+This system works fairly well in many cases, but Partee (1973) points out that
+it leads to problems with examples like (4):
+(4)
+
+Wife to husband, as they drive away from their house: “I didn’t turn off
+the stove.”
+
+1 A. N. Prior (1957); Arthur N. Prior (1967).
+
+406
+
+
+21.2 Tense relates Topic Time to the Time of Utterance
+If the positive statement I turned off the stove is interpreted as shown in (5a),
+there are two possible ways of interpreting the corresponding negative statement, depending on the scope of negation, as shown in (5b). The first reading
+means that the speaker has never in her life turned off the stove, while the second
+reading means that there was at least one moment in her life when the speaker
+was not turning off the stove. Clearly neither of these captures the intended
+meaning.
+(5)
+
+a. I turned off the stove.
+∃t [t < TU ∧ (TURN_OFF(speaker, stove) is true at t)]
+b. I didn’t turn off the stove.
+¬∃t [t < TU ∧ (TURN_OFF(speaker, stove) is true at t)]
+or: ∃t [t < TU ∧ (¬TURN_OFF(speaker, stove) is true at t)]
+
+In Chapter 20 we introduced Klein’s analysis of tense, which crucially defines
+tense as indicating the location of Topic Time rather than the location in time of
+the situation itself. Under Klein’s analysis, the past tense in (4) I didn’t turn off the
+stove indicates that Topic Time is prior to the Time of Utterance. The Topic Time
+is determined by the context; in this situation, it would be the time immediately
+before leaving the house. The speaker is asserting that at that particular time, she
+didn’t turn off the stove. No assertion is made about other times. This analysis
+provides the correct interpretation.
+To review, Klein defines tense and aspect as shown in (6), where TT = Topic
+Time (the time period about which the speaker is making a claim); TU = Time
+of Utterance (i.e., time of speaking); and TSit = the time of the event or situation
+which is being described.
+(6)
+
+a. Tense indicates a temporal relation between TT and TU;
+b. Aspect indicates a temporal relation between TT and TSit.
+
+So, for example, past tense can be defined as a grammatical marker which
+indicates that TT is prior to TU. Future tense can be defined as indicating that TU
+is prior to TT. Present tense might be defined as indicating that TU is contained
+within TT.
+Klein’s framework is based on the very influential work of Reichenbach (1947).
+Reichenbach defined tense categories in terms of three cardinal points in time:
+speech time (S), the time of the utterance; event time (E), the time of the event
+or situation which is being described; and reference time (R). S and E correspond to Klein’s TU and TSit, respectively. Reichenbach’s “reference time” can
+be seen as analogous to Klein’s TT, although there is some disagreement as to
+407
+
+
+21 Tense
+what Reichenbach actually meant by this term. In the discussion that follows
+we will use Klein’s terminology, but Reichenbach’s terms (E, S, and R) are also
+widely used, and it will be helpful to be aware of these as well.
+Because tense is (normally) marked relative to the time of the speech event,
+tense markers are considered to be deictic elements. It is helpful to remember
+that tense markers normally do not fully specify the location of the topic time;
+rather, they impose constraints on that location, such as TT < TU (for past tense).
+More specific time reference can be achieved by using temporal adverbs, adverbial clauses, etc.
+Klein’s definition of tense as marking a temporal relation between TT and TU
+provides us with a foundation for analyzing the semantic content of specific tense
+markers. However, as Comrie (1985: 26–29, 54–55) points out, tense markers can
+be associated with other kinds of meaning as well, including presuppositions, implicatures, idiomatic uses, and polysemous senses. These factors often combine
+to create a complex range of possible uses even for tense markers whose basic
+semantic content is relatively simple. We can illustrate some of the challenges
+involved in analyzing tense systems by looking at the simple present tense in
+English.
+
+21.3 Case study: English simple present tense
+The simple present tense in English is notoriously puzzling, as Langacker (2001)
+observes:
+[T]he English present is notorious for the descriptive problems it poses.
+Some would even refer to it as “the so-called present tense in English”, so
+called because a characterization in terms of present time seems hopelessly
+unworkable. On the one hand, it typically cannot be used for events occurring at the time of speaking. To describe what I am doing right now, I
+cannot felicitously use sentence [7a], with the simple present, but have to
+resort to the progressive, as in [7b]. On the other hand, many uses of the
+so-called present do not refer to present time at all, but to the future [8a],
+to the past [8b], or to transcendent situations where time seems irrelevant
+[8c]. It appears, in fact, that the present tense can be used for anything but
+the present time.
+(7)
+
+408
+
+a. * I write this paper right now.
+b. I am writing this paper right now.
+
+
+21.3 Case study: English simple present tense
+(8)
+
+a. My brother leaves for China next month.
+b. I’m eating dinner last night when the phone rings. I answer it but
+there’s no response. Then I hear this buzzing sound.
+c. The area of a circle equals pi times the square of its radius.
+
+The concept of aspectual sensitivity (the potential for tense forms to select
+specific situation types or Aktionsart), which we introduced in Chapter 20, can
+help us to explain at least some of these puzzles.2 Suppose that the basic meaning
+of the English simple present tense is, in fact, present tense: it indicates that TU
+is contained within TT. In addition, suppose that the simple present imposes a
+selectional restriction on the described situation: only states may be described
+using this form of the verb. This would immediately explain why eventive (nonstative) situations that are happening at the time of speaking cannot normally be
+expressed in the simple present but require the progressive, as illustrated in (7).
+What happens when an event-type predicate is expressed in the simple present? Eventive predicates in the progressive can be interpreted as referring to
+specific events occurring at the time of speaking, as seen in (9a) and (10a), but
+this interpretation is not available for the simple present because of the aspectual
+sensitivity described in the preceding paragraph. For this reason, an event-type
+predicate in the simple present frequently gets a habitual interpretation, as seen
+in examples (9b) and (10b).3
+(9)
+
+a. Mary is playing tennis.
+b. Mary plays tennis.
+
+(10)
+
+a. Sam is feeding the cat.
+b. Sam feeds the cat.
+
+As discussed in Chapter 20, habitual aspect describes a recurring event or ongoing state which is a characteristic property of a certain period of time.4 Examples (9b) and (10b) describe not what Mary and Sam are doing at the time of
+speaking, but characteristic properties of Mary and Sam; thus these sentences
+actually refer to states, not events. This is an example of coercion: since the
+aspectual sensitivity of the simple present blocks the normal eventive sense of
+these predicates, they take on a stative meaning in this context. The fact that
+the habitual readings encode states rather than events can be seen in the fact
+2 Much of the discussion in this section is based on Michaelis (2006).
+3 Examples (9b) and (10b) are taken from C. Smith (1997: 185).
+
+4 Comrie (1976: 27–28).
+
+409
+
+
+21 Tense
+that (9b) and (10b) cannot be appropriately used to answer the question, “What
+is happening?”
+A very similar use of the simple present is for gnomic (or universal) statements,
+like those in (11); see also (8c). Again, even though the verbs used in (11) are
+eventive, these sentences do not refer to specific events but to general properties.
+(11)
+
+a. Pandas eat bamboo shoots.
+b. Water boils at 100℃.
+c. Work expands to fill the time available.
+d. Absolute power corrupts absolutely.
+
+As Langacker illustrated in (8a), the simple present can also be used to refer
+to events in the future. Additional examples are provided in (12). This “futurate
+present” usage presents two puzzles. First, we need to explain the shift in time
+reference. Second, we would like to account for the apparent violation of the
+aspectual restriction noted above: the simple present can be used to refer to specific events in the future, whereas this is normally impossible for events in the
+present.
+(12)
+
+a. The Foreign Minister flies to Paris on Tuesday (but you could see him
+on Monday).
+b. Brazil hosts the World Cup next year.
+c. This offer ends at midnight tonight, and will not be repeated.
+
+Comrie (1976: 47) notes that “there is a heavy constraint on the use of the
+present tense with future reference, namely that the situation referred to must
+be one that is scheduled.” He illustrates this constraint with the examples in (13).
+Comrie notes that (13b) would only be acceptable if God is talking, or if humans
+develop new technology that allows them to schedule rain.
+(13)
+
+a. The train departs at five o’clock tomorrow morning.
+b. ?#It rains tomorrow.
+
+Note also that the future interpretation of the simple present is not available
+within the scope of a conditional or temporal adverbial clause, as seen in (14b),
+since these seem to block the inference that the event is independently scheduled.
+(14)
+
+410
+
+a. If/When you touch me, I will scream.
+(main clause refers to specific event)
+
+
+21.4 Relative tense
+b. If/When you touch me, I scream.
+(only gnomic/universal interpretation is possible)
+We might explain these facts by suggesting that the futurate present is not a
+description of a future event, but rather an assertion that a particular event is
+“on the schedule” at the moment of speaking. It describes a state, specifically
+a property of events: the property of being scheduled. This represents another
+pattern of coercion. The habitual reading discussed above is unavailable because
+of the adverbial expressions which specify a definite future time. The scheduled
+future reading allows these sentences to be interpreted in a way which does not
+violate the aspectual sensitivity of the simple present.
+There are other eventive uses of the simple present, however, which are not so
+easy to explain. The “historical present” illustrated in (8b) seems to be allowed
+primarily in a specific genre of discourse, namely informal narrative. This usage
+seems to involve a shift in the deictic reference point, from the current time
+of speaking to the time line of the narrative. We need to recognize that such
+shifts are possible in order to deal with examples like (15), which should be a
+contradiction but is often heard on telephone answering machines.
+(15) I’m not here right now.
+In this example the identity of the speaker and location of the speech event
+are interpreted in the normal way, but the hearer is expected to interpret the
+deictic right now as referring to the time when the recording is played, the time
+of hearing, rather than the original time of speaking. More study is needed to
+understand why this shift should license an apparent violation of the aspectual
+restrictions discussed above.
+Other eventive uses of the simple present include explicit performatives, playby-play reports by sportscasters, stage directions in the scripts of plays, etc.5 For
+now, we will simply consider these to be idiosyncratic exceptions to the general
+rule; that is, idiomatic uses of the simple present form.
+
+21.4 Relative tense
+As noted in the definitions we cited from Comrie and Bybee, tense systems typically specify location in time relative to the time of the current utterance (TU).
+This type of tense marking is called absolute tense. For certain tense markers,
+5 See Klein (2009) for a discussion of other special uses of the present.
+
+411
+
+
+21 Tense
+however, some other reference point is used, which must be determined by the
+context. This type of tense marking is called relative tense. Because absolute
+tense marking is anchored to the time of the current utterance, absolute tenses
+are deictic elements; relative tenses might be considered anaphoric rather than
+deictic. A Brazilian Portuguese example is presented in (16a).6
+(16)
+
+a. Quando você chegar,
+eu já
+saí.
+when 2sg arrive.fut.sbjv 1sg already leave.past
+‘When you arrive, I will already have left.’ [Brazilian Portuguese]
+b. *When you arrive, I already left.
+
+The simple past tense form saí ‘left’ would normally have past reference, but
+in this context it gets a relative tense interpretation, indicating that the event
+described in the main clause is located in the past relative to the time of the event
+described in the adverbial clause. So in this context a verb marked for past tense
+can refer to an event which is actually in the future relative to the time of the
+speech event (TU). As demonstrated in (16b), the literal English translation of this
+sentence is ungrammatical, because the simple past tense in English normally
+does not allow this kind of relative tense interpretation.
+We will refer to the contextually determined reference point of a relative tense
+marker as the perspective time (PT).7 Absolute tense constrains the relationship
+between TT and TU, while relative tense constrains the relationship between TT
+and PT. In example (16a), the adverbial clause (‘When you arrive’) establishes the
+perspective time, which is understood to be in the future relative to the time of
+speaking. The past tense on the main verb saí ‘left’ gets a relative tense interpretation in this context, indicating that the topic time (i.e., the time about which
+an assertion is being made) is in the past relative to the perspective time.
+The most likely interpretation for ex. (16a) is diagrammed in (17). Relative past
+tense imposes the constraint that TT < PT, but does not specify whether TT is
+before or after TU. The fact that TT is later than TU is a pragmatic inference; if the
+speaker had already left before the time of speaking, it would be more natural
+and informative to simply say ‘I have already left.’ (The relationship between
+6 Comrie (1985: 31). A reviewer notes that the Persian translation for this example would use
+
+exactly the same tenses as the Portuguese. Note that the Portuguese future subjunctive is
+homophonous with the infinitive paradigm for most verbs, including chegar; but the paradigms
+are distinct for certain irregular verbs, including ter ‘have’, haver ‘have’, ser ‘be’, estar ‘be’,
+querer ‘want’, trazer ‘bring’, ver ‘see’, vir ‘come’ (Jeff Shrum, p.c.).
+7 This terminology follows Kiparsky (2002) and Bohnemeyer (2014).
+
+412
+
+
+21.4 Relative tense
+TT and TSit is determined by the perfective aspect of the simple past form, as
+discussed in Chapter 20.)
+(17)
+
+TU
+
+[ TT ]
+| TSit: my departure |
+
+PT
+[ your arrival ]
+
+In Imbabura Quechua, main clause verbs have absolute tense reference.8 Most
+subordinate verbs use a distinct set of tense affixes which get a relative tense
+interpretation.9 In the following examples, the subordinate verb ‘live’ is marked
+for relative past, present or future tense according to whether it refers to a situation which existed before, during or after the situation named by the main verb,
+which determines the perspective time. Since the main verb is marked for past
+tense, the actual time referred to by the subordinate verb may have been before
+the time of the utterance even when it is marked for ‘future’ tense, as in (18c):
+(18) Imbabura Quechua (Peru; Cole 1982: 143)
+a. [Marya Agatu-pi kawsa-j]-ta kri-rka-ni.
+Mary Agato-in live-pres-acc believe-past-1subj
+‘I believed that Mary was living (at that time) in Agato.’
+b. [Marya Agatu-pi kawsa-shka]-ta kri-rka-ni.
+Mary Agato-in live-past-acc believe-past-1subj
+‘I believed that Mary had lived (at some previous time) in Agato.’
+c. [Marya Agatu-pi kawsa-na]-ta kri-rka-ni.
+Mary Agato-in live-fut-acc believe-past-1subj
+‘I believed that Mary would (some day) live in Agato.’
+Relative past tense is sometimes referred to as anterior tense, relative future
+as posterior tense, and relative present as simultaneous tense. Relative tense is
+most common in subordinate clauses, but is also found in main clauses in some
+languages (e.g., classical Arabic). Comrie (1985) points out that participles in
+many languages, including English and Latin, get a relative tense interpretation.
+Example (19) illustrates the simultaneous meaning of the English present participle (flying). Example (10) illustrates the posterior meaning of the Latin future
+participle: the event of crossing the river is described for a topic time which is in
+the future relative to the perspective time defined by the main clause (the time
+8 Cole (1982), Comrie (1985: 61).
+
+9 Verbs in relative clauses use the main-clause tense markers with absolute tense reference.
+
+413
+
+
+21 Tense
+when he failed to send over the provisions). Example (21) illustrates the anterior meaning of the Latin past participle: the event of delaying is described for
+a topic time which is in the past relative to the perspective time defined by the
+main clause (the time when he orders them to give the signal).10
+(19)
+
+a. Last week passengers flying with Qantas were given free tickets.
+b. Next week passengers flying with Qantas will be given free tickets.
+
+(20)
+
+Trāiectūrus
+Rhēnum commeātum nōn trānsmīsit.
+cross-fut.ptcp Rhine provisions neg send.over-past.pfv.3sg
+‘Being about to cross the Rhine, he did not send over the provisions.’11
+
+(21)
+
+Paululum commorātus, sīgna
+canere iubet.
+little.bit delay-pst.ptcp signal.pl to.sound order-pres.3sg
+‘Having delayed a little while, he orders them to give the signal.’
+
+The English be going to construction is sometimes identified as marking posterior tense. It can express future time relative to a perspective time in the past, as
+in (22a), creating a “future in the past” meaning. It can express future time relative to some generic or habitual perspective time, which may be past or present
+relative to the time of speaking, as illustrated in (22b–c).
+(22)
+
+a. I was just going to tell you when you first came in, only you began
+about Castle Richmond.12
+b. John keeps saying that he is going to visit Paris some day.
+c. Dibber always did tell me Pat was going to study to be a doctor.13
+d. John is going to visit you very soon.
+
+Comrie (1985) points out that if a relative tense is used in contexts where the
+perspective time is equivalent to the time of speaking, then its meaning is equivalent to the corresponding absolute tense. For example, the interpretation of the
+10 Example (21) comes from Sallust, Catilina 59; cited in Allen & Greenough (1903: §496). The
+
+past participle in Latin, as in English, normally has a passive meaning; but the verb meaning
+‘delay’ in Latin is a deponent verb, meaning that passive morphology does not create a passive
+meaning.
+11 Suetonius; cited in Comrie (1985: 61).
+12 Anthony Trollope (1860), Castle Richmond; cited at: http://grammar.about.com/od/fh/g/FutureIn-The-Past.htm
+13 John Fante, “Horselaugh on Dibber Lannon”; cited at: http://grammar.about.com/od/fh/g/
+Future-In-The-Past.htm
+
+414
+
+
+21.4 Relative tense
+posterior tense in (22d) is equivalent to a simple future tense. English does not
+have a fully natural way of indicating “future in the future”. Comrie states that
+the closest equivalent would make use of the about to construction, which marks
+immediate future: he will be about to X.
+
+21.4.1 Complex (“absolute-relative”) tense marking
+The perspective time (PT) for relative tense markers like those discussed above is
+not grammatically specified but is determined by contextual features. However,
+Comrie points out that some languages do have tense forms which grammatically
+specify both the location of PT (relative to TU) and the location of TT (relative
+to PT). Comrie refers to such cases as “absolute-relative” tense marking; we will
+use the term complex tense.
+The English Pluperfect construction (I had eaten) can be used to express “past
+in the past”, as illustrated in (23). In example (23a), the event of Sam reaching
+the base camp is asserted to be true at a topic time which is in the past relative
+to a perspective time in the past, which is defined by the preceding clause (the
+time when the speaker arrived there). In example (23b), the event of Einstein
+publishing a paper (in 1905) is asserted to be true at a topic time which is in the
+past relative to a perspective time in the past, i.e. the time at which he won the
+Nobel prize (1922).
+(23)
+
+a. I reached the base camp Tuesday afternoon; Sam had arrived the
+previous evening.
+b. Einstein was awarded the Nobel prize in 1922, for a paper that he had
+published in 1905.
+
+Similarly, the Future Perfect construction (I will have eaten) can be used to
+express “past in the future”. In example (24a), the event of Sam reaching the
+base camp is asserted to be true at a topic time which is in the past relative
+to a perspective time in the future (the time when the speaker arrives there).
+Another complex tense, “future in the past”, is illustrated in (24b). This sentence
+asserts that the event of Einstein winning the Nobel prize (1922) was in the future
+relative to a perspective time in the past, i.e. the year in which he published four
+ground-breaking papers (1905).
+(24)
+
+a. I expect to reach the base camp on Tuesday afternoon; Sam will have
+arrived the previous evening.
+b. Einstein published four ground-breaking papers in 1905, including
+the one for which he would win the Nobel prize in 1922.
+
+415
+
+
+21 Tense
+The relative positions of TT, PT and TU for the italicized verbs in examples
+(23b), (24a), and (24b) are shown in the diagrams in (25).
+(25)
+
+a.
+
+[ TT: 1905 ]
+| TSit |
+
+PT
+(1922)
+
+TU
+(now)
+
+b.
+
+TU
+(now)
+
+[ TT: Mon. eve. ]
+| TSit |
+
+c.
+
+PT
+(1905)
+
+[ TT: 1922 ]
+| TSit |
+
+PT
+(Tues. pm)
+
+TU
+(now)
+
+“past in the past” (23b)
+“past in the future” (23a)
+“future in the past” (23b)
+
+As we will see in Chapter 22, the Pluperfect and Future Perfect forms are ambiguous. In addition to the complex tense readings illustrated in (23–24), they
+can also be used to indicate perfect aspect. In this chapter we consider only their
+tense functions.14
+Comrie (1985) points out that cross-linguistically, most forms which express
+complex tense meanings are morphologically complex; that is, they involve combinations of two or more morphemes, like the English Pluperfect and Future
+Perfect constructions. However, occasional exceptions to this generalization do
+exist, e.g. the mono-morphemic pluperfect –ara in literary Portuguese.
+
+21.4.2 Sequence of tenses in indirect speech
+The difference between direct vs. indirect speech is that direct speech purports to
+be an exact quotation of the speaker’s words, as in (26a), whereas indirect speech
+does not (26b).15
+(26)
+
+a. Yesterday Arthur told me, “I will meet you here again tomorrow.”
+[direct]
+b. Yesterday Arthur told me that he would meet me there again today.
+[indirect]
+
+One of the most important differences between the two forms is seen in the
+use of the deictic elements. Deictics within the direct quote (26a) are anchored
+14 As discussed in Chapter 22, the temporal adverbs used here ensure that only the complex tense
+
+readings are available.
+
+15 Most languages probably make a distinction between direct vs. indirect speech, but in some
+
+languages the difference is quite subtle. A number of languages are reported to have an intermediate form, “semi-direct speech”, in which some but not all of the deictic elements (especially
+pronouns and/or agreement markers) shift their reference point.
+
+416
+
+
+21.4 Relative tense
+to the perspective of the original speaker (Arthur) and the time and place of the
+original speech event: I = Arthur; you = the addressee in the original speech
+event, who is also the speaker in the current, reporting event; here = place of the
+original speech event; tomorrow = the day following the original speech event;
+etc. Deictics within the indirect quote (26b) are anchored to the perspective of
+the speaker in the current, reporting event (= the addressee in the original speech
+event), and the time and place of the current speech event. So I shifts to he; you
+shifts to me; here shifts to there; tomorrow shifts to today, etc.
+Notice that the tense of the verb also shifts: will meet in the direct quote (26a)
+becomes would meet in the indirect quote (26b). Since (absolute) tense is a deictic
+category, anchored to the time of speaking, this is hardly surprising. It would be
+natural to assume that this shift in tenses follows automatically from the shift
+in deictic reference point. This may in fact be the case in some languages, but
+in English and a number of other languages, the behavior of tense in indirect
+speech is more complex. (The same issues often arise in other types of finite
+complements, e.g. complements of verbs of thinking and knowing, in addition
+to verbs of saying.)
+Comrie (1985) presents an interesting contrast between the use of tense in indirect speech in English vs. Russian. In Russian, the tense of the verb in indirect
+speech is identical to the tense in direct speech, i.e., the tense that was used by
+the original speaker in the original speech act. However, all of the other deictic
+elements shift to the perspective of the current speaker, just as they do in English. An example is presented in (27), reporting a speech act by John at some
+unspecified time in the past:16
+(27)
+
+a. Džon skazal: “Ja ujdu
+zavtra.”
+John said 1sg will.leave tomorrow
+John said, “I will leave tomorrow.”
+[direct]
+b. Džon skazal, čto on ujdet
+na sledujuščij den.
+John said comp 3sg will.leave on next
+day
+John said that he would leave (lit: will leave) on the following day.
+[indirect]
+
+In other words, verbs in Russian indirect speech complements (and other finite
+complements) get relative tense marking: the reference point is not the current
+time of speaking, but the time of the reported speech event (or, more generally,
+the topic time of the main clause). English verbs behave differently in this regard.
+16 Data from Comrie (1985: 109). The non-past tense used in these examples would be interpreted
+
+with future reference in this context.
+
+417
+
+
+21 Tense
+For example, in (26b) and the English translation of (27b), where the original
+speaker used a simple future tense (will leave), the form used in indirect speech
+is the complex “future in the past” tense (would leave). As noted above, this is
+what we would expect to happen due to the shift in the deictic reference point,
+from the time of the original speech event to the time of the current, reporting
+speech event. However, there are other contexts where this shift by itself cannot
+account for the English tense forms.
+The examples in (28) suggest that the form of the complement verb depends
+on the tense of the matrix (main clause) verb. Assume that John’s actual words in
+both (28a) and (28b) use the present progressive form (I am studying). When the
+matrix verb occurs in the future tense, as in (28b), English seems to follow the
+same pattern as Russian: the tense of the complement verb in indirect speech is
+identical to the tense that would have been used by the original speaker. However,
+when the matrix verb occurs in the past tense, this is not always true: in (28a), for
+example, we see the past progressive form (was studying) instead of the present
+progressive (is studying).
+(28)
+
+a. Yesterday I asked John what he was doing, and he said that he was/*is
+studying.
+b. If I ask him the same thing tomorrow, he will say that he is/*will be
+studying.
+
+Some additional examples illustrating this contrast are presented below. One
+general pattern that emerges is that, when the complement clause contains an
+auxiliary verb, that auxiliary retains its original tense form if the matrix verb
+occurs in the future (b, b, b). However, if the matrix verb occurs in the past,
+the auxiliary is normally “back-shifted”, i.e., replaced by the corresponding past
+tense form, as seen in (a, a, b).17
+(29)
+
+a. Yesterday I invited John to go out for pizza, but he said that he had/
+*has just eaten.
+b. If you invite him for pizza tomorrow, he will say that he has/
+will have just eaten.
+
+(30)
+
+(spoken in 1998):
+a. In 2008 Ebenezer will say, “I will get tenure in 2011.”
+b. In 2008 Ebenezer will say that he will get tenure in 2011.
+
+17 Many of the examples in the remainder of this section are adapted from Declerck (1991).
+
+418
+
+
+21.4 Relative tense
+(31) (spoken in 1998):
+a. In 1987 Ebenezer said, “I will get tenure in 1992.”
+b. In 1987 Ebenezer said that he would/*will get tenure in 1992.
+When the original, reported utterance contains a verb in the simple past tense,
+the original tense form is again retained if the matrix verb occurs in the future
+(32). This can result in a past tense form being used to describe an event which
+is in the future relative to the current time of speaking, as in (32b). Back-shifting
+of a simple past form is often optional when the matrix verb occurs in the past,
+as in (33).
+(32) (spoken in 1998):
+a. In 2008 Ebenezer will say, “I got tenure in 2004.”
+b. In 2008 Ebenezer will say that he got/*will get tenure in 2004.
+(33) (spoken in 1998):
+a. In 1987 Ebenezer said, “I got tenure in 1982.”
+b. In 1987 Ebenezer said that he got/had gotten tenure in 1982.
+There are certain other contexts where back-shifting appears to be optional
+as well. For example, if the matrix verb occurs in the past and the complement
+clause describes a situation which is still true at the current time of speaking,
+either past or present can often be used for the complement verb in place of the
+present tense used by the original speaker (34). However, even in this context
+back-shifting is sometimes obligatory, as illustrated in (35).
+(34)
+
+a. Yesterday the mayor revealed that he is/was terminally ill.
+b. Last week John told me that he likes/liked you.
+c. The ancient Babylonians did not know that the earth circles/circled
+the sun.
+
+(35)
+
+a. I knew you liked/*like her.
+b. This is John’s wife.
+— Yes, I thought he was/*is married.
+
+The set of rules which determine the tense forms in indirect speech complements is traditionally referred to as the “sequence of tenses.” A full discussion of
+the sequence of tenses in English is beyond the scope of this chapter. Scholars
+
+419
+
+
+21 Tense
+disagree as to whether the sequence of tenses in English can be explained on
+semantic grounds. Some (e.g. Comrie 1985) argue that the rules are purely grammatical, and cannot be predicted from the semantic content of the tense forms.
+Others (e.g. Declerck 1991) argue that a semantic analysis is possible, though the
+rules would need to be fairly complex.
+Our purpose in this section has been to show that verb forms in indirect speech
+complements may require special treatment: these verbs may not exhibit the
+same kind of relative tense marking found in other kinds of subordinate clauses
+within the same language, and the normal shift in deictic reference point may
+not explain the usage of the tenses. Finally, this is an area where even closely
+related languages can exhibit significant differences from each other.
+
+21.5 Temporal Remoteness markers (“metrical tense”)
+Among languages in which tense is marked morphologically, the most common
+tense systems involve a two-way distinction: either past vs. non-past or future
+vs. non-future.18 A three-way morphological distinction, like the Lithuanian past
+vs. present vs. future paradigm mentioned in Chapter 20 (and repeated here as
+36) is actually somewhat unusual.
+(36)
+
+Lithuanian tense marking (Chung & Timberlake 1985: 204)
+a. dirb-au
+work-1sg.past
+‘I worked/ was working’
+b. dirb-u
+work-1sg.present
+‘I work/ am working’
+c. dirb-s-iu
+work-future-1sg
+‘I will work/ will be working’
+
+However, a number of languages have verbal affixes which distinguish more
+than one degree of past and/or future time reference, e.g. ‘immediate past’ vs.
+‘near past’ vs. ‘distant past’. Such systems are especially well-known among the
+Bantu languages. Example (37) presents a paradigm from the Bantu language
+18 Chung & Timberlake (1985).
+
+420
+
+
+21.5 Temporal Remoteness markers (“metrical tense”)
+ChiBemba, which has (in addition to the present tense, not shown here) a symmetric set of four past and four future time markers.
+(37) ChiBemba (Bantu)19
+a. remote past
+ba-àlí-bomb-ele
+‘they worked (before yesterday)’
+b. removed past
+ba-àlíí-bomba
+‘they worked (yesterday)’
+c. near past
+ba-àcí-bomba
+‘they worked (today)’
+d. immediate past
+ba-á-bomba
+‘they worked (within the last 3 hours)’
+e. immediate future
+ba-áláá-bomba
+‘they’ll work (within the next 3 hours)’
+f. near future ba-léé -bomba
+‘they’ll work (later today)’
+g. removed future ba-kà-bomba
+‘they’ll work (tomorrow)’
+h. remote future
+ba-ká -bomba
+‘they’ll work (after tomorrow)’
+A slightly less complex system is found in Grebo (Niger-Kordofanian), as illustrated in (38):
+(38) Grebo (Niger-Kordofanian)20
+a. remote past
+ne du-da bla
+‘I pounded rice (before yesterday)’
+19 Chung & Timberlake (1985: 208), based on Givón (1972).
+
+20 Frawley (1992: 365–367); based on Innes (1966).
+
+421
+
+
+21 Tense
+b. yesterday past
+ne du-də bla
+‘I pounded rice (yesterday)’
+c. today (past or future)
+ne du-e bla
+‘I pounded/will pound rice (today)’
+d. tomorrow future
+ne du-a bla
+‘I will pound rice (tomorrow)’
+e. remote future
+ne du-də2 bla
+‘I will pound rice (after tomorrow)’
+These systems are sometimes referred to as “metrical tense” or “graded tense”
+systems. However, some recent research has argued that at least in some languages, these markers indicate the location of the situation time (TSit), rather
+than the topic time (TT), relative to the time of speaking.21 If this is true, then
+these markers would not fit Klein’s definition of tense. The widely-used label
+Temporal Remoteness is general enough to include this type as well.
+As examples (37–38) illustrate, Temporal Remoteness systems frequently make
+distinctions such as ‘today’ vs. ‘yesterday’, ‘yesterday’ vs. ‘before yesterday’, etc.
+In such systems, the “today” category is sometimes referred to as Hodiernal,
+and the “yesterday past” category is sometimes referred to as Hesternal, based
+on the Latin words for ‘today’ and ‘yesterday’. In some languages, temporal
+remoteness is measured in other units of time, e.g. months or years; and in some,
+there can be a shift in the choice of unit depending on which unit would be
+contextually most relevant. Some languages make other kinds of distinctions,
+e.g. between remembered past vs. non-remembered past.22
+The ChiBemba and Grebo systems illustrated above are both symmetrical, with
+equal numbers of past and future categories. It is also fairly common for a language with Temporal Remoteness markers to make more distinctions in the past
+than in the future. Nurse (2008) reports that in his sample of 210 Bantu languages,
+about half have only a single future category, whereas 80% have more than one
+degree of past time marking.
+When languages do have multiple contrastive future markers, it is not uncommon for one or more to take on secondary meanings relating to degree of
+21 Cable (2013); LaCross (2016).
+
+22 Botne (2012).
+
+422
+
+
+21.6 Conclusion
+certainty (remote future marking less certainty). Such secondary meanings are
+also associated with past time markers in some languages, with remoteness indicating reduced certainty.23
+
+21.6 Conclusion
+We have adopted Klein’s definition of (absolute) tense as indicating a temporal relation between TT and TU, and aspect as indicating a temporal relation between
+TT and TSit. We assume further that relative tense indicates a temporal relation
+between TT and some perspective time (PT), which is determined by context. It
+is important to remember that the observed uses of tense-aspect markers do not
+depend only on the semantic content of these morphemes. When we seek to analyze the meanings of these markers, we need to consider the following additional
+factors as well:
+• aspectual sensitivity (restriction to specific aktionsart/situation types);
+• potential for different semantic functions in different situation types;
+• coercion effects;
+• potential for different uses in main vs. subordinate clauses;
+• presuppositions triggered by the marker;
+• implicatures which may add extra meaning;
+• potential polysemy and/or idiomatic senses.
+Several of these points were illustrated in our discussion of the simple present
+tense in English.
+
+Further reading
+Comrie (1985: ch. 1) provides a good introduction to the study of tense,
+and (in §1.8) a good discussion of the importance of distinguishing mean23 Botne (2012); Nurse (2008).
+
+423
+
+
+21 Tense
+
+ing from usage, for tense markers in particular. Michaelis (2006) is another
+helpful introduction, focusing primarily on English. Botne (2012) summarizes what we know about “metrical tense” systems.
+
+Discussion exercises
+A: Draw time-line diagrams and provide an appropriate label for the
+italicized verb in the following sentences:
+Model answer
+I managed to get to the station at 3:15 pm, but the train had left promptly at 3:00.
+[ TT: 3:00 ]
+| TSit |
+
+PT
+(3:15)
+
+TU
+
+“past in the past”
+
+1. When I got home from the hospital, my wife wrote a letter to my
+doctor.
+2. When I got home from the hospital, my wife was writing a letter to
+my doctor.
+3. I fled from the Khmer Rouge in 1976; my brother would escape two
+years later.
+4. I can get to the station by 5:00 pm, but the train will have departed
+at 3:00 pm.
+5. This morning the President rescinded an executive order that he had
+issued just 12 hours earlier.
+
+424
+
+
+21.6 Conclusion
+
+Homework exercises
+A: Draw time-line diagrams for the clauses which contain the italicized
+verb forms, and name the tense/aspect expressed by those forms:
+Model answer
+Einstein published four ground-breaking papers in 1905, including the one for which
+he would win the Nobel prize in 1922.
+PT
+[ TT: 1922 ]
+TU
+“future in the past”
+(1905)
+| TSit |
+(2016)
+
+1. When I got back from my trip, a family of stray cats were living in
+my garage.
+2. The new President will move into the White House on Jan. 20th ; the
+previous President and his family will have vacated the premises on
+Jan. 19th .
+3. Kipling was sent back to England at the age of five; he would return
+to India eleven years later to work as a journalist.
+4. The road to Fort Driant began for the United States Third Army
+when it landed on Utah Beach at 3 pm on August 5, 1944. The Third
+Army had been activated four days earlier in England under the command of Lt. Gen. George S. Patton Jr.a
+a http://warfarehistorynetwork.com/daily/wwii/general-george-s-pattons-lost-battle/
+
+425
+
+

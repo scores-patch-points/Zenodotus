@@ -1,0 +1,821 @@
+Analyzing Meaning: An Introduction to Semantics and Pragmatics — 00-front-matter
+Author: Paul R. Kroeger
+Source: eCampusOntario Open Library, https://openlibrary.ecampusontario.ca/item-details/?id=f0794769-b6f0-4218-8781-fd002e6aa038
+Rights: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+
+Analyzing
+meaning
+An introduction to semantics and
+pragmatics
+
+Paul R. Kroeger
+
+Textbooks in Language Sciences 5
+
+language
+science
+press
+
+
+Textbooks in Language Sciences
+Editors: Stefan Müller, Martin Haspelmath
+Editorial Board: Claude Hagège, Marianne Mithun, Anatol Stefanowitsch, Foong Ha Yap
+In this series:
+1. Müller, Stefan. Grammatical theory: From transformational grammar to constraint-based
+approaches.
+2. Schäfer, Roland. Einführung in die grammatische Beschreibung des Deutschen.
+3. Freitas, Maria João & Ana Lúcia Santos (eds.). Aquisição de língua materna e não
+materna: Questões gerais e dados do português.
+4. Roussarie, Laurent. Sémantique formelle : Introduction à la grammaire de Montague.
+5. Kroeger, Paul. Analyzing meaning: An introduction to semantics and pragmatics.
+
+ISSN: 2364-6209
+
+
+Analyzing
+meaning
+An introduction to semantics and
+pragmatics
+
+Paul R. Kroeger
+
+language
+science
+press
+
+
+Paul R. Kroeger. 2018. Analyzing meaning: An introduction to semantics and
+pragmatics (Textbooks in Language Sciences 5). Berlin: Language Science Press.
+This title can be downloaded at:
+http://langsci-press.org/catalog/144
+© 2018, Paul R. Kroeger
+Published under the Creative Commons Attribution 4.0 Licence (CC BY 4.0):
+http://creativecommons.org/licenses/by/4.0/
+ISBN: 978-3-96110-034-7 (Digital)
+978-3-96110-035-4 (Hardcover)
+978-3-96110-067-5 (Softcover)
+ISSN: 2364-6209
+DOI:10.5281/zenodo.1164112
+Source code available from www.github.com/langsci/144
+Collaborative reading: paperhive.org/documents/remote?type=langsci&id=144
+Cover and concept of design: Ulrike Harbort
+Typesetting: Felix Kopecky, Paul Kroeger, Sebastian Nordhoff
+Proofreading: Aleksandrs Berdicevskis, Andreas Hölzl, Anne Kilgus, Bev
+Erasmus, Carla Parra, Catherine Rudin, Christian Döhler, David Lukeš, David
+Nash, Eitan Grossman, Eugen Costetchi, Guohua Zhang, Ikmi Nur Oktavianti,
+Jean Nitzke, Jeroen van de Weijer, José Poblete Bravo, Joseph De Veaugh,
+Lachlan Mackenzie, Luigi Talamo, Martin Haspelmath, Mike Aubrey, Monika
+Czerepowicka, Myke Brinkerhoff, Parviz Parsafar, Prisca Jerono, Ritesh Kumar,
+Sandra Auderset, Torgrim Solstad, Vadim Kimmelman, Vasiliki Foufi
+Fonts: Linux Libertine, Arimo, DejaVu Sans Mono, AR PL UMing
+Typesetting software: XƎLATEX
+Language Science Press
+Unter den Linden 6
+10099 Berlin, Germany
+langsci-press.org
+Storage and cataloguing done by FU Berlin
+
+
+Contents
+Preface
+
+xi
+
+Abbreviations
+
+xiii
+
+I
+
+Foundational concepts
+
+1
+
+1
+
+The meaning of meaning
+1.1 Semantics and pragmatics . . . . . . . . . . . . . . . . . . . . .
+1.2 Three “levels” of meaning . . . . . . . . . . . . . . . . . . . . . .
+1.3 Relation between form and meaning . . . . . . . . . . . . . . . .
+1.4 What does mean mean? . . . . . . . . . . . . . . . . . . . . . . .
+1.5 Saying, meaning, and doing . . . . . . . . . . . . . . . . . . . .
+1.6 “More lies ahead” (a roadmap) . . . . . . . . . . . . . . . . . . .
+
+3
+3
+5
+6
+7
+9
+11
+
+2
+
+Referring, denoting, and expressing
+2.1 Talking about the world . . . . . . . . . . . . . . . . . . . . . . .
+2.2 Denotational semantics vs. cognitive semantics . . . . . . . . .
+2.3 Types of referring expressions . . . . . . . . . . . . . . . . . . .
+2.4 Sense vs. denotation . . . . . . . . . . . . . . . . . . . . . . . . .
+2.5 Ambiguity . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+2.6 Expressive meaning: Ouch and oops . . . . . . . . . . . . . . . .
+2.6.1 Independence . . . . . . . . . . . . . . . . . . . . . . . .
+2.6.2 Nondisplaceability . . . . . . . . . . . . . . . . . . . . .
+2.6.3 Immunity . . . . . . . . . . . . . . . . . . . . . . . . . .
+2.6.4 Scalability and repeatability . . . . . . . . . . . . . . . .
+2.6.5 Descriptive ineffability . . . . . . . . . . . . . . . . . . .
+2.6.6 Case study: Expressive uses of diminutives . . . . . . . .
+2.7 Conclusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+15
+15
+16
+17
+21
+23
+25
+26
+26
+26
+27
+27
+29
+30
+
+3
+
+Truth and inference
+3.1 Truth as a guide to sentence meaning . . . . . . . . . . . . . . .
+
+35
+35
+
+
+Contents
+3.2
+3.3
+3.4
+
+Analytic sentences, synthetic sentences, and contradictions . . .
+Meaning relations between propositions . . . . . . . . . . . . .
+Presupposition . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+3.4.1 How to identify a presupposition . . . . . . . . . . . . .
+3.4.2 Accommodation: a repair strategy . . . . . . . . . . . .
+3.4.3 Pragmatic vs. semantic aspects of presupposition . . . .
+Conclusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+36
+37
+40
+41
+44
+45
+47
+
+4 The logic of truth
+4.1 What logic can do for you . . . . . . . . . . . . . . . . . . . . .
+4.2 Valid patterns of inference . . . . . . . . . . . . . . . . . . . . .
+4.3 Propositional logic . . . . . . . . . . . . . . . . . . . . . . . . . .
+4.3.1 Propositional operators . . . . . . . . . . . . . . . . . .
+4.3.2 Meaning relations and rules of inference . . . . . . . . .
+4.4 Predicate logic . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+4.4.1 Quantifiers (an introduction) . . . . . . . . . . . . . . .
+4.4.2 Scope ambiguities . . . . . . . . . . . . . . . . . . . . . .
+4.5 Conclusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+53
+53
+55
+58
+58
+62
+67
+68
+72
+72
+
+II
+
+Word meanings
+
+77
+
+5
+
+Word senses
+5.1 Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+5.2 Word meanings as construals of external reality . . . . . . . . .
+5.3 Lexical ambiguity . . . . . . . . . . . . . . . . . . . . . . . . . .
+5.3.1 Ambiguity, vagueness, and indeterminacy . . . . . . . .
+5.3.2 Distinguishing ambiguity from vagueness and indeterminacy . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+5.3.3 Polysemy vs. homonymy . . . . . . . . . . . . . . . . . .
+5.3.4 One sense at a time . . . . . . . . . . . . . . . . . . . . .
+5.3.5 Disambiguation in context . . . . . . . . . . . . . . . . .
+5.4 Context-dependent extensions of meaning . . . . . . . . . . . .
+5.4.1 Figurative senses . . . . . . . . . . . . . . . . . . . . . .
+5.4.2 How figurative senses become established . . . . . . . .
+5.5 “Facets” of meaning . . . . . . . . . . . . . . . . . . . . . . . . .
+5.6 Conclusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+79
+79
+79
+80
+80
+
+3.5
+
+iv
+
+84
+89
+92
+94
+97
+98
+99
+100
+102
+
+
+Contents
+6
+
+Lexical sense relations
+6.1 Meaning relations between words . . . . . . . . . . . . . . . . .
+6.2 Identifying sense relations . . . . . . . . . . . . . . . . . . . . .
+6.2.1 Synonyms . . . . . . . . . . . . . . . . . . . . . . . . . .
+6.2.2 Antonyms . . . . . . . . . . . . . . . . . . . . . . . . . .
+6.2.3 Hyponymy and taxonomy . . . . . . . . . . . . . . . . .
+6.2.4 Meronymy . . . . . . . . . . . . . . . . . . . . . . . . . .
+6.3 Defining words in terms of sense relations . . . . . . . . . . . .
+6.4 Conclusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+107
+107
+107
+108
+109
+113
+115
+115
+117
+
+7
+
+Components of lexical meaning
+7.1 Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+7.2 Lexical entailments . . . . . . . . . . . . . . . . . . . . . . . . .
+7.3 Selectional restrictions . . . . . . . . . . . . . . . . . . . . . . .
+7.4 Componential analysis . . . . . . . . . . . . . . . . . . . . . . .
+7.5 Verb meanings . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+7.6 Conclusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+119
+119
+120
+121
+124
+126
+131
+
+III Implicature
+
+137
+
+8
+
+Grice’s theory of Implicature
+8.1 Sometimes we mean more than we say . . . . . . . . . . . . . .
+8.2 Conversational implicatures . . . . . . . . . . . . . . . . . . . .
+8.3 Grice’s Maxims of Conversation . . . . . . . . . . . . . . . . . .
+8.4 Types of implicatures . . . . . . . . . . . . . . . . . . . . . . . .
+8.4.1 Generalized Conversational Implicature . . . . . . . . .
+8.4.2 Conventional Implicature . . . . . . . . . . . . . . . . .
+8.5 Distinguishing features of conversational implicatures . . . . .
+8.6 How to tell one kind of inference from another . . . . . . . . . .
+8.7 Conclusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+139
+139
+140
+141
+146
+146
+148
+149
+151
+156
+
+9
+
+Pragmatic inference after Grice
+9.1 Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+9.2 Meanings of English words vs. logical operators . . . . . . . . .
+9.2.1 On the ambiguity of and . . . . . . . . . . . . . . . . . .
+9.2.2 On the ambiguity of or . . . . . . . . . . . . . . . . . . .
+9.3 Explicatures: bridging the gap between what is said vs. what is
+implicated . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+161
+161
+161
+164
+165
+167
+
+v
+
+
+Contents
+9.4
+
+Implicatures and the semantics/pragmatics boundary . . . . . .
+9.4.1 Why numeral words are special . . . . . . . . . . . . . .
+Conclusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+170
+172
+175
+
+10 Indirect Speech Acts
+10.1 Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+10.2 Performatives . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+10.3 Indirect speech acts . . . . . . . . . . . . . . . . . . . . . . . . .
+10.4 Indirect speech acts across languages . . . . . . . . . . . . . . .
+10.5 Conclusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+179
+179
+180
+185
+191
+192
+
+11 Conventional implicature and use-conditional meaning
+11.1 Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+11.2 Distinguishing truth-conditional vs. use-conditional meaning .
+11.2.1 Diagnostic properties of conventional implicatures . . .
+11.2.2 Speaker-oriented adverbs . . . . . . . . . . . . . . . . .
+11.3 Japanese honorifics . . . . . . . . . . . . . . . . . . . . . . . . .
+11.4 Korean speech style markers . . . . . . . . . . . . . . . . . . . .
+11.5 Other ways of marking politeness . . . . . . . . . . . . . . . . .
+11.6 Discourse particles in German . . . . . . . . . . . . . . . . . . .
+11.7 Conclusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+197
+197
+198
+198
+200
+204
+206
+208
+209
+212
+
+IV Compositional semantics
+
+215
+
+12 How meanings are composed
+12.1 Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+12.2 Two simple examples . . . . . . . . . . . . . . . . . . . . . . . .
+12.3 Frege on compositionality and substitutivity . . . . . . . . . . .
+12.4 Propositional attitudes . . . . . . . . . . . . . . . . . . . . . . .
+12.5 De dicto vs. de re ambiguity . . . . . . . . . . . . . . . . . . . . .
+12.6 Conclusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+217
+217
+218
+220
+223
+225
+226
+
+13 Modeling compositionality
+13.1 Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+13.2 Why a model might be useful . . . . . . . . . . . . . . . . . . .
+13.3 Basic concepts in set theory . . . . . . . . . . . . . . . . . . . .
+13.3.1 Relations and functions . . . . . . . . . . . . . . . . . .
+13.3.2 Operations and relations on sets . . . . . . . . . . . . .
+
+229
+229
+230
+232
+234
+236
+
+9.5
+
+vi
+
+
+Contents
+13.4 Truth relative to a model . . . . . . . . . . . . . . . . . . . . . .
+13.5 Rules of interpretation . . . . . . . . . . . . . . . . . . . . . . .
+13.6 Conclusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+240
+242
+246
+
+14 Quantifiers
+14.1 Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+14.2 Quantifiers as relations between sets . . . . . . . . . . . . . . .
+14.3 Quantifiers in logical form . . . . . . . . . . . . . . . . . . . . .
+14.4 Two types of quantifiers . . . . . . . . . . . . . . . . . . . . . .
+14.5 Scope ambiguities . . . . . . . . . . . . . . . . . . . . . . . . . .
+14.6 Conclusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+253
+253
+254
+257
+261
+264
+267
+
+15 Intensional contexts
+15.1 Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+15.2 When substitutivity fails . . . . . . . . . . . . . . . . . . . . . .
+15.3 Non-intersective adjectives . . . . . . . . . . . . . . . . . . . . .
+15.4 Other intensional contexts . . . . . . . . . . . . . . . . . . . . .
+15.5 Subjunctive mood as a marker of intensionality . . . . . . . . .
+15.6 Defining functions via lambda abstraction . . . . . . . . . . . .
+15.7 Conclusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+273
+273
+274
+275
+281
+285
+287
+289
+
+V
+
+291
+
+Modals, conditionals, and causation
+
+16 Modality
+16.1 Possibility and necessity . . . . . . . . . . . . . . . . . . . . . .
+16.2 The range of modal meanings: strength vs. type of modality . .
+16.2.1 Are modals polysemous? . . . . . . . . . . . . . . . . . .
+16.3 Modality as quantification over possible worlds . . . . . . . . .
+16.3.1 A simple quantificational analysis . . . . . . . . . . . . .
+16.3.2 Kratzer’s analysis . . . . . . . . . . . . . . . . . . . . . .
+16.4 Cross-linguistic variation . . . . . . . . . . . . . . . . . . . . . .
+16.5 On the nature of epistemic modality . . . . . . . . . . . . . . . .
+16.6 Conclusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+293
+293
+294
+295
+298
+299
+302
+305
+307
+312
+
+17 Evidentiality
+17.1 Markers that indicate the speaker’s source of information . . . .
+17.2 Some common types of evidential systems . . . . . . . . . . . .
+17.3 Evidentiality and epistemic modality . . . . . . . . . . . . . . .
+
+317
+317
+317
+320
+
+vii
+
+
+Contents
+17.4 Distinguishing evidentiality from tense and modality . . . . . .
+17.5 Two types of evidentials . . . . . . . . . . . . . . . . . . . . . .
+17.6 Conclusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+321
+323
+327
+
+18 Because
+18.1 Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+18.2 Because as a two-place operator . . . . . . . . . . . . . . . . . .
+18.3 Use-conditional because . . . . . . . . . . . . . . . . . . . . . . .
+18.4 Structural issues: co-ordination vs. subordination . . . . . . . .
+18.5 Two words for ‘because’ in German . . . . . . . . . . . . . . . .
+18.6 Conclusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+329
+329
+330
+332
+335
+338
+342
+
+19 Conditionals
+19.1 Conditionals and modals . . . . . . . . . . . . . . . . . . . . . .
+19.2 Four uses of if . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+19.3 Degrees of hypotheticality . . . . . . . . . . . . . . . . . . . . .
+19.4 English if vs. material implication . . . . . . . . . . . . . . . . .
+19.5 If as a restrictor . . . . . . . . . . . . . . . . . . . . . . . . . . .
+19.6 Counterfactual conditionals . . . . . . . . . . . . . . . . . . . .
+19.7 Speech Act conditionals . . . . . . . . . . . . . . . . . . . . . . .
+19.8 Conclusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+347
+347
+349
+352
+357
+359
+362
+366
+372
+
+VI Tense & aspect
+
+377
+
+20 Aspect and Aktionsart
+20.1 Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+20.2 Situation type (Aktionsart) . . . . . . . . . . . . . . . . . . . . .
+20.3 Time of speaking, time of situation, and “topic time” . . . . . . .
+20.4 Grammatical Aspect (= “viewpoint aspect”) . . . . . . . . . . . .
+20.4.1 Typology of grammatical aspect . . . . . . . . . . . . . .
+20.4.2 Imperfective aspect in Mandarin Chinese . . . . . . . .
+20.4.3 Perfect and prospective aspects . . . . . . . . . . . . . .
+20.4.4 Minor aspect categories . . . . . . . . . . . . . . . . . .
+20.5 Interactions between situation type (Aktionsart) and grammatical aspect . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+20.6 Aspectual sensitivity and coercion effects . . . . . . . . . . . . .
+20.7 Conclusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+379
+379
+380
+386
+388
+390
+391
+393
+394
+
+viii
+
+394
+397
+400
+
+
+Contents
+21 Tense
+21.1 Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+21.2 Tense relates Topic Time to the Time of Utterance . . . . . . . .
+21.3 Case study: English simple present tense . . . . . . . . . . . . .
+21.4 Relative tense . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+21.4.1 Complex (“absolute-relative”) tense marking . . . . . . .
+21.4.2 Sequence of tenses in indirect speech . . . . . . . . . . .
+21.5 Temporal Remoteness markers (“metrical tense”) . . . . . . . . .
+21.6 Conclusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+405
+405
+406
+408
+411
+415
+416
+420
+423
+
+22 Varieties of the Perfect
+427
+22.1 Introduction: perfect vs. perfective . . . . . . . . . . . . . . . 427
+22.2 Uses of the perfect . . . . . . . . . . . . . . . . . . . . . . . . . . 428
+22.3 Tense vs. aspect uses of English have + participle . . . . . . . . 430
+22.3.1 The present perfect puzzle . . . . . . . . . . . . . . . . . 430
+22.3.2 Distinguishing perfect aspect vs. relative tense . . . . . 432
+22.4 Arguments for polysemous aspectual senses of the English Perfect 434
+22.5 Case study: Perfect aspect in Baraïn (Chadic) . . . . . . . . . . . 437
+22.6 Case study: Experiential -guo in Mandarin . . . . . . . . . . . . 439
+22.7 Conclusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 446
+References
+
+453
+
+Index
+Name index . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Language index . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+475
+475
+481
+
+ix
+
+
+
+Preface
+This book provides an introduction to the study of meaning in human language,
+from a linguistic perspective. It covers a fairly broad range of topics, including lexical semantics, compositional semantics, and pragmatics. The approach
+is largely descriptive and non-formal, although some basic logical notation is
+introduced.
+The book is written at level which should be appropriate for advanced undergraduate or beginning graduate students. It presupposes some previous coursework in linguistics, including at least a full semester of morpho-syntax and some
+familiarity with phonological concepts and terminology. It does not presuppose
+any previous background in formal logic or set theory.
+Semantics and pragmatics are both enormous fields, and an introduction to
+either can easily fill an entire semester (and typically does); so it is no easy matter
+to give a reasonable introduction to both fields in a single course. However, I
+believe there are good reasons to teach them together.
+In order to cover such a broad range of topics in relatively little space, I have
+not been able to provide as much depth as I would have liked in any of them. As
+the title indicates, this book is truly an introduction: it attempts to provide students with a solid foundation which will prepare them to take more advanced and
+specialized courses in semantics and/or pragmatics. It is also intended as a reference for fieldworkers doing primary research on under-documented languages,
+to help them write grammatical descriptions that deal carefully and clearly with
+semantic issues. (This has been a weak point in many descriptive grammars.)
+At several points I have also pointed out the relevance of the material being discussed to practical applications such as translation and lexicography, but due to
+limitations of space this is not a major focus of attention.
+The book is organized into six Units: (I) Foundational concepts; (II) Word meanings; (III) Implicature (including indirect speech acts); (IV) Compositional semantics; (V) Modals, conditionals, and causation; (VI) Tense & aspect. The sequence
+of chapters is important; in general, each chapter draws fairly heavily on preceding chapters. The book is intended to be teachable in a typical one-semester
+course module. However, if the instructor needs to reduce the amount of material
+
+
+Preface
+to be covered, it would be possible to skip Chapters 6 (Lexical sense relations),
+15 (Intensional contexts), 17 (Evidentiality), and/or 22 (Varieties of the perfect)
+without seriously affecting the students’ comprehension of the other chapters.
+Alternatively, one might skip the entire last section, on tense & aspect.
+Most of the chapters (after the first) include exercises which are labeled as
+being for “Discussion” or “Homework”, depending on how I have used them in
+my own teaching. (Of course other instructors are free to use them in any way
+that seems best to them.) A few chapters have only “Discussion exercises”, and
+two (Chapters 15 and 17) have no exercises at all in the current version of the
+book. Additional exercises for many of the topics covered here can be found in
+Saeed (2009) and Kearns (2000).
+The book is available for collaborative reading on the PaperHive platform
+at https://paperhive.org/documents/remote?type=langsci&id=144. Suggestions
+which will help to improve any aspect of the book will be most welcome. Soli
+Deo Gloria.
+
+References
+Kearns, Kate. 2000. Semantics (Modern Linguistics series). New York: St. Martin’s
+Press.
+Saeed, John. 2009. Semantics. 3rd edn. Chichester, UK: Wiley-Blackwell.
+
+xii
+
+
+
+Abbreviations
+
+Abbreviations
+acc
+aux
+comp
+cond
+conject
+cont
+contr
+cop
+cos
+dat
+decl
+deic
+dem
+deon
+det
+dim
+dir
+emph
+epis
+erg
+excl
+exclam
+exis
+exper
+f
+frus
+fut
+gen
+hon
+imp
+impf
+int
+intr
+
+xiv
+
+accusative
+auxiliary
+complementizer
+conditional
+conjecture
+continuous
+contrast
+copula
+Change of State
+dative
+declarative
+deictic
+demonstrative
+deontic
+determiner
+diminutive
+direct evidence
+emphatic
+epistemic
+ergative
+exclusive
+exclamation
+existential
+experiential aspect
+feminine
+frustrative
+future
+genitive
+honorific
+imperative;
+imparfait (French)
+intimate speech
+intransitive
+
+inan
+ind
+ipfv
+lnk
+loc
+m
+nec
+neg
+nom
+npst
+obj
+pejor
+pfv
+pl
+pol
+poss
+potent
+pred
+prf
+prob
+prog
+prtcl
+ps
+pst
+ptcp
+q
+rel
+sbjv
+sg
+stat
+subj
+tr
+
+inanimate
+indicative
+imperfective
+linker
+locative
+masculine
+necessity
+negative
+nominative
+non-past
+object
+pejorative
+perfective
+plural
+polite
+possessive
+potentive
+predicative
+perfect
+probability
+progressive
+particle
+passé simple (French)
+past
+participle
+question
+relativizer
+subjunctive
+singular
+stative
+subject
+transitive
+
+
+Unit I
+
+Foundational concepts
+
+

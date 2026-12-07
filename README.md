@@ -18,6 +18,7 @@ German, Spanish and Italian.
 |---|---|
 | `01-literature-books/` | 43 complete works (Gutenberg + GITenberg) |
 | `02-encyclopedic/` | 54 articles (Wikipedia, 1911 Britannica) |
+| `03-textbooks/ecampusontario/` | 2 open linguistics textbooks, PDF plus chapter text — see [`03-textbooks/ATTRIBUTION.md`](03-textbooks/ATTRIBUTION.md) |
 | `05-academic-papers/open-access-books/` | 94 chapters from open-licensed scholarly books |
 | `05-academic-papers/ntrs-white-papers/` | **97 public-domain NASA white papers** (NTRS technical reports), each with an eoreader7 CV look-loop sidecar (`*.cv.md`) and a `*.structure.json` outline |
 | `06-government-legal/world-legislation/` | **449 statutes and codes from 28 jurisdictions** |
