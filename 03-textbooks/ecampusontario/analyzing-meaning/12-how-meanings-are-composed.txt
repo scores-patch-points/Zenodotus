@@ -1,0 +1,430 @@
+Analyzing Meaning: An Introduction to Semantics and Pragmatics — 12-how-meanings-are-composed
+Author: Paul R. Kroeger
+Source: eCampusOntario Open Library, https://openlibrary.ecampusontario.ca/item-details/?id=f0794769-b6f0-4218-8781-fd002e6aa038
+Rights: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+
+12 How meanings are composed
+12.1 Introduction
+One of the central goals of semantics is to explain how meanings of sentences
+are related to the meanings of their parts. In Chapter 3 we discussed the simple
+sentence in (1), and how the meaning of the sentence determines the conditions
+under which it would be true.
+(1) King Henry VIII snores.
+Let us now consider the question of how the meaning of this sentence is composed from the meanings of its parts. What are the parts, and what kinds of meanings do they express? Any syntactic description of the sentence will recognize
+two immediate constituents: the subject NP King Henry VIII and the intransitive
+verb (or VP) snores. These two phrases express different kinds of meaning. The
+subject NP is a referring expression, specifically a proper name, which refers to
+an individual in the world. The intransitive VP expresses a property which may
+be true of some individuals but not of others in a given situation. The result of
+combining them, i.e. the meaning of the sentence as a whole, is a proposition
+(or claim about the world) which may be true in some situations and false in others. Sentence (1) expresses an assertion that the individual named by the subject
+NP (King Henry VIII) has the property named by the VP (he snores). This pattern
+for combining NP meanings with VP meanings is seen in many, perhaps most,
+simple declarative sentences.
+The same basic principle holds not just for sentences but for any expression
+(apart from idioms) consisting of more than one word: the meaning of the whole
+is composed, or built up, in a predictable way from the meanings of the parts. This
+is what makes it possible for us to understand newly-created sentences. One way
+of expressing this principle is the following:
+(2) Principle of Compositionality:
+the meaning of a complex expression is determined by the meanings of
+its constituent expressions and the way in which they are combined.
+
+
+12 How meanings are composed
+Many semanticists adopt as a working hypothesis a stronger version of this
+principle, which says (roughly speaking) that there must be a one-to-one correspondence between the syntactic rules that build constituents and the semantic
+rules that provide interpretations for those constituents. Adopting this stronger
+version of the principle places significant constraints on the way these rules get
+written.1 In Chapter 13 we will see a few very simple examples of how syntactic
+and semantic rules can be correlated.
+In this chapter we lay a foundation for discussing compositionality in the more
+general sense expressed in (2). We are trying to understand what is involved in
+the claim that the meanings of phrases and sentences are predictable based on
+the meanings of their constituents and the manner in which those constituents
+get combined.
+We begin in §12.2 by describing two very simple examples of compositional
+meaning: first, the combination of a subject NP with a VP to form a simple clause
+(Henry snores); and second, the combination of a modifying adjective with a common noun (yellow submarine). In Chapter 13 we will formulate rules to account
+for these patterns, among others.
+In §12.3 we provide some historical context for the study of compositionality
+by sketching out some ideas from the German logician Gottlob Frege (1848–1925).
+We will summarize Frege’s arguments for the claim that denotations, as well as
+senses, must be compositional. But Frege also pointed out that there are some
+contexts where the denotation of a complex expression is not fully predictable
+from the denotations of its constituents. We discuss one such context in §12.4,
+namely complement clauses of verbs like think, believe, want, etc. In §12.5 we
+discuss a particular type of ambiguity which can arise in such contexts.
+
+12.2 Two simple examples
+Let us return now to the question of how the meaning of the simple sentence
+in (1) is composed from the meanings of its parts. As we noted, the sentence
+contains two immediate constituents: the subject NP King Henry VIII and the
+intransitive verb (or VP) snores. The NP King Henry VIII is a proper name, a “rigid
+designator”, and so always refers to the same individual; its denotation does not
+depend on the situation. The intransitive VP snores expresses a property which
+may be true of a particular individual at one time or in one situation, but not
+in other times or situations; so its denotation does depend on the situation in
+1 Partee (1995: 322).
+
+218
+
+
+12.2 Two simple examples
+which it is used. We will refer to the set of all things which snore in the current
+universe of discourse as the denotation set of the predicate snores. The result of
+combining the subject NP with the intransitive VP is a sentence whose meaning
+is a proposition, and this proposition will be true if and only if the individual
+named King Henry VIII is a member of the denotation set of snores; i.e., if the
+king has the property of snoring in the time and situation being described.
+This same basic rule of interpretation works for a great many simple declarative sentences: the proposition expressed by the sentence as a whole will be true
+if and only if the referent of the subject NP is a member of the denotation set of
+the VP. Of course there are many other cases for which this simple rule is not
+adequate; but in the present book we will touch on these only briefly.
+The Principle of Compositionality also applies to complex expressions which
+are smaller than a sentence, including noun phrases. Even though these phrasal
+expressions do not have truth values, they do have denotations which are determined compositionally. In Chapter 1 we briefly discussed the compositionality of
+the phrase yellow submarine. Suppose we refer to the denotation set of the word
+yellow (i.e., the set of all yellow things in our universe of discourse) as Y, and
+the denotation set of the word submarine (i.e., the set of all submarines in our
+universe of discourse) as S. The meaning of the phrase yellow submarine is predictable from the meaning of its individual words and the way they are combined.
+Knowing the rules of English allows speakers to predict that the denotation set
+of the phrase will be the set of all things which belong both to Y and to S; in other
+words, the set of all things in our universe of discourse which are both yellow
+and submarines.
+As these simple examples illustrate, our analysis of denotations and truth values will be stated in terms of set membership and relations between sets. For
+this reason we will introduce some basic terms and concepts from set theory at
+the beginning of Chapter 13. These elements of set theory will also be crucial
+for analyzing the meanings of quantifiers (words and phrases such as everyone,
+some people, most countries, etc.). Quantifiers (the focus of Chapter 14) are an
+interesting and important topic of study in their own right, but they are also important because certain other kinds of expressions can actually be analyzed as
+quantifiers (see Chapter 16, for example).
+But before we proceed with a more detailed discussion of these issues, it will
+be helpful to review some of Frege’s insights.
+
+219
+
+
+12 How meanings are composed
+
+12.3 Frege on compositionality and substitutivity
+Many of the foundational concepts in truth-conditional semantics come from
+the work of Gottlob Frege, whose distinction between Sense and Denotation we
+discussed in Chapter 2. The Principle of Compositionality in (2) is often referred
+to as “Frege’s principle”. Frege himself never expressed the principle in these
+words, and there is some disagreement as to whether he actually believed it.2
+But there are passages in several of his works that seem to imply or assume that
+sentence meanings are compositional in this sense, including the following:
+It is astonishing what language accomplishes. With a few syllables it expresses a countless number of thoughts [=propositions], and even for a
+thought grasped for the first time by a human it provides a clothing in
+which it can be recognized by another to whom it is entirely new. This
+would not be possible if we could not distinguish parts in the thought that
+correspond to parts of the sentence, so that the construction of the sentence
+can be taken to mirror the construction of the thought… The question now
+arises how the construction of the thought proceeds, and by what means
+the parts are put together so that the whole is something more than the
+isolated parts.3
+In this passage Frege argues for the compositionality of “thoughts”, i.e. propositions; but the same kind of reasoning requires that the meaning of smaller expressions (e.g. noun phrases) be compositional as well. And in many cases, not
+only senses but also denotations are compositional. One way of seeing this involves substituting one expression for another which is co-referential, i.e., has
+the same denotation in that particular context.
+In our world, the expressions Abraham Lincoln and the 16th president of the
+United States refer to the same individual. For this reason, if we replace one of
+these expressions with the other as illustrated in (3–4), the denotation of the
+larger phrase is not affected.
+(3)
+
+a. the wife of Abraham Lincoln
+b. the wife of the 16th president of the United States
+
+2 Specifically, there is debate as to whether Frege believed that compositionality holds for senses,
+
+as well as denotations (Gamut 1991b: 12). Pelletier (2001), for example, argues that he did
+not. A number of modern scholars have argued against the Principle of Compositionality; see
+Goldberg (2015) for a summary.
+3 Frege (1923–1926), “Logische Untersuchungen. Dritter Teil: Gedankengefüge”, quoted in Heim
+& Kratzer (1998: 2).
+
+220
+
+
+12.3 Frege on compositionality and substitutivity
+(4)
+
+a. the man who killed Abraham Lincoln
+b. the man who killed the 16th president of the United States
+
+Both of the NPs in (3) refer to Mary Todd Lincoln; both of the NPs in (4) refer
+to John Wilkes Booth. This is what we expect if the denotation of the larger
+phrase is compositional, i.e., predictable from the denotations of its constituent
+parts: replacing one of those parts with another part having the same denotation
+does not affect the denotation of the whole. (This principle is referred to as the
+principle of substitutivity.)
+A second way of observing the compositionality of denotations arises when
+non-referring expressions occur as constituents of a larger expression. In a world
+where there is no such person as Superman, i.e., a world in which this name lacks
+a denotation, phrases which contain the name Superman (like those in (5)) will
+also lack a denotation, i.e. will fail to refer.
+(5)
+
+a. the mother of Superman
+b. the man who Superman rescued
+
+These observations support the claim that the denotation of a complex expression is (often) predictable from the denotations of its constituent parts. Since
+sentences are formed from constituent parts (words and phrases) which have denotations, this suggests that the denotations of sentences might also be compositional. In his classic paper Über Sinn und Bedeutung ‘On sense and denotation’,
+Frege (1892) argued that this is true; but he recognized that it may seem odd (at
+least at first) to suggest that sentences have denotations as well as senses. Sentences are not “referring expressions” in the normal sense of that term, so what
+could their denotation be?
+Frege considered the possibility that the denotation of a sentence is the proposition that it expresses. But this hypothesis leads to unexpected results when
+we substitute one co-referential expression for another. Samuel Clemens was
+an American author who wrote under the pen name Mark Twain; so these two
+names both refer to the same individual. Since the two names have the same
+denotation, we expect that replacing one name with the other, as illustrated in
+(6), will not affect the denotation of the sentence as a whole.
+(6)
+
+a. The Prince and the Pauper was written by Mark Twain.
+b. The Prince and the Pauper was written by Samuel Clemens.
+
+Of course, the resulting sentences must have the same truth value; it happens
+that both are true. However, a person who speaks English but does not know
+
+221
+
+
+12 How meanings are composed
+very much about American literature could, without inconsistency, believe (6a)
+without believing (6b). For Frege, if a rational speaker can simultaneously believe
+one sentence to be true while believing another to be false, the two sentences
+cannot express the same proposition.
+Examples like (7) lead to the same conclusion. Abraham Lincoln was the 16th
+president of the United States, so replacing the phrase Abraham Lincoln with the
+phrase the 16th president of the United States should not change the denotation
+of the sentence as a whole. But the facts of history could have been different:
+Abraham Lincoln might have died in infancy, or lost the election in 1860, etc.
+Under those conditions, sentence (7b) might well be true while sentence (7a) is
+false. This again is evidence that the two sentences do not express the same
+proposition, since a single proposition cannot be simultaneously true and false
+in any single situation.
+(7)
+
+a. Abraham Lincoln ended slavery in America.
+b. The 16th president of the United States ended slavery in America.
+
+Frege concludes that the denotation of a (declarative) sentence is not the proposition which it expresses, but rather its truth value. Frege identifies the proposition expressed by a sentence as its sense.
+There are clear parallels between the truth value of a sentence and the denotation of a noun phrase. First, neither can be determined in isolation, but only
+in relation to a specific situation or universe of discourse. Second, both may
+have different values in different situations. Third, both are preserved under
+substitution of co-referring expressions. This was illustrated for noun phrases
+in (3–4), and for sentences in (6–7). Finally, we noted that NPs which contain
+non-referring expressions as constituents, like those in (5), will also fail to refer, i.e., will lack a denotation. In the same way, Frege argued that sentences
+which contain non-referring expressions will lack a truth value. He states that
+sentences like those in (8) are neither true nor false; they cannot be evaluated,
+because their subject NPs fail to refer. These parallels provide strong motivation
+for considering the denotation of a sentence to be its truth value.
+(8)
+
+a. Superman rescued the Governor’s daughter.
+b. The largest even number is divisible by 7.
+
+However, certain types of sentences, such as those in (9), contain a non-referring expression but nevertheless do seem to have a truth value. Even in a world
+where there is no Santa Claus and no fountain of youth, it would be possible to determine whether these sentences are true or false. Sentences of this type are said
+
+222
+
+
+12.4 Propositional attitudes
+to be referentially opaqe, meaning that their denotation is not predictable
+from the denotations of their constituent parts. In these specific examples, the
+opacity is due to special properties of verbs like believe and hope. (We will discuss
+other types of opacity in Chapter 15.)
+(9)
+
+a. The Governor still believes in Santa Claus.
+b. Ponce de León hoped to find the fountain of youth.
+
+12.4 Propositional attitudes
+Believe and hope belong to a broad class of verbs which are often referred to
+as propositional attitude verbs, because they take a propositional argument
+(expressed as a complement clause) and denote the mental state or attitude of
+an experiencer toward this proposition. Other verbs in this class include think,
+expect, want, know, etc. As we have just mentioned, the complement clauses of
+these verbs are referentially opaque. Some further examples of sentences involving such verbs are presented in (10).
+(10)
+
+a. John believes [that the airplane was invented by an Irishman].
+b. Henry wants [to marry a Catholic].
+c. Mary knows [that Abraham Lincoln ended slavery in America].
+
+Frege pointed out that when we substitute one co-referential expression for another in the complement clause of a propositional attitude verb, the truth value
+of the sentence as a whole can be affected. For example, since Mark Twain and
+Samuel Clemens refer to the same individual, the principle of substitutivity predicts that the positive statement in (11a) and its corresponding negative statement
+in (11b) should have opposite truth values. However, it is clearly possible for both
+sentences to be true at the same time (and for the same person named Mary). By
+the same token, the principle of substitutivity predicts that (11c) and (11d) should
+have the same truth value. However, it is hard to imagine a person of normal
+intelligence of whom (11d) could be true.
+(11)
+
+a. Mary knows [that The Prince and the Pauper was written by Mark
+Twain].
+b. Mary does not know [that The Prince and the Pauper was written by
+Samuel Clemens].
+c. Mary does not know [that Samuel Clemens is Mark Twain].
+d. ?#Mary does not know [that Samuel Clemens is Samuel Clemens].
+223
+
+
+12 How meanings are composed
+As mentioned above, this property of propositional attitude verbs is called
+referential opacity; the complements of propositional attitude verbs are an
+example of an opaqe context, that is, a context where denotation does not appear to be compositional, because the principle of substitutivity fails. Frege used
+the following pair of examples to further illustrate referential opacity. Both of
+the complement clauses in (12) are true statements, but only the first is something
+that Copernicus actually believed (he believed that the planetary orbits were circles). Since the denotation of a declarative clause is its truth value, and since the
+two complement clauses have the same truth value if considered on their own,
+the principle of substitutivity would predict that sentences (12a) and (12b) as a
+whole should have the same denotation, i.e., the same truth value. But in fact
+(12a) is true while (12b) is false.
+(12)
+
+a. Copernicus believed [that the earth revolves around the sun].
+b. Copernicus believed [that the planetary orbits are ellipses].
+
+Propositional attitude verbs pose a significant problem for the principle of
+Compositionality. Frege’s solution was to propose that the denotation of a clause
+or NP “shifts” in opaque contexts, so that in these contexts they refer to their
+customary sense, rather than to their normal denotation. For example, the denotation of the complement clauses in (12), because they occur in an opaque
+context, is not their truth value but the proposition they express (their customary sense). This shift explains why NPs or clauses with different senses are not
+freely substitutable in these contexts, even though they may seem to have the
+same denotation.
+Frege’s proposal is analogous in some ways to the referential “shift” which
+occurs in contexts where a word or phrase is mentioned, as in (13b), rather than
+used, as in (13a). In such contexts, the quoted word or phrase refers only to itself.
+Substitutivity fails when referring expressions are mentioned, as illustrated in
+(13c–d). Even though both names refer to the same individual when used in the
+normal way, these two sentences are not equivalent: (13c) is true, but (13d) is
+false.
+(13)
+
+a. Maria is a pretty girl.
+b. Maria is a pretty name.
+c. Samuel Clemens adopted the pen name Mark Twain.
+d. Mark Twain adopted the pen name Samuel Clemens.
+
+We can now understand why sentences like those in (14), which contain a nonreferring expression, nevertheless can have a truth value. Hope and want are
+
+224
+
+
+12.5 De dicto vs. de re ambiguity
+propositional attitude verbs. Thus the denotation of their complement clauses is
+not their truth value but the propositions they express. The denotation (i.e., truth
+value) of the sentence as a whole can be derived compositionally, because all the
+constituents have well-defined denotations.
+(14)
+
+a. Ponce de León hoped to find the fountain of youth.
+b. James Thurber wanted to see a unicorn.
+
+12.5 De dicto vs. de re ambiguity
+Another interesting property of opaque contexts, including the complements of
+propositional attitude verbs, is that definite NPs occurring in such contexts can
+sometimes receive two different interpretations. They can either be used to refer
+to a specific individual, as in (15a), or they can be used to identify a type of
+individual, or property of individuals, as in (15b).
+(15)
+
+a. I hope to meet with the Prime Minister next year, (after he retires
+from office).
+b. I hope to meet with the Prime Minister next year; (we’ll have to wait
+for the October election before we know who that will be).
+
+The former reading, which refers to a specific individual, is known as the de re
+(‘about the thing’) interpretation. The latter reading, in which the NP identifies
+a property of individuals, is known as the de dicto (‘about the word’ or ‘about
+what is said’) interpretation. The same kind of ambiguity is illustrated in (16).
+(16)
+
+a. I wanted my husband to be a Catholic, (but he said he was too old to
+convert).
+b. I wanted my husband to be a Catholic, (but I ended up marrying a
+Sikh).
+
+Under the de re interpretation, the definite NP denotes a particular individual:
+the person who is serving as Prime Minister at the time of speaking in (15a), and
+the individual who is married to the speaker at the time of speaking in (16a).
+Under the de dicto interpretation, the semantic contribution of the definite NP is
+not what it refers to but its sense: a property (e.g. the property of being Prime
+Minister, or the property of being married to the speaker) rather than a specific
+individual. This “shift” from denotation to sense in opaque contexts is similar to
+the facts about complement clauses discussed in the previous section. A similar
+type of ambiguity is observed with indefinite NPs, as illustrated in (17).
+
+225
+
+
+12 How meanings are composed
+(17)
+
+a. The opposition party wants to nominate a retired movie star for
+President.
+b. The Dean believes that I am collaborating with a famous linguist.
+
+With indefinites, the two readings are often referred to as specific vs. nonspecific; but we can apply the terms de dicto vs. de re to these cases as well.4
+Under the specific (de re) reading, the phrase a retired movie star in (17a) refers to
+a particular individual, e.g. Ronald Reagan or Joseph Estrada (former president of
+the Philippines); so under this reading sentence (17a) means that the opposition
+party has a specific candidate in mind, who happens to be a retired actor (whether
+the party leaders realize this or not). Under the non-specific (de dicto) reading, the
+phrase refers to a property or type, rather than a specific individual. Under this
+reading sentence (17a) means that the opposition party does not have a specific
+candidate in mind, but knows what kind of person they want; and being a retired
+actor is one of the qualifications they are looking for.
+These de dicto–de re ambiguities involve true semantic ambiguity, as seen by
+the fact that the two readings have different truth conditions. For example, suppose I am collaborating with Noam Chomsky on a book of political essays. The
+Dean knows about this collaboration, but knows Chomsky only through his political writings, and does not realize that he is also a famous linguist. In this
+situation, sentence (17b) will be true under the de re reading but false under the
+de dicto reading.
+As we will see in our discussion of quantifiers (Chapter 14), de dicto–de re
+ambiguities can often be explained or analyzed as instances of scope ambiguity.
+However, the specific vs. non-specific ambiguity of indefinite NPs is found even
+in contexts where no scope effects are involved.5
+
+12.6 Conclusion
+The passage from Frege quoted at the beginning of §12.3 describes the astonishing
+power of human language: “[E]ven for a thought grasped for the first time by a
+human it provides a clothing in which it can be recognized by another to whom
+it is entirely new.” It is this productivity, the ability to communicate novel ideas,
+that we seek to understand when we try to account for the compositionality of
+sentence meanings.
+4 We follow von Heusinger (2011) in using the terms this way.
+5 Fodor & Sag (1982).
+
+226
+
+
+12.6 Conclusion
+In the next two chapters we offer a very brief introduction to a widely-used
+method for modeling how meanings of complex expressions are composed from
+the meanings of their constituent parts. Building on Frege’s intuition (discussed
+in §12.3 above) that the denotation of a sentence is its truth value, we describe a
+method for composing denotations of words and phrases to derive the truth conditions of the proposition expressed by a sentence. Then in Chapter 15 we discuss
+additional contexts where, as with the propositional attitude verbs discussed in
+§12.4 above, a purely denotational treatment is inadequate.
+
+Further reading
+Abbott (2010: §2.1.) provides a good summary of Frege’s famous paper on
+sense and denotation. Goldberg (2015) and Pagin & Westerståhl (2010)
+discuss some of the challenges to the Principle of Compositionality. Zalta
+(2011) provides an overview of Frege’s life and work.
+
+Discussion exercises
+A. Discuss the validity of the following inference (assuming that (a) and
+(b) are true):
+a. Oedipus wants to marry Jocasta.
+b. Jocasta is Oedipus’ mother.
+c. Therefore, Oedipus wants to marry his mother.
+
+227
+
+
