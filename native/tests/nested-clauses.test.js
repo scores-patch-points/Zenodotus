@@ -90,6 +90,11 @@ test("N3 a negator scopes to its own clause", { skip: !have }, () => {
   assert.equal(by(c, "complement").polarity, "-"); assert.equal(by(c, "adverbial").polarity, "+");
   const d = clausesOf(rowsOf("We did not leave because the water had risen."));
   assert.equal(by(d, "root").polarity, "-"); assert.equal(by(d, "adverbial").polarity, "+", "the reason is not itself negated");
+  const e = clausesOf(rowsOf("No one shall be held in slavery or servitude."));
+  assert.equal(e.length, 1);
+  assert.equal(e[0].polarity, "-", "the negative determiner 'No' (a grandchild, PronType=Neg) scopes to its clause");
+  const f = clausesOf(rowsOf("Nor shall a heavier penalty be imposed than the one that was applicable."));
+  assert.equal(f.find((c) => c.relation === "root").polarity, "-", "'Nor' (Polarity=Neg) scopes to its clause");
   assert.ok(clausesOf(rowsOf("They walked home and the rain stopped.")).every((x) => x.polarity === "+"));
 });
 
