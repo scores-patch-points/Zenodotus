@@ -15,6 +15,7 @@
 // the prior's) · or a lexicon organ a caller built (organs/lexicon.js::makeHyperlexicon over its own door, or makeLexicon over a giver).
 // HL_DOOR names the door (default http://127.0.0.1:11450).
 
+import { assertCore } from "./the-fold/core.mjs";
 import { assertPharos, recordRead, weaveReaderOutcome, weaveReaderCorrection, readerOutcomes } from "./the-fold/pharos-gate.mjs";
 import { readToWeft, canonicalReaderOptions, canonicalDeclension, noteMissingRuling, assertPrimed } from "./the-fold/read-process.mjs";
 import { readCanonical } from "./the-fold/read-door-canonical.mjs";
@@ -82,6 +83,7 @@ async function stanzaReader() {
   read.reader = st.name; return read;
 }
 export async function rowsOfFor(stem) {
+  assertCore();   // no Declaration, no reader (the-fold/core.mjs)
   if (parsers.has(stem)) return parsers.get(stem);
   let p;
   try {
