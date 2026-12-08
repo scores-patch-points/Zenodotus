@@ -7,6 +7,17 @@
   "door": "native/the-fold/read-process.mjs#readToWeft",
   "needs": [
     {
+      "name": "the first stage of the reader (Panini/reader)",
+      "paths": [
+        "../Panini/reader"
+      ],
+      "contains": [
+        "the-fold/prior-source.mjs",
+        "adapters/text/grammar-ud.js"
+      ],
+      "how": "Clone Panini beside this repo: gh repo clone scores-patch-points/Panini ../Panini"
+    },
+    {
       "name": "the English priors (janus/priors)",
       "env": "KHORA_PRIORS_DIR",
       "paths": [
