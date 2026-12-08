@@ -48,3 +48,17 @@ test("KARAKA_MAP and CASE_KARAKA are frozen", () => {
   assert.ok(Object.isFrozen(KARAKA_MAP));
   assert.ok(Object.isFrozen(CASE_KARAKA));
 });
+test("in a passive the voice decides before the case ending does (anabhihite)", () => {
+  const row = (Case, deprel) => ({ form: "x", upos: "NOUN", feats: `Case=${Case}|Number=Sing`, deprel });
+  // the patient in the nominative, the agent in whatever case the language gives it
+  assert.equal(karakaOf(row("Nom", "nsubj:pass")), "karman");
+  assert.equal(karakaOf(row("Nom", "csubj:pass")), "karman");
+  assert.equal(karakaOf(row("Ins", "obl:agent")), "kartṛ");
+  assert.equal(karakaOf(row("Gen", "obl:agent")), "kartṛ");
+  assert.equal(karakaOf(row("Dat", "obl:agent")), "kartṛ");
+  // what must still read as before: the ending decides where the relation does not name a voice
+  assert.equal(karakaOf(row("Nom", "nsubj")), "kartṛ");
+  assert.equal(karakaOf(row("Ins", "obl")), "karaṇa");
+  assert.equal(karakaOf(row("Dat", "obl")), "sampradāna");
+  assert.equal(karakaOf(row("Gen", "nmod")), null);
+});
