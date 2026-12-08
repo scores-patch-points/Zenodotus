@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { freezeManifest, ingest, loadLedger, ARTIFACT } from "./build.mjs";
 import { mintReferents, coverage, articleKey, paragraphKey, PREAMBLE } from "./referents.mjs";
-import { ProvenanceLedger } from "../../../penelope/organs/generation/provenance.mjs";
+import { ProvenanceLedger } from "./vendor/provenance.mjs";
 
 const manifest = freezeManifest();
 const ledger = new ProvenanceLedger({ artifact: ARTIFACT }); ingest(ledger, manifest);

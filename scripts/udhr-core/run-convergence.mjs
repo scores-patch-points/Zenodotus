@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { loadLedger, LOG, MANIFEST } from "./build.mjs";
 import { runConvergence, CONTROL, CONVERGENCE_SCHEMA } from "./convergence.mjs";
 import { structureRoot } from "./charter.mjs";
-import { recordHyperlexiconEpoch } from "../../../penelope/organs/hyperlexicon-record.mjs";
+import { recordHyperlexiconEpoch } from "./vendor/hyperlexicon-record.mjs";
 
 const manifest = JSON.parse(readFileSync(MANIFEST, "utf8"));
 const eotFile = JSON.parse(readFileSync(LOG, "utf8"));
