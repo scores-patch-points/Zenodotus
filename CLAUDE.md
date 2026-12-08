@@ -13,15 +13,15 @@ Level `L2-satellite`. Default branch `main`.
   categories from the corpus-sources doc, plus children's books (`18-`); fetch
   scripts for every API-accessible source; 2,100+ documents, each ≥ 600 words
   (one deliberate exception); holds derived priors.
-- **Doesn't include:** the reading machinery (khora reads; the corpus is source,
-  not reader); the surface that displays it.
+- **Doesn't include:** the reading machinery (Panini and khora read; the corpus is
+  source, not reader); the surface that displays it.
 - **Finds at:** `README.md`; `SOURCES.md`; `POLICIES.md`; `derived-priors/`.
 
 ## Doors, gate, siblings
 - Doors:
   - TYPED GAP: no door is declared for this repo yet. Say so; do not guess one.
 - Gate (run it before you finish): `node --test native/tests/reading-baseline.test.mjs native/tests/link-writer-gap.test.mjs`
-- Siblings: `pharos`
+- Siblings: `pharos`, `Panini`
 
 ## Rules in every repo of the nexus
 1. Respect the boundary. If a repo's "Doesn't include" names your thing, it belongs in another holon: put it in the smallest holon whose boundary includes it.
