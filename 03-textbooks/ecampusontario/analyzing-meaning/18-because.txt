@@ -1,0 +1,701 @@
+Analyzing Meaning: An Introduction to Semantics and Pragmatics — 18-because
+Author: Paul R. Kroeger
+Source: eCampusOntario Open Library, https://openlibrary.ecampusontario.ca/item-details/?id=f0794769-b6f0-4218-8781-fd002e6aa038
+Rights: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+
+18 Because
+18.1 Introduction
+In this chapter we explore the meaning of the conjunction because by asking
+what contribution it makes to the meaning of a sentence. Because is used to
+connect two propositions, so its contribution to the meaning of the sentence will
+be found in the semantic relationship between those two propositions.
+We begin in §18.2 by comparing reason clauses introduced by because with
+time clauses introduced by when. Time clauses function as adverbial modifiers,
+but we will argue that because has a different function: it combines two propositions into a new proposition which asserts that a causal relationship exists. An
+important piece of evidence for this analysis comes from certain scope ambiguities which arise in because clauses but not in time clauses.
+Conjunctions are often polysemous,1 and various authors have noted that because can be used in more than one way. We examine the various uses of because
+in §18.3, but we will argue that because is not polysemous. Rather, it has just
+one sense which can be used in different domains, or dimensions, of meaning:
+truth-conditional vs. use-conditional. The term pragmatic ambiguity has been
+proposed to describe such cases, and this term seems appropriate based on the
+evidence presented below.
+In §18.4 we will see that the various uses of because correlate with different syntactic structures. We will propose diagnostic tests for distinguishing co-ordinate
+from subordinate because clauses. We argue that all of the semantic functions of
+because are possible in the co-ordinate structure, but only one function is possible in the subordinate structure. In §18.5 we show that a similar situation holds in
+German, where the difference between co-ordinate and subordinate structures
+is clearly marked.
+
+1 Aikhenvald (2009).
+
+
+18 Because
+
+18.2 Because as a two-place operator
+Adverbial clauses occur in complex sentences, in which two (or more) propositions are combined to produce a single complex proposition. However, not all
+adverbial clauses have the same semantic properties. The examples in (1–2) illustrate some of the differences between time clauses and reason clauses:
+(1)
+
+a. Prince Harry wore his medals when he visited the Pope.
+b. Prince Harry didn’t wear his medals when he visited the Pope.
+c. Did Prince Harry wear his medals when he visited the Pope?
+
+(2)
+
+a. Arthur married Susan because she is rich.
+b. Arthur didn’t marry Susan because she is rich.
+c. Did Arthur marry Susan because she is rich?
+
+All three sentences in (1) imply that Harry visited the Pope. As we noted in
+Chapter 3, time clauses trigger a presupposition that the proposition they contain is true. Reason clauses do not trigger this kind of presupposition. While
+sentence (2a) implies that Susan is rich, sentences (2b–c) do not carry this inference. Sentence (2b) could be spoken appropriately by a person who does not
+believe that Susan is rich, and sentence (2c) could be spoken appropriately by a
+person who does not know whether Susan is rich.
+So q because p does not presuppose that p is true; but it entails that both p and
+q are true. This entailment is demonstrated in (3).
+(3)
+
+a. George VI became King of England because Edward VIII abdicated;
+#but George did not become king.
+b. George VI became King of England because Edward VIII abdicated;
+#but Edward did not abdicate.
+
+A second difference between time clauses and reason clauses involves the effect of negation. The negative statement in (2b) is ambiguous. It can either mean
+‘Arthur didn’t marry Susan, and his reason for not marrying her was because
+she is rich;’ or ‘Arthur did marry Susan, but his reason for marrying her was not
+because she is rich.’ No such ambiguity arises in sentence (1b).
+The time clause in (1a) functions as a modifier; it makes the proposition expressed in the main clause more specific or precise, by restricting its time reference. Because clauses seem to have a different kind of semantic function. Johnston (1994) argues that because is best analyzed as an operator CAUSE, which
+
+330
+
+
+18.2 Because as a two-place operator
+combines two propositions into a single proposition by asserting a causal relationship between the two.2 We might define this operator as shown in (4):
+(4) CAUSE(p,q) is true iff p is true, q is true, and p being true causes q to be
+true.
+For example, if p and q are descriptions of events in the past, CAUSE(p,q) would
+mean that p happening caused q to happen. A truth table for CAUSE would look
+very much like the truth table for and; but there is a crucial additional element
+of meaning that would not show up in the truth table, namely the causal relationship between the two propositions.3
+This analysis provides an immediate explanation for the ambiguity of sentence
+(2b) in terms of the scope of negation:
+(5) Arthur didn’t marry Susan because she is rich.
+a. ¬CAUSE(RICH(s), MARRY(a,s))
+b. CAUSE(RICH(s), ¬MARRY(a,s))
+If this approach is on the right track, we would expect to find other kinds of
+scope ambiguities involving because clauses as well. This prediction turns out
+to be correct: in sentences of the form p because q, if the first clause contains a
+scope-bearing expression such as a quantifier, modal, or propositional attitude
+verb, that expression may be interpreted as taking scope either over the entire
+sentence or just over its immediate clause. Some examples are provided in (6–7).
+(6) Few people admired Churchill because he joined the Amalgamated Union of
+Building Trade Workers.
+a. CAUSE(JOIN(c,aubtw), [few x: person(x)] ADMIRE(x,c))
+b. [few x: person(x)] CAUSE(JOIN(c,aubtw), ADMIRE(x,c))
+(7) I believed that you love me because I am gullible.
+a. BELIEVE(s, CAUSE(GULLIBLE(s), LOVE(h,s))
+b. CAUSE(GULLIBLE(s), BELIEVE(s, LOVE(h,s)))
+[s = speaker; h = hearer]
+2 This operator is probably different from the causal operator involved in morphological
+
+causatives, which is often thought of as a relation between an individual and an event/situation.
+
+3 The definition of causality is a long-standing problem in philosophy, which we will not address
+
+here. One way to think about it makes use of a counter-factual (see Chapter 19): CAUSE(p,q)
+means that if p had not happened, q would not have happened either.
+
+331
+
+
+18 Because
+One reading for sentence (6), which is clearly false in our world, is that only
+a few people admired Churchill, and the reason for this was that he joined the
+AUBTW. The other reading for sentence (6), very likely true in our world, is that
+only a few people’s admiration of Churchill was motivated by his joining of the
+AUBTW; but many others may have admired him for other reasons. (The reader
+should work out the two readings for sentence (7).)
+
+18.3 Use-conditional because
+Now let us consider the apparent polysemy of because. Sweetser (1990: 76–78)
+suggests that because (and a number of other conjunctions) can be used in three
+different ways:
+Conjunction may be interpreted as applying in one of (at least) three domains [where] the choice of a “correct” interpretation depends not on form,
+but on a pragmatically motivated choice between viewing the conjoined
+clauses as representing content units, logical entities, or speech acts. [p. 78]
+(8)
+
+a. John came back because he loved her.
+[content domain]
+b. John loved her, because he came back.
+[epistemic domain]
+c. What are you doing tonight, because there’s a good movie on.
+[speech act domain]
+
+The content domain has to do with “real-world causality”; in (8a), John’s love
+causes him to return. The epistemic domain (8b) has to do with the speaker’s
+grounds for making the assertion expressed in the main clause: the content of the
+because clause (he came back) provides evidence for believing the assertion (John
+loved her) to be true. Sweetser explains the speech act domain (8c) as follows:
+[T]he because clause gives the cause of the speech act embodied by the main
+clause. The reading is something like ‘I ask what you are doing tonight
+because I want to suggest that we go see this good movie.’ [1990: 77]
+Sweetser denies that the three uses above involve different senses of because.
+Rather, she argues that because has a single sense which can operate on three
+different levels, or domains, of meaning. She describes this situation, taking a
+term from Horn (1985), as a case of pragmatic ambiguity; in other words, an
+ambiguity of usage rather than an ambiguity of sense.
+
+332
+
+
+18.3 Use-conditional because
+This seems like a very plausible suggestion; but any such proposal needs to
+account for the fact that the various uses of because are distinguished by a number of real differences, both semantic and structural. The most obvious of these
+is the presence of pause, or “comma intonation”, between the two clauses. The
+pause is optional with content domain uses of because, as in (9a), but obligatory
+with other uses. If the pause is omitted in (9b–c), the sentences can only be interpreted as expressing real-world causality, even though this interpretation is
+somewhat bizarre. (With the pause, (9b) illustrates an epistemic use while (9c)
+illustrates a speech act use.)
+(9)
+
+a. Mary scolded her husband (,) because he forgot their anniversary.
+b. Arnold must have sold his Jaguar #(,) because I saw him driving a
+1995 minivan.
+c. Are you hungry #(,) because there is some pizza in the fridge?
+
+Several of the tests that we used in previous chapters to distinguish truthconditional propositional content from use-conditional meaning also distinguish
+the content domain use from the other uses of because: questionability, capacity
+for being negated, and capacity for being embedded within conditional clauses.
+Let us look first at the interpretation of yes-no questions. When content domain
+uses of because occur as part of a yes-no question, the causal relationship itself is
+part of what is being questioned, as in (10a). With other uses, however, the causal
+relationship is not questioned; the scope of the interrogative force is restricted to
+the main clause, as in (10b, epistemic) and (10c, speech act). If we try to interpret
+(10b–c) as questioning the causal relationship (the reading which is required if
+we omit the pause), we get rather bizarre content domain interpretations.
+(10)
+
+a. Did Mary scold her husband because he forgot their anniversary?
+b. Did Arnold sell his Jaguar, because I just saw him driving a 1995
+minivan?
+c. Are you going out tonight, because I would like to come and visit
+you?
+
+We find a similar difference regarding the scope of negation. As noted in §18.2,
+when a sentence containing a because clause is negated, the negation can be interpreted as taking scope over the whole sentence including the causal relationship.
+But this is only possible with content domain uses of because, like (11a). With
+epistemic (11b) or speech act (11c) uses, negation only takes scope over the main
+clause. Once again, attempting to interpret negation with widest scope in (11b–c)
+results in bizarre readings involving real-world causality.
+
+333
+
+
+18 Because
+(11)
+
+a. Arthur didn’t marry Susan because she is rich.
+b. You couldn’t have failed phonetics, because you graduated.
+c. Mary is not home, because I assume that you really came to see her.
+
+Similarly, content domain uses of because can be embedded within conditional
+clauses, as seen in (12a); but this is impossible with epistemic (12b) or speech act
+(12c) uses:
+(12)
+
+a.
+
+If Mary scolded her husband because he forgot their anniversary,
+they will be back on speaking terms in a few days.
+b. ⁇ If Arnold sold his Jaguar because I just saw him driving a 1995
+minivan, he is likely to regret it.
+c. ⁇ If you are hungry because there is some pizza in the fridge, please
+help yourself.
+
+Looking back at the differences we have listed so far, we see that in each case
+the content domain use of because behaves differently from the other two uses,
+while the epistemic and speech act uses always seem to behave in the same way.
+In other words, the evidence we have considered up to this point provides solid
+grounds for distinguishing two uses of because, but not for distinguishing the
+epistemic and speech act uses.
+The evidence we have considered thus far suggests that content domain uses
+of because contribute to truth-conditional propositional content, while epistemic
+and speech act uses of because contribute use-conditional meaning. In light of
+this evidence, we will adopt Sweetser’s suggestion that because has a single sense,
+treating the different uses as a case of pragmatic ambiguity. However, we will
+posit just two (rather than three) relevant domains (or dimensions) of meaning:
+truth-conditional vs. use-conditional.4
+In use-conditional functions of because, the conjunction expresses a causal
+relationship between the proposition expressed by the because clause and the
+speech act expressed in the main clause, as illustrated in (13b–c).
+(13)
+
+a. John came back because he loved her.
+[truth-conditional]
+CAUSE(LOVE(j,m), COME_BACK(j))
+b. John loved her, because he came back.
+[use-conditional]
+CAUSE(COME_BACK(j), I assert that LOVE(j,m))
+
+4 A number of other authors have made a similar two-way distinction for because clauses, with
+
+use-conditional because clauses treated as a type of speech act adverbial; see for example Scheffler (2008; 2013) and Thompson et al. (2007).
+
+334
+
+
+18.4 Structural issues: co-ordination vs. subordination
+c. What are you doing tonight, because there’s a good movie on.
+[use-conditional]
+CAUSE(there’s a good movie on, I ask you what you are doing
+tonight)
+The nature of the causal relationship in use-conditional functions is often
+closely related to the felicity conditions for the particular speech act involved.
+One of the felicity conditions for making an assertion is that the speaker should
+have adequate grounds for believing that the assertion is true. Sweetser’s epistemic because clauses, like the one in (13b), provide evidence which forms all or
+part of the grounds for the assertion expressed in the main clause.
+Sweetser’s speech act because clauses often explain the speaker’s reason for
+performing the speech act or why it is felicitous in that specific context. The
+because clause in (13c) explains why the speaker is asking the question, and so
+provides guidance for the hearer as to what kind of answer will be relevant to
+the speaker’s purpose.
+Two clauses which are joined by use-conditional because behave in some ways
+like separate speech acts. As illustrated in examples (8c), (9c), and (10b–c) above,
+a main clause that is followed by a use-conditional because clause can contain a
+question, even when the because clause itself is an assertion. It is also possible
+for the main clause to contain a command in this context, as illustrated in (14).5
+(14)
+
+a. Give me the tickets, because I know that you will forget them
+somewhere.
+b. Take my sandwich, because I know that you have not eaten anything
+today.
+
+Such examples show that a use-conditional because clause and its main clause
+can have separate illocutionary forces, and so can constitute distinct speech acts.
+
+18.4 Structural issues: co-ordination vs. subordination
+An additional difference between truth-conditional vs. use-conditional because
+clauses is that only the truth-conditional type can be fronted, as illustrated in
+(15). Sentences (15b–c) would most naturally be interpreted as use-conditional
+examples if the because clause followed the main clause. But when the because
+5 The fact that the because clauses in these examples start with I know that … blocks any potential
+
+interpretion as “content domain” because clauses.
+
+335
+
+
+18 Because
+clause is fronted they can only be interpreted as expressing real-world causality,
+even though this interpretation is somewhat bizarre.
+(15)
+
+a.
+
+Because it’s raining, we can’t go to the beach.
+[truth-conditional]
+b. ⁇ Because I saw Arnold driving a 1995 minivan, he sold his Jaguar.
+[*use-conditional]
+c. ⁇ Because I assume that you came to see her, Mary hasn’t come
+home yet.
+[*use-conditional]
+
+Haspelmath (1995) points out that subordinate clauses can often be fronted, but
+this is typically impossible for co-ordinate clauses. The examples in (16–18) show
+that a variety of subordinate clauses in English can be fronted. The examples in
+(19–20) show that this same pattern of fronting is not possible with co-ordinate
+clauses (though of course it would be possible to reverse the order of the clauses
+leaving the conjunction in place between them). In light of this observation, the
+fact that use-conditional because clauses cannot be fronted suggests that they
+may actually be co-ordinate clauses rather than subordinate clauses.
+(16)
+
+a. George will give you a ride when you are ready.
+b. When you are ready, George will give you a ride.
+
+(17)
+
+a. Paul will sing you a song if you ask him nicely.
+b. If you ask him nicely, Paul will sing you a song.
+
+(18)
+
+a. Ringo draped towels over his snare drum in order to deaden the
+sound.
+b. In order to deaden the sound, Ringo draped towels over his snare
+drum.
+
+(19)
+
+a. George played the sitar and John sang a solo.
+b. * And John sang a solo, George played the sitar.
+
+(20)
+
+a. Paul asked for tea but the waiter brought coffee.
+b. * But the waiter brought coffee, Paul asked for tea.
+
+As we noted above, a pause (comma intonation) is optional before truth-conditional because clauses but obligatory before use-conditional because clauses. (We
+focus here on the situation where the because clause follows the main clause,
+
+336
+
+
+18.4 Structural issues: co-ordination vs. subordination
+since pause is always obligatory when the because clause is fronted.) We can
+explain this observation if we assume that a pause in this context is an indicator
+of co-ordinate structure, and that use-conditional functions of because are only
+possible in co-ordinate structures. Truth-conditional interpretations of because
+are possible in either co-ordinate or subordinate structures, i.e., with or without a
+pause. Only the truth-conditional interpretation is possible in subordinate structures (where there is no pause), even when this interpretation is pragmatically
+unlikely or bizarre (see 9b-c).
+Additional support for the hypothesis that a pause is a marker of co-ordination
+comes from the fact that the scope ambiguities discussed in §18.2 disappear when
+a pause is inserted between the two clauses. The examples in (21) are not ambiguous, whereas the corresponding examples with no pause are (see 2b, 6, and 7). It
+is not surprising that an operator in a matrix clause can take scope over a subordinate clause; it would be much less common for an operator in one half of a
+co-ordinate structure to take scope over the other half.
+(21)
+
+a. Arthur didn’t marry Susan, because she is rich.
+b. Few people admired Churchill, because he joined the trade union.
+c. I believed that you love me, because I am gullible.
+
+Interrogative force exhibits similar scope effects: example (22) shows that
+when a pause is present, the causal relationship cannot be part of what is being
+questioned. And example (23) shows that a co-ordinate because clause cannot be
+embedded within a conditional clause.6
+(22) Did Mary scold her husband, because he forgot their anniversary? (can
+only be understood as reason for asking, not as reason for scolding)
+(23) #If Mary scolded her husband, because he forgot their anniversary, they
+will be back on speaking terms in a few days.
+In the previous section we used negation, questioning, and embedding within
+if clauses to argue that Sweetser’s “epistemic” and “speech act” because clauses
+contribute use-conditional rather than truth-conditional meaning. But if those
+uses of because are only possible in co-ordinate structures, one might wonder
+whether perhaps the different behavior of negation, questioning and embedding
+is due to purely structural factors, and is therefore not semantically relevant?
+6 The because clause set off by pauses in (23) cannot be interpreted as part of the conditional
+
+clause. It could only be interpreted as a parenthetical comment, which in this context produces
+a very incoherent sentence meaning.
+
+337
+
+
+18 Because
+However, there is at least one test that can be applied to co-ordinate structures,
+and this test confirms the semantic distinction we argued for in the previous
+section. This is the challengeability test: the truth of a statement can typically
+only be challenged on the basis of truth-conditional propositional content. As
+the following examples show, the truth of a statement which contains a content
+because clause can be appropriately challenged based on the causal relationship
+itself, even when the co-ordinate structure is used as in (24). With epistemic and
+speech act because clauses, however, the truth of the statement can be challenged
+based on the content of the main clause, but not based on the causal relationship
+or the content of the because clause (25–26).
+(24) A: Mary is leaving her husband, because he refuses to look for a job.
+B: That is not true; Mary is leaving her husband because he drinks too
+much.
+(25) A: Mary is at home, because her car is in the driveway.
+B1: That is not true. She is not home; she went out on her bicycle.
+B2: #That is not true; you know that Mary is home because you just
+talked with her.
+(26) A: There is some pizza in the fridge, because you must be starving.
+B1: That is not true; we ate the pizza last night.
+B2: #That is not true; you told me about the pizza because want to get rid
+of it.
+To summarize, we have proposed that adverbial clauses introduced by because
+can occur in two different structural configurations, co-ordinate or subordinate.
+Co-ordinate because clauses must be separated from the main clause by a pause
+(comma intonation), but this pause is not allowed before subordinate because
+clauses (when they follow the main clause). The co-ordinate structure allows
+either truth-conditional or use-conditional interpretations of because, but only
+the truth-conditional use is possible in the subordinate structure. Subordinate
+because clauses can occur within the scope of clausal negation and interrogative
+force, and can be embedded within conditional clauses; but none of these things
+is possible with co-ordinate because clauses.
+
+18.5 Two words for ‘because’ in German
+The situation in German is very similar, but the distinction between co-ordinate
+and subordinate structures is much easier to recognize in German than in En-
+
+338
+
+
+18.5 Two words for ‘because’ in German
+glish.7 German has two different words which are translated as ‘because’. Both
+of these words can be used to describe real-world causality, as illustrated in (27–
+28). In each case, the a and b sentences have the same English translation.
+(27)
+
+a. Ich habe den
+Bus verpasst, weil
+ich spät dran war.
+1sg aux the.acc bus missed because 1sg late there was
+‘I missed the bus because I got there late.’
+b. Ich habe den Bus verpasst, denn ich war spät dran. (same meaning)8
+
+(28)
+
+a. Die
+Straße ist ganz naß, weil
+es geregnet hat.
+the.nom street is all wet because it rained aux
+‘The street is wet because it rained.’
+b. Die Straße ist ganz naß, denn es hat geregnet. (same meaning)9
+
+However, in other contexts the two words are not interchangeable. Only denn
+can be used to translate use-conditional functions of because. This includes both
+Sweetser’s “epistemic” use, as in (29), and her “speech act” use, as in (30). Weil
+cannot be used in such sentences.
+(29)
+
+a. Es hat geregnet, denn
+die
+Straße ist ganz naß.
+it has rained because the.nom street is all wet
+‘It was raining, because the street is wet.’
+b. *Es hat geregnet, weil die Straße ganz naß ist.
+
+(30)
+
+a. Ist vom Mittag noch etwas
+übrig? Denn ich habe schon
+is from midday still anything left.over because 1sg have already
+wieder Hunger.
+again hunger
+‘Is there anything left over from lunch? Because I’m already hungry
+again.’
+b. ⁇ Ist vom Mittag noch etwas übrig? Weil ich schon wieder Hunger
+habe.
+
+There are structural differences between the two conjunctions as well: weil is
+a subordinating conjunction, whereas denn is a co-ordinating conjunction. The
+difference between subordination and co-ordination in German is clearly visible
+7 The material in this section is based almost entirely on the work of Tatjana Scheffler (2005;
+
+2008), and all examples that are not otherwise attributed come from these works.
+
+8 http://answers.yahoo.com
+
+9 Scheffler (2008: §3.1)
+
+339
+
+
+18 Because
+due to differences in word order. In German main clauses, the auxiliary verb
+(or tensed main verb if there is no auxiliary) occupies the second position in the
+clause, as illustrated in (31a). In subordinate clauses, however, the auxiliary or
+tensed main verb occupies the final position in the clause, as illustrated in (31b).10
+(31)
+
+habe zwei Hunde gekauft.
+a. Ich
+1sg.nom have two dogs bought.ptcp
+‘I have bought two dogs.’
+b. Sie
+sagt, daß er
+dieses Buch gelesen hätte.
+3sg.f.nom says that 3sg.m.nom this.acc book read have.sbjv
+‘She says that he has read this book.’
+
+Looking back at examples (27–28), we can see that the tensed verbs war ‘was’
+and hat ‘has’ occur in second position following denn but in final position following weil. This contrast provides a clear indication that weil clauses are subordinate while denn clauses are co-ordinate. Further evidence that weil clauses
+are subordinate while denn clauses are co-ordinate comes from their syntactic
+behavior. First, weil clauses can be fronted but denn clauses cannot, as shown
+in (32). Second, weil clauses can stand alone as the answer to a why-question
+like that in (33), whereas denn clauses cannot. This is one of the classic tests for
+syntactic constituency. The contrast in (33) suggests that weil combines with the
+clause that it introduces to form a complete syntactic constituent, whereas denn
+does not. This is what we would expect if weil is a subordinating conjunction
+and denn is a co-ordinating conjunction.11
+(32)
+
+a. Weil es geregnet hat, ist die Straße naß.
+‘Because it rained, the street is wet.’
+b. *Denn es hat geregnet, ist die Straße naß.
+
+(33)
+
+a. Warum ist die
+Katze gesprungen?
+why
+aux the.nom cat jumped
+— Weil
+sie eine Maus sah.
+— because she a mouse saw
+‘Why did the cat jump? — Because it saw a mouse.’
+b. —*Denn sie sah eine Maus.
+
+10 This is true for subordinate clauses which are introduced by a conjunction or complementizer.
+
+Where there is no conjunction or complementizer at the beginning of the subordinate clause,
+the auxiliary or tensed main verb occupies the second position.
+11 Notice that the tensed verb sah ‘saw’ occupies the final position in (33a).
+
+340
+
+
+18.5 Two words for ‘because’ in German
+In our earlier discussion we demonstrated that subordinate because clauses
+in English can be negated, questioned, or embedded within conditional clauses;
+whereas none of these things is possible with co-ordinate because clauses. Interestingly, a very similar pattern emerges in German. As illustrated in (34), weil
+clauses can be interpreted within the scope of main clause negation, whereas
+denn clauses cannot.
+(34)
+
+a. Paul ist nicht zu spät gekommen, weil
+er den
+Bus verpaßt
+Paul aux neg too late come
+because he the.acc bus missed
+hat. [Sondern er hatte noch zu tun.]
+aux rather
+he had still to do
+‘Paul wasn’t late because he missed the bus. [But rather, because he
+still had work to do.]’
+b. #Paul ist nicht zu spät gekommen, denn er hat den Bus verpaßt.
+[Sondern er hatte noch zu tun.]
+
+Similarly, weil clauses in questions can be interpreted as part of what is being
+questioned, that is, within the scope of the interrogative force (35a). Denn clauses
+cannot be interpreted in this way, as shown in (35b).
+(35)
+
+a. Wer kam zu spät, weil
+er den Bus verpaßt hat?
+who came too late because he the bus missed has
+‘Who was late because he missed the bus?’
+b. ⁇ Wer kam zu spät, denn er hat den Bus verpaßt?
+
+Denn clauses cannot be embedded within a subordinate clause, whereas this is
+possible with weil clauses. Example (36) illustrates this contrast in a complement
+clause, and (37) in a conditional clause.
+(36)
+
+a. Ich glaube nicht, daß Peter nach Hause geht, weil
+er
+1sg believe neg comp Peter to home goes because he
+Kopfschmerzen hat.
+headache
+has
+‘I don’t believe that Peter is going home because he has a headache.’
+b. #Ich glaube nicht, daß Peter nach Hause geht, denn er hat
+Kopfschmerzen.
+
+(37)
+
+a. Wenn Peter zu spät kam, weil er den Bus verpaßt hat, war es seine
+eigene Schuld.
+‘If Peter was late because he missed the bus, it was his own fault.’
+
+341
+
+
+18 Because
+b. #Wenn Peter zu spät kam, denn er hat den Bus verpaßt, war es seine
+eigene Schuld.
+Scheffler (2008) points out that denn clauses are normally unacceptable if the
+content of the because-clause is evident or has been previously mentioned. This
+explains why only weil is possible in the mini-conversation in (38). This interesting observation suggests that denn clauses, because of their coordinate structure,
+count as independent assertions. As we noted in Chapter 3, in our discussion of
+entailments, asserting a fact which is already part of the common ground typically creates an unnatural redundancy.
+(38)
+
+a. Es hat heute sehr geregnet.
+it has today very rained
+Ja, die ganze Straße steht unter Wasser, weil
+es geregnet hat.
+yes the whole street stands under water because it rained has
+‘It rained a lot today.’
+‘Yes, the whole street is submerged under water because it rained.’
+b. Es hat heute sehr geregnet.
+#Ja, die ganze Straße steht unter Wasser, denn es hat geregnet.
+
+A number of other languages also have two words for ‘because’, including
+Modern Greek, Dutch, and French.12
+
+18.6 Conclusion
+We have identified two basic uses of because in English: truth-conditional vs.
+use-conditional. These two uses can be distinguished using familiar tests for
+truth-conditional propositional content. First, truth-conditional because clauses
+can be part of what is negated or questioned when the sentence as a whole is
+negated or questioned, but this is not the case with use-conditional because. Second, truth-conditional because clauses can be embedded within if clauses, but
+use-conditional because clauses cannot. Third, the truth of a statement can be
+appropriately challenged based on the causal relationship expressed in a truthconditional because clause, but not on that expressed in a use-conditional because
+clause.
+We have also identified two different structural configurations in which because may occur: co-ordinate vs. subordinate. Diagnostics for distinguishing
+12 Pit (2003); Kitis (2006).
+
+342
+
+
+18.6 Conclusion
+these two structures include the following: (i) Subordinate because clauses can be
+fronted, but co-ordinate because clauses cannot. (ii) Co-ordinate because clauses
+must be separated from the main clause by a pause (comma intonation), but this
+pause is not allowed before subordinate because clauses. (iii) Scope ambiguities
+involving negation, quantifiers, modals, or propositional attitude verbs are possible with subordinate because clauses, but not with co-ordinate because clauses.
+We proposed the following structural constraint on the interpretation of because: the truth-conditional use of because may occur in either a subordinate
+or a co-ordinate clause, but the use-conditional interpretation is possible only
+in the co-ordinate structure. This same constraint holds in German as well, but
+in German the two structures are introduced by different conjunctions: weil for
+subordinate reason clauses, and denn for co-ordinate reason clauses.
+
+Further reading
+Sæbø (1991) and (2011: §3.3) provide a good overview of the semantics of
+causal connectives like because, and a comparison with other types of adverbial connectives. D. Lewis (1973a) and (2000) lay out two different versions of his counterfactual analysis of causation. Scheffler (2013: ch. 4)
+provides a detailed discussion of the syntax and semantics of the two German conjunctions meaning ‘because’.
+
+Discussion exercises
+A: Explain the scopal ambiguity of the following sentences, and state
+the two readings in logical notation:
+1. Arthur didn’t marry Susan because she is rich.
+
+343
+
+
+18 Because
+
+Model answer
+a. ¬CAUSE(RICH(s), MARRY(a,s))
+b. CAUSE(RICH(s), ¬MARRY(a,s))
+
+2. Mrs. Thatcher will not win because she is a woman.
+(spoken in 1979)
+3. Tourists rarely visit Delhi because the food is so spicy.
+4. I doubt that Peter is happy because he was fired.
+B: Show how you could use some of the tests discussed in this chapter
+to determine whether the because clauses in the following examples
+contribute truth-conditional or use-conditional meaning:
+1. Arthur works for the State Department, because he has a STATE.GOV
+e-mail address.
+2. Oil prices are rising, because OPEC has agreed to cut production.
+
+Homework exercises
+
+In §18.2 we proposed the following analysis for the scopal ambiguity of
+sentence (2b): Arthur didn’t marry Susan because she is rich.
+i. ¬CAUSE(RICH(s), MARRY(a,s))
+ii. CAUSE(RICH(s), ¬MARRY(a,s))
+Provide a similar analysis showing the two possible readings for each
+of the following sentences. If you wish, you may write out the clauses in
+
+344
+
+
+18.6 Conclusion
+
+prose rather than using formal logic notation, e.g.: ¬CAUSE(Susan is rich,
+Arthur marry Susan).
+1. Steve Jobs didn’t start Apple because he loved technology.a
+2. Arnold must have sold his Jaguar because I saw him driving a minivan.
+3. Few Texans voted for Romney because he is a Mormon.
+4. Susan believes that A.G. Bell was rich because he invented the telephone.
+a https://www.fastcompany.com/3001441/do-steve-jobs-did-dont-follow-your-passion
+
+345
+
+
