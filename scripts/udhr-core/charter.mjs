@@ -10,8 +10,8 @@
 // edition; that extractor is language-bound and is reused as-is, not extended here.
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { buildUdhCharter, charterAffordances } from "../../../khora/native/organs/charter.js";
-import { createHyperlexicon, giveHyperlexiconAffordance } from "../../../khora/native/kernel/hyperlexicon.js";
+import { buildUdhCharter, charterAffordances } from "../../native/organs/charter.js";
+import { createHyperlexicon, giveHyperlexiconAffordance } from "../../native/kernel/hyperlexicon.js";
 
 export const CHARTER_ROOT_SCHEMA = "UDHRCharterRoot@1";
 export const GIVER = "Universal Declaration of Human Rights — UN General Assembly resolution 217 A (III), Paris, 10 December 1948; read as the structure shared by the frozen set of OHCHR editions";
