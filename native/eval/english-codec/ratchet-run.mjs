@@ -11,7 +11,7 @@ const REPO = path.resolve(arg("repo")), PORT = arg("port"), RATCHET = path.resol
 const logs = fs.mkdtempSync(path.join(os.tmpdir(), "ratchet-pharos-"));
 const env = { ...process.env, PORT, CHAT: `http://127.0.0.1:${PORT}`, CHAT_PHAROS_DIR: path.join(logs, "chat"), PHAROS: path.join(logs, "read"), PHAROS_CHATTER: path.join(logs, "chatter"), OLLAMA_URL: "http://127.0.0.1:1",
   JANUS_HOME: path.resolve(arg("janus", path.join(REPO, "..", "janus"))), PHAROS_HOME: path.resolve(arg("pharos", path.join(REPO, "..", "pharos"))) };
-const server = spawn(process.execPath, [path.join(REPO, "native/chat/server.mjs")], { env, stdio: ["ignore", "pipe", "pipe"] });
+const server = spawn(process.execPath, [path.join(REPO, "..", "the-fold", "chat", "server.mjs")], { env, stdio: ["ignore", "pipe", "pipe"] });
 let out = ""; server.stdout.on("data", (d) => { out += d; }); server.stderr.on("data", (d) => { out += d; });
 try {
   for (let i = 0; !/chat on http/.test(out); i++) { if (server.exitCode !== null || i > 600) throw new Error(`the chat did not start:\n${out.slice(-1500)}`); await new Promise((ok) => setTimeout(ok, 1000)); }
