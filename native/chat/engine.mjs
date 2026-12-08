@@ -599,47 +599,6 @@ const clip = (span, n = 320) => (span ? S.text.slice(span[0], Math.min(span[1], 
 
 // `verb`: ask the same question with its action put as this lemma (the caller's near-verb test: organs/verb-equivalents.js standsIn). The question's own action is replaced in the READ, not in the
 // string, so no inflection is guessed; the hyperlexicon's synonyms of the question's own verb are not added (the caller is testing the verbs one at a time), and the reply says what was asked.
-function subtreeText(rows, id) {
-  const sub = new Set([id]); let grew = true;
-  while (grew) { grew = false; for (const r of rows) if (sub.has(r.head) && !sub.has(r.id)) { sub.add(r.id); grew = true; } }
-  return rows.filter((r) => sub.has(r.id)).sort((a, b) => a.id - b.id).map((r) => r.form).join(" ");
-}
-// PASSAGE EYE (RAG) inside the engine: rank the thread's sentences against the question, and answer from the
-// best passage's asked role. It attests ONLY if the passage (a) contains the question's ACTION (so it never
-// overrides an inference the text does not literally state, e.g. give=>have) and (b) scores above the field bar.
-async function passageAnswer(Q) {
-  const sents = String(S.text ?? "").split(/(?<=[.!?])\s+/).map((x) => x.replace(/\s+/g, " ").trim()).filter((x) => x.length > 20);
-  if (!sents.length || !Q.kriya) return null;
-  let E; try { E = await import("../adapters/text/embed-personhood.js"); } catch { return null; }
-  const e = E.makeEmbedder?.(); if (!e) return null;
-  const kw = Q.filled?.find((w) => w.label === "kartṛ") ?? Q.filled?.[0];
-  let names = kw ? (kw.names?.length ? [...kw.names] : (kw.head ? [kw.head] : [])) : [];
-  if (kw?.pron && wordResolver) { const ns = wordResolver(kw.form); if (ns?.length) names = ns; }
-  if (!names.length) {
-    // OPEN pronoun: resolve to the DOCUMENT'S PRIMARY referent (the most-mentioned name), disclosed in the trace
-    const tally = new Map(); for (const f of S.frames ?? []) for (const g of f.roles ?? []) for (const n of g.names ?? []) tally.set(n, (tally.get(n) ?? 0) + 1);
-    let best = null; for (const [n, c] of tally) if (!best || c > best[1]) best = [n, c];
-    if (best) names = [best[0]];
-  }
-  let vecs; try { vecs = await e.embed([`${names.join(" ")} ${Q.kriya}`.trim() || Q.kriya, ...sents]); } catch { return null; }
-  const scores = sents.map((sp, i) => ({ s: sp, score: E.cosine(vecs[0], vecs[i + 1]) })).sort((a, b) => b.score - a.score);
-  const vals = scores.map((x) => x.score).sort((a, b) => a - b); const median = vals.length ? vals[Math.floor(vals.length / 2)] : 0;
-  const top = scores[0]; if (!top || top.score < Math.max(median, 0.5)) return null;
-  if (names.length && !names.some((n) => top.s.toLowerCase().includes(String(n).toLowerCase()))) return null;   // a passage that names the subject
-  const rows = parser?.rowsOf?.(top.s) ?? [];
-  const verb = rows.find((r) => String(r.lemma ?? "").toLowerCase() === Q.kriya); if (!verb) return null;   // the action must be IN the passage
-  const role = (Q.gap ?? [])[0];
-  const ids = (id) => { const sub = new Set([id]); let g = true; while (g) { g = false; for (const r of rows) if (sub.has(r.head) && !sub.has(r.id)) { sub.add(r.id); g = true; } } return sub; };
-  const hasYear = (r) => { for (const id of ids(r.id)) { const x = rows.find((y) => y.id === id); if (x && x.upos === "NUM" && String(x.form).length === 4) return true; } return false; };
-  // the asked role OR any oblique/time/place candidate of the verb (the date is often tagged locative, not kāla)
-  const want = new Set([role, ...(Q.gap ?? []), "kāla", "adhikaraṇa"]);
-  const roleRows = rows.filter((r) => r.head === verb.id && (want.has(r.panini) || r.deprel === "obl"));
-  const roleRow = roleRows.find(hasYear) ?? roleRows.find((r) => want.has(r.panini)) ?? roleRows[0] ?? null;   // the DATE referent, not a stray clause
-  const text = (roleRow ? subtreeText(rows, roleRow.id) : top.s).replace(/\s+/g, " ").trim();
-  if (!text) return null;
-  return { order: null, kriya: Q.kriya, via: "passage", passage: { score: top.score, nullMax: median, sentence: top.s }, sentence: top.s, roles: [], sameRole: 0, answer: [{ text, label: role ?? null, node: null, address: null }] };
-}
-
 async function answer(q, { upTo = null, limit = 12, polarity = false, neg = false, skip = null, verb = null } = {}) {
   const t0 = performance.now();
   const Q = await readQuestion(q);
@@ -733,20 +692,6 @@ async function answer(q, { upTo = null, limit = 12, polarity = false, neg = fals
   out.answers.sort(rank); out.partial.sort(rank);
   out.counts = { frames: cands.length, answers: out.answers.length, partial: out.partial.length };
   out.answers = out.answers.slice(0, limit); out.partial = out.partial.slice(0, 6);
-  // PASSAGE EYE: never worse than RAG. If articulation fills nothing, or the frame answer disagrees with the best
-  // passage, the passage answer LEADS (and the disagreement is kept as dissent). Bounded by its own null above.
-  if (Q.kriya && S.text) {
-    const pa = await passageAnswer(Q);
-    if (pa) {
-      const frameAns = out.answers[0]?.answer?.map((x) => x.text).join(" ") ?? null;
-      const agree = !!frameAns && (frameAns.toLowerCase().includes(pa.answer[0].text.toLowerCase()) || pa.answer[0].text.toLowerCase().includes(frameAns.toLowerCase()));
-      if (!out.answers.length || !agree) {
-        if (frameAns && !agree) out.dissent = [{ frame: frameAns, passage: pa.answer[0].text }];
-        out.answers.unshift(pa); out.answers = out.answers.slice(0, limit);
-      }
-      out.passage = pa.passage;
-    }
-  }
   if (!Q.kriya) out.gaps.push({ gap: "no_action", detail: "the question has no verb the reader could take as its action" });
   else if (!S.byKriya.has(Q.kriya) && !out.synonyms.length) out.gaps.push({ gap: "action_not_in_text", detail: `the text never uses "${Q.kriya}" as an action${HL_HEAD ? ", and the hyperlexicon's givers list no synonym of it that the text uses" : ""}` });
   else if (!out.answers.length) out.gaps.push({ gap: "the_text_does_not_say", detail: out.partial.length ? `the text has "${Q.kriya}" with these participants ${out.partial.length} time(s), but never says the ${Q.gap?.map((g) => EN[g] ?? g).join(" / ")}` : `no frame of "${Q.kriya}" holds ${Q.filled.map((w) => w.form).join(", ") || "these participants"}` });
