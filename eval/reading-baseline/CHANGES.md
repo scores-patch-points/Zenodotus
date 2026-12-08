@@ -265,3 +265,9 @@ files changed since the last record: native/reading.js, native/the-fold/pharos-g
 
 ## 2026-12-07: reading.js: rowsOfWithPaniniRoles downloads the Wiktionary pack where it is missing (ensurePack); the chat's definition lookups read the pack, not the Wiktionary API. Gold metrics NOT re-measured: with FOLD_READER unset, readDocument(language en, lexicon off, rows on) at ab6284a0 and with this change on the same 30 passages (779 parsed sentences, exploratory, all of priors-v1) differs in 0 passages once timing and checkout path are removed. SEPARATE FINDING (measured at cd85329): all 30 passages read differently with all of priors-v1 than with the core set, so a reading depends on which priors are installed. The layered reader of 9aaa385 was run with Stanza on 30 passages (exploratory) but no gold score was taken.
 files changed since the last record: native/reading.js
+
+## 2026-12-07: The Declaration as core: every door verifies the pinned 516 editions (core.mjs), records carry the fingerprint, and codecs that fail the Declaration's examination may not assert (branch udhr-core-gate). Measured against main ab6284a0, same priors, GUM train sha256 4672bc44: gum-falsify3 on E, C, D, F (125 documents, 1299 answerable, reused slices) identical document by document. No pronoun metric moved. NOT measured: claims of languages that do not pass the examination, which change by design.
+files changed since the last record: native/reading.js, native/the-fold/pharos-gate.mjs
+
+## 2026-12-08: Merged main 5f5dbb13 (local dictionary) into udhr-core-gate and measured the combined reading against main 5f5dbb13: gum-falsify3 on E, C, D, F above, same priors, GUM train sha256 4672bc44.
+files changed since the last record: native/reading.js, native/the-fold/pharos-gate.mjs
