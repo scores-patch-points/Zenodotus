@@ -69,7 +69,7 @@ test("L4: the canonical readDocument still READS an unheld language as English b
 
 // ── L6: two doors agree ──
 test("L6: the chat and the canonical door agree on the cast of an ordinary passage (names, titles ignored)", { todo: "KNOWN NON-CONFORMANCE: the two cast builders agree on 0.73 of names over five real texts (0.88 on the novel, 0.68 on Genesis); on this passage the chat splits 'Mr.' from 'Bennet'" }, async () => {
-  if (!readDocument) throw new Error("no reader"); const { makeThread } = await import("../chat/thread.mjs"), { ingestDocument } = await import("../chat/ingest.mjs");
+  if (!readDocument) throw new Error("no reader"); const { makeThread } = await import("../../../the-fold/chat/thread.mjs"), { ingestDocument } = await import("../../../the-fold/chat/ingest.mjs");
   const text = ["Mr. Bennet replied that he had not.", "Mrs. Long has just been here, and she told me all about it.", "Mr. Bennet made no answer.", "A young man of large fortune from the north of England has taken Netherfield Park."].join("\n\n") + "\n\n" + "Mr. Bennet made no answer. ".repeat(4);
   const w = await readDocument(text, { language: "eng", rows: true }), th = await makeThread({ hl: "http://127.0.0.1:1", know: null, codeRouter: null }); await ingestDocument(th, text);
   const canon = new Set((w.cast ?? []).map((c) => c.surface)), chat = new Set((th.engine.S.read?.cast?.referents ?? []).filter((b) => b.kind === "name").map((b) => b.forms?.[0]?.[0]));

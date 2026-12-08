@@ -2,7 +2,7 @@
 //   node native/eval/language-gate-short/null-main.mjs <folder of corpus .txt files> [N]
 import fs from "node:fs"; import path from "node:path"; import crypto from "node:crypto";
 const [dir, nArg] = [process.argv[2], Number(process.argv[3] ?? 2500)];
-const READING = await import("../../reading.js"), { classifyWord } = await import("../../adapters/text/wordclass.js"), place = await import("../../chat/language-place.mjs"), { priorsFor } = await import("../../the-fold/read-core.mjs");
+const READING = await import("../../reading.js"), { classifyWord } = await import("../../adapters/text/wordclass.js"), place = await import("../../../../the-fold/chat/language-place.mjs"), { priorsFor } = await import("../../the-fold/read-core.mjs");
 const eng = priorsFor("eng"), p0 = await READING.rowsOfFor("eng");
 const known = (w) => { const c = classifyWord(String(w).toLowerCase(), { posPrior: eng.posPrior }); return !!c?.found && c.total > 0; };
 const messages = () => { const out = new Set(); for (const f of fs.readdirSync(dir).sort()) { if (!f.endsWith(".txt")) continue; const parts = fs.readFileSync(path.join(dir, f), "utf8").split("\n---\n"), body = parts.length > 1 ? parts.slice(1).join("\n---\n") : parts[0]; for (const l of body.split("\n")) { const m = l.trim(); if (m.length >= 3 && m.length <= 240) out.add(m); } } return [...out]; };

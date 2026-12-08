@@ -4,7 +4,7 @@
 process.env.KHORA_NO_PHAROS_GATE ??= "1";
 import fs from "node:fs"; import path from "node:path";
 const ROOT = new URL("../../../", import.meta.url).pathname, WS = path.resolve(ROOT, ".."), outI = process.argv.indexOf("--out"), langs = process.argv.slice(2).filter((a, i, all) => !a.startsWith("--") && all[i - 1] !== "--out");
-const READING = await import(ROOT + "native/reading.js"), A = await import(ROOT + "native/chat/karaka-attune.mjs"), { codecCache } = await import(ROOT + "native/adapters/text/grammar-ud.js");
+const READING = await import(ROOT + "native/reading.js"), A = await import(ROOT + "../the-fold/chat/karaka-attune.mjs"), { codecCache } = await import(ROOT + "native/adapters/text/grammar-ud.js");
 const PUD = { eng: "UD_English-PUD/en_pud-ud-test.conllu", spa: "UD_Spanish-PUD/es_pud-ud-test.conllu", fra: "UD_French-PUD/fr_pud-ud-test.conllu", ita: "UD_Italian-PUD/it_pud-ud-test.conllu", por: "UD_Portuguese-PUD/pt_pud-ud-test.conllu" };
 const en = await READING.rowsOfFor("eng"); const results = {};
 for (const code of langs) {
