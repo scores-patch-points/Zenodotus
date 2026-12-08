@@ -1,0 +1,1306 @@
+Analyzing Meaning: An Introduction to Semantics and Pragmatics — 04-the-logic-of-truth
+Author: Paul R. Kroeger
+Source: eCampusOntario Open Library, https://openlibrary.ecampusontario.ca/item-details/?id=f0794769-b6f0-4218-8781-fd002e6aa038
+Rights: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+
+4 The logic of truth
+LOGIC, n. The art of thinking and reasoning in strict accordance
+with the limitations and incapacities of the human misunderstanding.
+The basic of logic is the syllogism, consisting of a major and a minor
+premise and a conclusion — thus:
+Major Premise:
+Minor Premise:
+Conclusion:
+
+Sixty men can do a piece of work sixty times as
+quickly as one man.
+One man can dig a posthole in sixty seconds;
+therefore,
+Sixty men can dig a posthole in one second.
+
+This may be called the syllogism arithmetical, in which, by combining logic and mathematics, we obtain a double certainty and are twice
+blessed.
+[entry from The Devil’s Dictionary by Ambrose Bierce 1911]
+
+4.1 What logic can do for you
+In Chapter 1 we mentioned that semanticists often use formal logic as a metalanguage for representing the meanings of sentences and other expressions in
+human languages. For the most part, this book emphasizes prose description
+more than formalization; we will use the logical notation a fair bit in Unit IV but
+only sporadically in other sections of the book. Nevertheless, it will be helpful
+for you to become familiar with this notation, not only for the purposes of this
+book but also to help you read other books and articles about semantics.
+In this chapter we will introduce some of the basic symbols and rules of inference for standard logic. Before we begin, it will probably be helpful to address
+a question which many readers may already be asking themselves, and which
+others are likely to ask before we get too far into the discussion: why are we
+doing this? How does translating English (or Samoan or Marathi) sentences into
+logical formulae help us to understand their meaning?
+Representing the complexities of natural language using formal logic is no
+trivial task, but here are some of the reasons why many scholars have found the
+effort required in adopting this approach worthwhile. First, every human lan-
+
+
+4 The logic of truth
+guage is characterized by ambiguity, vagueness, figures of speech, etc. These features can actually be an advantage for communicative purposes, but they make it
+difficult to provide precise and unambiguous descriptions of word and sentence
+meanings in English (or Samoan or Marathi). Using formal logic as a metalanguage avoids most of these problems.
+Second, we stated in Chapter 3 that one way of measuring the success or adequacy of a semantic analysis is to see whether it can explain or predict various
+meaning relations between sentences, such as entailment, paraphrase, or incompatibility. Logic is the science of inference. If the meanings of two sentences can
+be stated as logical formulae, logic provides very precise rules and methods for
+determining whether one follows as a logical consequence of the other (entailment), whether each follows as a logical consequence of the other (paraphrase),
+or whether the two are logically inconsistent, i.e. they cannot both be true (incompatibility).
+Third, it is often useful to test a hypothesis about the meaning of a sentence
+by expressing it in logical form, and then using the rules of logical inference to
+see what the implications would be. For example, suppose our analysis predicts
+that a certain sentence should mean p, and suppose we can show that if a person believes p, he is logically committed to believing q. Now suppose that native
+speakers of the language feel that there would be no inconsistency in asserting
+the sentence in question but denying q. This mismatch between logical inference
+and speaker intuition may give us reason to think that p is not the correct meaning of the sentence after all. We will see examples of this kind of reasoning in
+future chapters.
+Fourth, formal logic has proven to be a very powerful tool for modeling compositionality, i.e., for explaining how the meanings of sentences can be predicted
+from the meanings of the words they contain and the syntactic structure used to
+combine those words. As we noted in Chapter 1, this is one of the fundamental
+goals of semantic analysis. We will get a glimpse of how this can be done in
+Unit IV.
+Finally, formal logic is a recursive system. This means that a relatively small
+number of symbols and rules can be used to form an unlimited number of different formulae. Any adequate metalanguage for describing the meanings of
+sentences in a human language must have this property, because (as we noted
+in Chapter 1) there is in principle no limit to the number of distinct meaningful
+sentences that can be produced in any human language.
+To illustrate the recursive nature of the system, let us introduce the logical
+negation operator ¬ ‘not’. The negation operator combines with a single proposi-
+
+54
+
+
+4.2 Valid patterns of inference
+tion to form a new proposition. So, for example, if we let p represent the proposition ‘It is raining,’ then ¬p (read ‘not p’) would represent the proposition ‘It is not
+raining.’ This proposition in turn can again combine with the negation operator
+to form a new proposition ¬(¬p) ‘It is not the case that it is not raining.’ There is
+in principle no limit to the number of formulae that can be produced in this way,
+though in practice sheer boredom would probably be a limiting factor.
+We begin in §4.2 with a brief discussion of inference and some of the ways
+in which logic can help us distinguish valid from invalid patterns of inference.
+§4.3 deals with propositional logic, which specifies ways of combining simple
+propositions to form complex propositions. An important fact about this part of
+the logical system is that the inferences of propositional logic depend only on the
+truth values of the propositions involved, and not on their meanings. §4.4 deals
+with predicate logic, which provides a way to take into account the meanings of
+individual content words and to state inferences which arise due to the meanings
+of quantifier words such as all, some, none, etc.
+
+4.2 Valid patterns of inference
+If someone says to us, Either Joe is crazy or he is lying, and he is not crazy, and we
+believe the speaker to be truthful and well-informed, we will naturally conclude
+that Joe is lying. This is an example of inference: knowing that one fact or set
+of facts is true gives us an adequate basis for concluding that some other fact is
+also true.
+Logic is the science of inference. One important goal of logic is to provide a
+systematic account for the kinds of reasoning or inference that we intuitively
+know to be correct, like the example mentioned in the previous paragraph. In
+thinking about such examples it is helpful to lay out each of the premises (the
+facts which form the basis for the inference) and the conclusion (the fact which
+is inferred) as shown in (1). For longer and more complex chains of inference,
+the same format can be used to lay out each step in the reasoning and thereby
+provide a proof that the conclusion is true.
+(1)
+
+Premise 1: Either Joe is crazy or he is lying.
+Premise 2: Joe is not crazy.
+Conclusion: Therefore, Joe is lying.
+
+As we will see, the kind of inference illustrated in (1) does not depend on the
+meanings of the “content words” (nouns, verbs, adjectives, etc.) but only on the
+
+55
+
+
+4 The logic of truth
+meaning of the logical words, in this case or and not. Propositional logic, the
+topic of §4.3, deals with patterns of this type. Some other kinds of reasoning that
+we intuitively recognize as being correct are illustrated in (2):
+(2)
+
+a. Premise 1: All men are mortal.
+Premise 2: Socrates is a man.
+Conclusion: Therefore, Socrates is mortal.
+b. Premise 1: Arthur is a lawyer.
+Premise 2: Arthur is honest.
+Conclusion: Therefore, some (= at least one) lawyer is honest.
+
+The kinds of inference illustrated in (2) are clearly valid, and have been studied and discussed for over 2000 years. But these patterns cannot be explained
+using propositional logic alone. Once again, these inferences do not depend on
+the meanings of the “content words” (mortal, lawyer, honest, etc.). In these examples the inferences follow from the meaning of the qantifiers all and some.
+Predicate logic, the topic of §4.4, provides a way of dealing with such cases.
+Now consider the inference in (3):
+(3) Premise: John killed the wasp.
+Conclusion: Therefore, the wasp died.
+This inference is not determined by the meanings of logical words or quantifiers, but only by the meanings of the verbs kill and die. Neither propositional
+logic nor predicate logic actually addresses this kind of inference. Logic deals
+with general patterns or forms of reasoning, rather that the meanings of individual words. However, predicate logic provides a notation for representing the
+meanings of the content words within each proposition, and thus gives us a way
+of expressing lexical entailments (e.g., kill entails die; see Chapter 6).
+It is important to remember that a valid form of inference does not (by itself)
+guarantee a true conclusion. For example, the inferences in (4) both make use of
+a valid pattern discussed in §4.3.2, which is called Modus Tollens ‘method of
+rejecting/denying’:
+(4)
+
+a. Premise 1: If dolphins are fish, they are cold-blooded.
+Premise 2: Dolphins are not cold-blooded.
+Conclusion: Dolphins are not fish.
+
+56
+
+
+4.2 Valid patterns of inference
+b. Premise 1: If salmon are fish, they are cold-blooded.
+Premise 2: Salmon are not cold-blooded.
+Conclusion: Salmon are not fish.
+Even though both of these examples employ the same logic, the results are
+different: (4a) leads to a true conclusion while (4b) leads to a false conclusion.
+Obviously this difference is closely related to the premises which are used in
+each case: (4b) starts from a false premise, namely Salmon are not cold-blooded.
+Valid reasoning guarantees a true conclusion if the premises are true, but if one
+or more of the premises is false there is no guarantee.
+Example (4b) shows that a false conclusion does not necessarily mean that the
+reasoning is invalid. Conversely, a true conclusion does not necessarily mean
+that the reasoning is valid. The examples in (5) both make use of an invalid form
+of reasoning called ‘denying the antecedent.’ This is in fact a common fallacy,
+i.e., an invalid pattern of inference which people nevertheless often try to use to
+support an argument. Now, the conclusion in (5a) is true, but the truth of this
+statement (Crocodiles are not warm-blooded) does not show that the reasoning is
+valid. It is simply a coincidence that in our world, crocodiles happen to be coldblooded. It is easy to imagine a slightly different sort of world which is much
+like our own except that crocodiles and other reptiles are warm-blooded. In that
+context, the same reasoning would lead to a false conclusion. This shows that
+the conclusion is not a necessary truth in all contexts for which the premises are
+true.
+(5)
+
+a. Premise 1: If crocodiles are mammals, they are warm-blooded.
+Premise 1: Crocodiles are not mammals.
+Conclusion: Crocodiles are not warm-blooded.
+b. Premise 1: If bats are birds, then they have wings.
+Premise 1: Bats are not birds.
+Conclusion: Bats do not have wings.
+
+Another way of showing that this pattern of inference is invalid is to change
+the content words while preserving the same logical structure, as illustrated in
+(5b). In this example the conclusion is false even though both premises are true,
+showing that the logical structure of the inference is invalid.
+We have said that one important goal of logic is to provide a systematic account for the kinds of reasoning or inference that we intuitively know to be
+
+57
+
+
+4 The logic of truth
+correct. In addition, logic can help us move beyond our intuitions in at least two
+important ways. First, it provides a way of analyzing very complex arguments,
+for which our intuitions do not give reliable judgements. Second, our intuitive
+reasoning may sometimes be based on patterns of inference which are not in fact
+valid. Logic provides an objective method for distinguishing valid from invalid
+patterns of inference, and a way of proving which patterns belong to each of
+these types. We now procede to survey the basic notation and concepts used in
+the two primary branches of logic, beginning with propositional logic.
+
+4.3 Propositional logic
+4.3.1 Propositional operators
+In §4.1 we introduced the logical negation operator “¬”. (An alternate symbol for
+this is the tilde, “~”; so in logical notation, ‘not p’ can be written as either ¬p or
+~p.) Logical negation is referred to as a “one-place” operator, because it combines
+with a single proposition to form a new proposition. The other basic operators
+of propositional logic are referred to as “two-place” operators, because they are
+used to combine two propositions to form a new complex proposition. The basic
+two-place operators include ∧ ‘and’, ∨ ‘or’, and the material implication operator → (generally read as ‘if…then…’). If p and q are well-formed propositions,
+then the formulae p∧q ‘p and q’, p∨q ‘p or q’, and p→q ‘if p, (then) q’ are also
+well-formed propositions. (The p and q in these formulae are variables which
+represent propositions.)
+A word of caution is in order here. In reading logical formulae we use English
+words like not, and, or, and if to pronounce the logical operators, for convenience;
+but we cannot assume that the meanings of these English words are identical to
+the meanings of the corresponding operators. This turns out to be an interesting
+and somewhat controversial question, and we will return to it in chapters 9 and
+19. For the purposes of this chapter, as a way to introduce the logical notation
+itself, we will use the English words as simple translation equivalents for the
+logical operators; but the reader should bear in mind that there is more to be
+said about this issue, and we will say some of it in later chapters.
+These four operators determine the “syntax” of the complex propositions that
+they are used to create. They specify, for example, that ¬p and p∧q are valid
+formulae but p¬ and pq∧ are not. These operators also determine certain aspects
+of the meaning of these complex propositions, specifically their truth values. For
+example, if we are told that proposition p is true in a given situation, we can
+
+58
+
+
+4.3 Propositional logic
+be very sure that its negation (¬p) is false in that situation. Conversely, if p is
+false in a given situation, we know that its negation (¬p) must be true in that
+situation. We do not need to know what p actually means in order to make these
+predictions; all we need to know is its truth value.
+The other operators also specify the truth values of the complex propositions
+that they form based only on the truth values of the individual propositions that
+they combine with. For this reason, the meanings of these operators (i.e., their
+contribution to the meaning of a proposition) can be fully specified in terms of
+truth values. When we have said that p and ¬p must have opposite truth values
+in any possible situation, we have provided a definition of the negation operator;
+nothing needs to be known about the specific meaning of p. One common way
+of representing this kind of definition is through the use of a truth table, like
+that in (6). This table says that whenever p is true (T), not p must be false (F); and
+whenever p is false, not p must be true.
+(6)
+
+p
+
+¬p
+
+T
+
+F
+
+F
+
+T
+
+In the same way, the operator ∧ ‘and’ can be defined by the truth table in (7).
+This table says that p∧q (which is also sometimes written p&q) is true just in case
+both p and q are true, and false in all other situations.
+(7)
+
+p
+
+q
+
+p∧q
+
+T
+
+T
+
+T
+
+T
+
+F
+
+F
+
+F
+
+T
+
+F
+
+F
+
+F
+
+F
+
+Again, the truth value of the complex proposition does not depend on the
+meaning of the simpler propositions it contains, but only on their truth values
+and the meaning of ∧. Nevertheless, we can assign arbitrary meanings to the
+variables in order to illustrate the function of the operator. Suppose for example
+that p represents the proposition ‘It is raining,’ and q represents the proposition
+‘The north wind is blowing.’ The formula p∧q would then represent the proposition ‘It is raining and the north wind is blowing.’ The truth table in (7) predicts
+that this proposition will only be true if, at the time of speaking, there is a north
+
+59
+
+
+4 The logic of truth
+wind accompanied by rain; it will be false if the weather is different in either
+of these respects. This prediction seems to match our intuitions as speakers of
+English. We can see this by imagining someone saying to us, It is raining and
+the north wind is blowing. We would consider the speaker to have spoken truthfully just in case there was a north wind accompanied by rain, and falsely if the
+circumstances were otherwise.
+The operator ∨ ‘or’ is defined by the truth table in (8). This table says that p∨q
+is true whenever either p is true or q is true; it is only false when both p and q
+are false. Notice that this or of standard logic is the inclusive or, corresponding
+to the English phrase and/or, because it includes the case where both p and q are
+true. Suppose, for example, that p represents the proposition ‘It is raining,’ and
+q represents the proposition ‘It is snowing.’ Imagine a meteorologist looking at
+a radar display and, based on what he sees there, saying: ‘It is raining or it is
+snowing.’ This statement would be true if it was raining at the time of speaking,
+or if it was snowing, or if both things were happening at the same time. (This
+last possibility is rare but not impossible.)
+(8)
+
+p
+
+q
+
+p∨q
+
+T
+
+T
+
+T
+
+T
+
+F
+
+T
+
+F
+
+T
+
+T
+
+F
+
+F
+
+F
+
+In spoken English we often use the word or to mean ‘either … or … but not
+both’. For example, this is normally the usage that we intend when we ask,
+“Would you like white wine or red?” Table (9) shows how we would define this
+exclusive “sense” of or, abbreviated here as XOR. The table says that p XOR q
+will be true whenever either p or q is true, but not both; it is false whenever p
+and q have the same truth value. (We will return in Chapter 9 to the question of
+whether we should consider the English word or to have two distinct senses.)
+(9)
+
+60
+
+p
+
+q
+
+p XOR q
+
+T
+
+T
+
+F
+
+T
+
+F
+
+T
+
+F
+
+T
+
+T
+
+F
+
+F
+
+F
+
+
+4.3 Propositional logic
+The material implication operator (→) is defined by the truth table in (10).
+(The formula p→q can be read as if p (then) q, p only if q, or q if p.) The truth
+table says that p→q is defined to be false just in case p is true but q is false; it is
+true in all other situations.
+(10)
+
+p
+
+q
+
+p→q
+
+T
+
+T
+
+T
+
+T
+
+F
+
+F
+
+F
+
+T
+
+T
+
+F
+
+F
+
+T
+
+In order to get an intuitive sense of what this definition means, suppose that a
+mother says to her children, If it rains this afternoon, I will take you to a movie. Under what circumstances would the mother be considered to have spoken falsely?
+In applying the truth table we let p represent it rains this afternoon and q represent I will take you to a movie. Now suppose that it does not rain. In that case p
+is false, and whether the family goes to a movie or not, no one would accuse the
+mother of lying or breaking her promise; and this is what the truth table predicts.
+If it does rain, then p is true; and if the mother takes her children to a movie, she
+has spoken the truth. Only if it rains but she does not take her children to a movie
+would her statement be considered false. Again, this is just what the truth table
+predicts. (It turns out that the material implication operator of standard logic
+does not always correspond to our intuitions about English if, and we will have
+much more to say about this in Chapter 19.)
+For convenience we will introduce one additional operator here, which is referred to as the biconditional operator (↔). The formula p↔q (read as ‘p if and
+only if q’) is a short-hand or abbreviation for: (p→q) ∧ (q→p). The biconditional
+operator is defined by the truth table in (11):
+(11)
+
+p
+
+q
+
+p ↔q
+
+T
+
+T
+
+T
+
+T
+
+F
+
+F
+
+F
+
+T
+
+F
+
+F
+
+F
+
+T
+
+This table says that p↔q is true just in case p and q have the same truth value.
+Suppose the mother in our previous example had said I will take you to a movie
+
+61
+
+
+4 The logic of truth
+if and only if it rains this afternoon. If it did not rain but she took her children
+to a movie anyway, the truth table says that she would have spoken falsely. This
+prediction seems linguistically correct, although her children would very likely
+have forgiven her in this case.
+Having introduced the basic operators of propositional logic, let us see how
+they can be used to identify certain kinds of tautologies and contradictions, and
+to account for certain kinds of meaning relations between propositions (entailment, paraphrase, and incompatibility), namely those that are the result of logical
+structure alone.
+
+4.3.2 Meaning relations and rules of inference
+In addition to using truth tables to define logical operators, we can also use them
+to evaluate more complex logical formulae. To begin with a very simple example,
+the formula p∨(¬p) represents the logical structure of sentences like Either you
+will graduate or you will not graduate. Sentences of this type are clearly tautologies, and we can show why using a truth table. We start by putting the basic
+proposition (p) at the top of the left column and the formula that we want to
+prove (p∨(¬p)) at the top of the last (right-most) right column, as shown in (12a).
+We can also fill in all the possible truth values for p in the left column.
+(12)
+
+a.
+
+p∨(¬p)
+
+p
+T
+F
+
+The proposition we are trying to prove (p∨(¬p)) is an or statement; that is, the
+highest operator is ∨. The two propositions conjoined by ∨ are p and ¬p. We
+already have a column for the truth values of p, so the next step is to create a
+column for the corresponding truth values of ¬p, as shown in (12b).
+(12)
+
+b.
+
+p
+
+¬p
+
+T
+
+F
+
+F
+
+T
+
+p∨(¬p)
+
+The final step in the proof is to calculate the possible truth values of the proposition p∨(¬p), using the truth table in (8) which defines the ∨ operator. The result
+is shown in (12c).
+62
+
+
+4.3 Propositional logic
+(12)
+
+c.
+
+p
+
+¬p
+
+p∨(¬p)
+
+T
+
+F
+
+T
+
+F
+
+T
+
+T
+
+Notice that both cells in the right-most column contain T. This means that the
+formula is always true, under any circumstances; in other words, it is a tautology.
+The truth of this tautology does not depend in any way on the meaning of p, but
+only on the definitions of the logical operators ∨ and ¬. Propositions which are
+necessarily true just because of their logical structure (regardless of the meanings
+of words they contain) are sometimes said to be “logically true”.
+Suppose we change the or in the previous example to and. This would produce
+the formula p∧(¬p), which corresponds to the logical structure of sentences like
+You will graduate and you will not graduate. It is hard to imagine any context
+where such a sentence could be true, and using the truth table in (13) we can
+show why this is impossible. Sentences of this type are contradictions; they are
+never true, under any possible circumstance, as reflected in the fact that both
+cells in the right-most column contain F.
+(13)
+
+p
+
+¬p
+
+p∧(¬p)
+
+T
+
+F
+
+F
+
+F
+
+T
+
+F
+
+Now let us consider a slightly more complex example: ((p∨q) ∧ (¬p)) → q. To
+construct a truth table which will allow us to evaluate this formula, we begin
+by putting the basic propositions p and q in the left-hand columns (1&2). We
+put the complete formula that we want to prove in the far right column (6). We
+introduce a new column for each constituent part of the complete formula and
+calculate truth values for each cell, building from left to right, as seen in (14).
+First, columns 1 & 2 are used to construct column 3, based on the truth table
+for ∨. Next, column 4 is calculated from column 1. Columns 3 & 4 are used to
+construct column 5, based on the truth table for ∧. Finally, columns 2 & 5 are
+used to construct column 6, based on the truth table for →.
+
+63
+
+
+4 The logic of truth
+(14)
+
+1
+
+2
+
+3
+
+4
+
+5
+
+6
+
+p
+
+q
+
+p∨q
+
+¬p
+
+(p∨q)∧¬p
+
+((p∨q)∧¬p) → q
+
+T
+
+T
+
+T
+
+F
+
+F
+
+T
+
+T
+
+F
+
+T
+
+F
+
+F
+
+T
+
+F
+
+T
+
+T
+
+T
+
+T
+
+T
+
+F
+
+F
+
+F
+
+T
+
+F
+
+T
+
+Notice that every cell in the right-most column contains T. This means that the
+formula is always true, under any circumstances; in other words, it is a tautology.
+Furthermore, the truth of this tautology does not depend in any way on the
+meanings of p and q, but only on the definitions of the logical operators. This
+tautology predicts that whenever a proposition of the form ((p∨q) ∧ (¬p)) is true,
+the proposition q must also be true. For example, it explains why the sentence
+cited at the beginning of §4.2 (Either Joe is crazy or he is lying, and he is not crazy)
+must entail Joe is lying. A similar entailment relation will hold for any other pair
+of sentences that have the same logical structure.
+As mentioned above, it is helpful to check the predictions of the logical formalism against our intuition as speakers by “translating” the formulae into English
+or some other human language (i.e., replacing the variables p and q with sentences that express propositions). We noted at the beginning of §4.2 that when
+we hear the sentence Either Joe is crazy or he is lying, and he is not crazy, we
+seem to reach the conclusion Joe is lying automatically and without effort. It
+takes a bit more effort to process a formula like ((p∨q) ∧ (¬p)), but the table
+in (14) shows that the logical implication of this formula matches our intuition
+about the corresponding sentence.
+Now consider the biconditional formula (p∨q) ↔ ¬((¬p) ∧ (¬q)). Using the
+procedure outlined above, we can construct the truth table in (15). First, columns
+1 & 2 are used to construct column 3, based on the truth table for ∨. Next, columns
+4 & 5 are used to construct column 6, based on the truth table for ∧. Column 7 is
+calculated from column 6, and finally columns 3 & 7 are used to construct column
+8, based on the truth table for ↔.
+
+64
+
+
+4.3 Propositional logic
+(15)
+
+p
+
+q
+
+p ∨q
+
+¬p
+
+¬q
+
+(¬p)∧(¬q)
+
+¬((¬p)∧(¬q))
+
+(p∨q) ↔ ¬((¬p) ∧ (¬q))
+
+T
+
+T
+
+T
+
+F
+
+F
+
+F
+
+T
+
+T
+
+T
+
+F
+
+T
+
+F
+
+T
+
+F
+
+T
+
+T
+
+F
+
+T
+
+T
+
+T
+
+F
+
+F
+
+T
+
+T
+
+F
+
+F
+
+F
+
+T
+
+T
+
+T
+
+F
+
+T
+
+Once again we see that every cell in the right-most column contains T, which
+means that this formula must always be true, purely because of its logical form.
+The biconditional operator in this formula expresses mutual entailment, that is,
+a paraphrase relation. This formula explains why the sentence Either he is crazy
+or he is lying must always have the same truth value as It is not the case that he
+is both not crazy and not lying. The first sentence is a paraphrase of the second,
+simply because of the logical structures involved.
+As we noted in an earlier chapter, tautologies are not very informative because they make no claim about the world. But for that very reason, these logical
+tautologies can be extremely useful because they define logically valid rules of
+inference. A few tautologies are so famous as rules of inference that they are
+given Latin names. One of these is called Modus Ponens ‘method of positing/
+affirming’, also called ‘affirming the antecedent’: ((p→q) ∧ p) → q. The proof of
+this tautology is presented in (16).
+(16)
+
+p
+
+q
+
+p→q
+
+(p→q) ∧ p
+
+((p→q) ∧ p) → q
+
+T
+
+T
+
+T
+
+T
+
+T
+
+T
+
+F
+
+F
+
+F
+
+T
+
+F
+
+T
+
+T
+
+F
+
+T
+
+F
+
+F
+
+T
+
+F
+
+T
+
+Modus Ponens defines one of the valid ways of deriving an inference from a
+conditional statement. It says that if we know that p→q is true, and in addition
+we know or assume that p is true, it is valid to infer that q is true. An illustration
+of this pattern of inference is presented as a syllogism in (17).
+(17)
+
+Premise 1: If John is Estonian, he will like this book.
+Premise 2: John is Estonian.
+
+(p→q)
+(p)
+
+Conclusion: He will like this book.
+
+(q)
+
+65
+
+
+4 The logic of truth
+As we noted in §4.2, Modus Ponens guarantees a valid inference but does
+not guarantee a true conclusion. The conclusion will only be as reliable as the
+premises that we begin with. Suppose in this example it turns out that John is
+Estonian but hates the book. This does not disprove the rule of Modus Ponens;
+rather, it shows that the first premise is false, by providing a counter-example.
+Another valid rule for deriving an inference from a conditional statement is
+Modus Tollens ‘method of rejecting/denying’, also called ‘denying the consequent’: ((p→q) ∧ ¬q) → ¬p. This rule was illustrated in example (4a) above,
+repeated here as (18). It says that if we know that p→q is true, and in addition
+we know or assume that q is false, it is valid to infer that p is also false.
+(18) Premise 1: If dolphins are fish, they are cold-blooded.
+Premise 2: Dolphins are not cold-blooded.
+Conclusion: Dolphins are not fish.
+
+(p→q)
+(¬q)
+(¬p)
+
+The tautology which we proved in (14) is known as the Disjunctive Syllogism:
+((p∨q) ∧ (¬p)) → q. Another example which illustrates this pattern of inference
+is provided in (19).
+(19) Premise 1: Dolphins are either fish or mammals.
+Premise 2: Dolphins are not fish.
+Conclusion: Dolphins are mammals.
+
+(p∨q)
+(¬p)
+(q)
+
+Finally, the tautology known as the Hypothetical Syllogism is given in (20).
+(20)
+
+((p→q) ∧ (q→r)) → (p→r)
+Premise 1: If Mickey is a rodent, he is a mammal.
+Premise 2: If Mickey is a mammal, he is warm-blooded.
+
+(p→q)
+(q→r)
+
+Conclusion: If Mickey is a rodent, he is warm-blooded.
+
+(p→r)
+
+The propositional logic outlined in this section is an important part of the
+logical metalanguage for semantic analysis, but it is not sufficient on its own
+because it is concerned only with truth values. We need a way to go beyond p and
+q, to represent the actual meanings of the basic propositions we are dealing with.
+Predicate logic gives us a way to include information about word meanings in
+logical expressions.
+
+66
+
+
+4.4 Predicate logic
+
+4.4 Predicate logic
+Consider the simple sentences in (21):
+(21)
+
+a. John is hungry.
+b. Mary snores.
+c. John loves Mary.
+d. Mary slapped John.
+
+Each of these sentences describes a property, event or relationship. The element of meaning which determines what kind of property, event or relationship
+is being described is called the predicate. The words hungry, snores, loves, and
+slapped express the predicates in these examples. The individuals of whom the
+property or relationship is claimed to be true (John and Mary in these examples)
+are referred to as arguments. As we can see from example (21), different predicates require different numbers of arguments: hungry and snore require just one,
+love and slap require two. When a predicate is asserted to be true of the right
+number of arguments, the result is a well-formed proposition, i.e., a claim about
+the world which can (in principle) be assigned a truth value, T or F.
+In our logical notation we will write predicates in capital letters (to distinguish them from normal English words) and without inflectional morphology.
+We follow the common practice of using lower case initials to represent proper
+names. For predicates which require two arguments, the agent or experiencer is
+normally listed first. So the simple sentence John is hungry would be translated
+into the logical metalanguage as HUNGRY(j), while the sentence John loves Mary
+would be translated LOVE(j,m). Some additional examples are shown in (22).
+(22) a.
+b.
+c.
+d.
+e.
+f.
+g.
+h.
+
+Henry VIII snores.
+Socrates is a man.
+Napoleon is near Paris.
+Abraham Lincoln admired
+Queen Victoria.
+Jocasta is Oedipus’ mother.
+Abraham Lincoln was tall
+and homely.
+Abraham Lincoln was a tall
+man.
+Joe is neither honest nor
+competent.
+
+SNORE(h)
+MAN(s)
+NEAR(n,p)
+ADMIRE(a,v)
+MOTHER_OF(j,o)
+TALL(a) ∧ HOMELY(a)
+TALL(a) ∧ MAN(a)
+¬ (HONEST(j) ∨ COMPETENT(j))
+
+67
+
+
+4 The logic of truth
+As these examples illustrate, semantic predicates can be expressed grammatically as verbs, adjectives, common nouns, or even prepositions. They can appear
+as part of the VP, or as modifiers within NP as in (22g).1
+We have seen examples of one-place and two-place predicates; there are also
+predicates which take three arguments, e.g. give, show, offer, send, etc. Some predicates, including verbs like say, think, believe, want, etc., can take propositions as
+arguments:
+(23)
+
+a.
+b.
+
+Henry thinks that Anne is beautiful.
+Susan wants to marry Ringo.
+
+THINK(h, BEAUTIFUL(a))
+WANT(s, MARRY(s,r))
+
+4.4.1 Quantifiers (an introduction)
+All the predicates in examples (21–23) have proper names as arguments. Of
+course we need to be able to represent other kinds of arguments as well. We
+will discuss this issue in more detail in later chapters, but as a brief introduction
+let us consider the subject NPs in (24):
+(24)
+
+a. All students are weary.
+b. Some men snore.
+c. No crocodile is warm-blooded.
+
+The italicized phrases in (24) are examples of “quantified” NPs; they contain
+a special kind of determiner known as a qantifier. Sentence (24a) makes a
+universal generalization. It says that if you select anything within the universe
+of discourse that happens to be a student, that thing will also be weary. Notice
+that the phrase all students does not refer to any specific individual, or set of
+individuals; that is why we said in Chapter 2 that quantified NPs are generally
+not referring expressions. Rather, the phrase seems to express a kind of inference:
+if a given thing is a student, then it will also have the property expressed in the
+remainder of the sentence.
+Sentence (24b) makes an existential claim. It says that there exists at least one
+thing within the universe of discourse that is both a man and snores. Actually,
+this sentence says that there must be at least two such things, but that is not part
+of the meaning of some; it follows from the fact that the noun men is plural. (We
+can show this by comparing (25a) with (25b).) Some simply means that there
+exists something within the universe of discourse that has both of the named
+1 VP = verb phrase, that is, the verb plus its non-subject arguments. NP = noun phrase.
+
+68
+
+
+4.4 Predicate logic
+properties (e.g., being a man and snoring). Sentence (24c) is a negative existential statement. It says that there does not exist anything within the universe of
+discourse that is both a crocodile and warm-blooded.
+(25)
+
+a. Some guy in the back row was snoring. (at least one)
+b. Some guys in the back row were snoring. (at least two)
+
+Standard predicate logic makes use of two quantifier symbols: the Universal
+Quantifier ∀ and the Existential Quantifier ∃. As the mathematical examples in
+(26) illustrate, these quantifier symbols must introduce a variable, and this variable is said to be bound by the quantifier. The letters x, y or z are normally used
+as variables that represent individuals. (We can read “∀x” as ‘for all individuals
+x’, and “∃x” as ‘there exists one or more individuals x’.)
+(26)
+
+a. Universal Quantifier:
+∀x[x+x = 2x]
+b. Existential Quantifier:
+∃y[y+4 = y/3]
+
+Quantifier words must be interpreted relative to the current universe of discourse, that is, the set of individuals currently available for discussion. For example, in order to decide whether sentences like All students are female or No
+student is wealthy are true, we need to know what the currently relevant universe of discourse is. If we are discussing a secondary school for economically
+disadvantaged girls, both statements would be true. In other contexts, either or
+both of these statements might be false.
+In the same way, variables bound by one of the logical quantifier symbols are
+assumed to be members of the currently relevant universal set, i.e., the set of
+all elements currently available for consideration.2 In mathematical contexts, the
+universal set is often a particular class of numbers, e.g. the integers or the real
+numbers. In order to evaluate a proposition involving quantifier symbols, like
+those in (26), the universal set must be specified or assumed from context.
+Variables bound by a quantifier do not refer to a specific individual or entity,
+but rather allow for the arbitrary selection of any individual or entity within the
+universal set. Once a particular value is assigned to a given variable, the same
+assignment is understood to hold for all occurrences of that variable within the
+scope of the quantifier (the material inside the square brackets). So for example,
+if we assume that the universal set in (26) is the set of all real numbers, (26a) can
+2 The concept of universal set is discussed further in Chapter 13.
+
+69
+
+
+4 The logic of truth
+be interpreted as follows: “Choose any real number. If you add that number to
+itself, the sum will be equal to that number multiplied by two.” The equation in
+(26b) can be interpreted as follows: “There exists some real number which, when
+added to four, will be equal to the quotient of that same number divided by three.”
+The value of an unbound (or “free”) variable, that is, one which is not introduced by a quantifier or which occurs outside the scope of its quantifier, is not
+defined. The variables in (27) are not bound, and as a result the equations in
+which they occur are neither true nor false; they do not make any claim about
+the world, until some value is assigned to each variable. (In contrast, both of the
+equations in (26), where the variables are bound, can be shown to be true.) Of
+course, it is fairly easy to solve the equations in (27), that is, to find the values
+that must be assigned to each variable in order to make the equations true. But
+until some value is assigned, no truth value can be determined for the equations.
+(27)
+
+a. x–7 = 4x
+b. y + 2z = 51
+
+The same applies to variables which occur within logical formulae. A proposition that contains unbound variables is called an open proposition. Such a
+proposition cannot be assigned a truth value, unless some mechanism is provided for assigning values to the unbound variables.
+The universal and existential quantifier symbols allow us to translate the sentences in (24) into logical notation, as shown in (28). (We will ignore for the
+moment the difference in interpretation between singular vs. plural nouns with
+some.)
+(28)
+
+a. Universal Quantifier: All students are weary.
+∀x[STUDENT(x) → WEARY(x)]
+b. Existential Quantifier: Some men snore.
+∃x[MAN(x) ∧ SNORE(x)]
+c. Negative Existential: No crocodile is warm-blooded.
+¬∃x[CROCODILE(x) ∧ WARM-BLOODED(x)]
+
+Notice that all is translated differently from some or no. The universal quantifier is paired with material implication (→), while the existential quantifier
+introduces an and statement. We will discuss the reason for this difference in
+more detail in Unit IV, but the fundamental issue is that we want our logical
+translation to have the same interpretation as the English sentence it is meant to
+represent. We might interpret the formula in (28a) roughly as follows: “Choose
+
+70
+
+
+4.4 Predicate logic
+something within the universe of discourse. We will temporarily call that thing
+‘x’. Is x a student? If so, then x will also be weary.” This long-winded paraphrase
+seems to describe the same state of affairs as the original sentence All students
+are weary. However, if we replace → with ∧, we get the formula in (29), which
+means something very different.
+(29) ∀x[STUDENT(x) ∧ WEARY(x)]
+‘Everything in the universe of discourse is a student and is weary.’
+So far we have only considered quantifier phrases which occur as subject NPs,
+but of course they can occur in other syntactic positions as well. When we translate a sentence containing a quantified NP into logical notation, the quantifier always comes at the beginning of the proposition which it takes scope over, even
+when the quantified NP is functioning as direct object, oblique argument, etc.
+Some examples are presented in (30). Note that indefinite NPs are often translated as existential quantifiers, as illustrated in (30b–c).
+(30)
+
+a. John loves all girls.
+∀x[GIRL(x) → LOVE(j,x)]
+b. Susan has married a cowboy.
+∃x[COWBOY(x) ∧ MARRY(s,x)]
+c. Ringo lives in a yellow submarine.
+∃x[YELLOW(x) ∧ SUBMARINE(x) ∧ LIVE_IN(r,x)]
+
+The patterns of inference observed in example (2) above illustrate two basic
+principles that govern the use of quantifiers. The first principle, which is called
+universal instantiation, states that anything which is true of all members of
+a particular class is true of any specific member of that class. This is the principle
+which licenses the inference shown in (2a), repeated here as (31a). The second
+principle, which is called existential generalization, licenses the inference
+shown in (2b), repeated here as (31b).
+(31)
+
+a. All men are mortal.
+Socrates is a man.
+Therefore, Socrates is mortal.
+b. Arthur is a lawyer.
+Arthur is honest.
+Therefore, some (= at least one)
+lawyer is honest.
+
+∀x[MAN(x) → MORTAL(x)]
+MAN(s)
+MORTAL(s)
+LAWYER(a)
+HONEST(a)
+∃x[LAWYER(x) ∧ HONEST(x)]
+
+71
+
+
+4 The logic of truth
+
+4.4.2 Scope ambiguities
+When a quantifier combines with another quantifier, with negation, or with various other elements (to be discussed in Chapter 14), it can give rise to ambiguities
+of scope. In (32a) for example, one of the quantifiers must appear within the
+scope of the other, so there are two possible readings for the sentence.
+(32)
+
+a. Some man loves every woman.
+i. ∃x[MAN(x) ∧ (∀y[WOMAN(y) → LOVE(x,y)])]
+ii. ∀y[WOMAN(y) → (∃x[MAN(x) ∧ LOVE(x,y)])]
+b. All that glitters is not gold.
+i. ∀x[GLITTER(x) → ¬GOLD(x)]
+ii. ¬∀x[GLITTER(x) → GOLD(x)]
+
+The quantifier that appears farthest to the left in the formula gets a wide scope
+interpretation, meaning that it takes logical priority; the one which is embedded
+within the scope of the first quantifier gets a narrow scope interpretation. So
+the first reading for (32a) says that there exists some specific man who loves
+every woman. The second reading for (32a) says that for any woman you choose
+within the universe of discourse, there exists some man who loves her. Try to
+provide similar paraphrases for the two readings of (32b). Then try to verify that
+these sentences involve real ambiguities by finding contexts for each sentence
+where one reading would be true while the other is false.
+
+4.5 Conclusion
+In this chapter we mentioned some of the motivations for using formal logic
+as a semantic metalanguage. We discussed the notion of valid inference, and
+showed that valid patterns of reasoning guarantee a true conclusion only when
+the premises are true. We then showed how propositional logic accounts for
+certain kinds of inferences, namely those which are determined by the meanings of the logical operators ‘and’, ‘or’, ‘not’, and ‘if’. In this way propositional
+logic helps to explain certain kinds of tautology and contradiction, as well as certain types of meaning relations between sentences (entailment, paraphrase, etc.),
+namely those which arise due to the logical structure of the sentences involved.
+Finally we gave a brief introduction to predicate logic, which allows us to represent the meanings of the propositions, and an even brief introduction to the use
+of quantifiers, which will be the topic of Chapter 14.
+
+72
+
+
+4.5 Conclusion
+Our emphasis in this chapter was on translating sentences of English (or some
+other object language) into logical notation. In Unit IV we will discuss how we
+can give an interpretation for these propositions in terms of set theory, and how
+this helps us understand the compositional nature of sentence meanings.
+
+Further reading
+Good, brief introductions to propositional and predicate logic are provided
+in Allwood et al. (1977: chapters 4–5) and Kearns (2000: chapter 2). More
+detailed introductions are provided in J. N. Martin (1987) and Gamut (1991a).a
+a L. T. F. Gamut is a collective pen-name for the Dutch logicians Johan van Benthem,
+
+Jeroen Groenendijk, Dick de Jongh, Martin Stokhof and Henk Verkuyl.
+
+Discussion exercises
+A. Create a truth table to prove each of the following tautologies:
+a. Law of Double Negation: ¬(¬p) ↔ p
+b. Law of Contradiction: ¬(p ∧ ¬p)
+c. Modus Tollens: [(p → q) ∧ ¬q] → ¬p
+B. Construct syllogisms, using English sentences, to illustrate each of
+the following patterns of inference:
+a. Modus Ponens: [(p → q) ∧ p] → q
+b. Modus Tollens: [(p → q) ∧ ¬q] → ¬p
+
+73
+
+
+4 The logic of truth
+
+c. Hypothetical Syllogism: [(p → q) ∧ (q → r)] → (p → r)
+d. Disjunctive Syllogism: [(p ∨ q) ∧ ¬p] → q
+C. Translate the following sentences into logical notation:
+a. All unicorns are herbivores.
+b. No philosophers admire Nietzsche.
+c. Some green apples are edible.
+d. Bill feeds all stray cats.
+
+Homework exercises
+A. Using truth tables. Arthur has been selected to be a juror in a case
+which has generated a lot of local publicity. He is asked to promise not
+to read the newspaper or watch television until the trial is finished. There
+are two different ways in which he can make this commitment:
+(1)
+
+a. I will not read the newspaper or watch television until the trial
+is finished.
+b. I will not read the newspaper and I will not watch television
+until the trial is finished.
+
+Construct truth tables for these two sentences to show why they are
+logically equivalent. You may omit the adverbial clause (until the trial is
+finished) from your table. (Hint: Let p stand for I will read the newspaper
+and q stand for I will watch television. Assume the following translation
+for sentence (a): ¬(p ∨ q). Construct a truth table for this proposition, and
+
+74
+
+
+4.5 Conclusion
+
+a second truth table for sentence (b). If the right-most column of the two
+tables is identical, that means that the two propositions must have the
+same truth value under any circumstances.)
+(1′)
+
+a.
+
+p
+
+b.
+
+p
+
+q
+
+p∨q
+
+¬(p ∨ q)
+
+q
+
+B. Translate the following sentences into logical notation:
+a. All famous linguists quote Chomsky.
+b. David tutors some struggling students.
+c. No president was Buddhist or Hindu.
+d. Alice and Betty married Charlie and David, respectively.
+
+75
+
+
+
+Unit II
+
+Word meanings
+
+
