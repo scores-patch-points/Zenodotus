@@ -20,7 +20,7 @@ are not mistaken for empty documents.
 |---|---|---|---|
 | 1. Literature | 6 | ✅ 43 complete works | 23 via Gutenberg + 20 via GITenberg (War and Peace, Ulysses, Jane Eyre, Crime and Punishment, Federalist Papers, Wealth of Nations …) |
 | 2. Encyclopedic | 4 | ✅ 54 articles | Wikipedia + 1911 Britannica |
-| 3. OER/Textbooks | 8 | ⬜ | No bulk APIs available |
+| 3. OER/Textbooks | 8 | ⚠️ 2 books (37 chapter documents), pilot | eCampusOntario Open Library, openly licensed titles only, each batch approved by the owner: *Essentials of Linguistics* (CC BY-SA 4.0) and *Analyzing Meaning* (CC BY 4.0). See `03-textbooks/ATTRIBUTION.md`. No bulk pull without asking eCampusOntario first |
 | 4. Pre-aggregated | 2 | ⬜ | Common Pile/RedPajama require local HF datasets |
 | 5. Academic papers | 4 | ✅ 94 book chapters + **97 NTRS white papers** | arXiv/PLOS abstracts removed (under the floor); replaced with open-licensed monographs + NASA technical reports — see below |
 | 6. Government/Legal | 6 | ✅ **965 documents** | 449 statutes from 28 jurisdictions, 516 UDHR translations (all re-read for reading-pipeline blind spots — see POLICIES.md LP8). The 255 CIA World Factbook profiles were **removed 2026-10-08** (user direction) to begin balancing the corpus's empire-POV weight — see `manifests/retired-factbook.json` and GREAT-SCROLL.md |
