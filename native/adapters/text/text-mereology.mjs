@@ -283,6 +283,17 @@ export function mereologyBuilder(text, { address = null } = {}) {
         const m = rowById.get(v.head), mk = m ? ofKids(m) : [], ctl = mk.find((c) => /^(obj|iobj)$/.test(c.deprel ?? "")) ?? mk.find((c) => /^nsubj(:|$)/.test(c.deprel ?? "") && !/pass/.test(c.deprel ?? ""));   // regex-ok: dependency labels
         if (ctl && ctl.id !== v.id) put("kartṛ", ctl);
       }
+      const marks = (x) => String(x?.feats ?? "").split("|"), noSubject = !ofKids(v).some((c) => ["nsubj", "csubj", "expl"].includes(String(c.deprel ?? "").split(":")[0]));
+      // a passive participle after a noun ("the region ASSIGNED to him") says what was done to that noun
+      if (v.upos === "VERB" && v.deprel === "acl" && noSubject && marks(v).includes("VerbForm=Part") && (marks(v).includes("Voice=Pass") || marks(v).includes("Tense=Past")) && !(roles["karman"] ?? []).length && !ofKids(v).some((c) => c.deprel === "aux")) {
+        const h = rowById.get(v.head); if (h && ["NOUN", "PROPN", "PRON"].includes(h.upos)) put("karman", h);
+      }
+      // "America was the FIRST to give it": whoever was the first is who gives. Licensed by the parse's own mark on that word (ordinal or superlative) and by the verb having its own object;
+      // "the hardest to translate" has no object of its own, and its subject is what gets translated, so nothing is claimed there.
+      if (v.upos === "VERB" && noSubject && !(roles["kartṛ"] ?? []).length && (roles["karman"] ?? []).length && ofKids(v).some((c) => c.deprel === "mark" && c.upos === "PART")) {
+        const h = rowById.get(v.head), hk = h ? ofKids(h) : [], first = h && (marks(h).includes("NumType=Ord") || marks(h).includes("Degree=Sup")) && hk.some((c) => c.deprel === "cop");
+        const s = first ? hk.find((c) => c.deprel === "nsubj") : null; if (s) put("kartṛ", s);
+      }
       if (!Object.keys(roles).length && v !== root) continue;
       const passive = (kids.get(v.id) ?? []).some((c) => c.deprel === "aux:pass" || c.deprel === "nsubj:pass");
       frames.push({ node: nodeOf(v), kriya: v.lemma ?? v.form, sentence: sentence.id, ...(passive ? { voice: "passive" } : {}), roles });
