@@ -6,7 +6,7 @@ import { relate } from "./relations.mjs";
 import { structureRoot } from "./charter.mjs";
 import { CORPUS } from "./build.mjs";
 import { countsOf, deriveStructure, runConvergence, margins, GRID } from "./convergence.mjs";
-import { ProvenanceLedger } from "../../../penelope/organs/generation/provenance.mjs";
+import { ProvenanceLedger } from "./vendor/provenance.mjs";
 
 const manifest = freezeManifest();
 const ledger = new ProvenanceLedger({ artifact: ARTIFACT }); ingest(ledger, manifest); mintReferents(ledger, { setRoot: manifest.root }); relate(ledger, { corpus: CORPUS });
