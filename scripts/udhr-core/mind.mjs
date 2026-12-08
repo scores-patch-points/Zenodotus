@@ -4,7 +4,7 @@
 // What is refuted = epochs on penelope's record that came out refuted (none so far). Variants stay beside the referents.
 import { structureOf, structureRoot } from "./charter.mjs";
 import { witnesses } from "./relations.mjs";
-import { renderJudgment } from "../../../penelope/organs/hyperlexicon-record.mjs";
+import { renderJudgment } from "./vendor/hyperlexicon-record.mjs";
 
 export function mindAt(ledger, { cursor = ledger.events.length, epochs = [] } = {}) {
   const view = { events: ledger.events.slice(0, cursor), sources: ledger.sources };

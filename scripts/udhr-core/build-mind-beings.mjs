@@ -17,7 +17,7 @@ import { createHash } from "node:crypto";
 import { hearingFor, readUnits, UNITS } from "./read-beings.mjs";
 import { loadLedger, LOG, CORPUS } from "./build.mjs";
 import { makeModel } from "./surprise.mjs";
-import { dmdWindow } from "../../../khora/native/kernel/activation.js";
+import { dmdWindow } from "../../native/kernel/activation.js";
 import * as E from "./eotm.mjs";
 
 export const DOMAIN = E.domainOf("udhr-core/beings");
