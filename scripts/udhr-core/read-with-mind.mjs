@@ -18,7 +18,7 @@ import { loadMind } from "./mind-priors.mjs";
 import { modelOf, scoreTokens, tokensOf } from "./ring1.mjs";
 import { isUnknownWord } from "./read-beings.mjs";
 import { sniff } from "./sniff.mjs";
-const K = new URL("../../../khora/native/", import.meta.url).pathname;
+const K = new URL("../../native/", import.meta.url).pathname;
 const { heardNominals } = await import(K + "adapters/text/heard-nominals.js");
 const argv = process.argv.slice(2), [stem, sniffFile, textFile] = argv, opt = (k, d) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : d; };
 if (!textFile) throw new Error("usage: node read-with-mind.mjs <udhr-stem> <sniff-model.json> <text file> [--max N] [--log path] [--out path]");
