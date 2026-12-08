@@ -19,11 +19,14 @@ jobs:
             scripts
             native
             06-government-legal/un-udhr
+            derived-priors/reader-held-back
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: sibling repository (public), beside this checkout
         run: cd "$GITHUB_WORKSPACE/.." && git clone --depth 1 https://github.com/scores-patch-points/mnemosyne.git mnemosyne
+      - name: the first stage of the reader, beside this checkout (native/ re-exports it)
+        run: cd "$GITHUB_WORKSPACE/.." && git clone --depth 1 https://github.com/scores-patch-points/Panini.git Panini
       - name: rebuild the event log from the frozen editions
         run: cd scripts/udhr-core && node all.mjs
       - name: tests
