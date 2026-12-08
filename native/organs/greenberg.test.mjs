@@ -159,7 +159,7 @@ test("real material: arithmetic.js WORD_OPS are English word patterns", () => {
 });
 
 test("real material: eotFromText hard-wires the English codec", () => {
-  const src = readFileSync(join(here, "../adapters/text/english-parser.js"), "utf8");
+  const src = readFileSync(join(here, "../../../Panini/reader/adapters/text/english-parser.js"), "utf8");
   const hits = scanEnglishCodecDefault(src, "english-parser.js").filter((f) => /toEot\(/.test(f.excerpt));
   assert.ok(hits.some((f) => f.form === "literal"));
 });

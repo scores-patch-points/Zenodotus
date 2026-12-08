@@ -5,7 +5,7 @@
 // (4) every alias carries its giver, its scheme and the time it was declared, and the table its build time.
 import test from "node:test"; import assert from "node:assert/strict"; import fs from "node:fs"; import os from "node:os"; import path from "node:path";
 const PRI = process.env.KHORA_PRIORS_DIR ?? path.join(os.homedir(), "Documents", "janus", "priors"); const HAVE = fs.existsSync(path.join(PRI, "pos-eng.json")); if (HAVE) process.env.KHORA_PRIORS_DIR ??= PRI;
-const TABLE = JSON.parse(fs.readFileSync(new URL("../priors-shipped/language-aliases.json", import.meta.url), "utf8"));
+const TABLE = JSON.parse(fs.readFileSync(new URL("../../../Panini/reader/priors-shipped/language-aliases.json", import.meta.url), "utf8"));
 test("1. labels the registry missed reach their stem through an alias", { skip: !HAVE }, async () => {
   const g = await import("../the-fold/language-grammar.js");
   for (const [label, stem] of [["af", "afr"], ["fre", "fra"], ["dut", "nld"], ["ca", "cat"], ["German (original)", "deu"], ["zh (Classical Chinese)", "lzh"]]) {
