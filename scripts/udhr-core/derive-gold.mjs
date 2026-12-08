@@ -1,6 +1,6 @@
 // udhr-core/derive-gold.mjs — steps 1, 2 and 4 of PLAN-GOLD-SPANS.md.
 // Derive tight sub-paragraph byte spans for the hand-adjudicated propositions from the surface strings the annotators
-// already wrote (end1 / label / end2) and the golden `anchor` phrase. Nothing under Zenodotus/ or janus/ is edited; the
+// already wrote (end1 / label / end2) and the golden `anchor` phrase. None of the inputs is edited; the
 // output is a sidecar. Rules come from reading the residue by hand (see PLAN-GOLD-SPANS.md, "Lessons"):
 //   relation = SET of ranges (ordered tokens with gaps), anchor first for repeats, `resolved` subjects are LINKS not
 //   surfaces, bracketed `[xx]` tags are IMPLICIT, the window grows to the preceding block when the gold says so.
@@ -9,7 +9,7 @@ import { createHash } from "node:crypto";
 import { blocksOf } from "./segment.mjs";
 
 export const CORPUS = new URL("../../06-government-legal/un-udhr/", import.meta.url);
-export const PRIORS = new URL("../../../janus/priors/", import.meta.url);
+export const PRIORS = new URL("./gold/golden/", import.meta.url);   // frozen copies of janus priors/udhr*.golden.json at 94b7655^ (janus dropped priors/); hashes pinned in gold/inputs.json
 export const OUT = new URL("./gold/", import.meta.url);
 export const EDITIONS = { eng: "udhr.golden.json", spa: "udhr-spa.golden.json", arb: "udhr-arb.golden.json", cmn_hans: "udhr-cmn_hans.golden.json", swh: "udhr-swh.golden.json" };
 export const SCHEMA = "UDHRGoldSpans@1";
