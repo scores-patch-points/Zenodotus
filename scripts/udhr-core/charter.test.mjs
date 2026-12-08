@@ -4,10 +4,10 @@ import { freezeManifest, ingest, ARTIFACT, CORPUS } from "./build.mjs";
 import { mintReferents } from "./referents.mjs";
 import { relate } from "./relations.mjs";
 import { structureRoot, charterOf, bindHyperlexicon, fileRoot, structureOf } from "./charter.mjs";
-import { ProvenanceLedger } from "../../../penelope/organs/generation/provenance.mjs";
-import { isValidCharter, defaultCharter } from "../../../khora/native/organs/charter.js";
-import { licenseStanding } from "../../../khora/native/kernel/hyperlexicon.js";
-import { resolveForeclosingKind } from "../../../khora/native/kernel/foreclosing-kinds.js";
+import { ProvenanceLedger } from "./vendor/provenance.mjs";
+import { isValidCharter, defaultCharter } from "../../native/organs/charter.js";
+import { licenseStanding } from "../../native/kernel/hyperlexicon.js";
+import { resolveForeclosingKind } from "../../native/kernel/foreclosing-kinds.js";
 
 const full = freezeManifest();
 function build(manifest) {

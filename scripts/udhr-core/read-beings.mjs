@@ -5,7 +5,7 @@
 //   nn       each unit's NEAREST NEIGHBOUR by Jaccard overlap of its being set: a rank, so no number is typed in and text length cancels
 // Priors are the caller's; a language with no POS prior is a typed gap ("the gate that cannot run must not guess").
 import { readFileSync, existsSync } from "node:fs";
-const K = new URL("../../../khora/native/", import.meta.url).pathname;
+const K = new URL("../../native/", import.meta.url).pathname;
 const PRIORS = new URL("../../../janus/priors/", import.meta.url).pathname;
 const { heardNominals } = await import(K + "adapters/text/heard-nominals.js");
 const { makeEar } = await import(K + "adapters/text/ear.js");

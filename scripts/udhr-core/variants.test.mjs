@@ -4,7 +4,7 @@ import { freezeManifest, ingest, loadLedger, ARTIFACT, CORPUS } from "./build.mj
 import { mintReferents } from "./referents.mjs";
 import { fileVariants, classify } from "./variants.mjs";
 import { structureRoot } from "./charter.mjs";
-import { ProvenanceLedger } from "../../../penelope/organs/generation/provenance.mjs";
+import { ProvenanceLedger } from "./vendor/provenance.mjs";
 
 const manifest = freezeManifest();
 const ledger = new ProvenanceLedger({ artifact: ARTIFACT }); ingest(ledger, manifest); mintReferents(ledger, { setRoot: manifest.root });
