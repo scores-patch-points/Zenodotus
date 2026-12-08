@@ -265,3 +265,9 @@ files changed since the last record: native/reading.js, native/the-fold/pharos-g
 
 ## 2026-12-07: reading.js: rowsOfWithPaniniRoles downloads the Wiktionary pack where it is missing (ensurePack); the chat's definition lookups read the pack, not the Wiktionary API. Gold metrics NOT re-measured: with FOLD_READER unset, readDocument(language en, lexicon off, rows on) at ab6284a0 and with this change on the same 30 passages (779 parsed sentences, exploratory, all of priors-v1) differs in 0 passages once timing and checkout path are removed. SEPARATE FINDING (measured at cd85329): all 30 passages read differently with all of priors-v1 than with the core set, so a reading depends on which priors are installed. The layered reader of 9aaa385 was run with Stanza on 30 passages (exploratory) but no gold score was taken.
 files changed since the last record: native/reading.js
+
+## 2026-12-07: pharos-gate.mjs gains readerCorrections(), a read of the logged parse corrections for the trainer export (native/scripts/reader-corrections.mjs). No line of the file is removed or changed and no reading path calls it. Metrics NOT re-measured.
+files changed since the last record: native/the-fold/pharos-gate.mjs
+
+## 2026-12-08: merged main a770634 into the passive-role branch (PR 58). pharos-gate.mjs gains readerCorrections() beside main's content; karaka-map.mjs (not a recorded file) lets voice decide a passive's role in karakaOf. Gold metrics NOT re-measured (the GUM gold file is not on this machine). By the import graph no reading path calls either new behaviour: readerCorrections() is read only by scripts/reader-corrections.mjs, and karakaOf only by row-recovery.js, which only its test imports.
+files changed since the last record: native/the-fold/pharos-gate.mjs
