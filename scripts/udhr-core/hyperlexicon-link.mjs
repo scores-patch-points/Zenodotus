@@ -8,7 +8,7 @@
 //              becomes given only through a charter binding, never through the number of languages that agree.
 // This is MY mapping (rows keyed by the units' referents), the first one that is defined enough to test; khora has no composition semantics for it.
 import { createHash } from "node:crypto";
-import { createHyperlexicon, admitHyperlexiconCandidates, giveHyperlexiconAffordance } from "../../../khora/native/kernel/hyperlexicon.js";
+import { createHyperlexicon, admitHyperlexiconCandidates, giveHyperlexiconAffordance } from "../../native/kernel/hyperlexicon.js";
 import { STATED, CANDIDATES } from "./relations.mjs";
 import { modalNN, mutualPairs } from "./build-mind-beings.mjs";
 import { makeCarryModel } from "./surprise.mjs";

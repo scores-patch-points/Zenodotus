@@ -1,6 +1,6 @@
 import { loadOrgans } from "../eot-digest.mjs";
 import { readFileSync } from "node:fs";
-const K = new URL("../../../khora/native/", import.meta.url).pathname;
+const K = new URL("../../native/", import.meta.url).pathname;
 const o = await loadOrgans();
 const { makeRelationReader } = await import(K + "organs/hypergraph.js");
 const { relationPriorOptionsFor, RELATION_PRIORS_BY_LANG } = await import(K + "adapters/text/relation-priors-i18n.js");
