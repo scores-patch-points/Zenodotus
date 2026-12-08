@@ -2,7 +2,7 @@
 //   node eval/language-gate-short/codec-learn-run.mjs [--out file]    EXPLORATORY, one run, 500 pairs per topic at most, nothing downloaded beyond those queries; independent givers only CHECK the result.
 import fs from "node:fs";
 const ROOT = new URL("../../../", import.meta.url).pathname, outI = process.argv.indexOf("--out");
-const L = await import(ROOT + "native/chat/codec-learn.mjs"), { priorJson } = await import(ROOT + "native/the-fold/prior-source.mjs");
+const L = await import(ROOT + "../the-fold/chat/codec-learn.mjs"), { priorJson } = await import(ROOT + "native/the-fold/prior-source.mjs");
 const elements = priorJson("notation-chem_smiles-elements.json"), symbolSet = new Set(Array.isArray(elements?.symbols) ? elements.symbols : Object.keys(elements?.symbols ?? {}));
 const icu = new Intl.DisplayNames(["en"], { type: "language" });
 const GIVERS = { "element symbol": symbolSet.size ? { name: "janus's chem element prior (PubChem periodic table): is the learned symbol a real element symbol", check: (p) => symbolSet.has(p.b) } : null,

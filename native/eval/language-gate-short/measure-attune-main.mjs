@@ -2,7 +2,7 @@
 //   node native/eval/language-gate-short/measure-attune-main.mjs      (FOLD_UD_CODECS names the codec cache: with or without karaka-<code>.json)
 import fs from "node:fs";
 const HERE = new URL(".", import.meta.url).pathname;
-const { makeLangThread } = await import("../../chat/thread-lang.mjs");
+const { makeLangThread } = await import("../../../../the-fold/chat/thread-lang.mjs");
 const bare = (s) => String(s ?? "").trim().toLowerCase().replace(/[.!¡¿?]+$/g, "").replace(/^[¡¿]+/g, "");   // regex-ok: sentence punctuation at the ends of a reply, not a reading of language
 const total = { right: 0, wrong: 0, gap: 0 };
 for (const lang of ["spa", "fra", "ita"]) {

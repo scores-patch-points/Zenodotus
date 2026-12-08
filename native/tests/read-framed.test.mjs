@@ -3,8 +3,8 @@
 import test from "node:test"; import assert from "node:assert/strict";
 let readFramed = null, why = null, ingestDocument = null, mkThread = null;
 try {
-  ({ readFramed } = await import("../the-fold/read-framed.mjs")); ({ ingestDocument } = await import("../chat/ingest.mjs"));
-  const { makeThread } = await import("../chat/thread.mjs"); mkThread = () => makeThread({ hl: "http://127.0.0.1:1", know: null, codeRouter: null, now: () => new Date("2026-11-26T10:00:00") });
+  ({ readFramed } = await import("../the-fold/read-framed.mjs")); ({ ingestDocument } = await import("../../../the-fold/chat/ingest.mjs"));
+  const { makeThread } = await import("../../../the-fold/chat/thread.mjs"); mkThread = () => makeThread({ hl: "http://127.0.0.1:1", know: null, codeRouter: null, now: () => new Date("2026-11-26T10:00:00") });
   await readFramed("Mr. Bennet made no answer. ".repeat(10), { language: "eng" });
 } catch (e) { why = String(e?.message ?? e).slice(0, 140); readFramed = null; }
 const T = { skip: readFramed ? false : `no canonical reader here: ${why}` };
