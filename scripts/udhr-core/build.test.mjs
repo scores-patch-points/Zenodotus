@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { freezeManifest, ingest, loadLedger, ARTIFACT } from "./build.mjs";
-import { ProvenanceLedger } from "../../../penelope/organs/generation/provenance.mjs";
+import { ProvenanceLedger } from "./vendor/provenance.mjs";
 
 const manifest = freezeManifest();
 

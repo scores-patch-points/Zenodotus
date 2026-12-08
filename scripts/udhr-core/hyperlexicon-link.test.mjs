@@ -4,8 +4,8 @@ import { readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import * as E from "./eotm.mjs";
 import { baseTable, withPairs, tableRoot, replayHyperlexicon, unitKey } from "./hyperlexicon-link.mjs";
-import { licenseStanding } from "../../../khora/native/kernel/hyperlexicon.js";
-import { defaultCharter } from "../../../khora/native/organs/charter.js";
+import { licenseStanding } from "../../native/kernel/hyperlexicon.js";
+import { defaultCharter } from "../../native/organs/charter.js";
 
 const ROOT = "18aa32ed202156bb6132c954091dfb5c";
 const nnWith = (pairs) => { const nn = new Array(31).fill(-1); for (const [u, v] of pairs) { nn[u] = v; nn[v] = u; } return nn; };
