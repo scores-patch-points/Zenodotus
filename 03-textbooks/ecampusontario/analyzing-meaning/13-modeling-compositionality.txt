@@ -1,0 +1,1103 @@
+Analyzing Meaning: An Introduction to Semantics and Pragmatics — 13-modeling-compositionality
+Author: Paul R. Kroeger
+Source: eCampusOntario Open Library, https://openlibrary.ecampusontario.ca/item-details/?id=f0794769-b6f0-4218-8781-fd002e6aa038
+Rights: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+
+13 Modeling compositionality
+13.1 Introduction
+We have said that one of the most important goals of semantic theory is to understand the compositional nature of meaning, i.e., the knowledge which allows
+speakers to correctly predict how word meanings will combine in complex expressions. One way of exploring this topic is to construct formal rule systems
+which model the abilities of speakers in this respect.
+Just as syntacticians try to construct rule systems which replicate the judgments of native speakers about the grammaticality of sentences, semanticists try
+to construct rule systems which replicate the ability of speakers to identify the
+denotation of an expression in a particular context of use, and in particular, to
+determine the truth values of sentences in a given context. A crucial step in
+this kind of analysis is to describe the situation under discussion in very explicit
+terms, so that predictions about denotations can be easily checked. The explicit
+description of a situation is called a model, so this general approach to semantics
+is often referred to as Model Theory.1
+This chapter provides a very brief introduction to the Model Theory approach
+to the study of compositionality. This approach, which has proven to be remarkably productive, involves stating rules of semantic interpretation for the constituents that are formed by productive syntactic processes. We mentioned two
+such processes in Chapter 12: the combination of subject NP with VP, and the
+combination of modifying adjective with head noun. In this chapter we will
+provide a bit more detail about how we might formulate the rules of semantic
+interpretation for these and other constituents.
+Our goal in this chapter is not to provide detailed explanation of the Model
+Theory approach, but merely to give a glimpse of how it works and some sense
+of what the goals are. This will provide helpful context for our discussion in
+future chapters of topics such as quantifiers, modality, tense, etc.
+1 A model can also be defined an interpretation under which a given sentence or set of sentences
+
+is true (Hodges 2013). But by spelling out the denotations of the basic expressions used in the
+sentence(s) under discussion, the model also specifies the relevant facts about a particular
+situation.
+
+
+13 Modeling compositionality
+§13.2 provides a brief description of the rationale behind this approach. In §13.3
+we introduce some basic terms and concepts for describing sets and relations between sets, because our rules of interpretation will be stated in terms of set relations. §13.4 introduces the formal notation that is used for specifying a model, in
+the sense defined above, and §13.5 gives some examples of how rules of semantic
+interpretation might be stated for several types of syntactic constituents. The
+overarching goal of all these steps is to account for the ability of native speakers
+to determine whether the proposition expressed by a given sentence is true or
+false in some particular context. This, you will recall, has been our benchmark
+for the analysis of sentence meanings.
+
+13.2 Why a model might be useful
+Language is a very complex system. In earlier chapters we have studied a variety
+of factors that affect how hearers will interpret the meanings of sentences: lexical ambiguity, vagueness, figurative and other coerced senses, implicatures and
+other pragmatic inferences, knowledge about the world, etc. In order to make
+progress in understanding how compositionality works, the Model Theory approach attempts to isolate the rules for combining word meanings from these
+other complicating factors. This same basic strategy is adopted in many other
+fields of research as well. For example, if medical researchers are investigating
+genetic factors which may contribute to heart disease or diabetes, they will do
+everything possible to control for other contributing factors such as diet, age,
+exercise, lifestyle, environmental factors, etc. The specification of a test situation
+in terms of an explicit model, as illustrated below, within which the rule system
+can be tested, is a way of controlling for lexical ambiguity, vagueness, incomplete
+knowledge about the world, etc.
+A model must specify two things: first, the set of all individual entities in the
+situation; and second, the denotations of the basic vocabulary items of the language, at least those that occur in the expressions being analyzed. This would include words which function as predicates (verbs, adjectives, and common nouns),
+and proper names, but not non-denoting words like not, and, if, etc. Our semantic
+analysis can then be stated in terms of rules of interpretation, which will specify
+the denotation of complex expressions formed by combining these vocabulary
+items according to the syntactic rules of the language.
+As a preliminary example, imagine a very simple situation which contains just
+three individuals: King Henry VIII, Anne Boleyn, and Thomas More. Our model
+of this situation would include the listing of these individuals, plus the deno-
+
+230
+
+
+13.2 Why a model might be useful
+tation sets for the content words available for use. Let us begin with a limited
+vocabulary consisting of just three proper names (Henry, Anne, and Thomas) plus
+three predicate words: snore, man, and woman. The denotation set for man would
+include Henry VIII and Thomas More. The denotation set for woman would include just Anne Boleyn. Let’s assume that King Henry VIII is the only person in
+this situation who snores; then he would be the only member of the denotation
+set for snore. The denotation of the proper name Thomas would be the individual
+Thomas More, etc.
+In Chapter 12 we stated a rule of interpretation for simple sentences: the proposition expressed by a (declarative) sentence will be true if and only if the referent
+of the subject NP is a member of the denotation set of the VP. We can use this
+rule to evaluate sentence (1a) relative to the situation described by the model we
+have just constructed. The rule says that the sentence will be true if and only if
+the individual named Henry (i.e., King Henry VIII) is a member of the denotation
+set of snore. Since this is true in our model, the sentence is true relative to this
+model. The same rule of interpretation allows us to determine that sentence (1b)
+is false relative to this model. In Chapter 14 we will discuss additional rules that
+will allow us to evaluate (1c), which is false relative to this model, and (1d), which
+is true relative to this model.
+(1)
+
+a. Henry snores.
+b. Anne snores.
+c. All men snore.
+d. No women snore.
+
+Notice that this approach seeks to provide an account for compositional meaning, but not for the meanings (i.e., senses) of individual content words. In other
+words, Model Theory does not try to represent the process by which speakers
+of English determine that King Henry VIII would be referred to as a man and
+Anne Boleyn would be referred to as a woman, etc. We simply start with a model
+which specifies the denotation sets for content words. In adopting this approach,
+we are not denying the important role that word senses play in our use of language, or treating word meanings as a trivial issue that can be taken for granted.
+In fact, accounting for word meanings is a very complex and difficult undertaking, as our earlier discussions of the issue have demonstrated. Rather, the Model
+Theory approach assumes that it is possible to make progress in understanding
+compositionality without solving all of the difficult questions surrounding word
+meanings; and this strategy has proven to be extremely successful and productive.
+
+231
+
+
+13 Modeling compositionality
+As we have already hinted, the rules of interpretation which we formulate will
+be stated in terms of set membership and relations between sets. For that reason,
+before we proceed with our discussion of compositionality, we need to introduce
+some of the basic terminology and notation used for speaking about sets.
+
+13.3 Basic concepts in set theory
+A set (in the mathematical sense) is a clearly-defined collection of things. We use
+braces, or “curly brackets”, to represent sets. So, for example, the denotation set
+of the word man in the simple model described above could be written as shown
+in (2a). This is a set which contains two elements, or members, both of which are
+men. If we focus on denotation sets of content words, the members of a set will
+normally all be the same kind of thing, as in (2a). For sets in general, however,
+this does not have to be the case. The set defined in (2b) contains four members
+which are very different from each other; but this is still a well-defined set.
+(2)
+
+a. {King Henry VIII, Thomas More}
+√
+b. {Orwell’s novel 1984, Noam Chomsky, 2, Sally McConnell-Ginet’s
+breakfast muffin on 4-Sept-1988}2
+
+The identity of a set is defined by its membership. If two sets have the same
+members, they are in fact the same set. When we list the members of a set, the
+order in which the members are listed is irrelevant; so all of the orderings shown
+in (3) describe the same set:
+(3)
+
+{a,b,c} = {b,a,c} = {c,a,b} = {a,b,c,b,a}, etc.
+
+We use the Greek letter epsilon to indicate that a certain element belongs to
+a given set. The formula “x ∈ B” can be read as: “x is a member (or element) of
+set B”. This would be true, for example, if B = {x,y,z}; but false if B = {w,y,z}. The
+formula “x < B” means that x is not a member of set B.
+It is possible for a set to have an infinite number of members. Examples of such
+sets include the set of all integers; the set of all rational numbers (i.e., quotients
+of integers); the set of all finite strings of letters of the Roman alphabet; the set
+of all finite strings of words found in the Oxford English Dictionary; and the set
+of all real numbers. (The membership of this last set turns out to be a higher
+order of infinity than that of the other sets just mentioned; but that topic will
+not concern us here.)
+2 This example is taken from Cherchia & McConnell-Ginet (1990: 431).
+
+232
+
+
+13.3 Basic concepts in set theory
+It is possible for a set to have no members. In fact, there is exactly one set
+of this kind, and it is called the empty set (often symbolized as “∅”). The fact
+that there can be only one empty set follows from the principle that a set is
+defined by its membership. (If there were two sets, A and B, both of which had
+no members, then they would contain exactly the same members; and so by the
+principle stated above, they would be the same set.)
+A set is distinct from any of its members. A set containing just one element is a
+different thing from the element itself. For example, the set consisting of a single
+individual, e.g. {Paul Kroeger}, is not the same thing as the individual himself.
+{Paul Kroeger} is an abstract concept, but Paul Kroeger is (at the time of writing)
+a living, breathing human being. To take another example, the empty set is not
+the same as nothing; it is a set that contains nothing. And the set containing the
+empty set is not itself empty; it has exactly one member, namely the empty set:
+(4) {∅} ≠ ∅
+The cardinality of a set is the number of members or elements which belong
+to that set. For example, the cardinality of the set {a,b,c} is 3, because it has three
+members. We use the symbol |B| to refer to the cardinality of set B; so |{a,b,c}| =
+3. Some further examples are given below:
+(5) |{a,b,c,d,f}| = 5
+|∅| = 0
+|{∅}| = 1
+In order for a given collection of things to be a well-defined set, it must be
+possible to determine precisely what is and is not a member of the set. For example, the phrase the set of all sets that do not contain themselves does not identify a
+well-defined set. This is because its membership cannot be precisely determined.
+In fact, the proposed definition of the set gives rise to a paradox. Suppose that
+such a set exists. Does this set contain itself? If so, then it is not a “set that does
+not contain itself” and so should not be a member of the set. But if it is not a
+member of the set, then it does not contain itself, and so it must belong to the
+set.3
+The membership of a set can be specified either by listing its members, as in (2–
+3), or by stating a rule of membership (e.g., the set of all female British monarchs,
+3 This puzzle is a version of “Russell’s paradox”, which Bertrand Russell discovered in 1901 and
+
+described in a letter to Frege on June 16, 1902. Apparently it had also been noticed by Ernst
+Zermelo a few years earlier. It posed a major challenge to Frege’s work on the foundations of
+mathematics.
+
+233
+
+
+13 Modeling compositionality
+the set of all months whose name includes the letter “r”, the set of all integers, etc.). A
+general notation for defining the membership of a set is illustrated in (6), which
+is one way of describing the set of all even numbers (we will call this set E):
+‘the set of all numbers which are divisible by 2’. In this notation, the variable is
+assumed to be an element of the currently relevant universal set, or universe
+of discourse.4 The colon in this notation stands for ‘such that’. (Some authors
+use a vertical bar | instead of the colon.) If we assume that the currently relevant
+universal set is the set of all real numbers, then the set description in (6) can be
+read as: ‘the set of all real numbers x such that x/2 is an integer.’
+(6) E = {x: x2 is an integer}
+
+13.3.1 Relations and functions
+Up to this point all of our examples have involved sets of individuals: numbers,
+letters, people, etc. But we can also define sets of couples (or triples, quadruples,
+etc.) of individuals. For example, the set of all married couples who crossed the
+Atlantic ocean on the Mayflower in the autumn of 1620 is a well defined set. This
+set contained 18 members, and each member of the set was a pair of people: {Isaac
+& Mary Allerton, William & Dorothy Bradford, William & Mary Brewster, Myles
+& Rose Standish, Edward & Elizabeth Winslow, …}. Since the set is defined as a
+set of pairs, William Bradford (the first governor of the Plymouth Bay colony)
+was not himself a member of this set; but he was a member of a pair that did
+belong to the set.
+In this example, the members of each pair can be distinguished by the title
+“Mr.” vs. “Mrs.”, no matter which one is mentioned first; but this is not always the
+case. As we will see, it is often useful to define sets of pairs of things in which
+the members of each pair are distinguished by specifying the order in which
+they occur. We refer to such pairs as ordered pairs, using the notation ⟨x,y⟩ to
+represent the pair which consists of x followed by y. Unlike sets, two ordered
+pairs may have the same members but still be distinct, if those members occur in
+different orders. So ⟨x,y⟩ and ⟨y,x⟩ are two distinct ordered pairs, but {x,y} and
+{y,x} are two different ways of representing the same set.
+A set of ordered pairs is called a relation. The domain of the relation is the
+set of all the first elements of each pair and its range is the set of all the second
+elements. So, referring to the two sets defined in (7), the domain of A is the
+set {a,c,f}, while the range of A is the set {3,4,6,7}. The domain of B is the set
+{2,3,4,5,6,7}, while the range of B is the set {2,3,4,7}.
+4 See Chapter 4.
+
+234
+
+
+13.3 Basic concepts in set theory
+(7) A = {⟨a,3⟩, ⟨f,4⟩, ⟨c,6⟩, ⟨a,7⟩}
+B = {⟨2,3⟩, ⟨3,2⟩, ⟨4,7⟩, ⟨5,2⟩, ⟨6,7⟩, ⟨7,4⟩}
+A set of ordered pairs defines a mapping, or correspondence, from the domain
+onto the range. The mappings defined by sets A and B are shown in (8):
+(8)
+
+a. Set A
+a
+c
+f
+b. Set B
+2
+3
+4
+5
+6
+7
+
+3
+7
+6
+4
+3
+2
+7
+
+4
+
+A function is a relation (= a set of ordered pairs) in which each element of
+the domain is mapped to a single, unique value in the range. The relation which
+corresponds to set A above is not a function, because A contains two distinct
+ordered pairs which have the same first element (⟨a,3⟩ and ⟨a,7⟩). The relation
+which corresponds to set B is a function, even though B contains distinct ordered
+pairs which have the same second element (⟨3,2⟩ and ⟨5,2⟩; ⟨4,7⟩ and ⟨6,7⟩). What
+matters is that each member of the domain occurs in just one ordered pair.
+The function B is defined in (7) by listing all the ordered pairs which belong to it.
+Another way of defining this same function is shown in (9). The first member of
+each ordered pair is called an argument of the function, while the second member of each ordered pair is called a value. The information in (9) is equivalent to
+that in (8b), showing how the function maps each argument onto a unique value.
+The format in (9) is more convenient for stating the value which corresponds to
+a single argument, when we do not need to list the entire set.
+(9) B(2) = 3
+B(3) = 2
+B(4) = 7
+B(5) = 2
+
+235
+
+
+13 Modeling compositionality
+B(6) = 7
+B(7) = 4
+The membership of any set S can be expressed as a function which maps the
+elements of S onto the set {1,0}. In this context, 1 represents “True” and 0 represents “False”. Functions of this kind are called the characteristic functions
+(or, sometimes, “membership functions”). For example, the characteristic function of set C (members of the Beatles, as specified in 10a), is the function f1 as
+defined in (11a). The characteristic function of set D (numbers between 10 and 20,
+as specified in 10b) is the function f2 as defined in (11b). (The abbreviation “iff”
+stands for “if and only if”.)
+(10)
+
+a. C = {John, Paul, George, Ringo}
+b. D = {x: 10 < x < 20}
+
+(11)
+
+a. f1 (John) = 1
+f1 (Paul) = 1
+f1 (George) = 1
+f1 (Ringo) = 1
+in all other cases, f1 (x) = 0
+b. f2 (x) = 1 iff 10 < x < 20
+in all other cases, f2 (x) = 0
+
+13.3.2 Operations and relations on sets
+When we use set concepts and terminology as a tool for interpreting sentences,
+we will often want to say something about the relationship between two sets, or
+to combine two or more sets in certain ways to define a new set. In order for
+this to be possible, we must assume that the elements of each of the sets under
+discussion are drawn from the same universal set. This universal set is referred
+to as U.
+A very important relation which may hold between two sets is the subset
+relation, also referred to as set inclusion. We say that set A is a subset of set
+B (written “A⊆B”) if A is included in B; that is, if all the elements which are
+members of A are also members of B. We can illustrate this situation using the
+sets defined in (12). The universal set U is assumed to be the set of all integers
+between 1 and 10. By comparing the elements in set A with those in set B, we
+see that all the elements which are members of A are also members of B; so in
+this context, “A⊆B” is a true proposition. However, “B⊆A” would be false in
+
+236
+
+
+13.3 Basic concepts in set theory
+this context, because there are some members of B which are not members of A,
+namely 2, 5, and 7.
+(12) U = {1,2,3,4,5,6,7,8,9,10}
+A = {3,4,6}
+B = {2,3,4,5,6,7}
+Figure 13.1 illustrates the subset relation in the form of a diagram, where each
+oval represents one of the sets.5 Additional examples in standard set notation are
+provided in (13).
+
+B
+
+A
+A⊆B
+
+Figure 13.1: Set inclusion (the subset relation)
+
+(13)
+
+a. {a,b,c} ⊆ {a,b,c,d,f}
+b. {a,b,c} ⊈ {c,d,f}
+c. {a,b,c} ⊆ {a,b,c}
+d. ∀S (where S is a set), ∅ ⊆ S
+
+Every set is a subset of itself, because all the elements which are members of
+set A are by definition members of set A. For this reason, the proposition “A⊆A”
+will be true whenever A is a well-defined set, as illustrated in (13c). If we want
+to specify that set A is a subset of set B, but that the two sets are not equal, we
+can write “A⊂B”. This symbol means that set A is a proper subset of set B. The
+proposition “A⊂A” will be false for any set A.
+Since the elements of every set must be members of the current universal set
+U, “A⊆U” must always be true. If “U⊆A” is true, than it must be the case that
+A=U.
+The intersection of two sets, written “A∩B”, is defined as the set consisting
+of all elements which are both members of A and members of B. We can illustrate
+this situation using the sets defined in (14). By comparing the elements in set A
+with those in set B, we see that the two sets share only the following elements
+in common: 3, 4, and 6; so A∩B = {3,4,6}.
+5 This way of representing sets is called a Venn diagram.
+
+237
+
+
+13 Modeling compositionality
+(14) U = {1,2,3,4,5,6,7,8,9,10}
+A = {2,3,4,6}
+B = {3,4,5,6,7,8}
+Figure 13.2 illustrates set intersection in the form of a diagram: the ovals represent two sets, labeled A and B, while the shaded portion which is included in
+both ovals represents the intersection of the two sets (A∩B). Another example in
+standard set notation is provided in (15).
+
+B
+
+A
+
+A∩B
+
+Figure 13.2: : Set intersection
+
+(15)
+
+{a,b,c} ∩ {c,d,f} = {c}
+
+The union of two sets, written “A∪B”, is the set consisting of all elements
+which are either members of A or members of B. Returning to the sets defined in
+(14), the union of the two sets is formed by combining all the elements from both,
+which yields the following result: A∪B = {2,3,4,5,6,7,8}. Figure 13.3 illustrates
+this in the form of a diagram, and another example in standard set notation is
+provided in (16).
+
+B
+
+A
+
+A∪B
+
+Figure 13.3: Set union
+
+(16) {a,b,c} ∪ {c,d,f} = {a,b,c,d,f}
+The complement of set A, written as A or A′, is defined as the set which contains all the elements of U that are not elements of A. Some simple examples are
+
+238
+
+
+13.3 Basic concepts in set theory
+shown in (17). Here, the only elements of U which are not in A are 1 and 5, so A
+= {1,5}. Similarly, the elements of U which are not in B are 1, 2, 5, and 6; so B =
+{1,2,5,6}.
+(17) U = {1,2,3,4,5,6}
+A = {2,3,4,6}
+A = {1,5}
+B = {3,4}
+B = {1,2,5,6}
+This basic notion of complement set involves complements relative to the universal set U. It is often useful to refer to the complement of one set relative to
+some other set. The complement of A relative to B, written “B–A”, is the set consisting of all elements which are members of B but not members of A.6 Another
+way of expressing this definition is the following: B–A = B∩A. Figure 13.4 illustrates this in the form of a diagram, and several examples in standard set notation
+are provided in (18).
+
+A
+
+B
+
+B–A
+
+Figure 13.4: Set complementation
+
+(18) {a,b,c} – {b,c} = {a}
+{a,b,c,d,f} – {a,b,c,j,k,p} = {d,f}
+A–∅=A
+∅–A=∅
+U–A=A
+To summarize, we have defined three basic operations on sets (intersection,
+union, and complement or “difference”), and one relation between sets, namely
+6 This operation is sometimes referred to as “set subtraction.”
+
+239
+
+
+13 Modeling compositionality
+inclusion (the subset relation). The three operations provide ways of combining two existing sets to define a new set. It is important to note that “A∩B”,
+“A∪B”, and “B–A” are names of sets; but “A⊆B” is a proposition, a claim about
+the membership of the two sets, which could be true or false.
+More precise definitions of set intersection, union, complementation, and inclusion (the subset relation) are provided in (19). These definitions will help us
+to understand, for example, why the interpretation of an “and” statement frequently involves the intersection of two sets while the interpretation of an “or”
+statement frequently involves the union of two sets.
+(19) ∀x [x ∈ (A∩B) ↔ ((x∈A) ∧ (x∈B))]
+∀x [x ∈ (A∪B) ↔ ((x∈A) ∨ (x∈B))]
+∀x [x ∈ (A–B) ↔ ((x∈A) ∧ (x<B))]
+(A ⊆ B) ↔ ∀x [(x∈A) → (x∈B)]
+
+[intersection]
+[union]
+[complement]
+[subset]
+
+13.4 Truth relative to a model
+We have noted several times that denotations, including the denotations of referring expressions and truth values of sentences, can only be evaluated relative
+to a particular situation of use. In order to develop and test a set of interpretive
+rules, which can correctly predict the denotation of a particular expression in
+any given situation, it is important to provide very explicit descriptions for the
+test situations. As stated above, this kind of description of a situation is called a
+model, and must include two types of information: (i) the domain, i.e., the set
+of all individual entities in the situation; and (ii) the denotation sets for the basic
+vocabulary items in the expressions being analyzed.
+As a first illustration of how the system works, let us return to our simple
+situation containing just three individuals: King Henry VIII, Anne Boleyn, and
+Thomas More. Our model of this situation, which we might call Model 1, would
+provide the information listed in (20). We often use the name “U” as a convenient
+way to refer to the domain (the “universal set” of individuals). The notation JxK
+represents the denotation (or “semantic value”) of x within the current model.
+This notation can be used either for object language expressions or for logical
+formulae; so, for example, JSNOREK names the same set as JsnoresK. By convention we use small letters for logical “constants”, e.g. proper names, and capital
+letters for predicates.
+
+240
+
+
+13.4 Truth relative to a model
+(20) Model 1
+i. the set of individuals U = { King Henry VIII, Anne Boleyn, Thomas
+More }
+ii. denotations:
+JMANK = {King Henry VIII, Thomas More}
+JWOMANK = {Anne Boleyn}
+JSNOREK = {King Henry VIII}
+JaK = Anne Boleyn
+JhK = King Henry VIII
+JtK = Thomas More
+The denotation sets encode information about the current state of the world.
+For example, this model indicates that King Henry VIII is the only person in
+the current situation who snores. We can use the defined vocabulary items to
+build simple declarative sentences about the individuals in this situation, and
+then try to provide interpretations for each sentence in terms of set membership,
+as illustrated in Table 13.1. These interpretations express the truth conditions for
+each sentence. We can use them to evaluate the truth of each sentence relative
+to Model 1. For example, the sentence in Table 13.1a, Thomas More is a man, will
+be true in any situation where the individual Thomas More is a member of the
+denotation set of the word man. Since this is the case in Model 1, the sentence is
+true relative to this model.
+Table 13.1: Sentence interpretation examples
+English sentence
+a. Thomas More is a
+man.
+
+logical form
+
+interpretation
+
+MAN(t)
+
+Thomas More ∈JMANK
+
+T
+
+Anne Boleyn ∈ (JMANK∪JWOMANK )
+
+T
+
+b. Anne Boleyn is a man MAN(a) ∨ WOMAN(a)
+or a woman.
+
+truth value
+
+c. Henry VIII is a man
+who snores.
+
+MAN(h) ∧ SNORE(h)
+
+Henry VIII ∈ (JMANK∩JSNOREK )
+
+T
+
+d. All men snore.
+
+∀x[MAN(x) → SNORE(x)]
+
+JMANK⊆JSNOREK
+
+F
+
+e. No women snore.
+
+¬∃x[WOMAN(x) ∧ SNORE(x)] JWOMANK∩JSNOREK = ∅
+
+T
+
+The interpretations in Table 13.1b–e can be derived from the corresponding
+logical forms, based on the definitions of intersection, union, and subset provided in (19). For example, the or statement in Table 19b constitutes a claim that
+a certain individual (Anne Boleyn) is a member of the union of two sets, be-
+
+241
+
+
+13 Modeling compositionality
+cause the definition of A∪B involves an or statement. Once the truth conditions
+are stated in terms of set relations, we can determine the truth values for each
+sentence by inspecting the membership of the denotation sets specified in the
+model. The statement in (Table 13.1b) is true relative to Model 1 because the individual Anne Boleyn is a member of the set JWOMANK , and thus a member of
+JMANK∪JWOMANK .
+
+13.5 Rules of interpretation
+Stating the truth conditions for individual sentences like those in Table 13.1 is a
+useful first step, but does not yet replicate what speakers can do in their productive use of the language. Ultimately our goal is to provide general rules of interpretation which will predict the correct truth conditions for sentences based on
+their syntactic structure. As a further step toward this goal, let us return to the
+sentence in (21a), which we have already discussed several times.
+(21)
+
+a. King Henry VIII snores.
+b. Anne Boleyn snores.
+
+We have already stated an informal rule of interpretation for simple sentences:
+the proposition expressed by a (declarative) sentence will be true if and only if
+the referent of the subject NP is a member of the denotation set of the VP. We
+can now restate this rule in a slightly more formal manner. We will assume that
+the basic syntactic structure of the clause is [NP VP]. The semantic rule we wish
+to state operates in parallel with the syntactic rule which licenses this structure,
+as suggested in (22). (Recall that the semantic value, i.e. the denotation, of a
+sentence is its truth value.)
+(22) syntax: S → NPsubj VP
+semantics: The semantic value of a sentence is ‘true’ if the semantic
+value of the subject is a member of the set which is the semantic value of
+the VP, and ‘false’ otherwise;
+JSK = ‘true’ iff JNPsub j K∈JVPK
+Applying this rule to the sentence in (21a), we get the formula in (23). This formula says that the sentence will be true just in case King Henry VIII is a member
+of the denotation set of snores. Since this is true in our model, the sentence is true
+relative to this model. The same rule of interpretation allows us to determine that
+sentence (21b) is false relative to this model.
+
+242
+
+
+13.5 Rules of interpretation
+(23) JKing Henry VIII snoresK = ‘true’ iff JKing Henry VIIIK∈JsnoresK
+The statement in (23) can be expressed in logical notation as in (24a). This formula is a specific instance of the general rule for evaluating the truth of propositions involving a one-place predicate. This general rule, shown in (24b), states
+that the proposition P(α) is true if and only if the entity denoted by α is an element of the denotation set of P.
+(24)
+
+a. JSNORE(h)K = ‘true’ iff JhK∈JSNOREK
+b. if α refers to an entity and P is a one-place predicate,
+then JP(α)K = ‘true’ iff JαK∈JPK
+
+Let us now add a few more vocabulary items to our simple model, calling the
+new version Model 1ʹ. This revised model presumably reflects the early period of
+the marriage, ca. 1532–1533 AD, when Henry and Anne were happy and in love.
+Note also that Thomas More had fallen out of favor with the king around this
+time.
+(25) Model 1ʹ
+i. the set of individuals U = {King Henry VIII, Anne Boleyn, Thomas
+More}
+ii. denotations:
+JMANK = {King Henry VIII, Thomas More}
+JWOMANK = {Anne Boleyn}
+JSNOREK = {King Henry VIII}
+JHAPPYK = {King Henry VIII, Anne Boleyn}
+JLOVEK = { ⟨King Henry VIII, Anne Boleyn⟩, ⟨Anne Boleyn, King
+Henry VIII⟩ }
+JANGRY_ATK = { ⟨King Henry VIII, Thomas More⟩ }
+JaK = Anne Boleyn
+JhK = King Henry VIII
+JtK = Thomas More
+Model 1ʹ includes some two-place (i.e, transitive) predicates, and should allow
+us to evaluate simple transitive sentences like those in (26). The denotation set
+of a transitive predicate like LOVE or ANGRY_AT is not a set of individuals, but
+
+243
+
+
+13 Modeling compositionality
+a set of ordered pairs. Sentence (26a) expresses the proposition stated by the
+logical formula in (27a). The truth conditions for this proposition are stated in
+terms of set membership in (27b): the proposition will be true if and only if the
+ordered pair ⟨King Henry VIII, Anne Boleyn⟩ is a member of the denotation set
+of LOVE. Since this is true in Model 1ʹ, sentence (26a) is true with respect to this
+model. The formula in (27b) is an instance of the general pattern stated in (27c).
+(26)
+
+a. King Henry VIII loves Anne Boleyn.
+b. King Henry VIII is angry at Thomas More.
+
+(27)
+
+a. LOVE(h,a)
+b. JLOVE(h,a)K = ‘true’ iff ⟨JhK, JaK⟩∈JLOVEK
+c. if α, β refer to entities and P is a two-place predicate,
+then JP(α,β)K = ‘true’ iff ⟨JαK, JβK⟩∈JPK
+
+So far we have been dealing with the meanings of complete sentences all at
+once. This is possible only for the very simple kinds of sentences discussed thus
+far, but more importantly, it misses the point of the exercise. If we hope to account for the compositional nature of sentence meaning, modeling speakers’ and
+hearers’ ability to interpret novel sentences, we need to pay attention to syntactic structure. The sentences in (26) share the same basic syntactic structure as
+those in (21), namely [NP VP]. This suggests that the rule of interpretation stated
+in (22) should apply to the sentences in (26) as well.
+The main syntactic difference between the sentences in (26) and those in (21)
+is the structure of VP: transitive in (26), intransitive in (21). In order to apply
+rule (22) to the sentences in (26), we need another rule which will provide the
+semantic value of a transitive VP. Intuitively, rule (22) says that the proposition
+expressed by a (declarative) sentence will be true if and only if the referent of the
+subject NP is a member of the denotation set of the VP. So we need to say that
+sentence (26a) will be true if and only if King Henry VIII belongs to a certain
+set. What is the relevant set? It would be the set of all individuals that love
+Anne Boleyn. This set will be the denotation set of the VP loves Anne Boleyn. The
+standard notation for defining such a set is shown in (28a), which says that the
+denotation set of this VP will be the set of all individuals x such that the ordered
+pair ⟨x, Anne Boleyn⟩ is an element of the denotation set of the transitive verb
+love.
+(28)
+
+244
+
+a. Jloves Anne BoleynK = {x: ⟨x, Anne Boleyn⟩∈JLOVEK }
+
+
+13.5 Rules of interpretation
+b. syntax: VP → Vtrans NPobj
+semantics: The semantic value of a VP containing a transitive verb
+meaning P together with an object NP meaning α is the set of all
+individuals x for which P(x,α) is true;
+JVPK = {x: ⟨x, JNPob j K⟩∈JVt r ans K }
+The general rule for deriving denotation sets of transitive VPs is stated in (28b).
+The denotation sets formed by this rule are sets of individuals, so it makes sense
+to ask whether the referent of a subject NP is a member of one of these denotation
+sets. In other words, the denotation sets formed by rule (28b) are the right kind
+of sets to function as VP denotations in rule (22). So this approach allows us to
+model the stepwise derivation of sentence denotations. The rule of interpretation
+stated in (22) applies to both transitive and intransitive sentences. In the case of
+transitive sentences, rule (28b) “feeds”, or provides the input to, rule (22).
+Rule (22) can also be applied to intransitive sentences with non-verbal predicates like those in (29), provided we can determine the denotation set of the
+VP.
+(29)
+
+a. King Henry VIII is happy.
+b. King Henry VIII is a man.
+c. King Henry VIII is a happy man.
+
+We can assume that the semantic contribution of the copular verb is is essentially nil (apart from tense, which we are ignoring for the moment). That means
+that the denotation set of the VP is happy will be identical to JHAPPYK , which is
+a set of individuals. For now we will also assume that the semantic contribution
+of the indefinite article in a predicate NP is nil.7 So the denotation set of the VP
+is a man will be identical to JMANK , which is also a set of individuals. In general,
+the denotation sets of common nouns and many adjectives are of the same type
+as the denotation sets of intransitive verbs; this is observable in the denotations
+assigned in (25). So no extra work is needed to interpret sentences (29a–b), using
+rule (22).
+Sentence (29c) is more complex, because the predicate NP contains a modifying adjective as well as the head noun. As with transitive verbs, we can determine
+the denotation set of the VP (in this case, is a happy man) by asking what set the
+sentence asserts that Henry VIII belongs to? Here the relevant set is the set of
+happy men, i.e., the set of all individuals who are both happy and men.
+7 This assumption applies only to predicate NPs, and not to indefinite NPs in argument positions.
+
+245
+
+
+13 Modeling compositionality
+The combination of word meanings in happy man follows the same pattern
+we have already discussed in connection with the phrase yellow submarine. The
+proposition asserted in (29c) might be represented by the formula in (30a). The
+truth conditions for this proposition are stated in terms of set membership in
+(30b). (Recall the definition of intersection given in (19).) The general rule for
+interpreting modifying adjectives is stated in (30c); we use the category label Nʹ
+for the constituent formed by A+N. Ignoring once again any possible semantic
+contribution of the copula and the indefinite article, the denotation set of the VP
+is a happy man is simply JHAPPYK∩JMANK. This is a set of individuals, and so
+rule (22) will apply correctly to sentence (29c) as well.
+(30)
+
+a. HAPPY(h) ∧ MAN(h)
+b. JHAPPY(h) ∧ MAN(h)K = ‘true’ iff JhK∈(JHAPPYK∩JMANK)
+c. syntax: Nʹ → A N
+semantics: The semantic value of an Nʹ constituent containing a
+modifying adjective and a head noun is the intersection of the
+semantic values of the adjective and noun;
+JA NK = JAK∩JNK
+
+13.6 Conclusion
+In this chapter we have worked through a compositional analysis for the meanings of simple sentences like those in (4), (26), and (29). We have developed a rule
+of semantic interpretation for simple clauses of the form [NP VP] (see rule 22), a
+similar rule for transitive VPs (rule 28b), and a rule for adjective modifiers (30c).
+We have shown how these rules can be applied in a stepwise fashion to derive
+the truth-conditions of a simple sentence from the denotations of the words that
+it contains and the manner in which those words are combined syntactically.
+In discussing the meanings of quantifiers, conditionals, tense markers etc. in
+later chapters we will focus more on understanding the phenomena than on formalizing the rule system, but we will still draw heavily on the concepts introduced in this chapter. Moreover, an important assumption in everything that
+follows is that our description of the meanings of these elements must be compatible with the kind of compositional analysis illustrated in this chapter.
+
+246
+
+
+13.6 Conclusion
+
+Further reading
+Good brief introductions to set theory are provided in Allwood et al. (1977:
+ch. 2), J. N. Martin (1987: ch. 2), Coppock (2016: ch. 2); and McCawley
+(1981a: ch. 5). Readable introductory textbooks include Halmos (1960) and
+Enderton (1977). Formal introductions to truth-conditional semantics are
+provided in Dowty et al. (1981) and Heim & Kratzer (1998). An informal discussion of this approach is presented in E. Bach (1989). A brief introduction
+to Model Theory is provided by Hodges (2013). Standard textbooks for this
+topic include Chang & Keisler (1990) and Hodges (1997).
+
+Discussion exercises
+A. Set theory Fill in the following tables:
+
+247
+
+
+13 Modeling compositionality
+
+248
+
+Set A
+
+Set B
+
+A∩B
+
+a.
+
+the set of all
+mammals
+
+the set of all
+animals that lay
+eggs
+
+the set of all
+monotremesa
+
+b.
+
+{p,q,s,t}
+
+{q,t,w,x}
+
+c.
+
+the set of all odd
+numbers
+
+the set of all even
+numbers
+
+d.
+
+the set containing
+all members of the
+Beatles
+
+the set of all people
+with 2-syllable first
+names
+
+e.
+
+the set of all
+Hollywood stars
+
+the set of all
+governors of
+California (past and
+present)
+
+Set A
+
+Set B
+
+A∪B
+
+a.
+
+the set of all the
+books of the Old
+Testament
+
+the set of all the
+books of the New
+Testament
+
+the set of the
+canonical books of
+the Bible
+
+b.
+
+{p,q,s,t}
+
+{q,t,w,x}
+
+c.
+
+the set of all odd
+numbers
+
+the set of all even
+numbers
+
+d.
+
+the set of all
+members of the
+British House of
+Lords
+
+the set of all
+members of the
+British House of
+Commons
+
+e.
+
+the set of all female
+British monarchs
+
+the set of all female
+French monarchsb
+
+
+13.6 Conclusion
+
+Set A
+
+Set B
+
+A–B
+
+a.
+
+nations that have
+won at least one
+FIFA World Cup
+title
+
+nations that have
+won a FIFA World
+Cup title playing in
+their own homeland
+
+{Brazil, Spain} (as of
+Dec. 2016)
+
+b.
+
+{p,q,s,t}
+
+{q,t,w,x}
+
+c.
+
+the set of all
+integers
+
+the set of all even
+numbers
+
+d.
+
+the set of all
+cordates
+
+the set of all renates
+
+e.
+
+the set of all French
+monarchs
+
+the set of all female
+French monarchs
+
+Set A
+
+Set B
+
+the set of all
+monotremes
+{p,q,s,t}
+the set of all odd
+numbers
+the set of all
+cordates
+the set of all
+Indo-European
+languages
+
+the set of all
+mammals
+{q,t,w,x}
+the set of all
+integers
+the set of all renates
+
+a.
+b.
+c.
+d.
+e.
+
+A⊆B?
+
+the set of all SVO
+languages
+
+B. Model theory
+(1) Sketch a picture of the situation defined by the following model:
+a. the set of individuals U = {Able, Baker, Charlie, Doug, Echo,
+Fred, Geronimo}
+b. denotation assignments:
+JFISHK = {Able, Baker, Charlie, Doug}
+
+249
+
+
+13 Modeling compositionality
+
+JSUBMARINEK = {Echo}
+JSEAHORSEK = {Fred, Geronimo}
+JREDK = {Able, Baker, Fred}
+JGREENK = {Charlie, Geronimo}
+JBLUEK = {Doug, Echo}
+JSWIMK = {Able, Baker, Charlie, Doug, Fred, Geronimo}
+JOCTOPUSK = ∅
+JFOLLOWK = {⟨Able, Echo⟩, ⟨Doug, Able⟩, ⟨Doug,
+Echo⟩, ⟨Charlie, Fred⟩}
+JaK = Able
+JbK = Baker
+JcK = Charlie
+JdK = Doug
+JeK = Echo
+JfK = Fred
+JgK = Geronimo
+
+250
+
+
+13.6 Conclusion
+
+(2) Complete the following table by providing logical formulae and
+set-theoretic interpretations for sentences (e–i), and evaluate the
+truth value of each sentence relative to the model provided above.
+English
+sentence
+
+logical form
+
+set interpretation
+
+a. Geronimo is a
+seahorse.
+
+SEAHORSE(g)
+
+Geronimo ∈JSEAHORSEK
+
+T
+
+b. Doug is a blue
+fish.
+
+BLUE(d) ∧ FISH(d)
+
+Doug ∈ (JBLUEK∩JFISHK )
+
+T
+
+c. Charlie is red
+or green.
+
+RED(c) ∨ GREEN(c)
+
+Charlie ∈ (JREDK∪JGREENK )
+
+T
+
+d. All fish are
+red.
+
+∀x[FISH(x) → RED(x)]
+
+JFISHK⊆JREDK
+
+F
+
+e. Echo swims.
+f. All fish swim.
+g. No submarine
+is red.
+h. Some seahorse
+is green.
+i. Two fish are
+red.
+
+(3) Draw annotated tree diagrams for the following sentences
+showing how their truth conditions would be derived
+compositionally from our rules of interpretation:
+a. Henry snores.
+b. Henry loves Jane.
+c. Henry is a happy man.
+a Platypus plus four species of echidna
+
+b Note: there were no female French monarchs.
+
+251
+
+
+13 Modeling compositionality
+
+Homework exercises
+A: Assume that the following individuals are included in our universe of
+discourse:
+JbK = Mrs. Bennet
+JcK = Mr. Collins
+JdK = Mr. Darcy
+JeK = Elizabeth (Bennet)
+JlK = Lydia (Bennet)
+JwK = Mr. Wickham
+For each of the following logical formulae, provide an English translation and an interpretation stated in terms of set notation. Then create a
+model under which sentences (2–3) will be false, and the rest (including 1)
+will be true.a
+1. LOVE(d,e)
+Model answer
+English translation: ‘Mr. Darcy loves/loved Elizabeth.’
+truth conditions: ⟨Darcy, Elizabeth⟩∈JLOVEK
+
+2. REJECT(e,c)
+3. ∀x [(MAN(x) ∧ WEALTHY(x)) → ADMIRE(b,x)]
+4. ∃x [MAN(x) ∧ WEALTHY(x) ∧ ADMIRE(b,x)]
+5. ¬∃x [WOMAN(x) ∧ LOVE(x,c)]
+6. DECEIVE(w,l) ∧ RESCUE(d,l)
+7. ∀x [WOMAN(x) → CHARM(w,x)] ∧∀y [MAN(y) → ANGER(w,y)]
+a Patterned loosely after Saeed (2009: 350).
+
+252
+
