@@ -13,7 +13,7 @@ import { createHash } from "node:crypto";
 import { loadLedger, LOG, MANIFEST } from "./build.mjs";
 import { countsOf, deriveStructure, margins } from "./convergence.mjs";
 import { structureOf, structureRoot } from "./charter.mjs";
-import { dmdWindow } from "../../../khora/native/kernel/activation.js";
+import { dmdWindow } from "../../native/kernel/activation.js";
 
 export const DMD_SCHEMA = "UDHRDMDLedger@1";
 const ORDERS = 200;                                 // default number of seeded orders

@@ -3,7 +3,7 @@
 // The log is the store; the manifest is a projection of the source files (and cross-checked against the sidecars).
 import { readFileSync, readdirSync, writeFileSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { ProvenanceLedger, byteRange } from "../../../penelope/organs/generation/provenance.mjs";
+import { ProvenanceLedger, byteRange } from "./vendor/provenance.mjs";
 import { segmentEdition, sha256 } from "./segment.mjs";
 import { mintReferents, coverage } from "./referents.mjs";
 import { relate, witnesses } from "./relations.mjs";
