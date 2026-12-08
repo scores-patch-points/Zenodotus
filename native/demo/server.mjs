@@ -4,7 +4,6 @@
 // KHORA_PRIORS_DIR/parser-eng-ewt.json, else the janus priors, else the vendored path.
 import http from "node:http";
 import fs from "node:fs";
-import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadModel } from "../adapters/text/english-parser.js";
@@ -17,7 +16,7 @@ import { weaveRead, weaveAsk, weaveBeing } from "./record.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 4860);
-const PHAROS_DIR = process.env.PHAROS_HOME || path.join(os.homedir(), ".pharos", "fold-demo");
+const PHAROS_DIR = pharos.where("fold-demo", process.env.CHAT_PHAROS_DIR);   // pharos decides where a log lives; PHAROS_HOME names the library, not the log
 
 const MODEL_CANDIDATES = [
   process.env.KHORA_PRIORS_DIR ? path.join(process.env.KHORA_PRIORS_DIR, "parser-eng-ewt.json") : null,
