@@ -416,7 +416,7 @@ export async function loadGrammar(lang, { priors, shipped, cache = codecCache(),
   const raw = { rowsOf: g.rowsOf, rowsOfK: g.rowsOfK, claimsOf: g.claimsOf };
   // examined on its OWN marks only: words the Declaration taught it can never pass it, or they would examine themselves and buy it the right to say yes
   g.examination = examined(code, m, (x) => marked(raw.rowsOf(x)), cache);
-  // WHAT IT GREW (scripts/udhr-core/grow-negators.mjs) is held only where it failed. It is right when it speaks and its silence means nothing: it may DENY.
+  // WHAT IT GREW (scripts/grow-negators.mjs) is held only where it failed. It is right when it speaks and its silence means nothing: it may DENY.
   const grown = g.examination.passed ? { words: new Set(), held: null } : grownFor(code, cache);
   g.grown = grown.held;
   g.rowsOf = (x) => marked(raw.rowsOf(x), grown.words);
