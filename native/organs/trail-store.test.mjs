@@ -65,3 +65,17 @@ test("pharos: where pharos cannot be found the writer says why and how to get it
   const { pharosMarkWriter } = await import("./trail-store.mjs"), w = pharosMarkWriter({ dir: fs.mkdtempSync(path.join(os.tmpdir(), "no-pharos-")), pharos: path.join(os.tmpdir(), "does-not-exist-pharos") }), f = tmp(), s = makeTrailStore({ file: f, onMark: w });
   s.deposit("x", "y", true, 1); await s.flush(); assert.equal(w.status().on, false); assert.match(w.status().why, /clone scores-patch-points\/pharos beside khora or set PHAROS_HOME/); assert.ok(JSON.parse(fs.readFileSync(f, "utf8")).trails.x, "the mark is in the store's file");
 });
+
+test("a mark writer told no folder asks pharos where the log is, and its status says the folder", async () => {
+  const was = { PHAROS: process.env.PHAROS, CHAT_PHAROS_DIR: process.env.CHAT_PHAROS_DIR };
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "pharos-where-"));
+  process.env.PHAROS = dir; delete process.env.CHAT_PHAROS_DIR;
+  try {
+    const { pharosMarkWriter } = await import("./trail-store.mjs"), w = pharosMarkWriter({ writer: "trail-test" });
+    assert.equal(w.status().dir, null);
+    w({ kind: "trail-deposit", head: "h" }); await w.flush();
+    assert.equal(w.status().dir, path.resolve(dir), w.status().why);
+  } finally {
+    for (const [k, v] of Object.entries(was)) { if (v === undefined) delete process.env[k]; else process.env[k] = v; }
+  }
+});
