@@ -3,15 +3,15 @@
 // the teachers are the codecs that DID pass on their own marks; word alignment inside matching paragraphs (IBM Model 1, both directions must agree) says which
 // words of the language each teacher's negating words fall on. A form is learned when negating words are at least SHARE of the teacher words linked to it AND
 // at least AGREE of the teachers put one on it. No dictionary, no model, no word list. Written to <codec cache>/grown/<code>.json with the core's fingerprint.
-//   node scripts/udhr-core/grow-negators.mjs [code ...]        (no code: every codec that failed)
+//   node scripts/grow-negators.mjs [code ...]        (no code: every codec that failed)
 // DIALS, frozen on 12 development languages before the held-out judgement (2026-12-07): see the-fold/negation-marks.mjs for what it measured.
 import fs from "node:fs";
 import path from "node:path";
-import { assertCore } from "../../native/the-fold/core.mjs";
-import { codecCache, loadGrammar } from "../../native/adapters/text/grammar-ud.js";
-import { GROWN_METHOD } from "../../native/the-fold/negation-marks.mjs";
+import { assertCore } from "../native/the-fold/core.mjs";
+import { codecCache, loadGrammar } from "../native/adapters/text/grammar-ud.js";
+import { GROWN_METHOD } from "../native/the-fold/negation-marks.mjs";
 import { priorFiles } from "./grow-codes.mjs";
-import { segmentEdition, TEMPLATE } from "./segment.mjs";
+import { segmentEdition, TEMPLATE } from "./udhr-core/segment.mjs";
 
 const SHARE = 0.2, AGREE = 0.5, ROUNDS = 8;
 const core = assertCore(), cache = codecCache();
@@ -77,8 +77,8 @@ const align = (A, B, regions) => { const ab = model1(A, B, regions), ba = model1
 // CHECKED BEFORE IT IS USED. Learned words are applied only where a hand reading of that edition confirms them: at least half its denials hold one, and at
 // most a tenth of what it affirms does. Where there is no hand reading, the words are kept and NOT used (learned and wrong happens: "may" for "not").
 function checked(code, E, learned) {
-  const file = `udhr-${EDITION[code] ?? code}.txt`, gold = path.join(import.meta.dirname, "gold", `udhr-${EDITION[code] ?? code}.spans.jsonl`);
-  let hand; try { hand = fs.readFileSync(path.join(import.meta.dirname, "../../06-government-legal/un-udhr", `${file}.hand.eot.jsonl`), "utf8"); } catch { return null; }
+  const file = `udhr-${EDITION[code] ?? code}.txt`, gold = path.join(import.meta.dirname, "udhr-core", "gold", `udhr-${EDITION[code] ?? code}.spans.jsonl`);
+  let hand; try { hand = fs.readFileSync(path.join(import.meta.dirname, "../06-government-legal/un-udhr", `${file}.hand.eot.jsonl`), "utf8"); } catch { return null; }
   if (!fs.existsSync(gold)) return null;
   const polarity = new Map(hand.split("\n").filter(Boolean).map((l) => JSON.parse(l)).filter((x) => x.prop && x.polarity).map((x) => [x.prop, x.polarity]));
   const bytes = Buffer.from(core.text(file), "utf8"), starts = [];

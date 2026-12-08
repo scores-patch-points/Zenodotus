@@ -1,7 +1,7 @@
 // negation-marks — ONE PLACE where a row comes to say it negates, before anything reads it (upstream: every reader of Polarity=Neg then sees the same).
 //   written    the codec's own Polarity=Neg / PronType=Neg
 //   PartType   some treebanks write a negating particle as PartType=Neg only: the same statement under another name
-//   grown      a word the Declaration taught this language (scripts/udhr-core/grow-negators.mjs), held only for the core it was learned from AND only where
+//   grown      a word the Declaration taught this language (scripts/grow-negators.mjs), held only for the core it was learned from AND only where
 //              a hand reading of that edition confirmed it (unconfirmed ones include "may" for "not"). Marked Grown=Yes,
 //              so nothing mistakes it for the codec's own. It may only DENY. MEASURED (2026-12-07, held-out, 12 languages against their own parsers' marks):
 //              median precision 1.00, recall 0.52. NOT PROVEN by the bar set for it (Swahili hand readings: 7 of 16 denials, 8 needed; 0 of 91 false);
