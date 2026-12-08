@@ -9,6 +9,7 @@
 // The hyperlexicon v2 store has no gloss.bin (built before glosses were kept), so the definition
 // comes from the kaikki dictionary; the hyperlexicon supplies the giver-named parts of speech and the
 // lemma a surface is a form of. Lookups are cached; the dictionary is streamed once per uncached word.
+import { definitionOf } from "../adapters/text/wiktionary-definition.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import readline from "node:readline";
@@ -51,11 +52,10 @@ export function makeKnowledge({ hlDir = HL_DIR, priorsDir = PRIORS_DIR, kaikki =
       }
     }
     else {
-      // no dictionary file on this machine: the same giver (English Wiktionary) over the network, and the reply cites the page
+      // no dictionary file on this machine: the same giver (English Wiktionary) from the local pack, and the reply cites the page
       try {
-        const r = await fetch(`https://en.wiktionary.org/api/rest_v1/page/definition/${encodeURIComponent(word)}`, { headers: { "user-agent": "khora-chat/0.1 (read-only research doors)", accept: "application/json" }, signal: AbortSignal.timeout(8000) });
-        if (r.ok) for (const entry of (await r.json()).en ?? []) for (const d of entry.definitions ?? []) { const g = untag(d.definition); if (g && out.length < 5) { out.push(g); if (!partOf.has(`${word}|${g}`)) partOf.set(`${word}|${g}`, String(entry.partOfSpeech ?? "").toLowerCase()); } }
-      } catch { return out; }   // not cached: unreachable now is not "no definition"
+        for (const entry of (await definitionOf(word))?.en ?? []) for (const d of entry.definitions) { const g = untag(d.definition); if (g && out.length < 5) { out.push(g); if (!partOf.has(`${word}|${g}`)) partOf.set(`${word}|${g}`, String(entry.partOfSpeech ?? "").toLowerCase()); } }
+      } catch { return out; }   // not cached: unreadable now is not "no definition"
     }
     glossCache.set(word, out);
     return out;
@@ -80,7 +80,7 @@ export function makeKnowledge({ hlDir = HL_DIR, priorsDir = PRIORS_DIR, kaikki =
       const gs = await glosses(w);
       const e = await entity(w);
       // the given, named in full: which dictionary, which entry, where to see it
-      const primary = primaryGloss(gs), source = gs.length ? { label: "English Wiktionary", pos: partOf.get(`${w}|${primary}`) || null, via: fs.existsSync(kaikki) ? "kaikki.org extract on this machine" : "en.wiktionary.org", url: `https://en.wiktionary.org/wiki/${encodeURIComponent(w)}` } : null;
+      const primary = primaryGloss(gs), source = gs.length ? { label: "English Wiktionary", pos: partOf.get(`${w}|${primary}`) || null, via: fs.existsSync(kaikki) ? "kaikki.org extract on this machine" : "the Wiktionary pack on this machine", url: `https://en.wiktionary.org/wiki/${encodeURIComponent(w)}` } : null;
       return { source, word: w, hyperlexicon: hlNames(w), upos: posPrior?.[w] ?? null, ipa: pron?.[w]?.ipa ?? null, glosses: gs, primary: primaryGloss(gs), entity: e };
     },
     async reference(word) { const e = await entity(String(word ?? "").toLowerCase()); return e; },
