@@ -24,6 +24,9 @@ jobs:
       - name: check out the sibling pharos beside this repo (the gate needs it)
         run: |
           git clone --depth 1 https://github.com/scores-patch-points/pharos.git "$GITHUB_WORKSPACE/../pharos"
+      - name: check out the sibling Panini beside this repo (the gate needs it)
+        run: |
+          git clone --depth 1 https://github.com/scores-patch-points/Panini.git "$GITHUB_WORKSPACE/../Panini"
       - name: the reader priors, from the hash-pinned release of this repo
         run: |
           node scripts/fetch-priors.mjs
