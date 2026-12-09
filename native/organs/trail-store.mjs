@@ -22,12 +22,13 @@ export const TRAIL_STORE_SCHEMA = "TrailStore@1";
 const PHAROS_KINDS = [["trail-deposit", "SIG·Pattern", "one attempt: which route was tried for which head, whether it resolved, what it cost"], ["trail-veto", "SIG·Pattern", "an alarm: this route gave a wrong answer for this head, and what it had deposited no longer counts"], ["trail-mark", "SIG·Pattern", "a thing about the world other users of the environment should know (a throttle, until when)"]];
 /** pharosMarkWriter({ dir, writer }) -> onMark(mark) with .status(): writes each trail mark into the shared pharos log (the chat's log by default), declaring the three kinds once.
  *  Lazy and additive: pharos is imported on the first mark; if it cannot be found the writer records why in status() and drops nothing silently (the store's own file still has the mark). */
-export function pharosMarkWriter({ dir = process.env.CHAT_PHAROS_DIR || path.join(os.homedir(), ".pharos", "fold-demo"), writer = "khora-trails", pharos = null } = {}) {
-  const status = { on: false, why: "no mark written yet", written: 0, dir, writer };
+export function pharosMarkWriter({ dir = process.env.CHAT_PHAROS_DIR, writer = "khora-trails", pharos = null } = {}) {
+  const status = { on: false, why: "no mark written yet", written: 0, dir: dir ?? null, writer };   // with no folder told, pharos says where at the first mark
   let ready = null, chain = Promise.resolve();
   const open = () => ready ??= (async () => {
     const home = pharos ?? (process.env.PHAROS_HOME ? path.resolve(process.env.PHAROS_HOME) : path.resolve(new URL(".", import.meta.url).pathname, "..", "..", "..", "pharos"));
     const P = await import(pathToFileURL(path.join(home, "lib", "pharos.mjs")).href), h = P.open("fold-demo", { dir, writer });
+    status.dir = h.dir;
     for (const [name, cell, why] of PHAROS_KINDS) { try { P.weave(h, { cell: "DEF·Figure", kind: "kind", addr: `kind:${name}`, body: { name, cell, why } }); } catch { /* already declared */ } }
     return { P, h };
   })();
