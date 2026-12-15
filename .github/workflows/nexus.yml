@@ -30,5 +30,9 @@ jobs:
         run: |
           node scripts/fetch-priors.mjs
       - name: gate (node --test native/tests/reading-baseline.test.mjs native/tests/link-writer-gap.test.mjs)
+        env:
+          PHAROS_HOME: ${{ github.workspace }}/../pharos
+          FOLD_LIBRARY: ${{ github.workspace }}
+          KHORA_PRIORS_DIR: ${{ github.workspace }}/../janus/priors
         run: |
           node --test native/tests/reading-baseline.test.mjs native/tests/link-writer-gap.test.mjs
