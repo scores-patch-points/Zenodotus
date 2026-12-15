@@ -61,7 +61,9 @@ async function main() {
     if (!bibid || !vid) { manifest.rejected.push({ title: h.title, reason: 'no_bibid' }); continue; }
     const cit = await jget(`${API}/${bibid}/${vid}/citation`);
     const pdf = cit?.item_pdf;
-    const rights = cit?.RightsManagement || 'CC BY-NC (Digital Library of the Caribbean)';
+    const rights = cit?.RightsManagement || '';
+    // keep an item only when its own record grants reuse; a holder's name or silence does not
+    if (!/creative commons|public domain/i.test(rights)) { manifest.rejected.push({ title: h.title, reason: 'rights_not_open' }); continue; }
     if (!pdf) { manifest.rejected.push({ title: h.title, reason: 'no_item_pdf' }); continue; }
     let text = '';
     try {
