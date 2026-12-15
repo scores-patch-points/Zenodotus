@@ -1,4 +1,5 @@
 import test from "node:test";
+import { sourceOf } from "../tests/source-of.mjs";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
@@ -150,11 +151,11 @@ test("unplugged (L1): callimachus.js's static import closure reaches no model do
   const walk = (file) => {
     if (seen.has(file)) return;
     seen.add(file);
-    const src = readFileSync(file, "utf8");
+    const { file: at, src } = sourceOf(file);
     assert.doesNotMatch(src, /\/v1\/chat|\/api\/(generate|chat)\b/, `${file} names a model endpoint`);
     for (const [, spec] of src.matchAll(/^\s*import\s[^"']*["']([^"']+)["']/gm)) {
       assert.doesNotMatch(spec, /heimdall|ollama|anthropic|openai|model-client|mouth/i, `${file} imports ${spec}`);
-      if (spec.startsWith(".")) walk(resolve(dirname(file), spec));
+      if (spec.startsWith(".")) walk(resolve(dirname(at), spec));
     }
   };
   walk(resolve(here, "callimachus.js"));
