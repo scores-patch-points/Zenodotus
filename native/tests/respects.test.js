@@ -1,5 +1,6 @@
 // respects — Same and Other in some respect, as kernel law (kernel/respects.js). Medium-blind: levels are plain names, cells plain records.
 import { test } from "node:test";
+import { sourceOf } from "./source-of.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { makeRespects, REFUSALS, cellKey, parseKey, VERDICTS } from "../kernel/respects.js";
@@ -62,6 +63,6 @@ test("a commitment records the cell it is about, and its difference says so", ()
 });
 
 test("respects.js names no medium", () => {
-  const src = fs.readFileSync(new URL("../kernel/respects.js", import.meta.url), "utf8").split("\n").filter((l) => !l.trim().startsWith("//")).join("\n");
+  const src = sourceOf(new URL("../kernel/respects.js", import.meta.url)).src.split("\n").filter((l) => !l.trim().startsWith("//")).join("\n");
   for (const w of ["sentence", "word", "token", "pixel", "frame", "image", "text", "verb"]) assert.ok(!new RegExp(`\\b${w}\\b`, "i").test(src), `names "${w}"`);
 });
