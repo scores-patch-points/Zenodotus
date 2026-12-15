@@ -280,3 +280,6 @@ files changed since the last record: holon.json, derived-priors/reader-held-back
 
 ## 2026-12-08: Neural-reader path only (FOLD_READER=stanza or layered): negators take the codec treebank's mark, irregular past forms are filed under their WordNet verb. The default reading these metrics are measured on runs no changed line. pronoun-golden --check (slices B,C,D) ran out of memory and was NOT completed; instead the default reader was compared with main on the first 6 documents of slice B: pronoun bindings, cast and parser rows identical. Metrics unchanged, not re-measured.
 files changed since the last record: native/reading.js
+
+## 2026-12-15: stage 2: the front door and what it loads moved to Panini (reader/); each path here forwards to it. The code's hashes and the measured numbers are held by Panini eval/reading-baseline now; this list keeps the data and the files that stayed. Frozen output of 79 texts is unchanged through this repository's door.
+files changed since the last record: holon.json
