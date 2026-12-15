@@ -11,6 +11,7 @@
 // finding (it binds nothing for a French "je" and files no gap at the organ); the typed gap
 // `speakers_english_only` lives upstream in readWith, which tests/speaker-rung.test.mjs already covers.
 import { test } from "node:test";
+import { sourceOf } from "./source-of.mjs";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { projectPerspectives, perspectiveOperation, commonGround, divergence, mentalModel, STANCE, READER } from "../kernel/perspective.js";
@@ -144,7 +145,7 @@ test("M4 finding (law of text): speakers.js keys I/you on English word regexes; 
   assert.equal(fr.gaps.length, 0, "silent at the organ: no typed gap for a language its regexes do not cover");
   assert.equal(quotesOf("« Je viendrai »").length, 0, "guillemets are not quotation marks to quotesOf");
   // count the regex literals the organ applies to text (a count on the source file, not on language)
-  const src = readFileSync(new URL("../adapters/text/speakers.js", import.meta.url), "utf8");
+  const { src } = sourceOf(new URL("../adapters/text/speakers.js", import.meta.url));
   const pronounRegexes = ["const FIRST = /", "SECOND = /"].filter((s) => src.includes(s)).length;
   assert.equal(pronounRegexes, 2);
 });

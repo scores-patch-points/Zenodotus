@@ -6,6 +6,7 @@
 //   3. the set of shipping source files that take the reader's primitive from read-core.mjs is a named list (native/tests/door-allowlist.json): a new door cannot appear without a line saying why.
 // Needs the priors (KHORA_PRIORS_DIR or ~/Documents/janus/priors) for claims 1 and 2; claim 3 needs nothing.
 import test from "node:test"; import assert from "node:assert/strict"; import fs from "node:fs"; import os from "node:os"; import path from "node:path"; import { fileURLToPath } from "node:url";
+import { sourceOf } from "./source-of.mjs";
 const HERE = path.dirname(fileURLToPath(import.meta.url)); const ROOT = path.resolve(HERE, "..", "..");
 const PRI = process.env.KHORA_PRIORS_DIR ?? path.join(os.homedir(), "Documents", "janus", "priors"); const HAVE = fs.existsSync(path.join(PRI, "pos-eng.json")); if (HAVE) process.env.KHORA_PRIORS_DIR ??= PRI;
 const EN = "Anna walked to the market on Monday. Anna bought bread and apples there. She carried them home along the river. Boris met Anna at the gate. He asked Anna about the market. Anna told him the bread was good. She smiled at Boris and went inside the house. The house was warm and the fire was lit. Boris waited outside for a while. Then he left for the station.".repeat(3);
@@ -48,7 +49,7 @@ test("3. every source file that takes the reader's primitive from read-core.mjs 
   (function walk(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) {
     if (e.isDirectory()) { if (!skipDir.has(e.name)) walk(path.join(d, e.name)); continue; }
     if (!/\.m?js$/.test(e.name) || /\.test\.m?js$/.test(e.name)) continue;
-    const f = path.join(d, e.name); if (TAKES.test(fs.readFileSync(f, "utf8"))) found.push(path.relative(ROOT, f));
+    const f = path.join(d, e.name); if (TAKES.test(sourceOf(f).src)) found.push(path.relative(ROOT, f));
   } })(ROOT);
   const unlisted = found.filter((f) => !(f in allow)); const stale = Object.keys(allow).filter((f) => !found.includes(f));
   assert.deepEqual(unlisted, [], `a new door takes the raw reader from read-core.mjs: read through read-process.mjs::readToWeft or reading.js::readDocument, or add the file to native/tests/door-allowlist.json WITH a reason. Unlisted: ${unlisted.join(", ")}`);

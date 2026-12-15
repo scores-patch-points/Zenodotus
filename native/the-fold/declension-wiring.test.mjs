@@ -4,6 +4,7 @@
 // reader: cast.js passes no `sameStem`. This option hands it to the organs the index already takes, and refuses a form the language's own part-of-speech prior uses more as
 // something other than a noun, a name or an adjective. No lexicon, no GUM, no Wiktionary pack: the repo's priors (janus, by the native/priors symlink) and crafted priors for the gate.
 import test from "node:test";
+import { sourceOf } from "../tests/source-of.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { readWith, declensionOrgansFor } from "./read-core.mjs";
@@ -98,6 +99,6 @@ test("no part-of-speech prior: the fold is not run ungated; a typed gap says so"
 });
 
 test("the module keeps the reader's import graph free of node: (declension.js imports nothing)", () => {
-  const src = fs.readFileSync(new URL("../adapters/text/declension.js", import.meta.url), "utf8");
+  const { src } = sourceOf(new URL("../adapters/text/declension.js", import.meta.url));
   assert.equal(/^\s*import\s/m.test(src), false);
 });

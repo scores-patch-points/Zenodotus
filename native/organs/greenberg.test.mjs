@@ -4,6 +4,7 @@
 // must stay QUIET. Plus pins on the four original shapes, whose test file
 // did not survive the move out of eoreader7.
 import test from "node:test";
+import { sourceOf } from "../tests/source-of.mjs";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -146,7 +147,7 @@ test("summarize counts the new shapes by form", () => {
 // fixed shape's control — the test records the defect, it does not bless it.
 
 test("real material: read-atoms.js carries the English codec default", () => {
-  const src = readFileSync(join(here, "read-atoms.js"), "utf8");
+  const { src } = sourceOf(join(here, "read-atoms.js"));
   const hits = scanEnglishCodecDefault(src, "read-atoms.js").filter((f) => /export function readAtoms/.test(f.excerpt));
   assert.equal(hits.length, 1);
   assert.equal(hits[0].form, "param_default");

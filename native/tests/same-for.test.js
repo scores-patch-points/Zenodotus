@@ -1,6 +1,7 @@
 // same-for — sameness as a defeasible commitment FOR a perspective (organs/same-for.js), and the kernel's signal / noise (kernel/commitments.js).
 // Medium-blind: notes are heard directly, the perspective is a plain answerer over notes. No reader, no priors.
 import { test } from "node:test";
+import { sourceOf } from "./source-of.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { makeNotes } from "../kernel/notes.js";
@@ -92,7 +93,7 @@ test("organ: no perspective, no judgment — sameness is always for something", 
 });
 
 test("organ: its body names no medium", () => {
-  const src = fs.readFileSync(new URL("../organs/same-for.js", import.meta.url), "utf8").split("\n").filter((l) => !l.trim().startsWith("//")).join("\n");
+  const src = sourceOf(new URL("../organs/same-for.js", import.meta.url)).src.split("\n").filter((l) => !l.trim().startsWith("//")).join("\n");
   for (const w of ["sentence", "word", "verb", "token", "pixel", "frame of video", "paragraph"]) assert.ok(!new RegExp(`\\b${w}\\b`, "i").test(src), `organ body names "${w}"`);
 });
 
