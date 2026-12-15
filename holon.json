@@ -7,13 +7,14 @@
   "door": "native/the-fold/read-process.mjs#readToWeft",
   "needs": [
     {
-      "name": "the first stage of the reader (Panini/reader)",
+      "name": "the reader (Panini/reader)",
       "paths": [
         "../Panini/reader"
       ],
       "contains": [
         "the-fold/prior-source.mjs",
-        "adapters/text/grammar-ud.js"
+        "adapters/text/grammar-ud.js",
+        "reading.js"
       ],
       "how": "Clone Panini beside this repo: gh repo clone scores-patch-points/Panini ../Panini"
     },
