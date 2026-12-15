@@ -1,5 +1,5 @@
 // A reading change cannot land silently: the reading-critical files must hash to what eval/reading-baseline/BASELINE.json recorded.
-// When this fails you changed the reading. Measure it (identity/novels gum-falsify3.mjs on GUM slices E, C, D, F, or eval/referents/pronoun-golden.mjs), update BASELINE.json's metrics if the numbers moved, then
+// What is hashed here is the data and the files that did not move with the reader (stage 2): the code and the measured scores are held by Panini eval/reading-baseline. When this fails you changed one; then
 //   node eval/reading-baseline/record.mjs --note "what changed and what the numbers did"
 // and commit both. A drop in precision or coverage at the same code is a regression: do not re-record it, fix it.
 import test from "node:test"; import assert from "node:assert/strict"; import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
@@ -9,9 +9,7 @@ test("every reading-critical file is the one the baseline was recorded with", ()
   const changed = READING_FILES.filter((f) => B.files[f] !== sha(f));
   assert.deepEqual(changed, [], `the reading changed (${changed.join(", ")}) without eval/reading-baseline being re-recorded: measure it, then run: node eval/reading-baseline/record.mjs --note "..."`);
 });
-test("the baseline records what it was measured at, and every change has a note", () => {
-  const p = B.metrics.english_pronoun_binding.pooled; assert.ok(p.documents >= 100 && p.precision > 0.5 && p.precision < 1 && p.answerable > 1000);
-  const w = B.metrics.english_pronoun_binding.why_wrong; assert.ok(w.shareOfErrorsNonPersonal > 0.5, "the diagnosis the guards rest on");
+test("every change has a note (the measured scores went to Panini eval/reading-baseline with the reader)", () => {
   assert.ok(B.recorded && Object.keys(B.files).length === READING_FILES.length); assert.match(fs.readFileSync(path.join(ROOT, "eval/reading-baseline/CHANGES.md"), "utf8"), /## \d{4}-\d{2}-\d{2}:/);
 });
 test("the language registers that bind carry an evaluation (no unmeasured binding ships)", async () => {

@@ -1,5 +1,6 @@
 // folded-card.test.mjs — the card renderer (folded-card.js): K1 to K7 of eval/referents/PREREG-FOLDED-CARD.md. No model is called; the point is what the card holds and what it never shows.
 import test from "node:test";
+import { sourceOf } from "../../tests/source-of.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { readWith } from "../../the-fold/read-core.mjs";
@@ -148,7 +149,7 @@ test("K7: the option is off by default and non-enumerable when on: the entry on 
 });
 
 test("the module imports only the page-safe hash and the pure declension folder (the reader's import graph stays free of node:)", () => {
-  const src = fs.readFileSync(new URL("./folded-card.js", import.meta.url), "utf8");
+  const { src } = sourceOf(new URL("./folded-card.js", import.meta.url));
   const imports = [...src.matchAll(/^\s*import\s+(?:[^'"]*?from\s+)?["']([^"']+)["']/gm)].map((m) => m[1]);
   assert.deepEqual(imports.sort(), ["./declension.js", "./sha256hex.js"]);
 });

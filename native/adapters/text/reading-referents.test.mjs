@@ -5,6 +5,7 @@
 // No lexicon, no Wiktionary pack: the reader is read-core's own, with the priors the repo reads; the gap types the real reader cannot be made to raise
 // on a short text (a row with no span, an overlap, an unplaced statement) are raised by handing buildReferentLedger a crafted reading.
 import test from "node:test";
+import { sourceOf } from "../../tests/source-of.mjs";
 import assert from "node:assert/strict";
 import { readWith } from "../../the-fold/read-core.mjs";
 import { foldLog, isCoherent, CELLS } from "./reading-timeline.js";
@@ -299,7 +300,7 @@ test("the harness labels a name from the cast on both sides: a heard row never l
 // ── the reader's import graph stays free of node: (native/tests/reading-pipeline.test.js walks it from read-core.mjs); this module must not reach reading-timeline.js ──
 test("the module does not import reading-timeline.js (which reaches node:fs), and the cells it uses are reading-timeline's own", async () => {
   const fsMod = await import("node:fs");
-  const src = fsMod.readFileSync(new URL("./reading-referents.js", import.meta.url), "utf8");
+  const { src } = sourceOf(new URL("./reading-referents.js", import.meta.url));
   const imports = [...src.matchAll(/^\s*import\s+(?:[^'"]*?from\s+)?["']([^"']+)["']/gm)].map((m) => m[1]);
   assert.deepEqual(imports.sort(), ["./sha256hex.js", "./surfaces.js"]);
   const L = on(SMITHS).referents;

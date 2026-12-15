@@ -2,6 +2,7 @@
 // hyperlexicon's aliases at the sentence cut, the declared language read with its own priors, and everything the reader saw (its
 // cast with addresses, its sentences, its pronoun bindings) on the entry, never read a second time. Falsifiers sit beside each claim.
 import test from "node:test";
+import { sourceOf } from "./source-of.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
@@ -145,11 +146,11 @@ test("the core loads in a page: nothing in its import graph imports node: static
   const seen = new Set(), stack = [path.join(HERE, "..", "the-fold", "read-core.mjs")], offenders = [];
   while (stack.length) {
     const f = stack.pop(); if (seen.has(f)) continue; seen.add(f);
-    const src = fs.readFileSync(f, "utf8");
+    const { file: at, src } = sourceOf(f);
     for (const m of src.matchAll(/^\s*import\s+(?:[^'"]*?from\s+)?["']([^"']+)["']/gm)) {
       const spec = m[1];
       if (spec.startsWith("node:") || ["fs", "path", "url", "os"].includes(spec)) offenders.push(`${path.relative(HERE, f)} → ${spec}`);
-      else if (spec.startsWith(".")) stack.push(path.resolve(path.dirname(f), spec));
+      else if (spec.startsWith(".")) stack.push(path.resolve(path.dirname(at), spec));
     }
   }
   assert.deepEqual(offenders, [], "only prior-source.mjs-style guarded dynamic imports may reach node:");

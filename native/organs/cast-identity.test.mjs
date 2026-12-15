@@ -1,6 +1,7 @@
 // cast-identity.test.mjs — the opt-in cast pass (PREREG-CAST-A1.md): R1 byte identity with the option off, the rules on small texts, and the no-lists gate.
 //   KHORA_PRIORS_DIR=<ten English priors> node --test native/organs/cast-identity.test.mjs
 import test from "node:test"; import assert from "node:assert/strict"; import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
+import { sourceOf } from "../tests/source-of.mjs";
 import { castIdentity, maximal, repairEdges } from "./cast-identity.js";
 import { mentionsOf } from "../the-fold/read-core.mjs";
 import { scanSource } from "../../eval/cast/cast-identity-gate.mjs";
@@ -145,7 +146,7 @@ test("maximal keeps the longer of nested spans", () => { assert.deepEqual(maxima
 test("G1: the gate finds a list and finds none in the new code", () => {
   assert.ok(scanSource('const a = ["a","b","c","d","e"];').length > 0);
   assert.ok(scanSource("const r = /(one|two|three|four|five)/;").length > 0);
-  assert.equal(scanSource(fs.readFileSync(path.join(root, "native/organs/cast-identity.js"), "utf8")).length, 0);
+  assert.equal(scanSource(sourceOf(path.join(root, "native/organs/cast-identity.js")).src).length, 0);
 });
 
 // read-process.mjs was removed from this guard on 2026-11-17: the canonical read's default now binds pronouns by presence per language (identity/novels PREREG-ROUND11, native/docs/PRONOUN-BINDING-STATUS.md),
