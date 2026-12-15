@@ -40,6 +40,15 @@ are not mistaken for empty documents.
 
 **Total:** 3,071 documents scanned by the floor gate, **2,997 at or above** the 600-word floor (including **297 real-human chat-log documents** in the new `19-organic-community` register, added 2026-10-01), plus 38 children's books exempt from the floor. The remaining 74 under-floor files are pre-existing and are pruned by `run-all.mjs`'s build step.
 
+## Time-words: primary sources (2026-12-15)
+
+39 files pulled by `scripts/fetch-time-words.mjs`, listed with their licence as stated at the source in
+`manifests/time-words-manifest.json`: Sanskrit (Śatapatha Brāhmaṇa, Maitrī Upaniṣad, Aitareya Brāhmaṇa 7, Manusmṛti,
+Abhidharmakośabhāṣya, Pramāṇavārttika, Ratnakīrti, Tattvārtha Sūtra), selected Pali passages, Chinese (周易略例, 周易正義,
+尚書, 通書, 論語集注 5 and 7, 大般涅槃經 14, 楞嚴經 4, 雜阿含經 34), Arabic (Ṭarafa, al-Jurjānī, al-Qushayrī), Rashi on
+Exodus 21, the Popol Vuh in K'iche' (Brasseur 1861), Bertonio's Aymara vocabulary (1612; OCR), and Darmesteter's Vendidad.
+Some carry non-commercial share-alike terms (GRETIL, OpenITI). Sources that could not be vended are in `pointers/`.
+
 ## Fetched Content Details
 
 ### 6. Government & Legal
