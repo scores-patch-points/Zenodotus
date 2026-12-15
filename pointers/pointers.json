@@ -2102,6 +2102,220 @@
         "sha256": null
       },
       "falsifying_control": "A commercially-licensed edition would need the rights holder's terms; the NC text stays a pointer."
+    },
+    {
+      "id": "gretil-visuddhimagga",
+      "title": "Visuddhimagga (Pali)",
+      "author": "Buddhaghosa",
+      "era": "c. 5th century CE",
+      "tradition": "Theravāda",
+      "language": "Pali",
+      "rights": "unknown",
+      "rights_evidence": "The GRETIL file states 'COPYRIGHT AND TERMS OF USAGE AS FOR SOURCE FILE' and GRETIL's info page calls its archived files 'intended for reference purposes only'; no open licence is stated (checked 2026-12-14). Input by the Sri Lanka Tripitaka Project.",
+      "vendorable": false,
+      "why_pointer": "The work is public domain but this e-text carries no open licence. Candidate to vend instead: VRI's tipitaka XML (github.com/VipassanaTech/tipitaka-xml), whose README says the files are free for non-commercial use with attribution; that is not a Creative Commons licence, so it was left to the owner.",
+      "recipe": {
+        "kind": "http",
+        "urls": [
+          "https://gretil.sub.uni-goettingen.de/gretil/2_pali/4_comm/visudd_u.htm"
+        ],
+        "stripHtml": true
+      },
+      "expected": {
+        "minBytes": 500000,
+        "sha256": null
+      },
+      "falsifying_control": "A licence statement on the file, or an openly licensed e-text, moves this to a vendored source."
+    },
+    {
+      "id": "gretil-ayaranga",
+      "title": "Āyāraṅga (Ācārāṅga Sūtra), Ardhamāgadhī",
+      "author": "Jain canon",
+      "era": "pre-CE layers",
+      "tradition": "Jainism",
+      "language": "Prakrit (Ardhamāgadhī)",
+      "rights": "unknown",
+      "rights_evidence": "The GRETIL file states 'COPYRIGHT AND TERMS OF USAGE AS FOR SOURCE FILE' and GRETIL's info page calls its archived files 'intended for reference purposes only'; no open licence is stated (checked 2026-12-14). Input by Yumi Ousaka and Moriichi Yamazaki.",
+      "vendorable": false,
+      "why_pointer": "The work is public domain but this e-text carries no open licence; no openly licensed Prakrit e-text was found on Sanskrit or multilingual Wikisource.",
+      "recipe": {
+        "kind": "http",
+        "urls": [
+          "https://gretil.sub.uni-goettingen.de/gretil/2_prakrt/ayarangu.htm"
+        ],
+        "stripHtml": true
+      },
+      "expected": {
+        "minBytes": 30000,
+        "sha256": null
+      },
+      "falsifying_control": "A licence statement on the file, or an openly licensed e-text, moves this to a vendored source."
+    },
+    {
+      "id": "gretil-uttarajjhaya",
+      "title": "Uttarajjhayaṇa (Uttarādhyayana Sūtra)",
+      "author": "Jain canon",
+      "era": "pre-CE layers",
+      "tradition": "Jainism",
+      "language": "Prakrit (Ardhamāgadhī)",
+      "rights": "unknown",
+      "rights_evidence": "The GRETIL file states 'COPYRIGHT AND TERMS OF USAGE AS FOR SOURCE FILE' and GRETIL's info page calls its archived files 'intended for reference purposes only'; no open licence is stated (checked 2026-12-14). Transcribed by M. Yamazaki and Y. Ousaka from Charpentier's edition (Uppsala 1922).",
+      "vendorable": false,
+      "why_pointer": "The work is public domain but this e-text carries no open licence; no openly licensed Prakrit e-text was found on Sanskrit or multilingual Wikisource.",
+      "recipe": {
+        "kind": "http",
+        "urls": [
+          "https://gretil.sub.uni-goettingen.de/gretil/2_prakrt/uttaraju.htm"
+        ],
+        "stripHtml": true
+      },
+      "expected": {
+        "minBytes": 60000,
+        "sha256": null
+      },
+      "falsifying_control": "A licence statement on the file, or an openly licensed e-text, moves this to a vendored source."
+    },
+    {
+      "id": "sat-shobogenzo-uji-bussho",
+      "title": "正法眼藏 有時 and 佛性 (Shōbōgenzō, Uji and Busshō; Taishō T2582)",
+      "author": "道元 (Dōgen)",
+      "era": "13th century",
+      "tradition": "Sōtō Zen",
+      "language": "Japanese",
+      "rights": "gated",
+      "rights_evidence": "SAT terms of use (https://21dzk.l.u-tokyo.ac.jp/SAT/termsofuse_en.html): academic or non-profit use only, and redistribution of the database's contents is prohibited.",
+      "vendorable": false,
+      "why_pointer": "Dōgen's text is public domain by age but neither fascicle was found on ja.wikisource or zh.wikisource, and CBETA does not carry Taishō volumes 56-84. The first URL holds 有時 (T82 0045b09-0047b29), the second 佛性 (0091c07 onward); each page also carries neighbouring text.",
+      "recipe": {
+        "kind": "http",
+        "urls": [
+          "https://21dzk.l.u-tokyo.ac.jp/SAT2018/satdb2018pre.php?mode=detail&ob=1&mode2=2&useid=2582_,82,0045",
+          "https://21dzk.l.u-tokyo.ac.jp/SAT2018/satdb2018pre.php?mode=detail&ob=1&mode2=2&useid=2582_,82,0092"
+        ],
+        "stripHtml": true
+      },
+      "expected": {
+        "minBytes": 30000,
+        "sha256": null
+      },
+      "falsifying_control": "An openly licensed or public-domain transcription of the two fascicles moves this to a vendored source."
+    },
+    {
+      "id": "christenson-popol-vuh",
+      "title": "Popol Vuh: literal translation with K'iche' transcription",
+      "author": "Allen J. Christenson",
+      "era": "2007 electronic version",
+      "tradition": "Maya (K'iche')",
+      "language": "K'iche' + English",
+      "rights": "copyrighted",
+      "rights_evidence": "Electronic version of the University of Oklahoma Press edition (2004), published by Mesoweb; no open licence is stated.",
+      "vendorable": false,
+      "why_pointer": "Modern K'iche' transcription under copyright; cited, not copied. The public-domain Brasseur de Bourbourg 1861 K'iche' text is vendored in 11-multi-language/mayan-originals/. The URL is a PDF, which read-pointer.mjs fetches but does not convert to text.",
+      "recipe": {
+        "kind": "http",
+        "urls": [
+          "https://www.mesoweb.com/publications/Christenson/PV-Literal.pdf"
+        ],
+        "stripHtml": false
+      },
+      "expected": {
+        "minBytes": 300000,
+        "sha256": null
+      },
+      "falsifying_control": "An open licence on the Mesoweb edition moves this to a vendored source."
+    },
+    {
+      "id": "getty-florentine-codex-book-4",
+      "title": "Florentine Codex, Book 4 (the day signs), Nahuatl and Spanish",
+      "author": "Bernardino de Sahagún and Nahua collaborators",
+      "era": "16th century",
+      "tradition": "Nahua",
+      "language": "Nahuatl + Spanish",
+      "rights": "copyrighted",
+      "rights_evidence": "The transcriptions shown are credited to Anderson & Dibble (Nahuatl, 1953-1982) and López Austin & García Quintana (Spanish, 2000); Getty's terms (https://www.getty.edu/legal/copyright.html) prohibit redistributing site content not under a stated Creative Commons licence, and the codex pages state none.",
+      "vendorable": false,
+      "why_pointer": "The 16th-century work is public domain but the readable transcriptions are modern and closed. The URL is folio 1r, the opening of Book 4; later folios follow the same pattern (/book/4/folio/1v, 2r, ...). The text is in the page's embedded data, so the page is kept unstripped.",
+      "recipe": {
+        "kind": "http",
+        "urls": [
+          "https://florentinecodex.getty.edu/book/4/folio/1r"
+        ],
+        "stripHtml": false
+      },
+      "expected": {
+        "minBytes": 100000,
+        "sha256": null
+      },
+      "falsifying_control": "A licence statement on the transcriptions, or a public-domain Nahuatl edition of Book 4, moves this out of the pointer tier."
+    },
+    {
+      "id": "allen-book-of-the-dead-saoc37",
+      "title": "The Book of the Dead or Going Forth by Day (SAOC 37; spell 17 among them)",
+      "author": "Thomas George Allen",
+      "era": "1974 (spells from the New Kingdom onward)",
+      "tradition": "Ancient Egyptian",
+      "language": "English (translation of Egyptian)",
+      "rights": "copyrighted",
+      "rights_evidence": "ISAC publication terms (https://isac.uchicago.edu/publications/terms-of-use): publications are copyrighted unless otherwise marked, and ISAC does not authorize their use for AI training or datasets.",
+      "vendorable": false,
+      "why_pointer": "Free to download from the publisher but not openly licensed. The URL is the publisher's PDF, which read-pointer.mjs fetches but does not convert to text. Catalogue page: https://isac.uchicago.edu/publications/book-dead-or-going-forth-day-ideas-ancient-egyptians-concerning-hereafter-expressed",
+      "recipe": {
+        "kind": "http",
+        "urls": [
+          "https://isac-assets.s3.amazonaws.com/isac-publications/saoc37.pdf?VersionId=HX6rETfJM8Jb9_0q0MVNOiVyCNtpn8Ip"
+        ],
+        "stripHtml": false
+      },
+      "expected": {
+        "minBytes": 1000000,
+        "sha256": null
+      },
+      "falsifying_control": "An open licence from ISAC moves this to a vendored source; a changed PDF address is re-read from the catalogue page."
+    },
+    {
+      "id": "anklesaria-greater-bundahishn",
+      "title": "Zand-Ākāsīh: Iranian or Greater Bundahišn (translation)",
+      "author": "Behramgore Tehmuras Anklesaria",
+      "era": "Bombay 1956 (Pahlavi original c. 9th century)",
+      "tradition": "Zoroastrian",
+      "language": "English (translation of Pahlavi)",
+      "rights": "unverified",
+      "rights_evidence": "Posthumous Bombay publication of 1956, digital edition 2002 by J. H. Peterson; no licence is stated. US copyright is plausibly restored under the URAA; not verified, so treated as copyrighted.",
+      "vendorable": false,
+      "why_pointer": "Rights unclear; cited, not copied. The four URLs are the introduction and the three text files.",
+      "recipe": {
+        "kind": "http",
+        "urls": [
+          "https://avesta.org/mp/grb.htm",
+          "https://avesta.org/mp/grb1.htm",
+          "https://avesta.org/mp/grb12.htm",
+          "https://avesta.org/mp/grb27.htm"
+        ],
+        "stripHtml": true
+      },
+      "expected": {
+        "minBytes": 200000,
+        "sha256": null
+      },
+      "falsifying_control": "Evidence that the 1956 translation is public domain or openly licensed moves it to a vendored source."
+    },
+    {
+      "id": "roys-chilam-balam-chumayel",
+      "title": "The Book of Chilam Balam of Chumayel (English translation)",
+      "author": "Ralph L. Roys",
+      "era": "Yucatec manuscript compiled 17th-18th c.; this translation 1933",
+      "tradition": "Maya (Yucatec)",
+      "language": "English (translation of Yucatec Maya)",
+      "rights": "unverified",
+      "rights_evidence": "Published 1933 by the Carnegie Institution of Washington. Copyright renewal was not checked and no open licence was found stated for this scan's text.",
+      "vendorable": false,
+      "why_pointer": "Rights not established; cited, not copied. Chapter XIII holds the creation of the uinal (the twenty-day unit). Vendor it if the copyright is shown to have lapsed.",
+      "recipe": {
+        "kind": "http",
+        "urls": [
+          "https://archive.org/download/book-of-chilam-balam-the-of-chumayel/Book-of-Chilam-Balam-the-of-Chumayel_djvu.txt"
+        ]
+      }
     }
   ]
 }
