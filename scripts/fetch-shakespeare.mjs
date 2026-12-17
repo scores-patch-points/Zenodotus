@@ -109,21 +109,21 @@ async function main() {
 
   // Also fetch individual plays from Gutenberg if bulk failed
   const INDIVIDUAL_PLAYS = [
-    { id: 1513, title: 'Hamlet' },
-    { id: 1532, title: 'Romeo and Juliet' },
+    { id: 1524, title: 'Hamlet' },
+    { id: 1513, title: 'Romeo and Juliet' },
     { id: 1533, title: 'Macbeth' },
-    { id: 1503, title: 'A Midsummer Nights Dream' },
-    { id: 1523, title: 'Julius Caesar' },
-    { id: 1521, title: 'Othello' },
-    { id: 1512, title: 'King Lear' },
-    { id: 1531, title: 'The Tempest' },
-    { id: 1522, title: 'The Merchant of Venice' },
-    { id: 1524, title: 'As You Like It' },
-    { id: 1502, title: 'Much Ado About Nothing' },
-    { id: 1511, title: 'Henry V' },
-    { id: 1514, title: 'Richard III' },
-    { id: 1504, title: 'The Taming of the Shrew' },
-    { id: 1515, title: 'Twelfth Night' },
+    { id: 1514, title: 'A Midsummer Nights Dream' },
+    { id: 1522, title: 'Julius Caesar' },
+    { id: 1531, title: 'Othello' },
+    { id: 1532, title: 'King Lear' },
+    { id: 1540, title: 'The Tempest' },
+    { id: 1515, title: 'The Merchant of Venice' },
+    { id: 1523, title: 'As You Like It' },
+    { id: 1519, title: 'Much Ado About Nothing' },
+    { id: 1521, title: 'Henry V' },
+    { id: 1503, title: 'Richard III' },
+    { id: 1508, title: 'The Taming of the Shrew' },
+    { id: 1526, title: 'Twelfth Night' },
   ];
 
   console.log('\nFetching individual plays...');
