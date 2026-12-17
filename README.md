@@ -131,64 +131,8 @@ node scripts/fetch-ntrs-papers.mjs --limit 40
 node scripts/download-archive-media.mjs --category classical-music --limit 5
 ```
 
-## eochat Consumption
+## This repo is a library of sources (2026-12-16)
 
-eochat reads this corpus via `live-priors-source.js`:
+It holds source texts, and what is needed to describe them, find them and fetch them again. It does not read them: the reading pipeline is [Panini](https://github.com/scores-patch-points/Panini).
 
-```
-live_priors/
-  └── [numbered category folders]
-        └── [source subfolders]
-              └── [actual text files]
-```
-
-The `livePriorsTree()` function exposes the directory structure for browsing. `readLivePrior(relPath)` reads file contents by relative path. eochat never ingests these files directly — it reads them on demand when a user navigates to them in the Priors tab.
-
-Directory layout is unchanged by the government expansion — `world-legislation/` adds one
-subfolder per jurisdiction, which browses the same way as any other source subfolder.
-
-**Two-layer consumption model:**
-- **eoPriors/priors/** — JSON artifacts (corpus-prior.json, coref/*.json) ingested into the engine's priors pool via `priors-source.js`
-- **live_priors/** — Raw corpus texts browsable via `live-priors-source.js`, never auto-ingested
-
-The boundary matters: a prior is witness-tier knowledge ABOUT a corpus, not evidence FROM one.
-
-## Multi-Dimensional Prior Similarity
-
-The `src/priors-similarity.js` module implements three-axis similarity navigation:
-
-| Axis | Metric | What it captures |
-|---|---|---|
-| **Phasepost** | Asymmetric compression (DL) in 27-cell space | *How* content is structured |
-| **Surprise** | KL divergence from corpus prior | *How expected* content is |
-| **Entity** | Jaccard overlap on coref surfaces | *Who* content is about |
-
-### Why Asymmetric Compression?
-
-Cosine is symmetric; compression isn't:
-- **DL(content | prior)**: "is this content an instance of what the prior knows?"
-- **DL(prior | content)**: "does this content reveal the structure the prior gestured at?"
-
-The **asymmetry** = `DL(prior|content) - DL(content|prior)` is the signal cosine loses.
-
-```js
-import { queryPriors, compressionDistance } from './src/priors-similarity.js';
-
-const result = await queryPriors({
-  measurements: { /* 27-cell phasepost measurements */ },
-  textStats: { bins: { veryLow, low, mid, high, veryHigh }, mean },
-  surfaces: 'raw text or Set of entity surfaces',
-}, '/path/to/eoPriors/priors', {
-  weights: { phasepost: 0.4, surprise: 0.3, entity: 0.3 },
-  topK: 10,
-});
-```
-
-## Relationship to eoPriors
-
-- **eoPriors** = "how we measure what we know" (ledger, compression, projection)
-- **live_priors** = "what we know" (the actual texts)
-
-## Readings are not stored here (2026-10-19)
-
-This repo holds sources and the priors measured from them. The per-source readings that used to sit beside them (`*.eot.json`, `*.eot.jsonl`, `*.cv.md`) were removed: the system's mind is one binary log, [mnemosyne](https://github.com/scores-patch-points/mnemosyne), which records only the differences that make a difference. The reading scripts under `scripts/` still write sidecars when run; they are not committed. Sections above that describe sidecars describe the history before this date. The five hand-adjudicated UDHR readings (`udhr-*.txt.hand.eot.jsonl`) and the `*.structure.json` outlines are kept for now.
+Some code and data that are not sources are still here because other repos load them from here today. [`NOT-YET-MOVED.md`](NOT-YET-MOVED.md) lists each one and what has to happen before it leaves. Nothing new of that kind belongs here.
