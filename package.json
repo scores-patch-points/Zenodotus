@@ -45,7 +45,8 @@
     "stats": "find . -name '*.txt' -o -name '*.json' | grep -v node_modules | grep -v .git | wc -l && du -sh .",
     "pointers:list": "node scripts/read-pointer.mjs --list",
     "pointers:read": "node scripts/read-pointer.mjs",
-    "fetch:holodomor": "node scripts/fetch-holodomor-oral-histories.mjs"
+    "fetch:holodomor": "node scripts/fetch-holodomor-oral-histories.mjs",
+    "fetch:left-theory": "node scripts/fetch-left-theory.mjs"
   },
   "keywords": ["corpus", "texts", "priors", "eo", "gutenberg", "wikipedia", "holy-texts"],
   "license": "PolyForm-Noncommercial-1.0.0"
