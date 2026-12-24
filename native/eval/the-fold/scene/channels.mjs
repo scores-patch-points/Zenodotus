@@ -58,7 +58,7 @@ for (let ci = 0; ci < clauses.length; ci++) {
   const feat = (tbl) => { const top = tbl?.[ending]?.ranked?.[0]; return top && top.share >= 0.5 ? top.cell : null; };
   const cells = [sc, oc, dc, po ? po.cell : null, feat(casePrior.verbVoiceByEnding), feat(casePrior.verbMoodByEnding), feat(casePrior.verbTenseByEnding)].filter(Boolean);
   // THEORY OF MIND: each identity's own holo admits only its own propositions
-  // (where it is the actor) — the being's own beliefs about its deeds and
+  // (where it is the actor) — the being's own beliefs about its doings and
   // complements; the object-being's holo admits the same proposition as an
   // act AGAINST it (its patienthood is part of its mind).
   const p = { V: g(c.verb ?? "·") };

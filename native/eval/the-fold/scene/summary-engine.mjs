@@ -195,8 +195,8 @@ for (let si = 0; si < SCE.length; si++) {
   const byC = {}; for (const p of props) if (p.s) { const d = displayName(p.s) ?? "the world"; byC[d] = (byC[d] ?? 0) + 1; }
   const backdrop = Object.entries(byC).sort((a, b) => b[1] - a[1])[0]?.[0] ?? "the world";
   const cast = [...seen].map((r) => [displayName(r) ?? r, act.activationOf(r)]).filter((x) => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([n]) => n);
-  const deeds = props.slice().sort((a, b) => b.b - a.b).slice(0, 3).map((p) => `${p.s ? (displayName(p.s) ?? "◦") : "◦"}.${p.v} ${p.o}`.trim());
-  blinks.push({ at: Math.round((sc[sc.length - 1].order / sents.length) * odyT.length), learning: +sums[si].toFixed(1), backdrop, cast, scene: deeds.filter(Boolean).slice(0, 2), interpretation: `${backdrop}: ${deeds.filter(Boolean).slice(0, 2).join(" ; ")}` });
+  const doings = props.slice().sort((a, b) => b.b - a.b).slice(0, 3).map((p) => `${p.s ? (displayName(p.s) ?? "◦") : "◦"}.${p.v} ${p.o}`.trim());
+  blinks.push({ at: Math.round((sc[sc.length - 1].order / sents.length) * odyT.length), learning: +sums[si].toFixed(1), backdrop, cast, scene: doings.filter(Boolean).slice(0, 2), interpretation: `${backdrop}: ${doings.filter(Boolean).slice(0, 2).join(" ; ")}` });
 }
 
 // THE IDENTITY-MEET ACROSS POINTS (identity-at-a-point): indeterminate epithets — the

@@ -57,7 +57,7 @@ for (const e of kept) {
   if (!run || run.agents[run.agents.length - 1] !== e.s) { run = { at: e.at, agents: [e.s], verbs: [e.v], objs: [e.o].filter(Boolean), hi: e.at }; episodes.push(run); }
   else { run.verbs.push(e.v); if (e.o) run.objs.push(e.o); run.hi = e.at; }
 }
-// the composite of each episode: agent (kind-generalized) — the run of deeds
+// the composite of each episode: agent (kind-generalized) — the run of doings
 const composite = (ep) => {
   const who = kindOf(ep.agents[0]);
   const v = [...new Set(ep.verbs)];
