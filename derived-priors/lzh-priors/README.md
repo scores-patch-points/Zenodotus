@@ -17,7 +17,7 @@ No reader path reads this directory on its own. The prior door (`native/the-fold
 | `karaka-markers-zh.json` | UD_Classical_Chinese-Kyoto | CC BY-SA 4.0 | `f2b28d566225b608c33d8521af82887ef9ed2aaed65f107dcbe9423ab683bda6` |
 | `gloss-givers-manifest.json` | the record of the gloss givers: sources, licences, hashes | | |
 
-These four are counts and feature tables measured on the treebanks. They are shared under the source's licence (CC BY-SA 4.0), not under this repository's MIT licence. The sources are https://github.com/UniversalDependencies/UD_English-EWT and https://github.com/UniversalDependencies/UD_Classical_Chinese-Kyoto. Short samples and glosses quoted in `native/eval/translate-lzh-en/` also come from the Kyoto treebank, under the same licence.
+These four are counts and feature tables measured on the treebanks. They are shared under the source's licence (CC BY-SA 4.0), not under this repository's PolyForm Noncommercial licence. The sources are https://github.com/UniversalDependencies/UD_English-EWT and https://github.com/UniversalDependencies/UD_Classical_Chinese-Kyoto. Short samples and glosses quoted in `native/eval/translate-lzh-en/` also come from the Kyoto treebank, under the same licence.
 
 ## What is not here: the three gloss files
 

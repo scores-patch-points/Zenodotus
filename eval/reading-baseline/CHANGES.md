@@ -283,3 +283,6 @@ files changed since the last record: native/reading.js
 
 ## 2026-12-15: stage 2: the front door and what it loads moved to Panini (reader/); each path here forwards to it. The code's hashes and the measured numbers are held by Panini eval/reading-baseline now; this list keeps the data and the files that stayed. Frozen output of 79 texts is unchanged through this repository's door.
 files changed since the last record: holon.json
+
+## 2026-12-23: licence labels only
+Three files said CC BY or CC BY-SA and were made from UD_English-GUM, which is CC BY-NC-SA 4.0. Only the label changed; every count is the same, so no score moves: `name-prior/eng.json`, `convention-spread-eng.json`, `role-collapse-eng.json`.
