@@ -2318,6 +2318,284 @@
       }
     },
     {
+      "id": "vivekananda-complete-works-vols-1-7-pages-not-shown-pd",
+      "title": "The Complete Works of Swami Vivekananda, volumes 1-7: 184 pages left out of the vendored text, and 3 unpublished pieces",
+      "author": "Swami Vivekananda (1863-1902)",
+      "era": "Said and written 1888-1902; first printing of these pages not shown to be before 1931",
+      "tradition": "Hindu (Vedanta, Ramakrishna Order)",
+      "language": "English",
+      "rights": "unverified",
+      "rights_evidence": "Not found whole in 476 dated scans printed 1896-1930 (manifests/vivekananda-rights.json lists every page with its measures). For twelve of the lectures (volumes 1, 2 and 4) Wikisource itself names Ida Ansell's shorthand or a printing of 1958.",
+      "vendorable": false,
+      "why_pointer": "Left out page by page: volume 1: 9, volume 2: 10, volume 3: 2, volume 4: 6, volume 5: 84, volume 6: 29, volume 7: 44, unpublished: 3. The URLs are the contents pages and the longest lectures; every page title is in the rights manifest under verdict \"pointer\".",
+      "recipe": {
+        "kind": "http",
+        "urls": [
+          "https://en.wikisource.org/wiki/The_Complete_Works_of_Swami_Vivekananda/Volume_1/Lectures_And_Discourses/Krishna",
+          "https://en.wikisource.org/wiki/The_Complete_Works_of_Swami_Vivekananda/Volume_1/Lectures_And_Discourses/The_Gita_I",
+          "https://en.wikisource.org/wiki/The_Complete_Works_of_Swami_Vivekananda/Volume_2/The_Powers_of_the_Mind",
+          "https://en.wikisource.org/wiki/The_Complete_Works_of_Swami_Vivekananda/Volume_2/Practical_Vedanta_and_other_lectures/The_Goal",
+          "https://en.wikisource.org/wiki/The_Complete_Works_of_Swami_Vivekananda/Volume_3/Buddhistic_India",
+          "https://en.wikisource.org/wiki/The_Complete_Works_of_Swami_Vivekananda/Volume_5/Epistles_-_First_Series",
+          "https://en.wikisource.org/wiki/The_Complete_Works_of_Swami_Vivekananda/Volume_7/Epistles_-_Third_Series"
+        ],
+        "stripHtml": true
+      },
+      "expected": {
+        "minBytes": 100000,
+        "sha256": null
+      },
+      "falsifying_control": "A book, magazine or newspaper printed before 1931 that holds the page; scripts/date-vivekananda.mjs then finds it once the scan is added to its list."
+    },
+    {
+      "id": "vivekananda-complete-works-vol-8-1951",
+      "title": "The Complete Works of Swami Vivekananda, Volume VIII",
+      "author": "Swami Vivekananda (1863-1902)",
+      "era": "Advaita Ashrama, Calcutta, 1951 (first edition)",
+      "tradition": "Hindu (Vedanta, Ramakrishna Order)",
+      "language": "English",
+      "rights": "copyrighted",
+      "rights_evidence": "The scan's preface to the first edition is dated 20 December 1951 and calls much of the matter unpublished before. First published in India after 1930 and protected there on 1 January 1996, so US copyright is plausibly restored (URAA). 29 of its 245 pieces were found in print before 1931 and are vendored.",
+      "vendorable": false,
+      "why_pointer": "216 pieces are cited, not copied: 184 letters, 20 class notes, 5 lectures, 6 poems and prose pieces, the sayings.",
+      "recipe": {
+        "kind": "http",
+        "urls": [
+          "https://archive.org/download/in.ernet.dli.2015.99647/2015.99647.The-Complete-Works-Of-Swami-Vivekanandavol8_djvu.txt"
+        ],
+        "stripHtml": true
+      },
+      "expected": {
+        "minBytes": 600000,
+        "sha256": null
+      },
+      "falsifying_control": "A book, magazine or newspaper printed before 1931 that holds the page; scripts/date-vivekananda.mjs then finds it once the scan is added to its list."
+    },
+    {
+      "id": "vivekananda-complete-works-vol-9",
+      "title": "The Complete Works of Swami Vivekananda, Volume IX",
+      "author": "Swami Vivekananda (1863-1902)",
+      "era": "Advaita Ashrama; the publisher's ninth volume, reported as 1997 (no title page seen)",
+      "tradition": "Hindu (Vedanta, Ramakrishna Order)",
+      "language": "English",
+      "rights": "copyrighted",
+      "rights_evidence": "A late collection whose notes cite a magazine of 1974. Of its 272 pieces only 14 of the 15 excerpts from Sister Nivedita's Notes of Some Wanderings (1913) were found in print before 1931 and are vendored.",
+      "vendorable": false,
+      "why_pointer": "258 pieces are cited: 226 letters, lectures, notes and the newspaper reports. The reports themselves are of 1893-1902, but the pages mix them with the 1997 editors' words and cannot be cut apart safely.",
+      "recipe": {
+        "kind": "http",
+        "urls": [
+          "https://en.wikisource.org/wiki/The_Complete_Works_of_Swami_Vivekananda/Volume_9/Letters_-_Fifth_Series",
+          "https://en.wikisource.org/wiki/The_Complete_Works_of_Swami_Vivekananda/Volume_9/Newspaper_Reports/Part_I:_American_Newspaper_Reports",
+          "https://en.wikisource.org/wiki/The_Complete_Works_of_Swami_Vivekananda/Volume_9/Newspaper_Reports/Part_II:_European_Newspaper_Reports",
+          "https://en.wikisource.org/wiki/The_Complete_Works_of_Swami_Vivekananda/Volume_9/Newspaper_Reports/Part_IIi:_Indian_Newspaper_Reports",
+          "https://en.wikisource.org/wiki/The_Complete_Works_of_Swami_Vivekananda/Volume_9/Conversations_and_Interviews",
+          "https://en.wikisource.org/wiki/The_Complete_Works_of_Swami_Vivekananda/Volume_9/Sayings_and_Utterances"
+        ],
+        "stripHtml": true
+      },
+      "expected": {
+        "minBytes": 200000,
+        "sha256": null
+      },
+      "falsifying_control": "A book, magazine or newspaper printed before 1931 that holds the page; scripts/date-vivekananda.mjs then finds it once the scan is added to its list."
+    },
+    {
+      "id": "vivekananda-paribrajak-bengali-1905",
+      "title": "পরিব্রাজক (Paribrajak, The Wanderer)",
+      "author": "Swami Vivekananda (1863-1902)",
+      "era": "Udbodhan, Calcutta, 1905",
+      "tradition": "Hindu (Vedanta, Ramakrishna Order)",
+      "language": "Bengali",
+      "rights": "pd",
+      "rights_evidence": "His own Bengali, printed 1905: before 1931.",
+      "vendorable": false,
+      "why_pointer": "Public domain, but only machine-read text of poor quality exists; Bengali Wikisource has not proofread its 166 pages. Vendor it when that is done.",
+      "recipe": {
+        "kind": "http",
+        "urls": [
+          "https://archive.org/download/in.ernet.dli.2015.477623/2015.477623.Paribrajak_djvu.txt"
+        ],
+        "stripHtml": true
+      },
+      "expected": {
+        "minBytes": 110000,
+        "sha256": null
+      },
+      "falsifying_control": "All scan pages graded proofread on Bengali Wikisource: then it is vendorable."
+    },
+    {
+      "id": "vivekananda-prachya-o-pashchatya-bengali-1909",
+      "title": "প্রাচ্য ও পাশ্চাত্য (Prachya o Pashchatya, East and West)",
+      "author": "Swami Vivekananda (1863-1902)",
+      "era": "3rd edition, Calcutta, catalogued 1909",
+      "tradition": "Hindu (Vedanta, Ramakrishna Order)",
+      "language": "Bengali",
+      "rights": "pd",
+      "rights_evidence": "His own Bengali, written for Udbodhan before 1902; the edition is catalogued 1909, before 1931.",
+      "vendorable": false,
+      "why_pointer": "Public domain, but only machine-read text; Bengali Wikisource has not proofread its copy (12th edition, 1938).",
+      "recipe": {
+        "kind": "http",
+        "urls": [
+          "https://archive.org/download/in.ernet.dli.2015.354367/2015.354367.Prachya-O_djvu.txt"
+        ],
+        "stripHtml": true
+      },
+      "expected": {
+        "minBytes": 100000,
+        "sha256": null
+      },
+      "falsifying_control": "All scan pages graded proofread on Bengali Wikisource: then it is vendorable."
+    },
+    {
+      "id": "vivekananda-patrabali-bengali",
+      "title": "পত্রাবলী (Patrabali, Letters), parts 1, 2 and 4",
+      "author": "Swami Vivekananda (1863-1902)",
+      "era": "Udbodhan, Calcutta, editions catalogued 1904, 1924 and 1925",
+      "tradition": "Hindu (Vedanta, Ramakrishna Order)",
+      "language": "Bengali",
+      "rights": "unverified",
+      "rights_evidence": "The catalogue years are before 1931 but the title pages were not checked, and other catalogue years of this kind proved false.",
+      "vendorable": false,
+      "why_pointer": "Only machine-read text of poor quality. (The পত্রাবলী on Bengali Wikisource is by Subhas Chandra Bose.)",
+      "recipe": {
+        "kind": "http",
+        "urls": [
+          "https://archive.org/download/in.ernet.dli.2015.289172/2015.289172.Swami-Vivakanandar_djvu.txt",
+          "https://archive.org/download/in.ernet.dli.2015.289173/2015.289173.Swami-Vivekanandar_djvu.txt",
+          "https://archive.org/download/in.ernet.dli.2015.354343/2015.354343.Patrabali-_djvu.txt"
+        ],
+        "stripHtml": true
+      },
+      "expected": {
+        "minBytes": 300000,
+        "sha256": null
+      },
+      "falsifying_control": "Title pages before 1931 and a proofread text."
+    },
+    {
+      "id": "vivekananda-bani-o-rachana-bengali-1962",
+      "title": "স্বামী বিবেকানন্দের বাণী ও রচনা (Bani o Rachana), ten volumes",
+      "author": "Swami Vivekananda (1863-1902)",
+      "era": "Udbodhan, Calcutta, centenary edition, volume 1 of Paush 1369 BS (December 1962 or January 1963)",
+      "tradition": "Hindu (Vedanta, Ramakrishna Order)",
+      "language": "Bengali",
+      "rights": "copyrighted",
+      "rights_evidence": "The title page gives the first edition as Paush 1369. Modern editing, and modern Bengali translations of the English works.",
+      "vendorable": false,
+      "why_pointer": "The collected works in Bengali; the URL is volume 1. Volumes 4-10 are at archive.org as in.ernet.dli.2015.356537 to .356543. Uploaders' dates of 1910 and 1920 on other copies are wrong.",
+      "recipe": {
+        "kind": "http",
+        "urls": [
+          "https://archive.org/download/in.ernet.dli.2015.266081/2015.266081.Swami-Vivekanander_djvu.txt"
+        ],
+        "stripHtml": true
+      },
+      "expected": {
+        "minBytes": 600000,
+        "sha256": null
+      },
+      "falsifying_control": "Evidence that the edition or its translations are out of copyright or openly licensed."
+    },
+    {
+      "id": "vivekananda-granthavali-jnana-yoga-1-hindi",
+      "title": "विवेकानंद ग्रंथावली: ज्ञान-योग, पहला खंड",
+      "author": "Swami Vivekananda (1863-1902)",
+      "era": "Kashi Nagari Pracharini Sabha, catalogued 1922",
+      "tradition": "Hindu (Vedanta, Ramakrishna Order)",
+      "language": "Hindi (translation of English)",
+      "rights": "pd",
+      "rights_evidence": "Tr. Jaganmohan Varma, first book of the series whose second part is dated Samvat 1980 (1923): before 1931. The translator's death date was not found.",
+      "vendorable": false,
+      "why_pointer": "Lectures 1-16, the companion of the vendored second part. Only machine-read text; Hindi Wikisource does not have it.",
+      "recipe": {
+        "kind": "http",
+        "urls": [
+          "https://archive.org/download/in.ernet.dli.2015.292191/2015.292191.Vivekanand-granthawali-Gyan_djvu.txt"
+        ],
+        "stripHtml": true
+      },
+      "expected": {
+        "minBytes": 140000,
+        "sha256": null
+      },
+      "falsifying_control": "A proofread transcription: then it is vendorable."
+    },
+    {
+      "id": "vivekananda-granthavali-karma-yoga-hindi-1936",
+      "title": "विवेकानंद ग्रंथावली, खंड 3: कर्म-योग",
+      "author": "Swami Vivekananda (1863-1902)",
+      "era": "Lucknow, April 1936",
+      "tradition": "Hindu (Vedanta, Ramakrishna Order)",
+      "language": "Hindi (translation of English)",
+      "rights": "copyrighted",
+      "rights_evidence": "Tr. Ramvilas Sharma; the title pages reserve all rights. Published after 1930.",
+      "vendorable": false,
+      "why_pointer": "Cited, not copied.",
+      "recipe": {
+        "kind": "http",
+        "urls": [
+          "https://hi.wikisource.org/wiki/%E0%A4%B5%E0%A4%BF%E0%A4%B7%E0%A4%AF%E0%A4%B8%E0%A5%82%E0%A4%9A%E0%A5%80:%E0%A4%B5%E0%A4%BF%E0%A4%B5%E0%A5%87%E0%A4%95%E0%A4%BE%E0%A4%A8%E0%A4%82%E0%A4%A6_%E0%A4%97%E0%A5%8D%E0%A4%B0%E0%A4%82%E0%A4%A5%E0%A4%BE%E0%A4%B5%E0%A4%B2%E0%A5%80_%E0%A4%96%E0%A4%82%E0%A4%A1_3.djvu"
+        ],
+        "stripHtml": true
+      },
+      "expected": {
+        "minBytes": 2000,
+        "sha256": null
+      },
+      "falsifying_control": "Evidence that the translation is out of copyright or openly licensed."
+    },
+    {
+      "id": "vivekananda-jnana-yoga-hindi-1950",
+      "title": "ज्ञानयोग",
+      "author": "Swami Vivekananda (1863-1902)",
+      "era": "Shri Ramakrishna Ashram, Nagpur, June 1950",
+      "tradition": "Hindu (Vedanta, Ramakrishna Order)",
+      "language": "Hindi (translation of English)",
+      "rights": "copyrighted",
+      "rights_evidence": "Tr. Brahmendra Sharma and Amal Sarkar; the title page says \"सर्वाधिकार स्वरक्षित\" and 1950. The \"1923\" on the Hindi Wikisource author page belongs to the Kashi translation, which is another work.",
+      "vendorable": false,
+      "why_pointer": "Cited, not copied. It is not the vendored ज्ञान-योग of 1923.",
+      "recipe": {
+        "kind": "http",
+        "urls": [
+          "https://hi.wikisource.org/wiki/%E0%A4%9C%E0%A5%8D%E0%A4%9E%E0%A4%BE%E0%A4%A8%E0%A4%AF%E0%A5%8B%E0%A4%97"
+        ],
+        "stripHtml": true
+      },
+      "expected": {
+        "minBytes": 2000,
+        "sha256": null
+      },
+      "falsifying_control": "Evidence that the translation is out of copyright or openly licensed."
+    },
+    {
+      "id": "vivekananda-sahitya-hindi-1962",
+      "title": "विवेकानन्द साहित्य, जन्मशती संस्करण, दस खंड",
+      "author": "Swami Vivekananda (1863-1902)",
+      "era": "Advaita Ashrama, 1962-1963",
+      "tradition": "Hindu (Vedanta, Ramakrishna Order)",
+      "language": "Hindi (translation of English and Bengali)",
+      "rights": "copyrighted",
+      "rights_evidence": "Volume 5 prints \"सर्वाधिकार सुरक्षित\" and June 1962 as its first edition: a modern translation with rights reserved. Public-domain marks put on copies by uploaders are not evidence.",
+      "vendorable": false,
+      "why_pointer": "The complete works in Hindi; the URLs are volumes 2 and 5. Others at archive.org: in.ernet.dli.2015.400721 (3), .403083 (4), .403085 (6), .403086 (7), .306789 (8), .403088 (9), .403089 (10).",
+      "recipe": {
+        "kind": "http",
+        "urls": [
+          "https://archive.org/download/in.ernet.dli.2015.403081/2015.403081.Vivekanand-Sahitya_djvu.txt",
+          "https://archive.org/download/in.ernet.dli.2015.306793/2015.306793.Vivekananda-Sahitya_djvu.txt"
+        ],
+        "stripHtml": true
+      },
+      "expected": {
+        "minBytes": 1200000,
+        "sha256": null
+      },
+      "falsifying_control": "Evidence that the translation is out of copyright or openly licensed."
+    },
+    {
       "id": "left-combahee-river-collective",
       "perspective": "left theory",
       "title": "A Black Feminist Statement (Combahee River Collective Statement)",

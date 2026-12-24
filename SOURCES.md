@@ -40,6 +40,10 @@ are not mistaken for empty documents.
 
 **Total:** 3,071 documents scanned by the floor gate, **2,997 at or above** the 600-word floor (including **297 real-human chat-log documents** in the new `19-organic-community` register, added 2026-10-01), plus 38 children's books exempt from the floor. The remaining 74 under-floor files are pre-existing and are pruned by `run-all.mjs`'s build step.
 
+## Swami Vivekananda (2026-12-24)
+
+47 files pulled by `scripts/fetch-vivekananda.mjs` from Wikisource, listed in `manifests/vivekananda-manifest.json`. English: *The Complete Works*, 41 files, 661 of the 1,322 pages of text, in `20-first-person-voices/vivekananda/` (a colonised people's teacher in his own lectures and letters, beside the other first-person voices; not scripture, so not category 14). Bengali: বর্ত্তমান ভারত (1905), বীরবাণী (1905) and ভাব্‌বার কথা (1919) in his own words, পওহারী বাবা (1909) and মদীয় আচার্য্যদেব (1913) as translations; Hindi: विवेकानंद ग्रंथावली: ज्ञान-योग, second part (1923), in `11-multi-language/wikisource/`. The English pages were admitted one by one: `scripts/date-vivekananda.mjs` looks for each in 476 scans printed 1896-1930 and writes the evidence to `manifests/vivekananda-rights.json`. The other 661, volumes 8 and 9 above all, are cited in `pointers/pointers.json` with the modern Bengali and Hindi collected works.
+
 ## Time-words: primary sources (2026-12-15)
 
 39 files pulled by `scripts/fetch-time-words.mjs`, listed with their licence as stated at the source in
@@ -304,6 +308,7 @@ node scripts/fetch-avestan.mjs                  # the five Gathas (avesta.org, A
 node scripts/fetch-sanskrit-pre0.mjs            # Atharvaveda (GRETIL IAST)
 # voices sweep (2026-10-08):
 node scripts/fetch-gutenberg-voices.mjs         # women + people of colour + global south, across time (resolved live from pg_catalog.csv)
+node scripts/fetch-vivekananda.mjs             # Swami Vivekananda: Complete Works (en), Bengali originals and translations, Hindi translation (Wikisource)
 ```
 
 ## eochat Consumption
