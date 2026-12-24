@@ -67,14 +67,29 @@ before 1931 are here; see its `ATTRIBUTION.md` and
 | `woolf-room-of-ones-own.txt` | Virginia Woolf — *A Room of One's Own* | 1929 | English | archive.org `virginia-woolf-a-room-of-ones-own` |
 | `hurston-how-it-feels-to-be-colored-me.txt` | Zora Neale Hurston — *How It Feels to Be Colored Me* | 1928 | English | Project Gutenberg #73549 |
 
-### Written oral histories — WPA slave narratives (25 volumes)
+### Written oral histories — WPA narratives of formerly enslaved people (33 volumes, all of them)
 
 `slave-narratives-wpa/` — the Federal Writers' Project interviews (1936-38):
 over 2,300 people who had been enslaved, speaking, transcribed. The single
 largest written-oral-history corpus in American letters, public domain.
-Arkansas (6 parts), Florida, Georgia (2), Indiana, Iowa, Missouri, North
-Carolina (2), Oklahoma, South Carolina (6), Texas (5). Fetched by
-`scripts/fetch-wpa-slave-narratives.mjs`.
+Alabama, Arkansas (7 parts), Florida, Georgia (4), Indiana, Kansas, Kentucky,
+Maryland, Mississippi, Missouri, North Carolina (2), Ohio, Oklahoma, South
+Carolina (4), Tennessee, Texas (4), Virginia. Most were told to white
+interviewers paid by the government, under Jim Crow; each file says so.
+Fetched by `scripts/fetch-wpa-slave-narratives.mjs`. Until 2026-12-23 nine of
+these files carried the wrong state's name; the names now come from Project
+Gutenberg's own catalogue.
+
+### Newer accounts are on the mixed shelf
+
+Since 2026-12-23 new first-hand accounts go to [`25-mixed/`](../25-mixed/README.md), among other works and not in a place of their own.
+
+### Sound waiting to be transcribed
+
+`manifests/voices/` lists recordings from the Library of Congress for two
+speech models to hear (`scripts/voices/`). No transcript made by a machine is
+held yet. What else exists in the world, and whether it may be held:
+[`pointers/first-hand-voices.md`](../pointers/first-hand-voices.md).
 
 ### Written oral histories — the empty tiers (6)
 

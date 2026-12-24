@@ -1,5 +1,9 @@
 # live_priors
 
+> **Look here first: the [front door](front-door/README.md).** Addresses of open encyclopedias, dictionaries and reference works in
+> 397 languages, to look things up at the source. For a program: [`front-door/addresses.json`](front-door/addresses.json), or
+> `node scripts/look-up.mjs --lang <code> "<what to look up>"`.
+
 A living corpus of source texts, organized by the 17 categories from [`eoPriors/docs/corpus-sources.md`](https://github.com/clovenbradshaw-ctrl/eoPriors/blob/main/docs/corpus-sources.md), plus one added category (children's books, `18-`) for bootstrapping LaVar's reading system.
 
 This repo **pulls** the sources — not just catalogs them. Texts are stored as documents with fetch scripts for every API-accessible source.
@@ -20,6 +24,7 @@ German, Spanish and Italian.
 | `02-encyclopedic/` | 54 articles (Wikipedia, 1911 Britannica) |
 | `03-textbooks/ecampusontario/` | 2 open linguistics textbooks, PDF plus chapter text — see [`03-textbooks/ATTRIBUTION.md`](03-textbooks/ATTRIBUTION.md) |
 | `05-academic-papers/open-access-books/` | 94 chapters from open-licensed scholarly books |
+| [`25-mixed/`](25-mixed/README.md) | **2,030 works, mixed on purpose**: 122 diaries, letters and memoirs, 570 spoken accounts in 23 languages and dialects, and 1,338 open science papers from 26 fields. The folder says nothing about the work; its header does |
 | `05-academic-papers/ntrs-white-papers/` | **97 public-domain NASA white papers** (NTRS technical reports), each with an eoreader7 CV look-loop sidecar (`*.cv.md`) and a `*.structure.json` outline |
 | `06-government-legal/world-legislation/` | **449 statutes and codes from 28 jurisdictions** |
 | `06-government-legal/un-udhr/` | **516 translations of the Universal Declaration of Human Rights** |
