@@ -63,12 +63,12 @@ const askFigure = (being, at) => askWhat(being, at);
 // read? Its acts aggregated into a standing mode — the mode is the kind the
 // being comes to mean (elizabeth: refuses, walks, feels — her Pattern).
 const askPattern = (being, at) => {
-  const deeds = edges.filter((e) => e.subject === byName(being));
+  const doings = edges.filter((e) => e.subject === byName(being));
   const acts = new Map();
-  for (const e of deeds) { const a = String(e.action ?? ""); if (a.length > 2) acts.set(a, (acts.get(a) ?? 0) + 1); }
+  for (const e of doings) { const a = String(e.action ?? ""); if (a.length > 2) acts.set(a, (acts.get(a) ?? 0) + 1); }
   if (!acts.size) return { refused: "this being has no recurring recorded act" };
   const mode = [...acts].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([a, n]) => `${a}×${n}`).join(", ");
-  return { answer: "its own pattern across the read", kind: mode, deeds: deeds.length };
+  return { answer: "its own pattern across the read", kind: mode, doings: doings.length };
 };
 // GROUND (the standing frame at the address): who is ALSO present around the
 // being at this span — the cast the scene stands on, the unchanging backdrop
@@ -126,9 +126,9 @@ for (const e of edges) {
 for (const being of castOrder) {
   if (questions >= Number(process.argv[3] || 40)) break;
   if (asked.has(being)) continue;
-  const deeds = byActor.get(being) ?? [];
-  if (!deeds.length) continue;
-  const at = deeds[0].at;
+  const doings = byActor.get(being) ?? [];
+  if (!doings.length) continue;
+  const at = doings[0].at;
   asked.add(being);
   // THE THREE GRAINS, ROTATED: Figure (the act), Pattern (the recurrence),
   // Ground (the standing frame) — the cube's grain ladder, asked in order.

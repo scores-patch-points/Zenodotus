@@ -67,7 +67,7 @@ const G = {
    οὓς:"whom", μοῦνος:"alone", μέσον:"middle", κακὰ:"evils", εἰσιν:"they are", εἶπες:"you said",
    διδοῖ:"gives", διδοῦσι:"they give", ἦγον:"they led", ἰόντες:"going", ἀεθλο:"contest", ἀέθλους:"contests",
    αεθλο:"contest", κλε:"glory", κλέος:"glory", δαις:"feast", νυμ:"nymph", μετέρχομαι:"I go among", πόθος:"longing",
-   ἔργον:"the deed", ταῦτα:"these", πατρίδα:"homeland", τῶν:"of them", τοῦτο:"this", βουλοίμην:"I would wish",
+   ἔργον:"the doing", ταῦτα:"these", πατρίδα:"homeland", τῶν:"of them", τοῦτο:"this", βουλοίμην:"I would wish",
    σὺ:"you", Ἀργείων:"of the Argives", ἔκβαλε:"he threw out", εἰπὸν:"having spoken", ἐθέλεις:"you wish",
    ἔκειτο:"was laid", ἔλαιον:"oil", ἐών:"being", οἶνον:"wine", τό:"the", τόν:"him", τὰ:"the", τήν:"her", αἱ:"the ones", θεοῖς:"to the gods", πατρις:"homeland", ἔπος:"word", με:"me",
    ποίει:"made", ποιήσατο:"made", τάμνετο:"hewed", πελέκκησεν:"felled", ξέσσε:"smoothed", ἤρμοσε:"fitted", ἤρμοσεν:"fitted",

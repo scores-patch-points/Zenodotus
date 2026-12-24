@@ -21,13 +21,13 @@ const STOP = new Set(["was","is","are","be","been","had","has","have","does","do
 
 // ── THE GROUND: the licensed abstractions (what the mouth may legally say) ──
 const beings = new Set();
-const deeds = new Set();
+const doings = new Set();
 const conveyances = [];
 for (const e of edges) {
   const s = name.get(e.subject), o = name.get(e.object), v = String(e.action ?? "");
   if (s && !ROLE.has(s.toLowerCase()) && s.length > 2) beings.add(s.toLowerCase());
   if (o && !ROLE.has(String(o).toLowerCase()) && String(o).length > 2) beings.add(String(o).toLowerCase());
-  if (s && !ROLE.has(s.toLowerCase()) && !STOP.has(v.toLowerCase()) && v.length > 2) deeds.add(v.toLowerCase());
+  if (s && !ROLE.has(s.toLowerCase()) && !STOP.has(v.toLowerCase()) && v.length > 2) doings.add(v.toLowerCase());
 }
 const RE = /\b(said|replied|returned|cried)\s+((?:his|her|my|your)\s+)?([A-Z][a-z]+|she|he|his lady|his wife)\b/gi;
 const FIX = { she: "Mrs Bennet", "his lady": "Mrs Bennet", "his wife": "Mrs Bennet", he: "Mr Bennet" };
@@ -38,10 +38,10 @@ while ((m = RE.exec(ch)) !== null && conveyances.length < 12) {
   conveyances.push({ who, verb: m[1].toLowerCase(), content: q ? q[1].replace(/\s+/g, " ").trim().slice(0, 120) : null });
   conveyances.forEach(c => beings.add(c.who));
 }
-const ground = { beings, deeds, conveyances };
+const ground = { beings, doings, conveyances };
 console.log(`THE GROUND — what the mouth may legally say about Chapter ${CH}:\n`);
 console.log(`  beings: ${[...beings].slice(0, 18).join(", ")}`);
-console.log(`  deeds:  ${[...deeds].slice(0, 24).join(", ")}`);
+console.log(`  doings:  ${[...doings].slice(0, 24).join(", ")}`);
 console.log(`  conveyances: ${conveyances.length} (speakers + quoted words)\n`);
 
 // ── THE MODEL'S PROSE (what a small LLM would return, given ONLY the ground) ──
@@ -58,7 +58,7 @@ const modelProse = [
 ];
 
 // ── THE CENSOR — CLAIM-BASED, no hand list. A sentence is grounded iff it
-// names a being AND a deed that co-occur in a BOUND EDGE, or repeats a
+// names a being AND a doing that co-occur in a BOUND EDGE, or repeats a
 // conveyance the read bound. Everything else is snipped. (No word-list: the
 // record decides, not a curated allow-set.)
 const BOUND = edges.map(e => ({ s: name.get(e.subject), v: String(e.action ?? "").toLowerCase(), o: name.get(e.object) }))
@@ -68,7 +68,7 @@ const edgeSupports = (sentence) => {
   // a conveyance: a bound speaker + the quoted words
   const conv = conveyances.find(c => words.has(c.who.split(" ")[0]) && c.content && c.content.toLowerCase().split(/\s+/).some(w => words.has(w.replace(/[^a-z]/g, ""))));
   if (conv) return { ok: true, via: `conveyance (${conv.who} "${conv.verb}")` };
-  // a deed: a being + a deed co-occurring in a bound edge
+  // a doing: a being + a doing co-occurring in a bound edge
   const hit = BOUND.find(e => words.has(e.v) && (words.has(String(e.s).toLowerCase()) || (e.o && words.has(String(e.o).toLowerCase()))));
   return hit ? { ok: true, via: `edge ${hit.s} ${hit.v}` } : { ok: false };
 };

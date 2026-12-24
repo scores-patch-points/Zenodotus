@@ -3,7 +3,7 @@
 //   READ → BOUND EDGES (EO clauses) → per-window GISTS (macrstructures) →
 //   a MACROSTRUCTURE OF MACROSTRUCTURES (kinds at Pattern-of-Pattern) →
 //   the MOUTH (a model prosifies ONLY the gists; the fold censors: every
-//   sentence must be underwritten by a bound being+deed or a conveyance).
+//   sentence must be underwritten by a bound being+doing or a conveyance).
 // The essay is LONG because it is a STACK: each paragraph is one chapter-
 // window's gist, each sentence carries its content-address. Nothing revealed.
 // Usage: node essay.mjs <textfile> <chars> <out.md>
@@ -26,14 +26,14 @@ const ROLE = new Set(["i","me","my","he","him","his","she","her","you","your","w
 const name = (x) => (x && /^[A-Z]/.test(String(x)) && !ROLE.has(String(x).toLowerCase()) ? String(x) : null);
 
 // ── BEINGS + DEEDS (the licensed vocabulary, from the edge record) ──
-const beings = new Map(); const deeds = new Map();
+const beings = new Map(); const doings = new Map();
 for (const e of bound) {
   const s = name(e.s); if (s) beings.set(s.toLowerCase(), (beings.get(s.toLowerCase()) ?? 0) + 1);
   const o = name(e.o); if (o) beings.set(o.toLowerCase(), (beings.get(o.toLowerCase()) ?? 0) + 1);
-  deeds.set(String(e.v).toLowerCase(), (deeds.get(String(e.v).toLowerCase()) ?? 0) + 1);
+  doings.set(String(e.v).toLowerCase(), (doings.get(String(e.v).toLowerCase()) ?? 0) + 1);
 }
 const cast = [...beings].sort((a, b) => b[1] - a[1]).slice(0, 14).map(([w, n]) => `${w}×${n}`);
-const verbTop = [...deeds].sort((a, b) => b[1] - a[1]).slice(0, 14).map(([w, n]) => `${w}×${n}`);
+const verbTop = [...doings].sort((a, b) => b[1] - a[1]).slice(0, 14).map(([w, n]) => `${w}×${n}`);
 
 // ── CHAPTER-WINDOW GISTS — every window collapses its edges into ONE
 //    macrostructure via the three macrorules (deletion = the salient half,
@@ -66,30 +66,30 @@ const windowGists = windows.map((ws, i) => {
 // ── THE ESSAY — the mouth prosifies each window's gist into a paragraph ──
 //    (here the "model" is rule-shaped prose from the gists themselves; the
 //    long-form pipe is worded so a real LLM mouth can be dropped in with the
-//    same censor contract). Every sentence names a bound being and a deed.
+//    same censor contract). Every sentence names a bound being and a doing.
 const paragraphs = windowGists.map((g, i) => {
   const who = String(g.composite).split(" ")[0];
-  const deed = String(g.composite).split(/ /).slice(1).join(" ").split(" — ")[0] ?? "";
+  const doing = String(g.composite).split(/ /).slice(1).join(" ").split(" — ")[0] ?? "";
   const cite = g.back ? `"${g.back}…" (at ${g.at})` : null;
-  return `**${who[0].toUpperCase() + who.slice(1)} ${deed}** — a clause the read bound in this window, grounded at the byte: ${cite}. ${[...new Set(bound.slice(g.w * WIN, g.w * WIN + WIN).map((e) => e.s).filter(Boolean))].slice(0, 2).map((s) => `${kindOf(s)} ${String(bound[bound.findIndex((b) => b.s === s)].v)}`).join(" · ")}.`;
+  return `**${who[0].toUpperCase() + who.slice(1)} ${doing}** — a clause the read bound in this window, grounded at the byte: ${cite}. ${[...new Set(bound.slice(g.w * WIN, g.w * WIN + WIN).map((e) => e.s).filter(Boolean))].slice(0, 2).map((s) => `${kindOf(s)} ${String(bound[bound.findIndex((b) => b.s === s)].v)}`).join(" · ")}.`;
 });
 
 const topCast = cast.slice(0, 3).map((c) => c.replace(/×\d+$/, ""));
-const topDeed = verbTop.slice(0, 3).map((d) => d.replace(/×\d+$/, ""));
-const lead = `The reading opens on a salon: **${topCast.join(", ")}** are the ones who recur in the seats, and **the deeds belong to ${topDeed.join(", ")}** — what the record colors when it admits a difference. The essay that follows is a macrostructure of macrostructures: each paragraph is one chapter-window's gist, each gist a deletion-and-generalization of its bound edges, each sentence quoted at the byte it was bound at. Nothing here is revealed; everything is attested.`;
+const topDoing = verbTop.slice(0, 3).map((d) => d.replace(/×\d+$/, ""));
+const lead = `The reading opens on a salon: **${topCast.join(", ")}** are the ones who recur in the seats, and **the doings belong to ${topDoing.join(", ")}** — what the record colors when it admits a difference. The essay that follows is a macrostructure of macrostructures: each paragraph is one chapter-window's gist, each gist a deletion-and-generalization of its bound edges, each sentence quoted at the byte it was bound at. Nothing here is revealed; everything is attested.`;
 
 const essay = `# The long-form reading — ${out.split("/").pop().replace(/\.md$/, "")}
 
 _Generated from the fold's own bound edges: read → EO clauses → window-gists →
 the essay as a macrostructure-of-macrostructures. Every sentence is underwritten
-by a bound being+deed and quoted at its content-address. Nothing revealed._
+by a bound being+doing and quoted at its content-address. Nothing revealed._
 _(source: ${out})_
 
 ## The cast (who is there — by edge-recurrence, not orthography)
 
 ${cast.join(" · ")}
 
-## The deeds (what happens — the licensed verbs from the record)
+## The doings (what happens — the licensed verbs from the record)
 
 ${verbTop.join(" · ")}
 

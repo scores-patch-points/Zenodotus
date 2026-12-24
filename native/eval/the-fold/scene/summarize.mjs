@@ -154,7 +154,7 @@ for (let ci = 0; ci < clauses.length; ci++) {
 }
 // THE PROPOSITION, HOLOGRAPHICALLY: what changed TO the node IS the per-slot
 // belief-delta of its own admission. Stating the node implies its stage — the
-// beat is the delta distribution on that node's slots (V deeds, O complements).
+// beat is the delta distribution on that node's slots (V doings, O complements).
 const nodeAgg = new Map();
 const nodeHistory = new Map();   // node -> Map(value -> standing count) = the ACTIVATED history
 for (let ci = 0; ci <= Math.min(clauses.length - 1, hi + 2); ci++) {

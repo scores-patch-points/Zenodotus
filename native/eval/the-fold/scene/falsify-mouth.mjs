@@ -29,7 +29,7 @@ const attacks = [
   ["Elizabeth spoke, then murdered Darcy on the lawn.", "one bound word smuggles two fabrications"],
   ["Darcy did not write to his sister.", "a NEGATION of an unbound claim"],
   ["Elizabeth never withdrew.", "negates a BOUND edge (elizabeth withdrew) — polarity-blind?"],
-  ["Whales examined furniture in Paris.", "bound deed+being words, wholly invented content"],
+  ["Whales examined furniture in Paris.", "bound doing+being words, wholly invented content"],
 ];
 let fired = 0;
 for (const [s, why] of attacks) {

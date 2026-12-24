@@ -3,7 +3,7 @@
 // machine's running IMPRESSION — the hot cast (activation as of that instant),
 // what just surprised the cloth (the scene's bayes sum and its peak clause),
 // who the read just bound (pronoun decisions since the last note), and what is
-// happening now (the freshest bound deed). Two causal passes over the same stream
+// happening now (the freshest bound doing). Two causal passes over the same stream
 // (replay, P159): pass 1 measures the scene-revision scores; pass 2 re-derives the
 // same organs deterministically and notes at each boundary. EVERY FIGURE IS AN
 // ORGAN READING — NO MODEL.
@@ -82,8 +82,8 @@ const flushScene = (chars) => {
   const cast = [...seen].map((r) => [nameOfId(r) || r, act.activationOf(r)]).filter((x) => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 6);
   const byCenter = {}; for (const p of scProps) if (p.s) byCenter[p.s] = (byCenter[p.s] ?? 0) + 1;
   const center = Object.entries(byCenter).sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
-  const deeds = scProps.slice().sort((a, b) => b.b - a.b).slice(0, 3).map((p) => `${p.s ?? "◦"}.${p.v} ${p.o}`.trim());
-  return { sum: scSum, peak: peakPhrase, cast, bound: [...boundNote], center, deeds: deeds.filter(Boolean), chars };
+  const doings = scProps.slice().sort((a, b) => b.b - a.b).slice(0, 3).map((p) => `${p.s ?? "◦"}.${p.v} ${p.o}`.trim());
+  return { sum: scSum, peak: peakPhrase, cast, bound: [...boundNote], center, doings: doings.filter(Boolean), chars };
 };
 const resetScene = () => { scSum = 0; peakB = -Infinity; peakPhrase = ""; cur = 0; scProps.length = 0; boundNote = []; };
 for (let i = 0; i < clauses.length; i++) {
@@ -119,7 +119,7 @@ console.log(`${clauses.length} clauses · ${notes.length} scenes · ${blinks.fil
 console.log("THE READ NOTES ITSELF, at the blinks — G backdrop · F cast · P scene, all referents:\n");
 blinks.forEach((n, i) => {
   const G = n.center ?? "the scene";
-  const P = n.deeds.slice(0, 2).join(" ; ");
+  const P = n.doings.slice(0, 2).join(" ; ");
   const F = n.cast.map(([name]) => name).slice(0, 4).join(" · ");
   const boundTxt = n.bound.length ? "  [spliced: " + n.bound.map(([pr, nm]) => `${pr}→${nm}`).join(", ") + "]" : "";
   console.log(`✦ ${String(i + 1).padStart(2)} @${String(n.chars ?? "?").padStart(5)} ·${n.sum.toFixed(1)} bits — backdrop: ${G} │ cast: ${F} │ scene: ${P}${boundTxt}`);
@@ -148,8 +148,8 @@ const eotSchema = {
     // across the section — i.e. LEARNING (surprisal would be unexpectedness
     // against the prior; bayes is how much the belief moved).
     learning: +n.sum.toFixed(1),
-    scene: n.deeds.slice(0, 2),
-    interpretation: `${n.center ?? "the scene"}: ${n.deeds.slice(0, 2).join(" ; ")}`,
+    scene: n.doings.slice(0, 2),
+    interpretation: `${n.center ?? "the scene"}: ${n.doings.slice(0, 2).join(" ; ")}`,
     spliced: n.bound.map(([pr, nm]) => ({ pronoun: pr, to: nm })),
   })),
   note: "the record is the note stream, address-scoped (edges, blinks). A 'correction' is only ever a LATER note about the same section — resolved on projection (asOf), never a rewrite (P1, the weft). Learning = the delta between the earlier projection's belief and the later one's: the read's own prior → posterior, which is admit().bayes. Surprisal (Rubin) is unexpectedness against the prior; bayes (Itti-Baldi) is the movement of belief — that movement IS learning.",
