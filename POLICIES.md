@@ -2227,6 +2227,8 @@ This entry records the state of the corpus after the canon fetchers, and the deb
 
 **Two hearings, not one.** Where a recording has no human transcript, two unrelated speech models write down what they hear, and both are kept with every place where they differ (`scripts/voices/`). Neither is treated as right. Where they agree they can still both be wrong; where a human transcript exists, both are scored against it.
 
+**One text, and both where it matters.** The owner, 2026-12-23: "Have the files show one transcription where aligned and both when differences are a DMD" (a difference that makes a difference). `manifests/voices/transcripts/` holds a readable page for each recording: one text where the two agree, and `[a | b]` where swapping in the other wording changes what the reader takes from the passage. Differences that change nothing are listed at the foot. Where the reader cannot tell, both are shown and the page says so. The full record of both hearings stays in `manifests/voices/hearings/`.
+
 **What this does not decide.** Whether to hold works licensed for non-commercial use. This pass took none; `cuc` (LP22) and the Caribbean interviews from dLOC are earlier cases that do. The map of what exists is [`pointers/first-hand-voices.md`](pointers/first-hand-voices.md).
 
 ## LP24 — New works are mixed, not sorted by who or what they are about (2026-12-23)
