@@ -24,7 +24,7 @@ German, Spanish and Italian.
 | `02-encyclopedic/` | 54 articles (Wikipedia, 1911 Britannica) |
 | `03-textbooks/ecampusontario/` | 2 open linguistics textbooks, PDF plus chapter text — see [`03-textbooks/ATTRIBUTION.md`](03-textbooks/ATTRIBUTION.md) |
 | `05-academic-papers/open-access-books/` | 94 chapters from open-licensed scholarly books |
-| `05-academic-papers/open-papers/` | **1,338 open papers from 26 fields of science**: the most cited of each field, plus meta-analyses, trials, replications, proofs, null results and retraction notices ([attribution](05-academic-papers/open-papers/ATTRIBUTION.md)) |
+| [`25-mixed/`](25-mixed/README.md) | **2,030 works, mixed on purpose**: 122 diaries, letters and memoirs, 570 spoken accounts in 23 languages and dialects, and 1,338 open science papers from 26 fields. The folder says nothing about the work; its header does |
 | `05-academic-papers/ntrs-white-papers/` | **97 public-domain NASA white papers** (NTRS technical reports), each with an eoreader7 CV look-loop sidecar (`*.cv.md`) and a `*.structure.json` outline |
 | `06-government-legal/world-legislation/` | **449 statutes and codes from 28 jurisdictions** |
 | `06-government-legal/un-udhr/` | **516 translations of the Universal Declaration of Human Rights** |

@@ -13,10 +13,10 @@ search did not find it.
 | Collection | Place and languages | Licence | Where |
 |---|---|---|---|
 | WPA narratives of formerly enslaved people, 33 volumes | United States; English | public domain | `20-first-person-voices/slave-narratives-wpa/` |
-| First-Person Narratives of the American South (DocSouth) | United States; English | CC BY 4.0 | `20-first-person-voices/docsouth-first-person/` |
-| NaijaSynCor conversations and life stories | Nigeria; Nigerian Pidgin | CC BY-SA 4.0 | `20-first-person-voices/spoken-accounts/nigeria-naija/` |
-| Multi-CAST | 20 languages and dialects, from Arta to Vera'a | CC BY 4.0 | `20-first-person-voices/spoken-accounts/multicast/` |
-| NENA corpus | Iraq, Iran, Armenia; Christian Neo-Aramaic | CC BY 4.0 | `20-first-person-voices/spoken-accounts/neo-aramaic/` |
+| First-Person Narratives of the American South (DocSouth) | United States; English | CC BY 4.0 | `25-mixed/` |
+| NaijaSynCor conversations and life stories | Nigeria; Nigerian Pidgin | CC BY-SA 4.0 | `25-mixed/` |
+| Multi-CAST | 20 languages and dialects, from Arta to Vera'a | CC BY 4.0 | `25-mixed/` |
+| NENA corpus | Iraq, Iran, Armenia; Christian Neo-Aramaic | CC BY 4.0 | `25-mixed/` |
 
 ## Queued: sound to be transcribed by two models (`manifests/voices/`, `scripts/voices/`)
 

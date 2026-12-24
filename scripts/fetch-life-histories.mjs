@@ -16,18 +16,16 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { wordsIn, MIN_WORDS } from './lib/corpus-util.mjs';
+import { MIXED, shelfPath } from './lib/mixed-shelf.mjs';
 import { politeGet, cachedGet, cacheDir, sha256, today, frontmatter } from './lib/gap-pull-common.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-const COLL = '20-first-person-voices/federal-writers-life-histories';
-const OUT = path.join(ROOT, COLL);
 const MAN = path.join(ROOT, 'manifests', 'federal-writers-life-histories-manifest.json');
 const CACHE = cacheDir('life-histories');
 const RIGHTS = 'https://www.loc.gov/collections/federal-writers-project/about-this-collection/rights-and-access/';
 const ADVISORY = 'No known restrictions on use or reproduction.';
 const i = process.argv.indexOf('--cap');
 const CAP = i > 0 ? Number(process.argv[i + 1]) : 3000;
-fs.mkdirSync(OUT, { recursive: true });
 const items = [];
 for (let sp = 1; sp < 60; sp++) {
   const { json: d, status } = await cachedGet(CACHE, `list-${sp}`, `https://www.loc.gov/collections/federal-writers-project/?fo=json&c=100&sp=${sp}&at=results,pagination`, { json: true });
@@ -51,7 +49,7 @@ for (const x of items) {
   if (it.rights_advisory !== ADVISORY && ![].concat(it.rights_advisory ?? []).includes(ADVISORY)) { no('rights_not_stated_on_item', { rights_advisory: it.rights_advisory ?? null }); continue; }
   if (!pdf) { no('no_pdf'); continue; }
   if (n >= CAP) { man.gaps.push({ gap: 'capped', id }); continue; }
-  const file = path.join(OUT, `${id}.txt`), meta = path.join(CACHE, `${id}.json`);
+  const file = path.join(ROOT, shelfPath(id)), meta = path.join(CACHE, `${id}.json`);
   let m = fs.existsSync(meta) ? JSON.parse(fs.readFileSync(meta)) : null;
   if (!m || (m.words >= MIN_WORDS && !fs.existsSync(file))) {
     const { buf: b, status } = await politeGet(pdf);
@@ -68,10 +66,11 @@ for (const x of items) {
       written_down_by: people.filter((p) => !p.endsWith('(Interviewee)')).join('; ') || 'unknown', subjects: it.subjects ?? [] };
     if (m.words >= MIN_WORDS) {
       const lang = (it.language ?? []).join(', ') === 'eng' ? 'en' : ((it.language ?? []).join(', ') || 'unknown');
+      fs.mkdirSync(path.dirname(file), { recursive: true });
       fs.writeFileSync(file, frontmatter({
         title: m.title, speaker: m.speaker, written_down_by: m.written_down_by,
         spoken_to: "a Federal Writers' Project worker collecting folklore and life stories; the writer may have reshaped the words",
-        collection: COLL, source: man.source, source_url: m.url, retrieved: today(), sha256: m.sha256, received_format: 'pdf',
+        collection: MIXED, source: man.source, source_url: m.url, retrieved: today(), sha256: m.sha256, received_format: 'pdf',
         license: ADVISORY, license_url: RIGHTS, license_tier: 'pd', language: lang, language_basis: 'declared-by-source',
         date: m.date, date_basis: 'source-metadata', place_about: m.place, voice: 'reported',
         voice_basis: 'the collection is interviews written up by a worker; many quote the speaker at length',
@@ -81,7 +80,7 @@ for (const x of items) {
     fs.writeFileSync(meta, JSON.stringify(m));
   }
   if (m.words < MIN_WORDS) { no(m.words ? 'under_600_words' : 'no_text', { words: m.words }); continue; }
-  man.pulled.push({ file: `${COLL}/${id}.txt`, ...m });
+  man.pulled.push({ file: shelfPath(id), ...m });
   if (++n % 50 === 0) { save(); console.log(`${n} kept, ${man.rejected.length} rejected`); }
 }
 save();

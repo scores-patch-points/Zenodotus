@@ -72,20 +72,9 @@ Fetched by `scripts/fetch-wpa-slave-narratives.mjs`. Until 2026-12-23 nine of
 these files carried the wrong state's name; the names now come from Project
 Gutenberg's own catalogue.
 
-### First-Person Narratives of the American South (122 works, 2026-12-23)
+### Newer accounts are on the mixed shelf
 
-`docsouth-first-person/` holds diaries, letters and memoirs by women, soldiers,
-workers, enslaved and formerly enslaved people and slaveholders, from
-Documenting the American South (CC BY 4.0), 6,989,908 words. 28 works already
-held elsewhere were left out. Fetched by `scripts/fetch-docsouth-first-person.mjs`.
-
-### Spoken accounts in 23 languages and dialects (570 accounts, 2026-12-23)
-
-`spoken-accounts/` holds what people said, in their own languages, with the
-sources' English translations beside them where there are any: Nigerian Pidgin
-conversations and life stories, narratives in 20 mostly small languages, and
-Christian Neo-Aramaic. See its `ATTRIBUTION.md`. Fetched by
-`scripts/fetch-open-spoken.py`.
+Since 2026-12-23 new first-hand accounts go to [`25-mixed/`](../25-mixed/README.md), among other works and not in a place of their own.
 
 ### Sound waiting to be transcribed
 
