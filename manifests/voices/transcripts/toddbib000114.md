@@ -1,0 +1,28 @@
+# Camp council meeting; Treasurer's report.
+
+Voices from the Dust Bowl (AFC 1985/001). 3:43 long. Spoken to: two folklorists, Charles L. Todd and Robert Sonkin, with neighbours often present, in government-run migrant camps.
+
+- Original: http://www.loc.gov/item/toddbib000114/
+- Sound: https://tile.loc.gov/storage-services/media/ingested/api/loc.afc.afcts.4125a2.mp3
+- Archive copy: https://web.archive.org/web/20250207024619id_/https://tile.loc.gov/storage-services/media/ingested/api/loc.afc.afcts.4125a2.mp3
+- sha256 of the sound: 25321e10585b73c317232044c7a433e309a292f4fd9b153ed55b35aa78cedc32
+- Written down by two speech models. Not checked by a person.
+
+One text where the two agree. `[a | b]` where they differ in a way that changes the reading: a is Systran/faster-whisper-large-v3, b is istupakov/parakeet-tdt-0.6b-v3-onnx, and – means that one heard nothing there. 71 of 75 differences are shown this way.
+
+---
+
+the treasury and uh by the way while we're on that [– | uh] mr mark has informed the [office there | officer] and is [he | you're] not here [that | Yeah] when these auditors for the government [not being to retain the office to audit the books is | Right things are retail boxes. They] requested that the [finance | Planet] committee [one of | Well] the chairman of the finance committee [or one more be present at | all member] the [– | president. The] time [books are open | goes in order] i think [that's | it's] very nice [of him | having them] and and we appreciate it very much. So I [just want you to | must be here, we'll] hear the statement of the [finance and | financial] support. Total collections per month, $[240.73. Checked book | two hundred and forty dollars and seventy three cents. Okay. Brook] balance first of month, $[184.81 | one hundred and eighty four dollars and eighty one cents]. Deposit, $[240.73 | two hundred and forty seventy three]. Total, $[425.54 | four twenty five fifty four]. Disbursements, $[128.77. Checked book | one twenty eight seventy seven. Checkbook] balance end of month, $[296.77 | two hundred and ninety six dollars and seventy seven cents]. I might say there that there's been nothing paid for the last month, so if Mr. [Mark | Mike] didn't pay any of the bills, they're still up there to be paid. Bank statement balance, end of [month, $304.78 | months three hundred and four dollars and seventy eight cents], plus deposits, not credited, $[39.03, plus | thirty nine dollars and three cents. Less] outstanding checks, $[47.04 | Forty seven dollars and four cents], a balance of $[296.77. Petticase | two ninety six seventy seven. Petty cash] balance first of month, $[9.53 | nine dollars and fifty three cents], six drawn to [petticase, $10. Less petticase disbursement, $9.64, petticase | petty cash ten dollars. Last petty case dispersal, nine dollars and sixty four petty case] on hand, $[9.89. Now | nine dollars and eighty nine cents. Oh] the [check disbursements | sector's person's]. Leslie Sullivan, [movie | move the] operator, $[2. Valley | two dollars. Ali] office supply, [66 | Sixty six] cents. [From Montgomery Wardens Company | –], Recreation Supplies, $[3.31. Wasco | three dollars and thirty one cents. Bosco] Hardware Company, Recreation Supplies, $[6.82. A.R | six dollars and eighty two cents. AR]. Dillon Hardware Company, [Recreation | Recuperation] Supplies, $[3.72 | feed outted seventy two cents]. Wasco Hardware Company, [Recreation | recreates] Supplies, $[15.08 | fifteen dollars and eight cents]. J.C. [Penner, Kern | Pennard. Yeah. Current] Herald, that's a newspaper, $[2.50. Sprouse Rights | two dollars and fifty cents. Sprouss Wrights] Company, Recreation Supplies, $[4.36. Moore | four dollars and thirty six cents. More] Lumber Company, Recreation Supplies, $[0.54. Westbrook Creamery | fifty four cents. Wasco Cre Primary], July [4th | the fourth] Celebration, $[29.30 | twenty nine dollars and thirty cents]. Leo [Westfall | Westball], Camp Paper, Salary, $[5.00 | five dollars]. Leo [Westfall, Camp Paper | West Fo can't pay for], Salary, $[5.00 | five dollars]. Case [Woodcats Supplies, $9.99 | boot cap supplied nine dollars and ninety-nine cents]. Leo [Westfall, Camp Paper | West Fall can't pay for], Salary, $[5.00 | five dollars]. Mrs. [Luca | Luper] refunds mattresses, $[2.50. Case | two dollars and fifty cents. Okay], washing machine supplies, $[1.03. Postmistress box rent, $1.50. Pity case, see pity case account | a dollar and three cents. Mr. Chris. Doc spent a dollar and a half. Petty K, Steve Petty Kind], which I just read, $[10 | ten dollars]. Leo [Westphal | Westfall] newspaper salary, $[5. Jewel and | five dollars. During] hardware company washing machine [parts, $15.46 | costs fifteen dollars and forty six]. Total, $[128.77 | one twenty eight seventy seven]. That's what I read over here before. [Teddy | actually. Uh Caddy] Case, Railway Express, on film, $[0.45 | twenty five cents]. Montgomery Ward, needle thread, $[0.47 | Forty seven cents]. Montgomery Ward, [duffing, $0.98. Give fund on | dupping ninety eight cents. You find our] mattresses, Mrs. Melton, Mrs. Kinnaman, Mrs. Perkins, Mrs. [Treat, Mrs. Cantrell, Mrs. Sweat | T Metal Camp Row. Mr. Swift], all [of | –] those [25 | twenty five] cents apiece. [Mrs | This is uh]. Houston, [35 | thirty five] cents, and Mrs. [Rigger, 75 | Drigger seventy five] cents, making a total of $[2.60 | two dollars and sixty cents].
+
+---
+
+Of those shown, 1 are shown because it could not be told whether they matter:
+
+- 1:37 [check disbursements | sector's person's]: the reader gives these words no part, so it cannot say
+
+Differences that leave the reading the same. The text above has a's wording:
+
+- 0:00 the | –
+- 0:27 and | –
+- 0:39 of | a
+- 0:56 bills | bill

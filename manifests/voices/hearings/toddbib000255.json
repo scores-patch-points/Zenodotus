@@ -1,0 +1,93 @@
+{
+ "schema": "TwoHearings@1",
+ "id": "toddbib000255",
+ "from": "Voices from the Dust Bowl (AFC 1985/001)",
+ "spoken_to": "two folklorists, Charles L. Todd and Robert Sonkin, with neighbours often present, in government-run migrant camps",
+ "title": "Sent My Brown Jug Down Town",
+ "source_url": "http://www.loc.gov/item/toddbib000255/",
+ "original": {
+  "held_by": "Voices from the Dust Bowl (AFC 1985/001)",
+  "item": "http://www.loc.gov/item/toddbib000255/",
+  "sound": "https://tile.loc.gov/storage-services/media/ingested/api/loc.afc.afcts.5114a1.mp3",
+  "archive_copy": "https://web.archive.org/web/20250405030305id_/https://tile.loc.gov/storage-services/media/ingested/api/loc.afc.afcts.5114a1.mp3",
+  "looked": "2026-12-23",
+  "sha256": "d1546f2362f901bc698f9df8f698ba8457a6144af477eedec8fc4172dfd12a8e",
+  "bytes": 401564,
+  "note": "to transcribe again: fetch the sound, or the archive copy if it is gone, and compare the sha256"
+ },
+ "seconds": 133.81,
+ "language_given": "en",
+ "language_basis": "the holder's record",
+ "heard_at": "2026-12-24T05:27:55+00:00",
+ "checked_by_a_person": false,
+ "hearings": {
+  "a": {
+   "model": "Systran/faster-whisper-large-v3",
+   "revision": "edaa852ec7e145841d8ffdb056a99866b5f0a478",
+   "runtime": "faster-whisper 1.2.1",
+   "settings": {
+    "compute_type": "int8",
+    "beam_size": 5,
+    "vad_filter": true,
+    "condition_on_previous_text": false,
+    "temperature": 0.0
+   },
+   "language": "en",
+   "language_probability": 1,
+   "took_seconds": 14.8,
+   "segments": [
+    {
+     "start": 0.82,
+     "end": 2.4,
+     "text": "Thank you.",
+     "avg_logprob": -0.859,
+     "no_speech_prob": 0.834,
+     "compression_ratio": 0.56,
+     "words": [
+      {
+       "text": "Thank",
+       "start": 0.82,
+       "end": 1.74,
+       "p": 0.179
+      },
+      {
+       "text": "you.",
+       "start": 1.74,
+       "end": 2.4,
+       "p": 0.995
+      }
+     ]
+    }
+   ]
+  },
+  "b": {
+   "model": "istupakov/parakeet-tdt-0.6b-v3-onnx",
+   "derived_from": "nvidia/parakeet-tdt-0.6b-v3 (CC BY 4.0)",
+   "revision": "14bad591109f9512ad41f964d38c55b3c5d4a67e",
+   "runtime": "onnx-asr 0.13.0",
+   "settings": {
+    "quantization": "int8",
+    "vad": "silero"
+   },
+   "took_seconds": 1.0,
+   "segments": []
+  }
+ },
+ "delta": {
+  "words_a": 2,
+  "words_b": 0,
+  "same": 0,
+  "only_a": 1,
+  "only_b": 0,
+  "unlike": 0,
+  "agreement": 0.0,
+  "places": [
+   {
+    "a": "thank you",
+    "b": "",
+    "start": 0.82,
+    "end": 2.4
+   }
+  ]
+ }
+}
