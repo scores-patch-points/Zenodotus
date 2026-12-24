@@ -54,13 +54,14 @@ for (const c of COLLECTIONS) {
         || (![].concat(it.rights_advisory ?? []).includes(ADVISORY) && 'rights_not_stated_on_item');
       if (why) { q.left_out.push({ id, title: x.title, reason: why }); continue; }
       // some listings leave the sound's address out; the item's own record has it
-      let audio = r.audio;
+      let audio = r.audio, others = [];
       if (!audio) {
         const rec = await get(`https://www.loc.gov/item/${id}/?fo=json`);
-        audio = rec ? JSON.parse(rec).resources?.find((y) => y.audio)?.audio : null;
+        const all = rec ? (JSON.parse(rec).resources ?? []).map((y) => y.audio).filter(Boolean) : [];
+        [audio, ...others] = all;
       }
       if (!audio) { q.left_out.push({ id, title: x.title, reason: 'no_audio_address' }); continue; }
-      const row = { id, title: x.title, url: x.id, audio, date: x.date ?? 'unknown', place: (it.location ?? [])[0] ?? 'unknown',
+      const row = { id, title: x.title, url: x.id, audio, also_at: others, date: x.date ?? 'unknown', place: (it.location ?? [])[0] ?? 'unknown',
         people: it.contributors ?? [], genre, language: [].concat(it.language ?? []).join(',') || 'unknown', rights: ADVISORY, notes: it.notes ?? [] };
       if (r.fulltext_file) {
         const xml = await get(r.fulltext_file);

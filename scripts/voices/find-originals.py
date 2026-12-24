@@ -4,7 +4,7 @@
 For each sound address in the queues (manifests/voices/<collection>.json) and in manifests/spoken-accounts-manifest.json this asks the
 Internet Archive's public look-up whether it holds a copy, and writes manifests/voices/originals.json: address -> archive copy.
 It only looks; it saves nothing to the archive. No copy is written as a gap with the date it was looked for, and is asked again
-next time. Answers that found a copy are not asked twice.
+on another day. Where the holder gives a recording more than one address, a copy of any of them counts, and says which. Answers that found a copy are not asked twice.
 
     python3 scripts/voices/find-originals.py
 """
@@ -34,15 +34,26 @@ def look(url):
 
 def main():
     have = json.load(open(OUT, encoding="utf8")) if os.path.exists(OUT) else {}
-    want = set()
+    want, also, today = set(), {}, datetime.date.today().isoformat()
     for f in glob.glob(os.path.join(ROOT, "manifests", "voices", "*.json")):
         q = json.load(open(f, encoding="utf8"))
-        want |= {x["audio"] for x in q.get("items", [])} if isinstance(q, dict) else set()
+        for x in q.get("items", []):
+            want.add(x["audio"])
+            also[x["audio"]] = x.get("also_at", [])
     m = json.load(open(os.path.join(ROOT, "manifests", "spoken-accounts-manifest.json"), encoding="utf8"))
     want |= {p["sound"] for p in m["pulled"] if p.get("sound", "unknown") != "unknown"}
-    ask = sorted(u for u in want if not (have.get(u) or {}).get("archive_copy"))
+    settled = lambda h: h and (h.get("archive_copy") or (h["looked"] == today and "did not answer" not in h["gap"]))
+    ask = sorted(u for u in want if not settled(have.get(u)))
+
+    def either(u):
+        first = look(u)
+        for other in [] if first["archive_copy"] else also.get(u, []):
+            r = look(other)
+            if r["archive_copy"]:
+                return {**r, "archive_copy_of": other}
+        return first
     with cf.ThreadPoolExecutor(4) as pool:
-        for u, r in zip(ask, pool.map(look, ask)):
+        for u, r in zip(ask, pool.map(either, ask)):
             have[u] = r
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT + ".part", "w", encoding="utf8") as f:
