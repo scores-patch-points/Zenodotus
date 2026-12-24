@@ -1,0 +1,84 @@
+---
+title: "CrystalExplorer: a program for Hirshfeld surface analysis, visualization and quantitative analysis of molecular crystals"
+authors: ["Peter R. Spackman", "Michael J. Turner", "Joshua J. McKinnon", "Stephen K. Wolff", "Daniel J. Grimwood", "Dylan Jayatilaka", "Mark A. Spackman"]
+journal: "Journal of Applied Crystallography"
+year: 2021
+doi: "10.1107/S1600576721002910"
+pmcid: "PMC8202033.1"
+kind: "major"
+field: "Chemistry"
+cited_by: 5766
+source: "PubMed Central (U.S. National Library of Medicine)"
+source_url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8202033/"
+sha256: "dc467fd43a5bf8e38c60efa493c50d787d3674eeb0ea515affc89c14847f1b3e"
+license: "CC BY"
+license_url: "https://creativecommons.org/licenses/by/4.0/"
+license_said: "https://creativecommons.org/licenses/by/4.0/This is an open-access article distributed under the terms of the Creative Commons Attribution (CC-BY) Licence, which permits unrestricted use, distribution, and reproduction in any medium, provided the original authors and source are cited."
+license_tier: "open"
+changes: "text taken out of the publisher's XML; pictures and the reference list left out"
+references: 34
+left_out_as_third_party: 0
+retraction_status: "not marked retracted in PMC on 2026-12-23"
+language: "en"
+collection: "25-mixed"
+retrieved: "2026-12-23"
+words: 1850
+---
+
+## Abstract
+
+CrystalExplorer is a native cross-platform program for the visualization and investigation of molecular crystal structures.
+
+### Introduction and background
+
+Rational design of functional materials depends on our capacity to understand the driving forces of binding in the material, along with the mechanism which dictates the desired properties of the material. In the context of molecular crystals, this problem effectively reduces to understanding the strength and origin of intermolecular interactions and their relationship with crystal packing.
+
+Hirshfeld surface (HS) analysis was initiated with the serendipitous discovery of the HS (Spackman & Byrom, 1997 ▸; McKinnon et al., 1998 ▸) as a novel means of partitioning space in molecular crystals into smooth non-overlapping molecular entities. Subsequent developments led to the invention of HS fingerprint plots (Spackman & McKinnon, 2002 ▸; McKinnon et al., 2004 ▸), or ‘fingerprints’ for short. These are a convenient means of summarizing the intermolecular contacts present in crystals via a two-dimensional plot, with the decomposition of this fingerprint plot into features in order to identify particular interactions (McKinnon, Jayatilaka & Spackman, 2007 ▸). The mapping of scalar properties via a colour scale onto the HS (McKinnon, Fabbiani & Spackman, 2007 ▸), known as decoration, has also proven to be a powerful approach to quickly and easily gain insight into molecular environments in the crystalline state.
+
+#### Prior versions of CrystalExplorer
+
+The CrystalExplorer software was initially developed to facilitate HS analysis (Spackman & Jayatilaka, 2009 ▸), and that is still a primary purpose of the program which is currently widely used. However, the ability to perform quantum-chemical calculations, and subsequently generate isosurfaces and surface properties of quantum-mechanically derived quantities (Spackman et al., 2008 ▸), as well as the capacity to identify and visualize void spaces (Turner et al., 2011 ▸) in crystals, has contributed to the popularity of the tool over the past 15 years. These capabilities, made possible through an intuitive graphical user interface available on most desktop computers, have made CrystalExplorer into a valuable toolbox for advancing our comprehension and understanding of the structure and properties of molecular crystals.
+
+#### Changes in CrystalExplorer21
+
+Besides several important bug fixes, the latest version of CrystalExplorer now supports use of the open-source NWChem (Aprà et al., 2020 ▸) package as a quantum-mechanical back end (through the use of a Molden input file), in addition to the existing support for the Gaussian (Frisch et al., 2016 ▸) quantum-chemistry and Tonto (Jayatilaka & Grimwood, 2003 ▸) quantum-crystallography packages. Further improvements have been made in finer control over precise views down desired crystal directions, precision in energy tables and more.
+
+### Capabilities
+
+The aim of this article is to provide a short overview of the capabilities of CrystalExplorer; the reader is referred to documentation available online at https://wiki.crystalexplorer.net for further details. CrystalExplorer reads a CIF (Hall et al., 1991 ▸) and displays the molecules as ball-and-stick, van der Waals sphere or wireframe models that can be rotated or zoomed into using the mouse wheel.
+
+#### Crystallographic tools and visualization
+
+CrystalExplorer offers a number of options for building clusters of molecules, allowing the user to see as much or as little of the crystal structure as desired. These include (i) generating molecules close to those on the screen by clicking on nearest-neighbour ‘ghost’ atoms, (ii) generating the remaining atoms of incomplete molecules, (iii) generating all the atoms within a radius of a selection and (iv) generating ‘slabs’ of complete unit cells. The program further includes a selection of tools that are typically found in crystallographic packages, allowing, for example, the calculation of geometric parameters (distances, angles etc.), and identification and graphical depiction of short contacts and hydrogen bonds.
+
+#### Hirshfeld and other surfaces
+
+HSs, along with what has come to be called HS analysis, have been described in detail in several publications (Spackman & Jayatilaka, 2009 ▸; McKinnon et al., 1998 ▸, 2004 ▸; Spackman, 2013 ▸; Spackman & Byrom, 1997 ▸). They arose from an exploration of possible methods to define a region of the crystal as surrounding a specific molecule, for the purpose of integrating the electron density ‘belonging’ to that molecule.
+
+In CrystalExplorer, the electron densities used to compute the HS surfaces come from tabulations of atomic wavefunctions expanded using exponential-type basis functions (Clementi & Roetti, 1974 ▸; Koga et al., 1993 ▸, 2000 ▸). Inspired by Fred Hirshfeld’s ‘stockholder’ partitioning of atoms in mol­ecules (Hirshfeld, 1977 ▸), the resulting (spherical) atomic electron densities are used to construct the promolecule electron density and the procrystal electron density , which are then used to define the weight function, This continuous scalar function has in all space, and the 0.5 isosurface of this function is the HS.
+
+Surfaces of interest can be calculated in CrystalExplorer by selecting the molecule in question with the mouse and clicking on the HS icon. The user is subsequently prompted to choose the desired surface (and an optional property to decorate the surface) along with a desired surface resolution before the surface is calculated and presented in the three-dimensional graphical display. Fig. 1 ▸ shows the available molecular surfaces using as an example acetic acid [Cambridge Structural Database (CSD) refcode ACETAC01; Nahringbauer, 1970 ▸].
+
+Molecular surfaces alone provide significant visual information when trying to understand crystal packing, but the addition of scalar ‘surface properties’ mapped to colours decorating the surface further aids in intuitive understanding. Fig. 2 ▸ shows an example of an HS for saccharin, decorated with a variety of properties available in CrystalExplorer. The properties themselves are explained in Table 1 ▸. Only the properties on the last row of Fig. 2 ▸ require molecular quantum-mechanical wavefunctions for their evaluation; the other surfaces just make use of geometric distances to the HS, which itself is obtained using only the aforementioned tabulated atomic wavefunctions. Note how qualitatively similar the atom-generated promolecule-density isosurface is to the ‘molecular’ quantum-mechanical electron-density isosurface (Mitchell & Spackman, 2000 ▸).
+
+#### Fingerprint plots
+
+CrystalExplorer can interactively generate fingerprint plots for all HSs calculated at a sufficiently high resolution. Crystal­Explorer ‘links’ the display of the fingerprint to its HS in that a mouse click on the fingerprint plot highlights the corresponding points on the HS (with red cones). Fingerprint plots can be exported in the PNG and PostScript formats, the latter being preferred for inclusion in some publications as it is an editable vector format unlike a rasterized PNG.
+
+CrystalExplorer also provides options for decomposing a fingerprint plot into contributions from particular kinds of interactions. At present the user is limited to highlighting interactions on the basis of atom type (C, N, O etc.). Interactions are selected by choosing the atom type for the atoms inside the HS and for those outside it. The interactions with the inside and outside atoms switched can also be included by selecting the ‘include reciprocal contacts’ option.
+
+An example of fingerprint decomposition for urea (CSD refcode UREAXX01; Sklar, Senko & Post, 1961 ▸) can be seen in Fig. 3 ▸. The contacts between oxygen atoms inside the HS and hydrogen atoms (i.e. O⋯H contacts) outside of it have been selected, including reciprocal contacts (i.e. H⋯O contacts). The parts of the fingerprint that correspond to these interactions remain coloured while the rest of the plot is greyed out, and simultaneously the displayed HS colouring is greyed out with the exception of the regions involving the interaction. The total area of these regions relative to the total surface area of the HS is used to report a percentage contribution of the interaction. We can see from the figure that O⋯H and H⋯O interactions make up 36.6% of the surface area of the HS. There are two fragment patches corresponding to these kinds of interactions and both of them are highlighted by the red-coloured d norm property.
+
+#### CrystalExplorer model energies
+
+CrystalExplorer computes pairwise intermolecular interaction energies using an approach inspired by the PIXEL (Gavezzotti, 2005 ▸) method, but the approach used in Crystal­Explorer differs in several important points. Full details of the CrystalExplorer models are available in the literature (Turner et al., 2014 ▸; Mackenzie et al., 2017 ▸) and only a brief outline is provided here. The basic expression follows that used by Gavezzotti and others, whereby the intermolecular interaction energy is decomposed into four physically motivated terms (explained below) but with the exception that each term is multiplied by its own scale factor: Here E ele is the classical electrostatic interaction energy between unperturbed quantum-mechanical charge distributions of the monomers, E pol is the polarization energy calculated as a sum over isotropic atomic polarizabilities multiplied by the square of the local electric field caused by the other monomer, E dis is Grimme’s D2 dispersion correction (Grimme, 2006 ▸), and E rep is the exchange-repulsion energy calculated between unperturbed quantum-mechanical charge distributions of the monomers according to the formula for the sum of the exchange and repulsion terms reported by Su & Li (2009 ▸) and earlier by Hayes & Stone (1984 ▸). The four scale factors in this expression have been optimized for two wavefunction sources: CE-HF (using HF/3-21G monomer wavefunctions) and CE-B3LYP [using B3LYP/6-31G(d,p) monomer wavefunctions]. These scale factors were optimized against reference intermolecular interaction energies: counterpoise-corrected B3LYP-D2/6-31G(d,p) interaction energies for 1794 molecule/ion pairs extracted from 171 experimental crystal structures. The resulting models have a mean absolute deviation of 4.7 kJ mol−1 for CE-HF and 2.5 kJ mol−1 for CE-B3LYP relative to the reference data across an energy range spanning 3.75 MJ mol−1 (Mackenzie et al., 2017 ▸).
+
+CrystalExplorer uses crystallographic symmetry to determine which interaction pairs are unique. Those that are identical by symmetry are coloured in the same way so that the user may easily see the symmetry-related pairs and their corresponding interactions, along with the crystallographic symmetry operation relating the two molecules. Fig. 4 ▸ shows an example interaction-energy output along with the corresponding graphical view for an acetic acid (CSD refcode ACETAC01) crystal.
+
+The interaction energies described above provide quantitative insight into the binding (and non-binding) pairwise intermolecular interactions in the crystal but can be difficult to translate into the context of the actual crystal structure. CrystalExplorer alleviates this problem by providing a visualization technique to simplify the information, which we call ‘energy frameworks’ (Turner et al., 2015 ▸). Energy frameworks permit us to examine ‘cooperative effects’ in these intermolecular interactions, across the crystal. Specifically, energy frameworks allowing separate views for the electrostatic (red), dispersion (green) and total energy (blue for binding, gold for non-binding) terms between pairs are available. Fig. 5 ▸ shows an energy-framework visualization for adamantane tetracarboxylic acid (CSD refcode GEJVEW; Ermer, 1988 ▸), a molecular crystal comprising interpenetrated networks of hydrogen bonds.
+
+Furthermore, these intermolecular interaction energies may be directly summed over a number of pairs to give a reasonable estimate of the lattice energy of a crystal (Thomas et al., 2018 ▸; Spackman, 2018 ▸); the CE-B3LYP model energies in particular yield results comparable in accuracy to dispersion-corrected periodic density-functional-theory calculations.
+
+### Availability and installation
+
+CrystalExplorer installers can be downloaded at https://crystalexplorer.net and used free of charge for academic purposes. Commercial licences are also available. Crystal­Explorer is supported on Windows 10, MacOS and several GNU/Linux variants.

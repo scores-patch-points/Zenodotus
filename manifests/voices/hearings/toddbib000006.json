@@ -1,0 +1,205 @@
+{
+ "schema": "TwoHearings@1",
+ "id": "toddbib000006",
+ "from": "Voices from the Dust Bowl (AFC 1985/001)",
+ "spoken_to": "two folklorists, Charles L. Todd and Robert Sonkin, with neighbours often present, in government-run migrant camps",
+ "title": "Grady Watson's Favorite",
+ "source_url": "http://www.loc.gov/item/toddbib000006/",
+ "original": {
+  "held_by": "Voices from the Dust Bowl (AFC 1985/001)",
+  "item": "http://www.loc.gov/item/toddbib000006/",
+  "sound": "https://tile.loc.gov/storage-services/media/ingested/api/loc.afc.afcts.4090a1.mp3",
+  "archive_copy": "https://web.archive.org/web/20250203164226id_/https://tile.loc.gov/storage-services/media/ingested/api/loc.afc.afcts.4090a1.mp3",
+  "looked": "2026-12-23",
+  "sha256": "9a21cce9cb1ae5f1b21de6727d244103c4131dd148cee7e82329d1b336e4dcc5",
+  "bytes": 397668,
+  "note": "to transcribe again: fetch the sound, or the archive copy if it is gone, and compare the sha256"
+ },
+ "seconds": 132.41,
+ "language_given": "en",
+ "language_basis": "the holder's record",
+ "heard_at": "2026-12-24T02:29:49+00:00",
+ "checked_by_a_person": false,
+ "hearings": {
+  "a": {
+   "model": "Systran/faster-whisper-large-v3",
+   "revision": "edaa852ec7e145841d8ffdb056a99866b5f0a478",
+   "runtime": "faster-whisper 1.2.1",
+   "settings": {
+    "compute_type": "int8",
+    "beam_size": 5,
+    "vad_filter": true,
+    "condition_on_previous_text": false,
+    "temperature": 0.0
+   },
+   "language": "en",
+   "language_probability": 1,
+   "took_seconds": 18.8,
+   "segments": [
+    {
+     "start": 0.46,
+     "end": 8.18,
+     "text": "luther kuhn and i'm going to play greater watson's favorite ride i am floyd jones",
+     "avg_logprob": -0.522,
+     "no_speech_prob": 0.113,
+     "compression_ratio": 1.08,
+     "words": [
+      {
+       "text": "luther",
+       "start": 0.46,
+       "end": 0.76,
+       "p": 0.51
+      },
+      {
+       "text": "kuhn",
+       "start": 0.76,
+       "end": 1.14,
+       "p": 0.697
+      },
+      {
+       "text": "and",
+       "start": 1.14,
+       "end": 1.7,
+       "p": 0.92
+      },
+      {
+       "text": "i'm",
+       "start": 1.7,
+       "end": 2.18,
+       "p": 0.967
+      },
+      {
+       "text": "going",
+       "start": 2.18,
+       "end": 2.24,
+       "p": 0.834
+      },
+      {
+       "text": "to",
+       "start": 2.24,
+       "end": 2.42,
+       "p": 0.999
+      },
+      {
+       "text": "play",
+       "start": 2.42,
+       "end": 2.64,
+       "p": 0.999
+      },
+      {
+       "text": "greater",
+       "start": 2.64,
+       "end": 2.94,
+       "p": 0.448
+      },
+      {
+       "text": "watson's",
+       "start": 2.94,
+       "end": 3.5,
+       "p": 0.867
+      },
+      {
+       "text": "favorite",
+       "start": 3.5,
+       "end": 3.76,
+       "p": 0.774
+      },
+      {
+       "text": "ride",
+       "start": 3.76,
+       "end": 4.16,
+       "p": 0.358
+      },
+      {
+       "text": "i",
+       "start": 4.16,
+       "end": 5.22,
+       "p": 0.123
+      },
+      {
+       "text": "am",
+       "start": 7.24,
+       "end": 7.48,
+       "p": 0.794
+      },
+      {
+       "text": "floyd",
+       "start": 7.48,
+       "end": 7.84,
+       "p": 0.976
+      },
+      {
+       "text": "jones",
+       "start": 7.84,
+       "end": 8.18,
+       "p": 0.999
+      }
+     ]
+    }
+   ]
+  },
+  "b": {
+   "model": "istupakov/parakeet-tdt-0.6b-v3-onnx",
+   "derived_from": "nvidia/parakeet-tdt-0.6b-v3 (CC BY 4.0)",
+   "revision": "14bad591109f9512ad41f964d38c55b3c5d4a67e",
+   "runtime": "onnx-asr 0.13.0",
+   "settings": {
+    "quantization": "int8",
+    "vad": "silero"
+   },
+   "took_seconds": 2.0,
+   "segments": [
+    {
+     "start": 1.03,
+     "end": 1.41,
+     "text": "One."
+    },
+    {
+     "start": 1.76,
+     "end": 4.38,
+     "text": "And number one play Greater Watson's favorite, right?"
+    },
+    {
+     "start": 7.17,
+     "end": 8.54,
+     "text": "I am Florida Jones."
+    }
+   ]
+  }
+ },
+ "delta": {
+  "words_a": 15,
+  "words_b": 13,
+  "same": 8,
+  "only_a": 0,
+  "only_b": 0,
+  "unlike": 4,
+  "agreement": 0.5714,
+  "places": [
+   {
+    "a": "luther kuhn",
+    "b": "one",
+    "start": 0.46,
+    "end": 1.41
+   },
+   {
+    "a": "im going to",
+    "b": "number one",
+    "start": 1.7,
+    "end": 4.38
+   },
+   {
+    "a": "ride",
+    "b": "right",
+    "start": 1.76,
+    "end": 4.38
+   },
+   {
+    "a": "floyd",
+    "b": "florida",
+    "start": 7.17,
+    "end": 8.54
+   }
+  ]
+ }
+}
