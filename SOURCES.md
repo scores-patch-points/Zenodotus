@@ -112,6 +112,21 @@ Every fetched source also carries a `*.structure.json` outline
 raw bytes on the source's own delimiters — see
 `digested/STRUCTURE-FROM-BYTES-FINDING.md`.
 
+### 11. Multi-language — reason and synthesis: Hegel and Euclid whole (added 2026-12-23)
+
+Fetched by `scripts/fetch-reason-canon.mjs`, each counted against what it must contain before it is written. Sources, sha256 and counts: `manifests/reason-canon-manifest.json`.
+
+| Work | Edition | Held | Rights |
+|------|---------|------|--------|
+| Hegel, *Phänomenologie des Geistes* (German) | Project Gutenberg 6698, which names no printed edition. **That file breaks off in the Vorrede and lacks its last 2,200 words**; they are supplied, marked, from ed. Lasson, Leipzig 1907, pp. 43–49 | `german-originals/hegel-phaenomenologie-des-geistes.txt`: Vorrede, Einleitung, I–VIII | Public domain (1807; Lasson died 1932) |
+| Hegel, *The Phenomenology of Mind* (tr. J. B. Baillie) | First edition, 1910, both volumes, machine-read from scans. Every changed word is in `manifests/reason-canon-baillie-corrections.tsv`; some misreadings remain, most of them in German words and in pp. 191–427 | `translations-en/baillie-1910-hegel-phenomenology-of-mind.txt`: translator’s introduction and pp. 1–823, with his notes | Public domain (published 1910, translator died 1940); corrections from English Wikisource CC BY-SA 4.0. The 1931 revision is under US copyright until 2027: pointer `hegel-phenomenology-baillie-1931` |
+| Euclid, *Elements* (Ancient Greek) | Heiberg, Teubner 1883–88, from Perseus. **No diagrams** | `greek-originals/euclid-elements-heiberg-grc.txt`: 13 books, 465 propositions | Edition public domain; digital text CC BY-SA 4.0 |
+| Euclid, *Elements* (tr. T. L. Heath) | Second edition, 1926, from Perseus, whose header says 1908. The recapitulations after X.72 and X.111, missing there, are supplied, marked, from the 1908 print. **No diagrams** | `translations-en/heath-1926-euclid-elements.txt`: 13 books, 465 propositions | Public domain in the USA, translator died 1940; digital text CC BY-SA 4.0 |
+
+**Corrected:** `greek-originals/euclid-elements.txt` was labelled as the whole Ancient Greek *Elements*. Its Book I is a Modern Greek translation by Wikisource editors (CC BY-SA 4.0); Ancient Greek follows, with Books II, IV and V twice and VII and XIII missing. The text is kept and the label now says this.
+
+**Dante, checked the same day, nothing added:** `01-literature-books/gutenberg/pg13453_…` (Longfellow) and `italian-originals/pg1000_…` both hold all 34 cantos of Inferno, 33 of Purgatorio and 33 of Paradiso. The number 13453 in the first name is wrong: Gutenberg 13453 is Mrs Humphry Ward’s *The Testing of Diana Mallory*, and Longfellow’s complete *Comedy* is 1004. The name is left as it is because other files refer to it.
+
 ### 19. Organic/Community — real human chat logs (added 2026-10-01)
 
 The register the corpus had no voice for: **people typing at each other**,
@@ -240,6 +255,7 @@ node scripts/enforce-min-words.mjs              # audit; add --prune to delete
 # pre-year-0 expansion drivers (2026-10-08):
 node scripts/fetch-latin-bce.mjs                # Caesar..Sallust, Ovid BCE (la.wikisource)
 node scripts/fetch-greek-bce.mjs                # Hesiod, Hymns, Xenophon, Euclid, LXX-Rahlfs (el.wikisource, LXX enumerated live from the Rahlfs category)
+node scripts/fetch-reason-canon.mjs             # Hegel, Phänomenologie (German + Baillie 1910) and Euclid, Elements (Heiberg Greek + Heath), whole
 node scripts/fetch-mesopotamian.mjs             # Sumerian Gilgames cycle etc. (ETCSL, translit + English)
 node scripts/fetch-amarna.mjs                   # all 305 Amarna letters, per-sender-city (ORACC aemw/amarna, CC BY-SA)
 node scripts/fetch-chinese-pre0.mjs             # Analects, Zhuangzi, Yijing, Shijing, Sunzi, Mengzi, Han Feizi (zh.wikisource)
