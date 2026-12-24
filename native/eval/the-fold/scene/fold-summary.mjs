@@ -5,7 +5,7 @@
 //   + per-clause surprise (admit to the holo) -> scenes; reportable scenes =
 //     those whose surprise clears the floor and blinks at their local peak;
 //   the MOUTH folds the residue: the reportable scenes in story order, phrased
-//     by the scene's own dominant center, deeds bound to beings. MOUTH-LAST.
+//     by the scene's own dominant center, doings bound to beings. MOUTH-LAST.
 import fs from "node:fs";
 const KHOR = "/Users/mlacy/Documents/3.0/khora";
 const JANUS = "/Users/mlacy/Documents/3.0/janus";
@@ -122,9 +122,9 @@ let position = 0;
 for (const r of REPORT) {
   if (!r.reportable) continue;
   const blink = blinks.some((b) => b.si === r.si) ? "✦ " : "  ";
-  const deeds = r.props.slice().sort((a, b) => b.surprise - a.surprise).slice(0, 3).map((p) => `${p.subjectRef}.${g(p.verb)}${p.object ? " " + g(p.object) : ""}`.replace(/\s+/g, " ").trim());
+  const doings = r.props.slice().sort((a, b) => b.surprise - a.surprise).slice(0, 3).map((p) => `${p.subjectRef}.${g(p.verb)}${p.object ? " " + g(p.object) : ""}`.replace(/\s+/g, " ").trim());
   if (!r.center) continue;
-  console.log(`${blink}${r.center}: ${deeds.join(" · ") || "(nothing bound)"}  [${r.surprise.toFixed(1)} bits]`);
+  console.log(`${blink}${r.center}: ${doings.join(" · ") || "(nothing bound)"}  [${r.surprise.toFixed(1)} bits]`);
   position++;
 }
 console.log(`\n(${zeroGaps.filter((x) => x.reason === "zero_no_margin").length} zero-anaphora refused on margin; people too close to call. ${gaps.length} pronoun gaps. No story was fabricated.`)
