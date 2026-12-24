@@ -98,15 +98,20 @@ def main():
     ap.add_argument("--no-fetch", action="store_true", help="hear only what is already in --cache; the holder is not contacted from here")
     a = ap.parse_args()
     q = json.load(open(a.queue, encoding="utf8"))
+    known = os.path.join(a.root, "manifests", "voices", "originals.json")
+    originals = json.load(open(known, encoding="utf8")) if os.path.exists(known) else {}
     out = os.path.join(a.root, "manifests", "voices", "hearings")
     os.makedirs(out, exist_ok=True)
     os.makedirs(a.cache, exist_ok=True)
-    engines, done, failed, waiting = None, 0, 0, 0
+    engines, done, failed, waiting, unlinked = None, 0, 0, 0, 0
     for row in q["items"]:
         if done >= a.limit:
             break
         path = os.path.join(out, row["id"] + ".json")
         if os.path.exists(path):
+            continue
+        if row["audio"] not in originals or not row["url"].startswith("http"):
+            unlinked += 1        # LP25: no transcript without the way back to its original; run find-originals.py
             continue
         if a.no_fetch and not os.path.exists(os.path.join(a.cache, row["id"] + ".src")):
             waiting += 1
@@ -126,7 +131,9 @@ def main():
             # a language the models do not know is a gap, never heard as if it were the nearest one they do know
             lang = None if row["language"] == "unknown" else ISO3.get(row["language"], row["language"])
             basis = "the holder's record" if lang else "guessed by hearing a"
-            rec = {"schema": "TwoHearings@1", "id": row["id"], "from": q["name"], "spoken_to": q["spoken_to"], "title": row["title"], "source_url": row["url"], "audio": row["audio"], "audio_sha256": sha,
+            rec = {"schema": "TwoHearings@1", "id": row["id"], "from": q["name"], "spoken_to": q["spoken_to"], "title": row["title"], "source_url": row["url"], 
+                   "original": {"held_by": q["name"], "item": row["url"], "sound": row["audio"], **originals[row["audio"]], "sha256": sha, "bytes": os.path.getsize(mp3),
+                                "note": "to transcribe again: fetch the sound, or the archive copy if it is gone, and compare the sha256"},
                    "seconds": round(len(audio) / RATE, 2), "language_given": lang, "language_basis": basis, "heard_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
                    "checked_by_a_person": False, "hearings": {}}
             heard = {}
@@ -152,7 +159,7 @@ def main():
             for f in [wav] + ([] if a.keep_audio else [mp3]):
                 if os.path.exists(f):
                     os.remove(f)
-    print(f"DONE {done} heard, {failed} failed, {waiting} waiting for their sound", flush=True)
+    print(f"DONE {done} heard, {failed} failed, {waiting} waiting for their sound, {unlinked} waiting for a link to their original", flush=True)
     sys.exit(1 if failed else 0)
 
 

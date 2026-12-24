@@ -70,7 +70,7 @@ for (const x of items) {
       fs.writeFileSync(file, frontmatter({
         title: m.title, speaker: m.speaker, written_down_by: m.written_down_by,
         spoken_to: "a Federal Writers' Project worker collecting folklore and life stories; the writer may have reshaped the words",
-        collection: MIXED, source: man.source, source_url: m.url, retrieved: today(), sha256: m.sha256, received_format: 'pdf',
+        collection: MIXED, source: man.source, source_url: m.url, original: { item: m.url, page_scans: m.pdf, held_by: 'Library of Congress' }, retrieved: today(), sha256: m.sha256, received_format: 'pdf',
         license: ADVISORY, license_url: RIGHTS, license_tier: 'pd', language: lang, language_basis: 'declared-by-source',
         date: m.date, date_basis: 'source-metadata', place_about: m.place, voice: 'reported',
         voice_basis: 'the collection is interviews written up by a worker; many quote the speaker at length',

@@ -26,6 +26,20 @@ ISO = dict(arta="atz", bora="boa", chirag="dar", cypgreek="el", english="en", ji
 GLOTTO = dict(arta="arta1239", bora="bora1263", chirag="chir1284", cypgreek="cypr1249", english="sout3282", jinghpaw="kach1280", kalamang="kara1499", mandarin="mand1415",
               matukar="matu1261", nafsan="sout2856", nkurd="nort2641", persian="tehr1242", sanzhi="sanz1248", sumbawa="sumb1241", tabasaran="taba1259", teop="teop1238",
               tondano="tond1251", tulil="taul1251", uruangnirin="urua1244", veraa="vera1241")   # the package's README; ISO codes checked on glottolog.org, 2026-12-23
+CAST_SOUND = "https://doi.org/10.48564/unibafd-"      # each corpus's recordings, by the DOI its README gives
+CAST = dict(arta="c0jd0-7qt52", bora="zcyz8-x7f04", chirag="gryr8-j8p15", english="4nays-jwa80", jinghpaw="jav5f-paa07", kalamang="z9wt8-jwd54", mandarin="bxcvm-m9e27",
+            matukar="0sa31-g8r71", nafsan="jq8x6-d8p78", nkurd="6sbd4-r0868", persian="37wvv-n0j98", sanzhi="fahwc-1ha62", sumbawa="p63kx-vzd97", tabasaran="vqjky-k8g84",
+            teop="03n2z-bm579", tondano="1nkkj-f9352", tulil="h1wq5-wzh05", uruangnirin="jyv7d-5hk35", veraa="es22h-1j872")
+_o = os.path.join(ROOT, "manifests", "voices", "originals.json")
+ORIGINALS = json.load(open(_o, encoding="utf8")) if os.path.exists(_o) else {}
+
+
+def original(sound):
+    """The way back to the recording a transcript was made from (LP25)."""
+    o = ORIGINALS.get(sound) or {"archive_copy": None, "gap": "not looked for yet: scripts/voices/find-originals.py"}
+    return {"sound": sound, "archive_copy": o["archive_copy"] or f"gap: {o['gap']}, {o.get('looked', TODAY)}"}
+
+
 KIND = {"AN": "autobiographical narrative", "TN": "traditional narrative"}
 
 
@@ -79,7 +93,7 @@ def naija(c, man):
                     eng.append(f"{who}: {m['text_en']}")
                 m = {}
         emit(man, "nigeria-naija", name, dict(title=naija_title(name), source="NaijaSynCor / SUD_Naija-NSC", source_url="https://github.com/surfacesyntacticud/SUD_Naija-NSC",
-             source_commit=rev_naija, sha256=sha(p), sound=sound or "unknown", license=lic[0], license_url=lic[1], license_tier="open", attribution="NaijaSynCor project (SUD_Naija-NSC)",
+             source_commit=rev_naija, sha256=sha(p), sound=sound or "unknown", original=original(sound), license=lic[0], license_url=lic[1], license_tier="open", attribution="NaijaSynCor project (SUD_Naija-NSC)",
              spoken_to="each other, or a NaijaSynCor recorder; some are broadcasts, as the title says", written_down_by="the NaijaSynCor project", speakers=people,
              date="unknown", place_by="see speakers" if any(people.values()) else "unknown", transcript_basis="human, checked grammar" if "/non_gold/" not in p else "human transcript, machine grammar"), own, "pcm", eng)
 
@@ -101,7 +115,7 @@ def multicast(c, man):
         if not any(own):
             man["rejected"].append({"id": name, "reason": "no running text in the file"})
             continue
-        emit(man, "multicast", name, dict(title=f"{r['corpus']}: {r['text']}", kind=KIND[r["type"]], glottocode=GLOTTO[r["corpus"]], source="Multi-CAST 2507, University of Bamberg", source_url="https://doi.org/10.48564/unibafd-nzvjx-4x932",
+        emit(man, "multicast", name, dict(title=f"{r['corpus']}: {r['text']}", kind=KIND[r["type"]], glottocode=GLOTTO[r["corpus"]], original={"sound": CAST_SOUND + CAST[r["corpus"]], "archive_copy": "the University of Bamberg's own archive, under this DOI; look for the text's name"} if r["corpus"] in CAST else {"sound": "gap: the corpus says no audio files are available"}, source="Multi-CAST 2507, University of Bamberg", source_url="https://doi.org/10.48564/unibafd-nzvjx-4x932",
              sha256=[sha(p) for p in files], license="CC BY 4.0", license_url="https://creativecommons.org/licenses/by/4.0/legalcode", license_tier="open",
              attribution="Haig & Schnell (eds.) 2015, Multi-CAST 2507; the corpus's own annotators are named in its README", spoken_to="a linguist, usually in the speaker's own community",
              written_down_by="the linguist and community co-workers", speakers={r["speaker"]: {"gender": r["gender"], "age": r["age"], "born": r["born"]}}, date=r["recorded"], voice="first-person" if r["type"] == "AN" else "reported"),
@@ -122,7 +136,7 @@ def nena(c, man):
                 body = lines[i:]
                 break
         emit(man, "neo-aramaic", f"{dialect}-{name.replace(' ', '-').replace('/', '-')}", dict(title=head.get("title", name), dialect=dialect, source="NENA corpus v0.2, Cambridge Semitics Lab", source_url="https://github.com/CambridgeSemiticsLab/nena_corpus",
-             source_commit=rev_nena, sha256=sha(p), license="CC BY 4.0", license_url="https://github.com/CambridgeSemiticsLab/nena_corpus/blob/master/LICENSE", license_tier="open", attribution="Geoffrey Khan and the NENA corpus, University of Cambridge",
+             source_commit=rev_nena, original={"sound": "https://nena.ames.cam.ac.uk/ (search by title or text_id; marked copyright, so linked and not copied)", "archive_copy": "gap: the recording's own address was not found"}, sha256=sha(p), license="CC BY 4.0", license_url="https://github.com/CambridgeSemiticsLab/nena_corpus/blob/master/LICENSE", license_tier="open", attribution="Geoffrey Khan and the NENA corpus, University of Cambridge",
              spoken_to="Geoffrey Khan, a linguist", written_down_by="Geoffrey Khan", speakers=head.get("informant", "unknown"), place_by=head.get("place", "unknown"), date="unknown", source_text=head.get("source", "unknown"), text_id=head.get("text_id", "unknown")),
              [l for l in body], "cld" if dialect.startswith("Urmi") else "aii")
 
