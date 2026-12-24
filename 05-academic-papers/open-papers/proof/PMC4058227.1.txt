@@ -1,0 +1,92 @@
+---
+title: "Some Common Fixed Point Theorems in Complex Valued b-Metric Spaces"
+authors: ["Aiman A. Mukheimer"]
+journal: "The Scientific World JOURNAL"
+year: 2014
+doi: "10.1155/2014/587825"
+pmcid: "PMC4058227.1"
+kind: "proof"
+field: "Mathematics"
+cited_by: 97
+source: "PubMed Central (U.S. National Library of Medicine)"
+source_url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4058227/"
+sha256: "86112aa615328248c62ab560ea065a722f3759cf986887108387db1260c4737e"
+license: "CC BY"
+license_url: "https://creativecommons.org/licenses/by/3.0/"
+license_said: "https://creativecommons.org/licenses/by/3.0/This is an open access article distributed under the Creative Commons Attribution License, which permits unrestricted use, distribution, and reproduction in any medium, provided the original work is properly cited."
+license_tier: "open"
+changes: "text taken out of the publisher's XML; pictures and the reference list left out"
+references: 9
+left_out_as_third_party: 0
+retraction_status: "not marked retracted in PMC on 2026-12-23"
+language: "en"
+collection: "05-academic-papers/open-papers/proof"
+retrieved: "2026-12-23"
+words: 2393
+---
+
+## Abstract
+
+Azam et al. (2011), introduce the notion of complex valued metric spaces and obtained common fixed point result for mappings in the context of complex valued metric spaces. Rao et al. (2013) introduce the notion of complex valued b-metric spaces. In this paper, we generalize the results of Azam et al. (2011), and Bhatt et al. (2011), by improving the conditions of contraction to establish the existence and uniqueness of common fixed point for two self-mappings on complex valued b-metric spaces. Some examples are given to illustrate the main results.
+
+### 1. Introduction
+
+Banach contraction principle in [1] was the starting point for many researchers during last decades in the field of nonlinear analysis. In 1989, Bakhtin [2] introduced the concept of b-metric space as a generalization of metric spaces. The concept of complex valued b-metric spaces was introduced in 2013 by Rao et al. [3], which was more general than the well-known complex valued metric spaces that were introduced in 2011 by Azam et al. [4]. The main purpose of this paper is to present common fixed point results of two self-mappings satisfying a rational inequality on complex valued b-metric spaces. The results presented in this paper are generalization of work done by Azam et al. in [4] and Bhatt et al in [5].
+
+Definition 1 (see [6])Let X be a nonempty set and let s ≥ 1 be a given real number. A function d : X × X → [0, ∞) is called a b-metric if for all x, y, z ∈ X the following conditions are satisfied: d(x, y) = 0 if and only if x = y; d(x, y) = d(y, x); d(x, y) ≤ s[d(x, z) + d(z, y)].The pair (X, d) is called a b-metric space. The number s ≥ 1 is called the coefficient of (X, d).
+
+Example 2 (see [7])Let (X, d) be a metric space and ρ(x, y) = (d(x, y))p, where p > 1 is a real number. Then (X, ρ) is a b-metric space with s = 2p−1.
+
+Let C be the set of complex numbers and z 1, z 2 ∈ C. Define a partial order ≾ on C as follows: (1)z1≾z2iff Re(z1)≤Re(z1), Im⁡(z1)≤Im⁡(z2). Thus z 1≾z 2 if one of the following holds: Re(z 1) = Re(z 2) and Im⁡(z 1) = Im⁡(z 2), Re(z 1) < Re(z 2) and Im⁡(z 1) = Im⁡(z 2), Re(z 1) = Re(z 2) and Im⁡(z 1) < Im⁡(z 2), Re(z 1) < Re(z 2) and Im⁡(z 1) < Im⁡(z 2).We will write z 1⋨ z 2 if z 1 ≠ z 2 and one of (2), (3), and (4) is satisfied; also we will write z 1≺z 2 if only (4) is satisfied.
+
+Remark 3We can easily check that the following statements are held:if a, b ∈ R and a ≤ b, then az≾bz for all z ∈ C;if 0≾z 1⋨z 2, then |z 1 | <|z 2|;if z 1≾z 2 and z 2≺z 3, then z 1≺z 3.
+
+Definition 4 (see [4])Let X be a nonempty set. A function d : X × X → C is called a complex valued metric on X if for all x, y, z ∈ X the following conditions are satisfied:0≾d(x, y) and d(x, y) = 0 if and only if x = y; d(x, y) = d(y, x); d(x, y)≾d(x, z) + d(z, y).The pair (X, d) is called a complex valued metric space.
+
+Example 5 (see [8])Let X = C. Define the mapping d : X × X → C by (2)d(x,y)=i|x−y|, ∀x,y∈X. Then (X, d) is a complex valued metric space.
+
+Example 6 (see [9])Let X = C. Define the mapping d : X × X → C by (3)d(x,y)=eik|x−y|, where k∈R, ∀x,y∈X. Then (X, d) is a complex valued metric space.
+
+Definition 7 (see [3])Let X be a nonempty set and let s ≥ 1 be a given real number. A function d : X × X → C is called a complex valued b-metric on X if for all x, y, z ∈ X the following conditions are satisfied:0≾d(x, y) and d(x, y) = 0 if and only if x = y; d(x, y) = d(y, x); d(x, y)≾s[d(x, z) + d(z, y)].The pair (X, d) is called a complex valued b-metric space.
+
+Example 8 (see [3])Let X = [0,1]. Define the mapping d : X × X → C by (4)d(x,y)=|x−y|2+i|x−y|2, ∀x,y∈X. Then (X, d) is a complex valued b-metric space with s = 2.
+
+Definition 9 (see [3])Let (X, d) be a complex valued b-metric space. Consider the following.A point x ∈ X is called interior point of a set A⊆X whenever there exists 0≺r ∈ C such that B(x, r): = {y ∈ X : d(x, y)≺r}⊆A.A point x ∈ X is called a limit point of a set A whenever, for every 0≺r ∈ C, B(x, r)∩(A − X) ≠ ∅.A subset A⊆X is called open whenever each element of A is an interior point of A.A subset A⊆X is called closed whenever each element of A belongs to A.A subbasis for a Hausdorff topology τ on X is a family F = {B(x, r) : x ∈ X and 0≺r}.
+
+Definition 10 (see [3])Let (X, d) be a complex valued b-metric space and {x n} a sequence in X and x ∈ X. Consider the following.If for every c ∈ C, with 0≺r, there is N ∈ N such that, for all n > N, d(x n, x)≺c, then {x n} is said to be convergent, {x n} converges to x, and x is the limit point of {x n}. We denote this by lim⁡n→∞ x n = x or {x n} → x as n → ∞.If for every c ∈ C, with 0≺r, there is N ∈ N such that, for all n > N, d(x n, x n+m)≺c, where m ∈ N, then {x n} is said to be Cauchy sequence.If every Cauchy sequence in X is convergent, then (X, d) is said to be a complete complex valued b-metric space.
+
+Lemma 11 (see [3])Let (X, d) be a complex valued b-metric space and let {x n} be a sequence in X. Then {x n} converges to x if and only if |d(x n, x)|→0 as n → ∞.
+
+Lemma 12 (see [3])Let (X, d) be a complex valued b-metric space and let {x n} be a sequence in X. Then {x n} is a Cauchy sequence if and only if |d(x n, x n+m)|→0 as n → ∞, where m ∈ N.
+
+Theorem 13 (see [4])Let (X, d) be a complete complex valued metric space and let λ, μ be nonnegative real numbers such that λ + μ < 1. Suppose that S, T : X → X are mappings satisfying (5)d(Sx,Ty)≾λd(x,y)+μd(x,Sx)d(y,Ty)1+d(x,y), for all x, y ∈ X. Then S, T have a unique common fixed point in X.
+
+Theorem 14 (see [5])Let (X, d) be a complete complex valued metric space and let S, T : X → X be mappings satisfying (6)d(Sx,Ty)≾a[d(x,Sx)d(x,Ty)+d(y,Ty)d(y,Sx)]d(x,Ty)+d(y,Sx), for all x, y ∈ X, where a ∈ [0,1). Then S, T have a unique common fixed point in X.
+
+### 2. Main Result
+
+Our next theorem is a generalization of Theorem 13 in complex valued b-metric spaces.
+
+Theorem 15Let (X, d) be a complete complex valued b-metric space with the coefficient s ≥ 1 and let S, T : X → X be mappings satisfying (7)d(Sx,Ty)≾λd(x,y)+μd(x,Sx)d(y,Ty)1+d(x,y), for all x, y ∈ X, where λ, μ are nonnegative reals with sλ + μ < 1. Then S, T have a unique common fixed point in X.
+
+ProofFor any arbitrary point, x 0 ∈ X. Define sequence {x n} in X such that (8)x2n+1=Sx2n,x2n+2=Tx2n+1, for n=0,1,2,3,…. Now, we show that the sequence {x n} is Cauchy. Let x = x 2n and y = x 2n+1 in (7); we have (9)d(x2n+1,x2n+2) =d(Sx2n,Tx2n+1) ≾λd(x2n,x2n+1)+μd(x2n,Sx2n)d(x2n+1,Tx2n+1)1+d(x2n,x2n+1) =λd(x2n,x2n+1)+μd(x2n,x2n+1)d(x2n+1,x2n+2)1+d(x2n,x2n+1), which implies that (10)|d(x2n+1,x2n+2)| ≤λ|d(x2n,x2n+1)|+μ|d(x2n,x2n+1)||d(x2n+1,x2n+2)||1+d(x2n,x2n+1)|. Since |1 + d(x 2n, x 2n+1)|>|d(x 2n, x 2n+1)|, we get (11)|d(x2n+1,x2n+2)| ≤λ|d(x2n,x2n+1)|+μ|d(x2n+1,x2n+2)|, and hence (12)|d(x2n+1,x2n+2)|≤λ1−μ|d(x2n,x2n+1)|. Similarly, we obtain (13)|d(x2n+2,x2n+3)|≤λ1−μ|d(x2n+1,x2n+2)|. Since sλ + μ < 1 and s ≥ 1, we get λ + μ < 1.Therefore, with δ = λ/(1 − μ) < 1, and for all n ≥ 0, consequently, we have (14)|d(x2n+1,x2n+2)| ≤δ|d(x2n,x2n+1)|≤δ2|d(x2n−1,x2n)| ≤⋯≤δ2n+1|d(x0,x1)|. Thus for any m > n, m, n ∈ N, and since sδ = sλ/(1 − μ) < 1, we get (15)|d(xn,xm)| ≤s|d(xn,xn+1)|+s|d(xn+1,xm)| ≤s|d(xn,xn+1)|+s2|d(xn+1,xn+2)|+s2|d(xn+2,xm)| ≤s|d(xn,xn+1)|+s2|d(xn+1,xn+2)|+s3|d(xn+2,xm)| +s3|d(xn+2,xm)| ≤s|d(xn,xn+1)|+s2|d(xn+1,xn+2)|+s3|d(xn+2,xm)| +⋯+sm−n−2|d(xm−3,xm−2)| +sm−n−1|d(xm−2,xm−1)|+sm−n−1|d(xm−1,xm)| ≤s|d(xn,xn+1)|+s2|d(xn+1,xn+2)| +s3|d(xn+2,xm)| +⋯+sm−n−2|d(xm−3,xm−2)| +sm−n−1|d(xm−2,xm−1)|+sm−n|d(xm−1,xm)|. By using (14) we get (16)|d(xn,xm)| ≤sδn|d(x0,x1)|+s2δn+1|d(x0,x1)| +s3δn+2|d(x0,x1)| +⋯+sm−n−2δm−3|d(x0,x1)| +sm−n−1δm−2|d(x0,x1)|+sm−nδm−1|d(x0,x1)| =∑i=1m−nsiδi+n−1|d(x0,x1)|. Therefore, (17)|d(xn,xm)| ≤∑i=1m−nsi+n−1δi+n−1|d(x0,x1)| =∑t=nm−1stδt|d(x0,x1)| ≤∑t=n∞(sδ)t|d(x0,x1)| =(sδ)n1−sδ|d(x0,x1)|, and hence (18)|d(xn,xm)|≤(sδ)n1−sδ|d(x0,x1)|⟶0 as m,n⟶∞. Thus, {x n} is a Cauchy sequence in X.Since X is complete, there exists some u ∈ X such that x n → u as n → ∞. Assuming not, then there exist z ∈ X such that (19)|d(u,Su)|=|z|>0. So by using the triangular inequality and (7), we get (20)z=d(u,Su)≾sd(u,x2n+2)+sd(x2n+2,Su)=sd(u,x2n+2)+sd(Tx2n+1,Su)≾sd(u,x2n+2)+sλd(u,x2n+2) +sμd(u,Su)d(x2n+1,Tx2n+1)1+d(u,x2n+2)=sd(u,x2n+2)+sλd(u,x2n+2) +sμd(u,Su)d(x2n+1,x2n+2)1+d(u,x2n+2), which implies that (21)|z|=|d(u,Su)|≤s|d(u,x2n+2)|+sμ|d(u,Su)||d(x2n+1,x2n+2)||1+d(u,x2n+2)|. Taking the limit of (21) as n → ∞, we obtain that |z | = |d(u, Su)|≤0, a contradiction with (19). So |z | = 0. Hence Su = u. Similarly, we obtain Tu = u.Now we show that S and T have unique common fixed point of S and T. To show this, assume that u* is another common fixed point of S and T. Then (22)d(u,u∗)=d(Su,Tu∗)≾λd(u,u∗)+μd(u,Su)d(u∗,Tu∗)1+d(u,u∗)≺d(u,u∗). This implies that |d(x, x*)|<|d(u, u*)|, a contradiction. So u = u* which proves the uniqueness of common fixed point in X. This completes the proof.
+
+Corollary 16Let (X, d) be a complete complex valued b-metric space with the coefficient s ≥ 1 and let T : X → X be a mapping satisfying (23)d(Tx,Ty)≾λd(x,y)+μd(x,Tx)d(y,Ty)1+d(x,y), for all x, y ∈ X, where λ, μ are nonnegative reals with sλ + μ < 1. Then T has a unique fixed point in X.
+
+ProofWe can prove this result by applying Theorem 15 with S = T.
+
+Corollary 17Let (X, d) be a complete complex valued b-metric space with the coefficient s ≥ 1 and let T : X → X be a mapping satisfying (24)d(Tnx,Tny)≾λd(x,y)+μd(x,Tnx)d(y,Tny)1+d(x,y), for all x, y ∈ X, where λ, μ are nonnegative reals with sλ + μ < 1. Then T has a unique fixed point in X.
+
+ProofFrom Corollary 20, we obtain u ∈ X such that (25)Tnu=u. The uniqueness follows from (26)d(Tu,u)=d(TTnu,Tnu)=d(TnTu,Tnu)≾λd(Tu,u)+μd(Tu,TnTu)d(u,Tnu)1+d(Tu,u)≾λd(Tu,u)+μd(Tu,TnTu)d(u,u)1+d(Tu,u)=λd(Tu,u). By taking modulus of (26) and since λ < 1, we obtain |d(Tu, u)|≤λ | d(Tu, u)|<|d(Tu, u)|, a contradiction. So, Tu = u. Hence (27)Tu=Tnu=u. Therefore, the fixed point of T is unique. This completes the proof.
+
+Example 18Let X = C. Define a function d : X × X → C such that (28)d(z1,z2)=|x1−x2|2+i|y1−y2|2, where z 1 = x 1 + iy 1 and z 2 = x 2 + iy 2.To verify that (X, d) is a complete complex valued b-metric space with s = 2, it is enough to verify the triangular inequality condition.Let z 1, z 2, and z 3 ∈ X; then, (29)d(z1,z2) =|x1−x2|2+i|y1−y2|2 =|x1−x3+x3−x2|2+i|y1−y3+y3−y2|2 ≾|x1−x3|2+|x3−x2|2+2|x1−x3||x3−x2| +i[|y1−y3|2+|y3−y2|2+2|y1−y3||y3−y2|] ≾|x1−x3|2+|x3−x2|2+|x1−x3|2+|x3−x2|2 +i[|y1−y3|2+|y3−y2|2+|y1−y3|2+|y3−y2|2] =2{|x1−x3|2+|x3−x2|2+i[|y1−y3|2+|y3−y2|2]} =2[d(z1,z3)+d(z3,z2)]. Therefore, s = 2.Now, define two self-mappings S, T : X → X as follows: (30)Tz=T(x+iy)={0if x,y∈Q2if x∈Qc,y∈Q2iif x∈Qc,y∈Qc2+2iif x∈Q,y∈Qc such that S = T and z = x + iy. Let x = 1/π and y = 0, and since λ ∈ [0,1), we have (31)d(Tx,Ty)=d(T1π,T0)=d(2,0)=4≻λ1π2=λd(1π,0)+μd(1/π,T(1/π))d(0,T0)1+d(1/π,0). Note that T n z = 0 for n > 1, so (32)d(Tnx,Tny)=0≾λd(x,y)+μd(x,Tnx)d(y,Tny)1+d(x,y), for all x, y ∈ X and λ, μ ≥ 0 with 2λ + μ < 1. So all conditions of Corollary 21 are satisfied to get a unique fixed point 0 of T.
+
+Our next theorem is a generalization of Theorem 14 in complex valued b-metric spaces.
+
+Theorem 19Let (X, d) be a complete complex valued b-metric space with the coefficient s ≥ 1 and let S, T : X → X be mappings satisfying (33)d(Sx,Ty)≾a[d(x,Sx)d(x,Ty)+d(y,Ty)d(y,Sx)]d(x,Ty)+d(y,Sx), for all x, y ∈ X, where sa ∈ [0,1). Then S, T have a unique common fixed point in X.
+
+ProofFor any arbitrary point, x 0 ∈ X. Define sequence {x n} in X such that (34)x2n+1=Sx2n,x2n+2=Tx2n+1, for k=0,1,2,3,…. Now, we show that the sequence {x n} is Cauchy. Let x = x 2n and y = x 2n+1 in (33); we have (35)d(x2n+1,x2n+2)=d(Sx2n,Tx2n+1)≾a[d(x2n,Sx2n)d(x2n,Tx2n+1) +d(x2n+1,Tx2n+1)d(x2n+1,Sx2n] ×(d(x2n,Tx2n+1)+d(x2n+1,Sx2n))−1=a[d(x2n,x2n+1)d(x2n,x2n+2) +d(x2n+1,x2n+2)d(x2n+1,x2n+1] ×(d(x2n,x2n+2)+d(x2n+1,x2n+1))−1, which implies that (36)|d(x2n+1,x2n+2)| ≤a[|d(x2n,x2n+1)||d(x2n,x2n+2)| +|d(x2n+1,x2n+2)||d(x2n+1,x2n+1)|] ×(|d(x2n,x2n+2)+d(x2n+1,x2n+1)|)−1 =a|d(x2n,x2n+1)||d(x2n,x2n+2)||d(x2n,x2n+2)| =a|d(x2n,x2n+1)|, and hence (37)|d(x2n+1,x2n+2)|≤a|d(x2n,x2n+1)|. Similarly, we can see that (38)|d(x2n+2,x2n+3)|≤a|d(x2n+1,x2n+2)|. Since sa < 1 and s ≥ 1, we get a < 1.Therefore, for all n ≥ 0, consequently, we have (39)|d(x2n+1,x2n+2)|≤a|d(x2n,x2n+1)|≤a2|d(x2n−1,x2n)|≤⋯≤a2n+1|d(x0,x1)|. Thus for any m > n, m, n ∈ N, we have (40)|d(xn,xm)| ≤s|d(xn,xn+1)|+s|d(xn+1,xm)| ≤s|d(xn,xn+1)|+s2|d(xn+1,xn+2)|+s2|d(xn+2,xm)| ≤s|d(xn,xn+1)|+s2|d(xn+1,xn+2)| +s3|d(xn+2,xm)|+s3|d(xn+2,xm)| ≤s|d(xn,xn+1)|+s2|d(xn+1,xn+2)|+s3|d(xn+2,xm)| +⋯+sm−n−2|d(xm−3,xm−2)| +sm−n−1|d(xm−2,xm−1)|+sm−n−1|d(xm−1,xm)| ≤s|d(xn,xn+1)|+s2|d(xn+1,xn+2)|+s3|d(xn+2,xm)| +⋯+sm−n−2|d(xm−3,xm−2)| +sm−n−1|d(xm−2,xm−1)|+sm−n|d(xm−1,xm)|. By using (39), we get (41)|d(xn,xm)| ≤san|d(x0,x1)|+s2an+1|d(x0,x1)|+s3an+2|d(x0,x1)| +⋯+sm−n−2am−3|d(x0,x1)| +sm−n−1am−2|d(x0,x1)|+sm−nam−1|d(x0,x1)| =∑i=1m−nsiai+n−1|d(x0,x1)|. Therefore, (42)|d(xn,xm)|≤∑i=1m−nsi+n−1ai+n−1|d(x0,x1)|=∑t=nm−1stat|d(x0,x1)|≤∑t=n∞(sa)t|d(x0,x1)|=(sa)n1−sa|d(x0,x1)|. Now, since sa < 1, we deduce (43)|d(xn,xm)|≤(sa)n1−sa|d(x0,x1)|⟶0 as m,n⟶∞. Thus, {x n} is a Cauchy sequence in X.Since X is complete, there exists some u ∈ X such that x n → u as n → ∞. Assuming not, then there exist z ∈ X such that (44)|d(u,Su)|=|z|>0. So by using the triangular inequality and (33), we get (45)z=d(u,Su)≾sd(u,x2n+2)+sd(x2n+2,Su)=sd(u,x2n+2)+sd(Tx2n+1,Su)≾sd(u,x2n+2)+(sad(u,Su)d(u,Tx2n+1) +sad(x2n+1,Tx2n+1)d(x2n+1,Su)) ×(d(u,Tx2n+1)+d(x2n+1,Su))−1=sd(u,x2n+2)+(sad(u,Su)d(u,x2n+2) +sad(x2n+1,x2n+2)d(x2n+1,Su)) ×(d(u,x2n+2)+d(x2n+1,Su))−1, which implies that (46)|z|=|d(u,Su)|≤s|d(u,x2n+2)| +(sa|d(u,Su)||d(u,x2n+2)| +sa|d(x2n+1,x2n+2)||d(x2n+1,Su)|) ×(|d(u,x2n+2)+d(x2n+1,Su)|)−1. Taking the limit of (48) as n → ∞, we obtain that |z | = |d(u, Su)|≤0, a contradiction with (44). So |z | = 0. Hence Su = u. Similarly, we obtain Tu = u.Now we show that S and T have unique common fixed point of S and T. To show this, assume that u* is another common fixed point of S and T. Then (47)d(u,u∗)=d(Su,Tu∗)≾a[d(u,Su)d(u,Tu∗)+d(u∗,Tu∗)d(u∗,Su)]d(u,Tu∗)+d(u∗,Su)≺d(u,u∗). This implies that |d(x, x*)|≤0, and then u = u* which proves the uniqueness of common fixed point in X. This completes the proof.
+
+Corollary 20Let (X, d) be a complete complex valued b-metric space with the coefficient s ≥ 1 and let T : X → X be a mapping satisfying (48)d(Tx,Ty)≾a[d(x,Tx)d(x,Ty)+d(y,Ty)d(y,Tx)]d(x,Ty)+d(y,Tx), for all x, y ∈ X, where sa ∈ [0,1). Then T has a unique fixed point in X.
+
+Corollary 21Let (X, d) be a complete complex valued b-metric space with the coefficient s ≥ 1 and let T : X → X be a mapping satisfying (49)d(Tnx,Tny) ≾a[d(x,Tnx)d(x,Tny)+d(y,Tny)d(y,Tnx)]d(x,Tny)+d(y,Tnx), for all x, y ∈ X, where sa ∈ [0,1) and n ∈ N. Then T has a unique fixed point in X.

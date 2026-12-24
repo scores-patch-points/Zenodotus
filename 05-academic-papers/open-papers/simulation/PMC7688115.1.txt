@@ -1,0 +1,866 @@
+---
+title: "Tableware trade in the Roman East: Exploring cultural and economic transmission with agent-based modelling and approximate Bayesian computation"
+authors: ["Simon Carrignon", "Tom Brughmans", "Iza Romanowska"]
+journal: "PLoS ONE"
+year: 2020
+doi: "10.1371/journal.pone.0240414"
+pmcid: "PMC7688115.1"
+kind: "simulation"
+field: "Arts and Humanities"
+cited_by: 48
+source: "PubMed Central (U.S. National Library of Medicine)"
+source_url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7688115/"
+sha256: "2c8f011893104970bd4b43f1d99d7e89a5acc33375b00781ba5191e5a660d90d"
+license: "CC BY"
+license_url: "http://creativecommons.org/licenses/by/4.0/"
+license_said: "https://creativecommons.org/licenses/by/4.0/This is an open access article distributed under the terms of the Creative Commons Attribution License, which permits unrestricted use, distribution, and reproduction in any medium, provided the original author and source are credited."
+license_tier: "open"
+changes: "text taken out of the publisher's XML; pictures and the reference list left out"
+references: 58
+left_out_as_third_party: 0
+retraction_status: "not marked retracted in PMC on 2026-12-23"
+language: "en"
+collection: "05-academic-papers/open-papers/simulation"
+retrieved: "2026-12-23"
+words: 16758
+---
+
+## Abstract
+
+The availability of reliable commercial information is considered a key feature of inter-regional trade if the Roman economy was highly integrated. However, the extent to which archaeological and historical sources of inter-regional trade reflect the degree of economic integration is still not fully understood, a question which lies at the heart of current debates in Roman Studies. Ceramic tableware offers one of the only comparable and quantifiable sources of information for Roman inter-regional trade over centuries-long time periods. The distribution patterns and stylistic features of tablewares from the East Mediterranean dated between 200 BC and AD 300 suggest a competitive market where buying decisions might have been influenced by access to reliable commercial information. We contribute to this debate by representing three competing hypotheses in an agent-based model: success-biased social learning of tableware buying strategies (requiring access to reliable commercial information from all traders), unbiased social learning (requiring limited access), and independent learning (requiring no access). We use approximate Bayesian computation (ABC) to evaluate which hypothesis best describes archaeologically observed tableware distribution patterns. Our results revealed success-bias is not a viable theory and we demonstrate instead that local innovation (independent learning) is a plausible driving factor in inter-regional tableware trade. We also suggest that tableware distribution should instead be explored as a small component of long-distance trade cargoes dominated by foodstuffs, metals, and building materials.
+
+### 1 Introduction
+
+#### 1.1 Tableware trade in the Roman East
+
+Vast quantities of foodstuffs, stones, minerals and craft products were traded over huge distances in Roman times, despite the significant limitations imposed by the then-current transport and communication technologies, and the uncertainties caused by climate, piracy and other factors. Seaborne commercial activity in particular facilitated long-distance trade flows throughout the entire Mediterranean region. However, the extent to which the commercial actors involved in this inter-regional trade could depend on abundant reliable commercial information about the supplies and demands of goods from other parts of the Roman world is still unclear [1]. This issue lies at the heart of current debates on the functioning of the Roman economy, where availability of reliable commercial information is considered a condition for the Roman economy to be highly integrated [2–5].
+
+Archaeologists can gain insights into long-distance trade patterns and the availability of commercial information to ancient traders by excavating, documenting and studying ceramics. Their durability means they can be recovered in huge volumes, and the presence of non-local ceramics at sites can be an indication of long-distance commercial interactions [6, 7]. One of the most abundant and well studied sources of inter-regional trade flows is offered by imported ceramic tableware (non-local thin-walled fine ware plates, cups and bowls). They provide one of the most robust, well-studied and ubiquitous sources of data enabling comparison and quantification over centuries-long time periods, thus allowing for the study of the direction and intensity of trade throughout the Roman world [7, 8]. The recently aggregated tableware evidence from the eastern Mediterranean [9, 10] uniquely allows for the quantitative identification of centuries-long data patterns, revealing a particularly robust and well-studied distribution pattern [6] of different kinds of tableware between ca. 200 BC and AD 300. Here we present a computational model using this distribution of ceramic data to formally test hypotheses about the impact of the availability of commercial information to tableware traders (degree of market integration) on the distribution of the traded goods.
+
+A large number of fine ceramic tablewares were produced in the eastern Mediterranean region during the late Hellenistic and Roman Early Imperial periods. Only a handful of these can be used to study long-distance trade because they achieved a commercial distribution that went beyond the immediate region around the center of production: so-called Eastern Sigillatas A-D (ESA, ESB, ESC, ESD). These four tablewares were produced in the eastern Mediterranean region, but a fifth western-produced ceramic tableware also achieved a very wide distribution in the Roman East: Italian Sigillata (ITS). The identification through surveys of these wares across hundreds of archaeological sites in the eastern Mediterranean allows us to observe trends in the width and overlaps of their distribution (their presence or absence at archaeological sites) for a period of five centuries between 200 BC and AD 300 (for detailed discussions of this distribution pattern, see [10, 11]).
+
+This unparalleled tableware dataset has a high potential to contribute to a wide variety of studies of the Roman economy [8]. Here, we focus on how traders from one settlement access information regarding buying and selling strategies from traders in other settlements. Access to such commercial information would be beneficial in competitive markets, and the tableware evidence reveals in at least three ways how the market of imported tableware in the Roman east in this period might have been competitive: The extremely wide distribution of ESA decreases sharply as soon as the western-produced ITS comes onto the eastern Mediterranean market (Fig 1, left panel) [10, 11].Each tableware product was mostly distributed to settlements in the wider region around the production area, but there was significant overlap between the distribution areas of products [10, 12]. This suggests the eastern Mediterranean market was not divided into exclusive market zones of specific products: competing products serving a similar purpose could appear for sale in the same settlements (Fig 1, right panel).The shapes of these ceramic vessels show clear morphological influences between products, especially the imitation of western-made ITS revealed by eastern-made vessels in the period 10 BC—AD 15. ESA vessel shapes were strongly influenced by ITS shapes [6, 13, 14], and the ITS practice of placing a stamp on the vessel with an inscription in Latin appears on ESB even though eastern-produced tablewares orignially never had these kinds of stamps [6, p. 54-59 15, 16] (for a detailed description of these three observations, see [17])
+
+Figure (picture not held): Fig 1 Data patterns.Data patterns derived from 8730 datable entries of 178 eastern Mediterranean sites from the ICRATES database. Left: percentage of sites with each pottery ware; note the disproportionate dominance of the earliest ware (ESA—teal), and its decrease with the introduction of the western-produced ITS (light green). We will later refer to this metric as Pattern A. Right: percentage of sites with a certain number of different wares. Note the dominance of sites with no or only one ware. We will refer to this metric as Pattern B. The two patterns capture two different aspects of the changes we are studying. Pattern A shows how each different tableware spreads to settlements throughout the time period under study, whilst pattern B shows how the diversity of tablewares changed from one settlement to another and over time. To ensure that the models of social learning we explore capture both aspects of these changes we test their ability to reproduce both patterns A and B at the same time.
+
+The processes that shaped these tableware distribution patterns and how they could reveal aspects of ancient inter-regional trade and the access to commercial information have been the subject of debates in archaeology and history (for a summary [10]). They could have been shaped by the production region being close to a large active urban hub with a productive hinterland, with plentiful availability of fuel, giving some wares a locational advantage over others [10, 18]. However, the ability to effectively deliver tableware to other large population centres or redistribution hubs might equally have been a factor [19]. Or the ability for a region’s ceramic craft products to fill hulls on major shipping lanes of foodstuffs and building materials which made up the bulk of long-distance transport in the ancient Mediterranean [20], and which could have been state-driven. It has also been argued that the distribution pattern of tableware in the eastern Mediterranean should be interpreted as evidence for limited availability of non-local commercial information due to the existence of different small-scale communities of traders trading particular tablewares, who disadvantaged outsiders trading other tablewares [5]. Previous formal modelling work has sought to explore some of these factors as potential explanations for the tableware distribution pattern: Hanson and Brughmans [21] explored the effect of the proximity of large population centres, whilst Brughmans and Poblome studied the effect of the availability to traders of local and non-local commercial information (where different wares were assumed to satisfy the same demand for tableware) [8, 22].
+
+No doubt these tableware patterns need to be understood as the result of a complex mix of these factors, but it is outside the scope of our current paper to formally study all of these. Instead, in this study we focus on the question whether variable access (represented by social and independent learning processes) to non-local economic strategies can explain the tableware distributions. More specifically, we focus on the role of those traders who made decisions to buy and sell craft products over long-distances only, and who might have been influenced by each other’s non-local buying and selling strategies. This perspective has never been formally studied as a driving factor for the explanation of the tableware distribution pattern, and we believe it to be complementary to previous formal modelling work. It further offers a new angle to explore the availability of commercial information in ancient inter-regional trade to contribute to ongoing debates on the degree of ancient market integration. Moreover, it is of particular research interest due to the stylistic influences between wares and the strong change in tableware distribution patterns when ITS was introduced in the eastern Mediterranean. We therefore explore the tableware market in the East as a competitive market where different wares were perceived as different products, and we evaluate whether this offers a credible explanation of tableware distribution.
+
+#### 1.2 Hypotheses
+
+The archaeological information offers clear evidence of interaction among tableware traders in the eastern Mediterranean, suggesting a competitive market where economic strategies of those active in tableware trade could have influenced each other. It suggests the emergence of ITS in particular made the eastern tableware market increasingly competitive and triggered the producers and traders of eastern wares to change their practices.
+
+What was the role of competition between traders from different settlements who bought and sold tableware in giving rise to these data patterns? Can the data be explained by traders from one settlement having access to buying strategies of traders from other settlements, despite the significant distances involved and the logistical limitations for people in the ancient world to gather reliable information? If so, does the copying of the strategies at the settlement where the traders are most successful in tableware trade offer a good explanation? Or were traders within one settlement not able to collect much reliable commercial information from those in other settlements, and did they instead change their commercial strategies independently or through chance encounters with other traders?
+
+To explore those questions we translate them into three models of Social Learning Strategies that tableware traders might have employed: independent learning: traders from one settlement independently change their tableware buying strategy (no access to reliable commercial information).unbiased social learning: traders from one settlement randomly copy the tableware buying strategy of traders from another settlement (limited access to reliable commercial information).success-biased social learning: traders from one settlement copy the strategy of traders from a more successful settlement (complete access to reliable commercial information).
+
+By applying cultural transmission algorithms to the case study of Roman tableware production and trade we are able to test such assumptions about the importance of individual behaviours or the aggregation of behaviors of groups of individuals in shaping the political and economic history of the Roman World and other civilisations [23–26].
+
+### 2 Materials and methods
+
+#### 2.1 Tableware data
+
+The data used in this paper comes from the open access ICRATES database, the largest collection for the Roman East of excavated and published tableware fragments found at 275 sites across the eastern Mediterranean [9]. Here, we use a subset of 8730 chronologically datable ceramic evidences, considering only the presence or absence of the five wares (ESA, ESB, ESC, ESD, ITS) from 178 eastern Mediterranean sites: this represents the entire period of distribution in the Roman East for these wares. We only take into account the high level typological categories called wares in the archaeological literature (i.e. ESA, ESB, ESC, ESD, ITS) and do not distinguish between different versions of wares (e.g. ESB I-II, ITS-Arezzo) since this information is not coherently recorded between different excavations included in the database. Similarly, we only take into account the presence or the absence of a ware at a site. The quantitative volume of wares or the typological diversity recorded in the ICRATES database are not representative or comparable for sites with different sizes or proportions of excavated to not-excavated area or different strategies in recording and retention of ceramics. This is due to the typical practice in eastern Mediterranean Classical Archaeology to only publish diagnostic ceramic sherds: excavated ceramic counts or weights are rarely if ever published (this practice has been changing slowly in recent decades) [27]. The ICRATES database we use here is an aggregation of this practice for hundreds of sites, and it is not representative of the volume of past distributions. However, the presence or absence of the non-locally produced sigillatas we study here can be considered reliably recorded in this database. The practice of publishing diagnostic sherds dictates that at least the diversity of non-local wares is recorded and published, because these are very well-studied and can serve as chronological evidence, they would be well-known and readily identifiable by the excavators, and they serve as an indicator of non-local contacts and exchange. Moreover, the ware identification was checked and corrected where possible by the creators of the ICRATES database.
+
+Each of these five tableware products was produced in a different region, typically by a number of production centres (Table 1). However, only for ESC production sites were excavated, in Pergamon and the surrounding region [28, 29]. Archaeologists were able to pinpoint the region of production of ESA in the Levantine coastal region between Latakia and Tarsos, of ESB in the Maeander valley in western Turkey and of ESD in (western) Cyprus, thanks to a combination of geochemical analyses and distributions of excavated pottery [11, 28, 30, 31]. ITS was produced in a range of western workshops among others in Arezzo, Pisa, Lyon and in the Po Valley.
+
+Table: Table 1 Typological, chronological references and possible region of production for major tablewares studied in this paper.
+
+Ware	Abbreviation	Typological & chronological standard	Region of production [32]
+Eastern Sigillata A	ESA	[31]	Coast between Tarsos (TUR) & Latakia (SYR)
+Eastern Sigillata B	ESB	[31]	Maeander Valley in western Asia Minor (TUR); possibly Aydin (ancient Tralleis)
+Eastern Sigillata C	ESC	[30, 31] & [28]	Pergamon & surrounding region
+Eastern Sigillata D	ESD	[31]	Cyprus (probably the western part)
+Italian Sigillata	ITS	[33]	Italy & Southern France
+
+The provenance of the data used is summarized in Table 1. The geographical distribution of the data is represented in Fig 2.
+
+Figure (picture not held): Fig 2 Geographical distribution.Geographical distribution of the 178 eastern Mediterranean sites from the ICRATES database. Each point represents one archaeological site. Presumed production regions of ESA, ESB, ESC, ESD are labeled. Map created using data from Natural Earth (http://www.naturalearthdata.com/).
+
+To allow for identifying changes through time in distribution patterns shown in Fig 1, we draw on the standard dating ranges of the established typologies for these wares (Table 1). According to these, each morphological type has a different chronological date range. We count the number of sites at which each type of each tableware was found. We use cumulative probabilities to add up evidence at each site of the same ware but of different types with different dating ranges (some types have a narrow dating, but others can have very broad dating ranges). For each site/ware combination we calculate the probability that it existed in any given year, following the cumulative probability method—a well-established approach in Roman archaeology [10, 34, 35] and assuming a uniform probability distribution. To give an example, a pottery find that is dated between AD 1 and AD 10 will add the value of 110 for each year between AD 1 and AD 10, because the probability that it existed in any one of those years is 10% assuming a uniform probability distribution. A pottery find dated to AD 1-100 will add the value of 1100 to each year between AD 1 and AD 100 because the probability that it existed in any one of those years is only 1%. As we add these partial probabilities together we get the cumulative probability that a given tableware was used at any one time point. As we keep on adding more pottery finds and we only explore whether wares were present or absent at a given point in time, then we reveal a chronological overview of the pottery distribution in the region (Fig 1).
+
+#### 2.2 Agent-based model
+
+To implement our three hypotheses we use the agent-based model presented in full detail in [36]. This model builds on previous work by [37] and was re-purposed to combine cultural and economic aspects of trade, thus capturing how an agent can copy and learn from others within the context of trade activities. The copying of information and economic transactions are the two central elements of the model. In the model, agents copy cultural traits from other agents. These cultural traits are lists of values that agents attribute to the goods available in the environment. Agents will then use these lists to calculate prices to trade the different goods. In this paper, an agent is considered to represent the set of traders active in one urban settlement in the eastern Mediterranean, and theoretically able to trade with other sets of traders located at other settlements. The cultural traits these sets of traders exchange are here considered as the “economic strategies” of one settlement. These economic strategies spread through cultural interactions. This is the cultural component of the model and it is articulated around two mechanisms: social learning and innovation. The other central component, the economic component, is defined by three phases: production, consumption and trade. These mechanisms regulate how the goods themselves appear and travel in the environment. During the production phase, different agents produce different kinds of goods. In this paper the goods are different tablewares and money. During the trade phase, each agent (i.e. a set of traders at one settlement) brings their own good (one type of tableware or money) to a market where they try to exchange it to get all the other goods they did not produce. The way an agent exchanges their good against the others is defined by the cultural traits we mentioned above, represented by a list of values the agent attributes to each good. As we defined an agent as the set of traders at one settlement, this list can be seen as the aggregated commercial information of all the traders from one urban settlement. Then in the last economic phase, the consumption stage, agents consume (i.e. remove from their inventory) all the goods they collected during trade. This stage reflects the end of the inter-regional distribution of the goods and their deposition (through local trade and eventual disuse or breakage). After these stages, a score reflecting the success of the exchanges is given. In the setup designed for this paper, this score is built to reflect the ability to exchange enough but not too much ceramics of whatever ware. Algorithmic descriptions of those steps are given in the Algorithms 1 and 2.
+
+An even more detailed description of the model implementation and a thorough theoretical exploration are available in [36]. More details on the economic properties of the model can be found in the original paper by [37] and the relationships between economics properties and different learning strategies have also been studied in [38]. Here we extend those studies by testing the model against empirical evidence.
+
+In short, we use an adjusted model from [36] to answer our substantive questions about trade in the Roman East 1.2, which are at the core of debates in Roman economy studies, using a large dataset of ceramics 2.1. The model was therefore adapted to reflect the historical and archaeological context described in section 1.
+
+The model simulates the period of 500 years, from 200 BC to AD 300. The order of introduction of different tablewares to the market follows the widely accepted chronology (shown in Table 1; Fig 1): From 200 BC to 101 BC: ESA, ESCFrom 100 BC to 41 BC: ESA, ESC, ESDFrom 40 BC to 28 BC: ESA, ESC, ESD, ITSFrom 27 BC to AD 149: ESA, ESB, ESC, ESD, ITSFrom AD 150 to AD 199: ESA, ESC, ESDFrom AD 200 to AD 300: ESC, ESD
+
+New products are introduced to the market at simulation times equivalent to this chronology (cf. Section 3.2).
+
+We simulate 500 agents, where each agent represents the aggregated economic activity of the traders from one urban settlement. This number roughly approximates the number of urban settlements in the Roman East estimated by [39, 40] (cf. Section 3.2).
+
+The original model [36] had an evenly distributed ratio of producers vs consumers, which in this implementation was modified to five producers (one for each type: ESA, ESB, ESC, ESD, ITS) and 495 consumers.
+
+In addition to these five products, money was introduced as a sixth good used by agents to exchange for other products (the special status of money and its impact on the original model is discussed in [37]).
+
+The algorithmic description of the model is given in Algorithm 1, where the functions that introduce or remove goods from the tableware market, historicalChange() and update(), follow the chronological sequence described above.
+
+The three hypotheses described in Section 1.2 are implemented in the following way: Independent learning hypothesis: the call to CulturalTransmission in line 17 is removed. No cultural transmission takes place.Unbiased learning: a selection mechanism randomly selects cultural traits from the population with a probability μ instead of CulturalTransmission.Success-bias mechanism: the CulturalTranmission process is performed as described in Algorithm 2.
+
+Algorithm 1 Model’s algorithmic structure.
+
+1: INITIALIZATION:
+
+2: for i ∈ #Pop do ⊳ Initialize the agent with no goods and a random value vector
+
+3: Qi = (0, ⋯, 0)
+
+4: Vi=(v0i,⋯,vni) ⊳ The values of vji are selected randomly
+
+5: SIMULATION:
+
+6: loop step ∈ TimeSteps
+
+7: if historicalChange() then
+
+8: update(Q, V) ⊳ We add or remove a product given archaeological evidence and update associated values
+
+9: for i ∈ Pop do
+
+10: Production(Qi)
+
+11: for i ∈ Pop do
+
+12: for j ∈ Pop do
+
+13: TradeProcess(Vi, Qi, Vj, Qj)
+
+14: for i ∈ Pop do
+
+15: ConsumeGoods(Qi) ⊳ All goods are consumed
+
+16: if (stepmodω)=0 then
+
+17: CulturalTransmission(V)
+
+18: Innovation(Vi)
+
+Algorithm 2 Cultural Transmission Process.
+
+1: ToGet=0.2×#Pop#Good
+
+2: for g ∈ Good do
+
+3: ToReplace = {}
+
+4: while #ToReplace < ToGet do
+
+5: j = SelectRand(Pop, g) ⊳ Select randomly an agent j among the agents producing g
+
+6: X ∼ U([0, 1]) ⊳ Draw a random number from the uniform distribution between 0 and 1
+
+7: if X > ComputeScore(j) then ⊳ Select preferably the agents with the lowest scores
+
+8: ToReplace = {ToReplace, j}
+
+9: while #ToReplace > 0 do
+
+10: j = SelectRand(ToReplace)
+
+11: i = SelectRand(Pop, g) ⊳ Select randomly an agent i among the agents producing g
+
+12: X ∼ U([0, 1])
+
+13: if (X < ComputeScore(i)) then ⊳ Select preferably an agent i with a high score
+
+14: if (ComputeScore(i) > ComputeScore(j)) then ⊳ Verify that agent i has a higher score than agent j
+
+15: CopyPrice(i, j)
+
+16: ToReplace = ToReplace − i
+
+We summarized the model’s parameters and their initial values where relevant in Table 2. Some values are fixed and others, noted with S , are randomly sampled and explored via Approximate Bayesian Computation (ABC). Note that some parameters are not used in all models (for example λ, the rate of social learning, is not used in the independent learning model).
+
+Table: Table 2 Model parameters.
+
+parameter	description	initial value
+t	Total number of economic interactions	S
+ω	number of economic interactions per cultural interaction	S
+CI	total number of cultural interactions	S*
+μ	rate of innovation	S
+λ	rate of social learning	S
+N	total number of agents	500
+μmax	variance of innovation	S
+λstr	strength of bias (when social learning is biased)	S
+ngood	number of types of goods (e.g. ESA, ESB, …) produced and exchanged	3-6
+
+### 3 Approximate Bayesian computation
+
+To compare and test the robustness of the results of different models and scenarios against empirical data we use the Bayesian inference paradigm. Bayesian inference allows to associate a probability value that a hypothesis is true given the evidence. The hypothesis can be represented as any quantifiable and measurable model, while the evidence can be any empirically measured distribution. In short, Bayes theorem P(A|B)=P(B|A)×P(A)/P(B) allows to compute a probability of a hypothesis being true given the known evidence.
+
+P(A|B)—the posterior: the probability that a model A is true given evidence B.
+
+P(B|A) are all possible outputs of the simulation.
+
+P(A)—the prior: the initially assumed probability distribution.
+
+P(B) is the distribution of the evidence.
+
+It is possible to iteratively update those probabilities when new evidence becomes available, and use that new evidence to update the previously calculated posterior. Thus, Bayesian inference can be used to weigh different hypotheses against the same empirical data set, allowing for the identification of the hypothesis that has the highest probability of being true given the data. Its potential for archaeological research has long been recognised [41], but the number of applications remains limited.
+
+An important obstacle to the generalisation of this method is that the narrowing of the posterior probability to meaningful ranges is often impossible. This is especially the case when the mechanisms behind the pattern are unknown, when they are highly stochastic, and when their description depends on multiple theories from different fields, as in the current study. However, dramatic increases in the available computational power and the use of randomized simulations have led to the development of an innovative way to overcome this problem: Approximate Bayesian Computation [42] (ABC). This technique relies on the random generation of the prior values to simulate the full parameter space of the hypothesis and to evaluate the resulting posteriors in light of the available data. The great potential of the combination of cultural evolution modelling and ABC has been widely recognized [43–46]. Nonetheless, the probabilistic and stochastic nature of this method implies that one needs to perform a very high number of simulation experiments, in the magnitude of hundreds of thousands, which is a challenge when the model explored is as complex and computationally costly as the one presented here.
+
+#### 3.1 Population Monte Carlo
+
+[47] proposed a solution to optimize the number of simulations needed to approximate the posterior distribution in ABC, known as Population Monte Carlo (ABCPMC). This method accelerates the computation of the posteriors by updating the priors used throughout the process and dynamically lowering an ϵ-threshold used to consider a simulation as close enough to the data.
+
+We briefly summarized the mechanics of ABCPMC in algorithm 3, and here we provide a more elaborate description of the approach. First of all, and just like any other ABC technique, it needs a prior distribution that describes the space where the parameters of the model can be chosen. This prior, that we later describe in Table 3, is composed of various distributions from which we initially randomly sample the parameters of our model. As these distributions are mostly uniform, this often simply consists of randomly choosing a number between a given interval, with the interval being informed by our knowledge of the system. This is repeated for all the parameters of the model, and it results in a combination of parameters that we can use to run the model. Several combinations are generated, and the corresponding simulations are run.
+
+Table: Table 3 Prior distributions for parameters to be inferred by the ABC.
+
+Parameters	Priors	Description
+μ	U(0, 1)	rate of innovation
+μmax	U(0, 10)	variance of innovation
+λ	U(0, 1)	rate of social learning
+λstr	U(0, 10)	strength of social learning bias
+t	U*(50, 1000)	total number of economic interactions
+ω	U*(1, 50)	number of economic interactions per cultural interaction
+
+The result of those simulations are then compared to the data. In this study, this comparison is done by the function later described in Eq 2. In a classical ABC algorithm, the result of this function is compared against a (unique) value ϵ, defined as the threshold under which a simulation is considered as reproducing the data. All combinations of parameters that did not generate results falling under the threshold ϵ are rejected. The remaining combinations of parameters are said to draw an approximation of the posterior distribution of the model, i.e. the combinations of parameters that allow to reproduce the observed data.
+
+As stated above, the challenge with such a rejection algorithm, as the one used in [43], is that they often need a huge number of simulations to generate enough combinations of parameters under the threshold ϵ. This is why an ABCPMC variation is used. In the ABCPMC presented here, a series of decreasing ϵi|i ∈ 1‥s is defined. For the first level, ϵ1 is set to be high enough to reject only parameters generating results very far from the data. Then, instead of using the combinations of parameters accepted at this stage as the posterior distribution of our model, we use the information given by this “first step posterior” to inform the prior of the next step.
+
+What happens in practice is that instead of sampling uniformly the full parameter space, we use the results of the first selection to get some intuition of the areas of the parameter space that are very unlikely to produce good simulations. Then we use these probabilities to generate new combinations of parameters that will be tested in a second step. In other words we use the posterior distribution of one step to inform the prior distribution of the other step. This way, we avoid testing the model again and again with parameters that give obviously wrong results. In parallel to this dynamical updating of the priors, the value of the threshold ϵ2 used in the second step is chosen to be lower than ϵ1.
+
+The process is then repeated, the combination of parameters that generated results below ϵ2 are selected and this selection is used to inform the sampling of a third generation of parameter combinations, parameters that will be used during a third step with again a lower threshold ϵ3. And so on, until the posterior do not change anymore from one step to another, or until the time to generate enough simulations below a threshold ϵe becomes too long. The combinations selected during the last step are considered to be the posterior of our model. This method not only allows to avoid testing a huge number of useless simulations and thus saves a lot of time, but it also allows to explore ranges of parameters outside the prior interval definition by dynamically updating the space explored.
+
+We built our own version of ABCPMC (Algorithm 3) based on the ABCPMC algorithm described by [47] and developed upon the Python implementation proposed by [48]. It is optimised to work with our model and a supercomputing environment.
+
+#### 3.2 Summary statistic and distance to data
+
+One of the key elements to all ABC approaches is the function used to calculate the distance to the data (the Δ(s, x) at line 10 in Algorithm 3) and how the data (x) and simulations (s) are represented. The nature of the data used here raised some problems leading to the development of a bespoke method for calculating the summary statistics.
+
+In the following paragraphs we describe the sampling and normalization procedures performed on the empirical data to derive summary statistics. We pre-processed both patterns (A and B) using these procedures.
+
+##### 3.2.1 Summary statistics
+
+Site sampling: The archaeological dataset includes 178 sites (cf. Fig 2). However, the estimated number of urban settlements in the Roman East [39, 40, 49] is closer to 500. The model uses the latter figure. In order to compare the population of 500 agents with the available 178 observations we normalize both metrics (patterns A and B in Fig 2) as a percentage of the total. As a result we compare the percentage of sites and wares rather than their absolute number. This assumes that the proportions described in the dataset are representative of the proportions we would find if we had access to all urban settlements active during the period studied.
+
+Algorithm 3 ABC: The Population Monte Carlo algorithm
+
+1: INITIALIZATION:
+
+2: ϵ = GenerateEpsilons() ⊳ Generate a set of decreasing ϵs
+
+3: θ1 = GeneratePrior()
+
+4: RUN:
+
+5: for ϵt in ϵ do
+
+6: while pool.size < 500 do
+
+7: θi = prior.genNewParam(ϵt) ⊳ Draw a vector of parameters from the prior
+
+8: r = Model(θi) ⊳ Simulate the model
+
+9: s = summary(r) ⊳ Generate summary statistic
+
+10: if Δ(s, x) < ϵi then
+
+11: pool.add(θi) ⊳ Add to the list of parameters used to update the prior
+
+12: else
+
+13: rm(θi)
+
+14: prior = ModifyPriors(pool) ⊳ Modify the prior using selected θs covariance matrix
+
+return pool
+
+Time binning: To calculate the number of different types of ware present in one site at one time period, a duration (in years) has to be defined for this time period. The dataset can then be divided into a finite number of periods that can be used to divide the results of the simulation in a similar way. If we choose to split the data into two periods, then the model will simulate two different periods and compare them to the data, if we decide to split the dataset into 100 periods, then the model will simulate 100 periods and the ABC will compare each one of them with the real data. On the one hand, having more periods makes the comparison between the model and the data more time consuming. On the other hand, by splitting the data in too small a number of time periods, the patterns described in Section 2.1 disappear. The impact of binning the data with periods of different sizes is represented in Fig 3. With 10 bins the described properties of the data pattern disappear to be replaced by straight lines. In contrast, binning the data into between 50 to 200 periods does not change the overall trends. To strike the right balance between loss of information (less bins) and computation cost (more bins) we divided the dataset into 50 periods of 10 years as it preserves the data pattern sufficiently. In the model, a period is defined by the number of cultural interactions, i.e., opportunities for agents to copy from each other: every simulation is split into 50 periods composed of an equal number of cultural interactions. The total number of cultural interactions per period is inferred by the ABC.
+
+Figure (picture not held): Fig 3 Impact of the number of bins on the data pattern.The number of bins used to describe the data increases from left (2 bins) to right (200 bins).
+
+##### 3.2.2 Distance to the data
+
+Although multiple distance functions were tested to compare the data to the model output, we decided to use here an adapted version of the Euclidean distance between the data and the simulation at each period and for each measurement, as in [43] (see Eq 1). δ(s,d)=∑p=1P∑i∈W(si,p-di,p)2×1P×W(1) Where d is a proportion measured with the real data, s a proportion measured with the simulated data. W is the set of categories for the pattern observed: the five different wares in the case of pattern A (W = {ESA, ESB, ESC, ESD, ITS}), and the six possible levels of diversity in the case of pattern B (W = {0, 1, 2, 3, 4, 5}). P is the number of time periods that the dataset and the simulation have been split into (P = 50). We measure proportions as described in the previous section, thus for pattern A: di = ESA, p = 2 represents the percentage of sites with ESA during the second time period, while for pattern B: di = 3, p = 2 represents the percentage of sites with 3 different tablewares during the second period. The same applies for the proportions found in our simulation s. Given this, if 10% of the sites have none of the 5 tablewares during the second period of a simulation (si = 0, p = 2 = .1), as we measure in the real data that this percentage should be 86.5% (di = 0, p = 2 = .865), the distance will be (di = 0, p = 2 − si = 0, p = 2)2 = (0.865 − .1)2 = 0.585. We apply this calculation to all wares and for all periods, and we combine the two patterns A and B by taking the mean between the two scores. This gives us a global metric measuring how far our simulations are from the real data; a metric that takes into account both patterns A and B as summarized by Eq 2. Δ(s,d)=δ(sA,dA)+δ(sB,dB)2(2)
+
+#### 3.3 Parameters & prior distributions
+
+Prior distributions were selected to cover wide but historically credible ranges of parameters (Table 3). The rates of innovation (μ) and social learning (λ) are sampled from a uniform distribution between zero and one. The number of economic interactions t (i.e., buying and selling) is chosen to be between one and three interactions per year. The prior for the number of economic interactions per cultural interaction (ω) is also randomly sampled but needs to respect different constraints: at least two economic interactions take place between every two cultural interactions to allow for information to be gathered (ω > = 2), there are a maximum of two cultural interactions per year ( 500CI<=2 ) but at least one cultural interaction per period (CI >= 50).
+
+In addition to the parameters of the model, the ABC algorithm itself takes as input a decreasing sequence of ϵs (Table 4).
+
+Table: Table 4 Value of epsilon for all steps of the ABCPMC.
+
+step	1	2	3	4	5	6	7
+ϵ	0.13	0.011	0.0109	0.0108	0.0107	0.0106	0.0105
+step	8	9	10	11	12	13	
+ϵ	0.0104	0.0103	0.0102	0.0101	0.0100	0.0099	
+
+### 4 Results
+
+We ran the ABC Algorithm 3 for 13 different ϵs decreasing logarithmically (cf. Table 4) for each of the tested hypotheses: Success-biased Social Learning, Unbiased Social Learning and Independent Learning (cf. Algorithm 1). Each step of the ABCPMC was completed when 500 simulations produced results deemed acceptable. A simulation is considered acceptable when its distance to the data Δ(s, d) (where s are the simulated results and d the data) falls under the acceptance level ϵ. To reach the required number of simulation runs (6, 500 in total: 13 steps x 500 runs) 206, 902 simulation runs were required for the Independent Learning model, 564, 211 for the Unbiased Social Learning model and 1, 267, 560 for the Success-biased Social Learning model. The percentage of simulation runs meeting the ϵ is shown in Fig 4. It shows that the ratio of simulations matching the data to a satisfactory degree is significantly lower for Success-biased Social Learning than for the other two hypotheses. Among them the Independent Learning model scores consistently higher than the alternative Unbiased Social Learning model.
+
+Figure (picture not held): Fig 4 ABC accepted simulation ratio.Evolution of the ratio between the number of accepted simulation runs (ie simulations generating output s where δ(s, d) < ϵstep) and the total number of simulations needed to accept 500 simulations at each step of the ABC algorithm and for the three models. The first step has been removed as it represents an ϵ big enough to accept any simulation run, which leads to a ratio of 1 for all models.
+
+#### 4.1 Model selection
+
+Using the approximation of the likelihood calculated by taking the simulations selected at the last step of the ABC procedure, we compute the Bayes Factor for all models to formally quantify their relative probabilities [50, 51].
+
+We will note K the Bayes Factor between model m1 and m2 as: Km1,m2=P(D|m1)P(D|m2)(3) Where P(D|mi) is the likelihood of model mi, as estimated by the ABC given data D.
+
+Independent Learning is the mechanism explaining the data best (Table 5). It is 1.96 times more likely than Unbiased Learning and is approximately 23.5 times more likely than the Success-biased Social Learning hypothesis [52]. Thus, the Independent Learning model produces simulations matching the data more frequently and their output is closer to the empirical data pattern than either of the other models. These Bayes factors by no means give an absolute metric that ultimately validates the Independent Learning model. They illustrate that, given the evidence we have and the models we compared, the Independent Learning model is the more likely to reproduce the data observed.
+
+Table: Table 5 Summary of the Bayes factors between all models.
+
+	Unbiased	Independent	Success Biased
+Unbiased		0.5	12
+Independent	1.96		23.5
+Success Biased	0.08	0.04	
+
+#### 4.2 Posterior distributions
+
+The ABC allows us to calculate the posterior distribution of a model described by the parameters θ = [θ1, …, θp] given the data d: P(θ|d). This posterior distribution gives us the parameter combinations that allow our model to reproduce the data, and at the same time which among those different combinations are most likely to do so. By comparing the marginal posterior distribution of each parameter θ1, …, θp to the priors we described in Table 3 we can see which are the important parameters as they will have the narrowest posterior as compared to the prior. The most significant of these posteriors have been graphically represented in Fig 5 (see S1 Fig for all).
+
+Figure (picture not held): Fig 5 Posterior distributions for the three models.Posterior distributions of parameters drawn using the 500 accepted simulations from the last ABC step (ϵ = 0.0099).
+
+The posterior distributions of all parameters for the Independent Learning and the Unbiased Social Learning models are very similar (green and blue, Fig 5). The only exception is the rate of social learning, which is not used in the Independent Learning hypothesis thus staying equal to the prior distribution. The fact that the rest of the posteriors for both models are similar is in line with the Bayes factors shown in Table 5 where those two models have a ratio close to one.
+
+The posterior distributions indicate what range of parameter values matched the data best across all runs of the Independent Learning model. The high density regions (HDR) represent the parameter space within which 75% and 95% of acceptable simulations lie (Fig 6).
+
+Figure (picture not held): Fig 6 Posterior distribution and high density regions for the model of independent learning.Marginal posterior distributions of the independent learning Model’s parameters. The boxplots at the bottom of each graph shows the 75% HDR (darker green) and the 95% HDR (lighter green). The vertical line indicates the mode of the distribution.
+
+The HDRs of posterior distributions of key parameters offer a glimpse into the circumstances under which the observed data pattern might have formed. Total number of economic interactions. The number of times agents go to the market to buy tableware during the whole simulation. The 75% HDR falls between 750 and 1700 economic interactions, i.e. 1.5 to 3.4 times per year.Total number of cultural interactions. The number of times agents had the opportunity to copy strategies from other agents. The 75% HDR falls between 63 and 140 cultural interactions, i.e. once every 7.9 to 3.6 years.Rate of innovation. The probability that an agent changes its strategy independent of other agents. The 75% HDR falls between 8.8% and 51%.
+
+### 5 Discussion and conclusions
+
+#### 5.1 Tableware trade in the Roman East
+
+Ceramic tableware data patterns reveal clear influences between different wares (distribution patterns; stamps; vessel shapes) as revealed by the archaeological data (section 2.1), reflecting a competitive market. Nonetheless the results of our simulation, in which cultural copying mechanisms were intertwined with economic mechanisms suggested that the economic strategies of sets of traders from one settlement were independent from the strategies of sets of traders from other settlements.
+
+Based on the comparison of results of the three hypotheses with the archaeological data using ABC, we observe that the model, in which commercial agents change their tableware buying strategies independently generates simulations matching the archaeological data patterns better. The two other models, where agents update their strategies by copying strategies from other agents, were less able to match the data.
+
+This result has important implications for the study of ancient inter-regional trade in the eastern Mediterranean, and for Roman economy studies more broadly. It shows that copying the strategies of successful sets of traders at settlements within the tableware market may not have played a central role in inter-regional tableware trade: copying successful strategies which implies a high level of information flow clearly does not describe well the nature of this market. Independent and locally-oriented tableware economic strategies seem to be more plausible processes of tableware trade in the Roman East.
+
+Another reason could be that long-distance distribution of tableware was intertwined with major trade flows from regions with foodstuff production (e.g. present-day Tunisia and Egypt), mining and quarrying activities (e.g. present-day southern Spain and the Egyptian eastern desert): tableware was one of the additional cargoes to fill up empty spaces in ships’ hulls [20]. Thus, the mechanisms for driving inter-regional trade in other goods such as foodstuffs, stone and metals may offer better explanations than those considered here for just tableware trade. These foodstuff and mineral products made up the bulk of all long-distance trade in the Roman world, and their study is key to understanding the Roman economy. If the long-distance distribution of tableware was entirely structured by the long-distance trade flows in these other goods, then we would indeed expect the tableware evidence to suggest that independent learning is likely on the part of traders active in long-distance tableware trade. These traders would have had no advantage in obtaining each other’s economic strategies and reacting to them, because they only had access to the ceramics that happened to travel along with other goods. However, this still leaves open the option that access to commercial information about tableware and about other goods were linked: that long-distance trade might have relied on access to both and not only on access to information about tableware as tested in this study.
+
+We believe our results highlight the need for future work to focus on the link between long-distance trade in different goods. Doing so would require several large open access comprehensive datasets of centuries-long amphora container or stone distribution data for the entire Roman Empire or significant parts of it. However, we believe it to be crucial for such studies to make use of the formal modelling methods used here, given that the dependency on each other of different goods’ long-distance trade and distribution can be conceptualised in many ways. By quantifying a range of mechanisms for trade in craft products, our study presents a pipeline for studying this key topic in Roman archaeology and history using archaeological data. The precise nature of the link between trade in craft products and other goods and the use of cultural/economic transmission models with other types of evidence of inter-regional trade such as distributions of amphora containers and raw materials such as stone should be explored in future work.
+
+We should equally consider that the assumption used here that each ware was a commodity for which a distinct demand existed is not appropriate. Perhaps the sharing of information about different wares did not matter, because each ware satisfied the same demand? Indeed, previous formal modelling work that did not share this assumption (but focused on access to both local and non-local commercial information) came to the conclusion that the tableware distribution was structured by a relatively high degree of access to commercial information [8].
+
+Interpreting the posterior distributions of model parameters allows us to explore the implications of the independent learning hypothesis in much more detail: they offer realistic parameter ranges for specifying theories concerning the economic and cultural interactions. Although these credible parameter ranges are wide, this is not unexpected in a study of an economic system that functioned two millennia ago where very little information is available that would enable narrowing prior distributions of parameters. However, they still allow us to add an, for Roman economy studies, unprecedented level of specification to the theory of independent economic innovation. In acceptable simulations the traders of one settlement bought tableware from those at other settlements around 1.5 to 3.4 times per year (75% HDR). In our model this refers only to the long-distance interactions between traders, and not the frequency of subsequent local sales of the non-local ceramics. Such limited frequencies for long-distance interactions are certainly historically and archaeologically supportable, given the significant limitations on the frequency of obtaining products from other parts of the Empire posed by the then-current transport technologies and the financial requirements to organise inter-regional shipping. Oversea travel between ports in the eastern Mediterranean took days and travel from the Eastern to the Western Mediterranean implied by the distribution of ITS could take weeks. For example, Warnking’s simulation study of the sailing time from Puteoli in Italy to Alexandria in Egypt suggests this would take at least one week under ideal conditions, and he argues this is similar to the travel time stated by Pliny the Elder for this trip [53]. But sailing conditions and the associated risks varied heavily depending on the season. In this context, assuming long-distance economic interactions between traders based at hunderds of sites throughout the Mediterranean was possible 1.5 to 3.4 times a year seems plausible. However, the suggested rate at which traders within one settlement updated their tableware buying strategies is far more limited, ranging from every 1.6 years to every 16 years (75% HDR). So even though independent changes of strategies are the most plausible scenario, these changes simply did not seem to have occurred very frequently. To remain closer to the historical context, future studies should focus on comparing these time estimates with what we know about ancient transport and communication infrastructure and technology [54–56], exploring the implications of this theory for the mobility and activity of commercial actors active in inter-regional trade in craft products in late Hellenistic and Roman times.
+
+Our results revealed little about the role of ITS and we believe this western-produced ware should be the focus of future computational modelling research. Although we performed experiments to specifically explore how the presence of ITS might have stimulated competition on the eastern market (see SI S2 Fig), our approach did not succeed in identifying any effects other than those presented above. This should be further explored in future studies, alongside exploring whether success-bias might be a particularly viable theory for the much shorter time period 40 BC to AD 150, when ITS spread across the eastern Mediterranean. We also believe that the nature and processes of possible stylistic imitation of ITS features by eastern wares should be explored from a cultural transmission perspective using the methods we applied in this study.
+
+#### 5.2 Methodological insights into linked cultural economic processes
+
+Our results suggest direct success-biased social learning does not offer a good explanation for the phenomena we studied. However, different forms of social learning (unbiased, prestige-biased, success-biased, content-biased, etc.) might well have more explanatory value in other research contexts. To facilitate these potential applications we consider a number of methodological points revealed by this work.
+
+The first obstacle to the empirical detection of a direct success-bias is the significant computation time needed to explore the parameter space of a model. Here, we presented an ABC algorithm that allowed to partially solve this problem, although the number of runs were still in the high hundreds of thousands requiring the use of HPC resources.
+
+A second obstacle is related to the nature of the archaeological data we used. Its high dimensionality, the noise and the low resolution of the dataset made summarising the data and comparing it with the simulation a challenge. In the trade-off between summarising the data and losing information we opted to keep as much information as possible with two very different patterns unfolding over long time periods while at the same time trying to fit a single general model to it. To do this, the function we used had to integrate at the same level very different time periods that may have been driven by very different processes, meaning that no one model would be able to match the data correctly. For example, we had to average periods when four wares were competing against each other with periods where just two different wares were present.
+
+This global approach means that the ABC algorithm would promote a model able to cope with the very general trends in the data, rather than particular smaller-scale aspects of the data pattern. The recommendation we made above for future work to focus on shorter time periods marked by the rapid rise and decline of a particular ware should be understood from this methodological perspective as well, as it is more likely to represent a coherent phenomenon rather than an aggregated average of multiple processes. The ABM + ABC method can easily be used at any scale, to understand what processes may be behind the distribution of goods at each individual time period, as we suggested for ITS. Without a doubt the key hindrance here is the access to adequately high resolution data. However, with the rise of open data in archaeology the hope is that currently non-interoperable or even not freely available archaeological datasets will be integrated to form a useful resource for this line of research.
+
+Finally, this study demonstrates how computational modelling combined with ABC and a robust archaeological data pattern can make highly constructive contributions to theory evaluation, building and specification in Roman Studies. Cultural evolution studies are a source of well-defined formal models of interactions with a high potential to shed light on the impact of individual behaviours on complex, long-term processes such as ancient trade [57]. Here, we demonstrate how they can be used in conjunction with archaeological data. In this paper, we present an approach that explores theories addressing archaeological research questions, informed by a large archaeological data set. Such question- and data-driven selection of methodological and theoretical frameworks should become more widely applied in the historical disciplines and particularly in Roman Studies, where computational modelling is exceptionally rare [58]. We can similarly highlight the potential of archaeological data and research contexts to test social learning hypotheses at large temporal and geographical scales, which may enrich Cultural Evolution studies.
+
+### Supporting information
+
+## Decision Letter 0
+
+8 Jul 2020
+
+PONE-D-20-15294
+
+Tableware trade in the Roman East: exploring cultural and economic transmission with agent-based modelling and approximate Bayesian computation
+
+PLOS ONE
+
+Dear Dr. Carrignon,
+
+Thank you for submitting your manuscript to PLOS ONE. After careful consideration, we feel that it has merit but does not fully meet PLOS ONE’s publication criteria as it currently stands. Therefore, we invite you to submit a revised version of the manuscript that addresses the points raised during the review process.
+
+As you can see below, the two reviewers delivered complementary reports. While both of them raised some concerns about the assumptions on which your analysis is based, they focused their additional comments on different aspects. Reviewer 1 requested more information on the problem addressed in your work. On the contrary, Reviewer 2 asked for a clearer description of the methodology. These two issues are very important (even more considering the crossdisciplinary nature of the article) so, please, pay special attention to them when revising the manuscript.
+
+Other comments made by the reviewers can also contribute to improve your work. In particular, those of reviewer 1 on data and code availability are especially relevant to the journal.
+
+Please submit your revised manuscript by Aug 22 2020 11:59PM. If you will need more time than this to complete your revisions, please reply to this message or contact the journal office at plosone@plos.org. When you're ready to submit your revision, log on to https://www.editorialmanager.com/pone/ and select the 'Submissions Needing Revision' folder to locate your manuscript file.
+
+Please include the following items when submitting your revised manuscript:
+
+A rebuttal letter that responds to each point raised by the academic editor and reviewer(s). You should upload this letter as a separate file labeled 'Response to Reviewers'.A marked-up copy of your manuscript that highlights changes made to the original version. You should upload this as a separate file labeled 'Revised Manuscript with Track Changes'.An unmarked version of your revised paper without tracked changes. You should upload this as a separate file labeled 'Manuscript'.
+
+If you would like to make changes to your financial disclosure, please include your updated statement in your cover letter. Guidelines for resubmitting your figure files are available below the reviewer comments at the end of this letter.
+
+If applicable, we recommend that you deposit your laboratory protocols in protocols.io to enhance the reproducibility of your results. Protocols.io assigns your protocol its own identifier (DOI) so that it can be cited independently in the future. For instructions see: http://journals.plos.org/plosone/s/submission-guidelines#loc-laboratory-protocols
+
+We look forward to receiving your revised manuscript.
+
+Kind regards,
+
+Sergi Lozano
+
+Academic Editor
+
+PLOS ONE
+
+Journal Requirements:
+
+When submitting your revision, we need you to address these additional requirements.
+
+1. Please ensure that your manuscript meets PLOS ONE's style requirements, including those for file naming. The PLOS ONE style templates can be found at
+
+https://journals.plos.org/plosone/s/file?id=wjVg/PLOSOne_formatting_sample_main_body.pdf and
+
+https://journals.plos.org/plosone/s/file?id=ba62/PLOSOne_formatting_sample_title_authors_affiliations.pdf
+
+2. In your manuscript, please provide additional information regarding the specimens used in your study. Ensure that you have reported specimen numbers and complete repository information, including museum name and geographic location.
+
+If permits were required, please ensure that you have provided details for all permits that were obtained, including the full name of the issuing authority, and add the following statement:
+
+'All necessary permits were obtained for the described study, which complied with all relevant regulations.'
+
+If no permits were required, please include the following statement:
+
+'No permits were required for the described study, which complied with all relevant regulations.'
+
+For more information on PLOS ONE's requirements for paleontology and archaeology research, see https://journals.plos.org/plosone/s/submission-guidelines#loc-paleontology-and-archaeology-research
+
+[Note: HTML markup is below. Please do not edit.]
+
+Reviewers' comments:
+
+Reviewer's Responses to Questions
+
+Comments to the Author
+
+1. Is the manuscript technically sound, and do the data support the conclusions?
+
+The manuscript must describe a technically sound piece of scientific research with data that supports the conclusions. Experiments must have been conducted rigorously, with appropriate controls, replication, and sample sizes. The conclusions must be drawn appropriately based on the data presented.
+
+Reviewer #1: Partly
+
+Reviewer #2: Yes
+
+**********
+
+2. Has the statistical analysis been performed appropriately and rigorously?
+
+Reviewer #1: Yes
+
+Reviewer #2: Yes
+
+**********
+
+3. Have the authors made all data underlying the findings in their manuscript fully available?
+
+The PLOS Data policy requires authors to make all data underlying the findings described in their manuscript fully available without restriction, with rare exception (please refer to the Data Availability Statement in the manuscript PDF file). The data should be provided as part of the manuscript or its supporting information, or deposited to a public repository. For example, in addition to summary statistics, the data points behind means, medians and variance measures should be available. If there are restrictions on publicly sharing data—e.g. participant privacy or use of data from a third party—those must be specified.
+
+Reviewer #1: No
+
+Reviewer #2: Yes
+
+**********
+
+4. Is the manuscript presented in an intelligible fashion and written in standard English?
+
+PLOS ONE does not copyedit accepted manuscripts, so the language in submitted articles must be clear, correct, and unambiguous. Any typographical or grammatical errors should be corrected at revision, so please note any specific errors here.
+
+Reviewer #1: No
+
+Reviewer #2: Yes
+
+**********
+
+5. Review Comments to the Author
+
+Please use the space provided to explain your answers to the questions above. You may also include additional comments for the author, including concerns about dual publication, research ethics, or publication ethics. (Please upload your review as an attachment if it exceeds 20,000 characters)
+
+Reviewer #1: This is a very interesting paper, and the authors should be commended for using this approach with this data set, and we can hope that such work inspires the further use of computational methods in such contexts.
+
+There are, however, some problems:
+
+The whole paper needs another pass for English grammar, including use of apostrophes, spelling and pluralisation. The authors would do themselves a disservice by not improving this.
+
+The data upon which the paper is based is not included in the publication, but is instead available from the original source: https://archaeologydataservice.ac.uk/archives/view/icrates_lt_2018/index.cfm This is different from including the data in the publication itself and should be explained.
+
+The source code of the model itself is not clear: https://github.com/simoncarrignon/abcpandora leads to a “page not found” message and https://github.com/simoncarrignon/ceeculture is a large repository with no recent commits or clear structure. If the authors intend for others to use these tools in the way that they are used here, then they need to provide documentation.
+
+Regarding the paper itself, first, some minor points, and then two general points that would help the paper:
+
+Line 26: Give the dates instead of DATE A and DATE B, as this is the first time this appears in the text and the reader doesn't yet know what the authors are referring to.
+
+In figure 1, the authors might want to show the area of origin for ITS. This would emphasise that it is coming from much further away.
+
+Line 70 and line 292: The use of Pattern A and Pattern B is not clear. It appears that in the model, two different measures are used for pottery type – pattern A if the settlement includes one of the 5 main pottery types, or Pattern B if it does not. Does this mean that settlements with none of the of 5 main types are included in the model, and if so, how is their diversity defined? Why not either use only sites with one of the 5 main types or use a diversity measure for all sites?
+
+Line 111: The authors state that taphonomic issues prevent the analysis of pottery frequency, and therefore eliminate any analysis that relies on falloff models or other density-dependent tests. Taphonomic issues are often used to dismiss all quantitative analysis of ancient artefacts. The authors are advised to explain more clearly why presence/absence is reliable here but frequency is not.
+
+Line 194 and line 257 onwards: How does the model change with greater or lesser estimates of population (500)? What effect does this have on the outcome, or does it only increase the processing time?
+
+Page 10: Please repeat the parameter definitions from table 2 here in table 3, so that the reader doesn't have to go back to work out what each of these values represent.
+
+Line 348: Please define posterior distribution in this context before discussing its values.
+
+Line 339: Isn't independent learning 23 times more likely than success-biased, according to table 5, not 20 times as in the text?
+
+Line 422: This low rate of activity is an interesting result. Is there anything in the literature that this estimate can be compared with? Any Roman text source or description?
+
+This last comment leads to my first general point:
+
+It would be helpful to set up the problem more clearly within the context of the literature on Roman ceramics. How has this problem been defined within that literature? What solutions have been proposed? If the problem is not articulated, why is that, within this tradition? Including this information in the introduction would help to attract researchers interested in the topic but not the methodology, even if they don't agree with the outcome the authors propose. For example, pottery as a "space-filler" alongside more important cargo versus pottery as a valued export commodity in itself has been debated extensively in Attic figure painted pottery from a few centuries previous, with various evidence presented on both sides.
+
+Second, and finally:
+
+In line 79, the paper is talking about the strategies of traders, but in line 194, the agents are the settlements, and then in lines 369 onwards, the agents are described as individuals buying at the market. Based on the model, it appears the agents are the settlements, but this definition needs precision. In the conclusion on page 12, we're back to the strategies of traders, but this doesn't seem to be what the model is testing. The agents appear to be the settlements themselves, choosing which pottery type to consume at each time step, according a given strategy. A model of trader strategies within a population of settlements would be a very different system than that which is presented here.
+
+Furthermore, if the pots are space-fillers alongside other cargo, then would the settlements have any agency at all? Is the behaviour described by this model a secondary effect from another market, such as that of raw materials discussed from line 396 onwards? In that case, what we see in these settlements is the material that gets sent on alongside these other shipments. This would then end up looking like Independent Learning on the part of the settlement, as the settlement is not really choosing, they're taking whatever turns up. This strategy requires no information, because the settlements can't control what gets put onto the ships that arrive. This needs to be explored further in the text.
+
+There appears to be nothing wrong with the analysis itself, but the terms need to be defined more tightly, and the introduction, discussion and conclusion require further expansion.
+
+Reviewer #2: This paper presents a case study of using Approximate Bayesian Computing to model trade of Roman tableware in the Mediterranean. It is building upon earlier work by the authors, but extends this by including a larger geographical region and validating the results against the available data, using ABC methods to allow modelling of a huge number of scenarios. The paper is clear about its goals and presents the outcomes well. Robustness of the outcomes seems guaranteed through the use of the methods applied, but reproducibility may be problematic for researchers who don't have access to high performance computing facilities.
+
+There are two aspects of the paper that in my opinion need more attention before publication: 1) model assumptions and 2) technical background
+
+Model assumptions:
+
+The model implicitly assumes fully free trade, but what archaeological and historical evidence is underpinning this assumption? Without wanting to rekindle the primitivist-modernist debate, could other options be valid as well, like state-driven monopolies or trade (partly) regulated by conglomerates? You already indicate the possibility of tableware trade piggy-backing on bulk goods trade in the conclusions. Please provide more background on this debate, and why your angle is one that will bring a fresh view. This also applies to the social learning strategies, that are presented as if they are the only possible options. From the text, it is not even very clear what a 'buying strategy' is, or how you define a trader. Later, they are treated as urban centres that act independently. Again, some more underpinning of these theoretical points is needed.
+
+Technical background:
+
+I found sections 2-4 on the whole too condensed to easily follow the argument. The earlier models are referred to, but not properly summarized, so for new readers this will be very difficult to understand without reading the earlier papers. The pseudo-code is really too abstract for this. Then, the explanation of the ABC methods left me somewhat in the dark about what it actually does, even when the rationale is quite clearly stated. The nature of the epsilon-value, which is crucial to understanding why this method is better than running a full parameter sweep, should be much better explained. Please provide a more accessible introduction to the method - you probably don't need to convince people who already know how these things work. There is also some ambiguity in the formulation. In table 2.2 it is stated that initial values are inferred through ABC, but later it is said that they are hypothesized or sampled from a distribution. In section 4.1 and table 5 the numbers don't match (1.96 - twice and 23 - 20). Finally, give some more consideration to what it means to validate to the data in this context, especially since in section 2 you indicated that the 'data' are actually probabilities of tableware showing up in a site at a particular point in time, with only one-third of those sites actually being real sites with data. I would imagine that this will make things even more complicated.
+
+**********
+
+6. PLOS authors have the option to publish the peer review history of their article (what does this mean?). If published, this will include your full peer review and any attached files.
+
+If you choose “no”, your identity will remain anonymous but your review may still be made public.
+
+Do you want your identity to be public for this peer review? For information about this choice, including consent withdrawal, please see our Privacy Policy.
+
+Reviewer #1: No
+
+Reviewer #2: No
+
+[NOTE: If reviewer comments were submitted as an attachment file, they will be attached to this email and accessible via the submission site. Please log into your account, locate the manuscript record, and check for the action link "View Attachments". If this link does not appear, there are no attachment files.]
+
+While revising your submission, please upload your figure files to the Preflight Analysis and Conversion Engine (PACE) digital diagnostic tool, https://pacev2.apexcovantage.com/. PACE helps ensure that figures meet PLOS requirements. To use PACE, you must first register as a user. Registration is free. Then, login and navigate to the UPLOAD tab, where you will find detailed instructions on how to use the tool. If you encounter any issues or have any questions when using PACE, please email PLOS at figures@plos.org. Please note that Supporting Information files do not need this step.
+
+## Author response to Decision Letter 0
+
+13 Aug 2020
+
+Response to Reviewers
+
+==========================================
+
+EDITOR:
+
+As you can see below, the two reviewers delivered complementary reports. While both of them raised some concerns about the assumptions on which your analysis is based, they focused their additional comments on different aspects. Reviewer 1 requested more information on the problem addressed in your work. On the contrary, Reviewer 2 asked for a clearer description of the methodology. These two issues are very important (even more considering the crossdisciplinary nature of the article) so, please, pay special attention to them when revising the manuscript.
+
+Other comments made by the reviewers can also contribute to improve your work. In particular, those of reviewer 1 on data and code availability are especially relevant to the journal.
+
+Please include the following items when submitting your revised manuscript:
+
+A rebuttal letter that responds to each point raised by the academic editor and reviewer(s). You should upload this letter as a separate file labeled 'Response to Reviewers'.
+
+A marked-up copy of your manuscript that highlights changes made to the original version. You should upload this as a separate file labeled 'Revised Manuscript with Track Changes'.
+
+An unmarked version of your revised paper without tracked changes. You should upload this as a separate file labeled 'Manuscript'.
+
+Reply: Dear editor. We are very grateful for your work on this paper and for the highly constructive reviews provided by reviewers 1 and 2. In light of these we have made major changes to our paper, and we have addressed all comments by the reviewers. Please find below our reply to each of the points raised. We have also made all data and code/tools used for this work available in an open access repository (Open Science Framework). We have significantly elaborated on the substantive motivation and context for this work in Roman Studies. We have also elaborated the methodological sections, to make our description of our method and the concepts used much clearer. We believe this paper is now much stronger thanks to the feedback from the reviewers and yourself, and we are very grateful for this. We look forward to working more with you on this paper. Kind regards, Simon Carrignon, Tom Brughmans, Iza Romanowska
+
+Reviewer #1:
+
+This is a very interesting paper, and the authors should be commended for using this approach with this data set, and we can hope that such work inspires the further use of computational methods in such contexts.
+
+There are, however, some problems:
+
+The whole paper needs another pass for English grammar, including use of apostrophes, spelling and pluralisation. The authors would do themselves a disservice by not improving this.
+
+Reply: Thank you, we have performed a thorough language check of the entire paper. Please note the many small language changes were not marked with track changes to ensure our major changes mentioned below are more clearly highlighted
+
+The data upon which the paper is based is not included in the publication, but is instead available from the original source: https://archaeologydataservice.ac.uk/archives/view/icrates_lt_2018/index.cfm This is different from including the data in the publication itself and should be explained.
+
+The source code of the model itself is not clear: https://github.com/simoncarrignon/abcpandora leads to a â�œpage not foundâ�� message and https://github.com/simoncarrignon/ceeculture is a large repository with no recent commits or clear structure. If the authors intend for others to use these tools in the way that they are used here, then they need to provide documentation.
+
+Reply: in order to answer to the two previous comments and improve the reproducibility of the whole project, we decided to upload all the tools used in on the Open Science Framework website here: https://osf.io/s5mdw/files/?view_only=003bf28407694ad785c47c0733bd20cb Note that as the project contains multiple components you will need to download all of them separately and unzip all in a unique folder. The steps are described in the wiki of the osf project here: https://osf.io/s5mdw/wiki/home/?view_only=003bf28407694ad785c47c0733bd20cb . The project will be made public on acceptance of the manuscript.
+
+Regarding the paper itself, first, some minor points, and then two general points that would help the paper:
+
+Line 26: Give the dates instead of DATE A and DATE B, as this is the first time this appears in the text and the reader doesn't yet know what the authors are referring to.
+
+Reply: thank you for pointing this out! This was placeholder text we forgot to update, we have now added the precise dates.
+
+In figure 1, the authors might want to show the area of origin for ITS. This would emphasise that it is coming from much further away.
+
+Reply: (we assume this comment refers to figure 2 rather than figure 1) thank you for this valuable suggestion. We have opted to modify figure 2, to state explicitly that ITS derives from Italy and Southern France.
+
+Line 70 and line 292: The use of Pattern A and Pattern B is not clear. It appears that in the model, two different measures are used for pottery type â�“ pattern A if the settlement includes one of the 5 main pottery types, or Pattern B if it does not. Does this mean that settlements with none of the of 5 main types are included in the model, and if so, how is their diversity defined? Why not either use only sites with one of the 5 main types or use a diversity measure for all sites?
+
+Thank you, we agree this needed to be explained much more clearly. Both patterns are used in the model as it says in the Equation (2). Indeed the settlements with none of the 5 types are used to test the model; the percentage they represent is shown by the lightest blue in the Fig 1. We modified the text to make that clearer in the legend of Fig 1 and added more explanation and an example when explaining the Equations 1 and 2. We could have used a measure of diversity for all settlements, and indeed started working with the Simpson diversity index, to try to reproduce the change observed in the distribution of this diversity index through time. But this would have allowed us to study only a general increase and decreasing of diversity, without taking into account which specific wares are responsible for those changes. This is why we coupled the metrics computed on PATTERN B (which measure the diversity of each settlement) with PATTERN A (which measures the geographical spread of each ware).
+
+Line 111: The authors state that taphonomic issues prevent the analysis of pottery frequency, and therefore eliminate any analysis that relies on falloff models or other density-dependent tests. Taphonomic issues are often used to dismiss all quantitative analysis of ancient artefacts. The authors are advised to explain more clearly why presence/absence is reliable here but frequency is not.
+
+Reply: We thank the reviewer for this comment, and agree with the need to be more explicit about this assumption. We have now added an elaboration to section 2.1 that argues the practice of only recording and publishing diagnostic sherds, and the ICRATES database being an aggregation of this practice, makes the volumes in this database not representative of excavated pottery counts. We also argue that diversity of non-local wares are a reliable pattern in the database we use.
+
+Line 194 and line 257 onwards: How does the model change with greater or lesser estimates of population (500)? What effect does this have on the outcome, or does it only increase the processing time?
+
+Reply: This is indeed an important remark, thank you. Previous work (Gintis 2006,2007, Carrignon 2015) has not noticed much effect of the population size once the number of agents is much bigger than the number of goods exchanged. It may accelerate the reaching of an equilibrium in some cases, but the system in this paper changes relatively quickly, which should even minimise the impact of the population size. We performed some preliminary tests that didn't show much difference between 250 and 2000 agents, but haven't included them here as they were done on a theoretical and preliminary version of the model. Moreover, as the reviewer suggests, the main impact of increasing the population size is increasing non linearly the computation time, which totally prevented us from trying the Approximate Bayesian Computation with different numbers of agents and choose what seemed to us an appropriate trade-off between computation time and historical knowledge.
+
+Page 10: Please repeat the parameter definitions from table 2 here in table 3, so that the reader doesn't have to go back to work out what each of these values represent.
+
+Reply: We have now repeated the descriptions from table 2 in table 3.
+
+Line 348: Please define posterior distribution in this context before discussing its values.
+
+Reply: We added clarifications about what the posterior distributions are in this paragraph
+
+Line 339: Isn't independent learning 23 times more likely than success-biased, according to table 5, not 20 times as in the text?
+
+Reply: yes, the Bayes factor is equal to ~ 23.5, we corrected it in the text. We initially rounded the results because the Bayes factors are meaningful when they differs for multiple orders of magnitude, but we agree with this reviewer this should be 23.5
+
+Line 422: This low rate of activity is an interesting result. Is there anything in the literature that this estimate can be compared with? Any Roman text source or description?
+
+Reply: Thank you for raising this question. We have added sources and text to emphasis the role of travel time and travel conditions, which make infrequent long-distance interactions of a few times a year rather likely. We specified that in our model this result refers to long-distance economic interactions only.
+
+This last comment leads to my first general point:
+
+It would be helpful to set up the problem more clearly within the context of the literature on Roman ceramics. How has this problem been defined within that literature? What solutions have been proposed? If the problem is not articulated, why is that, within this tradition? Including this information in the introduction would help to attract researchers interested in the topic but not the methodology, even if they don't agree with the outcome the authors propose. For example, pottery as a "space-filler" alongside more important cargo versus pottery as a valued export commodity in itself has been debated extensively in Attic figure painted pottery from a few centuries previous, with various evidence presented on both sides.
+
+Reply: We thank the reviewer for pointing out the need for this. In our earlier manuscript, we clearly tried to keep the Roman ceramics section very concise in comparison to the description of our methodological work. We have now significantly expanded section 1.1 with a discussion of how the ceramic data patterns have been discussed in the Roman ceramics literature, what explanatory factors were proposed, and why we decided to explore our three hypotheses.
+
+Second, and finally:
+
+In line 79, the paper is talking about the strategies of traders, but in line 194, the agents are the settlements, and then in lines 369 onwards, the agents are described as individuals buying at the market. Based on the model, it appears the agents are the settlements, but this definition needs precision. In the conclusion on page 12, we're back to the strategies of traders, but this doesn't seem to be what the model is testing. The agents appear to be the settlements themselves, choosing which pottery type to consume at each time step, according a given strategy. A model of trader strategies within a population of settlements would be a very different system than that which is presented here.
+
+Reply: We thank the reviewer for his comment as the terminology was indeed confusing. We tried to change it throughout the text and stated more explicitly what we intended by agents.
+
+Furthermore, if the pots are space-fillers alongside other cargo, then would the settlements have any agency at all? Is the behaviour described by this model a secondary effect from another market, such as that of raw materials discussed from line 396 onwards? In that case, what we see in these settlements is the material that gets sent on alongside these other shipments. This would then end up looking like Independent Learning on the part of the settlement, as the settlement is not really choosing, they're taking whatever turns up. This strategy requires no information, because the settlements can't control what gets put onto the ships that arrive. This needs to be explored further in the text.
+
+Reply: The reviewer's description that the space-filler hypothesis might indeed look like independent learning in this model. This is why we posit this in section 5.1 as something to be explored in more detail in future work. However, we have to emphasise that we decided not to make these assumptions the starting point of our study because: (1) the piggy-back trade based on other goods is a hypothesis the effects of which on distributions of tableware need to be studied in future simulation studies, which is what we hope our results will encourage, and (2) some authors argue explicitly that the wide distribution of tableware and the differences in wares' distributions suggests access to commercial innovation which is not captured by the independent learning hypothesis (hence we tested three hypotheses). The reviewer's comment makes it clear to us that we need to be more transparent and explicit in why we discuss the space-filler/piggy-back hypothesis in the context of our model and results. We have made additions to section 5.1 in light of this, and we thank the reviewer for expressing their interpretation of this phenomenon so clearly, which has very much helped us in formulating these changes to the manuscript.
+
+There appears to be nothing wrong with the analysis itself, but the terms need to be defined more tightly, and the introduction, discussion and conclusion require further expansion.
+
+Reply: we thank the reviewer for their thorough engagement with our work, and for the constructive detailed feedback. We have incorporated all recommendation and made corrections for mistakes pointed out by the reviewer. We believe the manuscript is much stronger because of it, for which we are grateful to the reviewer.
+
+==========================================
+
+** Reviewer #2:
+
+This paper presents a case study of using Approximate Bayesian Computing to model trade of Roman tableware in the Mediterranean. It is building upon earlier work by the authors, but extends this by including a larger geographical region and validating the results against the available data, using ABC methods to allow modelling of a huge number of scenarios. The paper is clear about its goals and presents the outcomes well. Robustness of the outcomes seems guaranteed through the use of the methods applied, but reproducibility may be problematic for researchers who don't have access to high performance computing facilities.
+
+There are two aspects of the paper that in my opinion need more attention before publication: 1) model assumptions and 2) technical background
+
+Model assumptions:
+
+The model implicitly assumes fully free trade, but what archaeological and historical evidence is underpinning this assumption? Without wanting to rekindle the primitivist-modernist debate, could other options be valid as well, like state-driven monopolies or trade (partly) regulated by conglomerates? You already indicate the possibility of tableware trade piggy-backing on bulk goods trade in the conclusions. Please provide more background on this debate, and why your angle is one that will bring a fresh view. This also applies to the social learning strategies, that are presented as if they are the only possible options. From the text, it is not even very clear what a 'buying strategy' is, or how you define a trader. Later, they are treated as urban centres that act independently. Again, some more underpinning of these theoretical points is needed.
+
+Reply: We entirely agree with the reviewer that we did not underpin our theoretical assumptions explicitly and elaborately enough. We have made significant changes and additions to sections 1.1 and 5.1 of the text and added references to relevant literature.
+
+The reviewer is right to point out this assumption, although the hypotheses we test radically change the nature of this free trade: free trade informed by complete knowledge (success-bias), informed by some knowledge (unbiased), informed by no knowledge (independent learning). Nevertheless, each agent is able to obtain all non-local products in theory although in practice realistic simulation experiments such as those underlying our results show distributions closer to the data.
+
+What concerns the reviewer's comment about terminology: we agree and we have made changes throughout to make this terminology more clear and less ambiguous. Moreover, we have now stated explicitly at the first mentioning of our agents in section 2.2 what an agent represents in our model.
+
+Technical background:
+
+I found sections 2-4 on the whole too condensed to easily follow the argument. The earlier models are referred to, but not properly summarized, so for new readers this will be very difficult to understand without reading the earlier papers. The pseudo-code is really too abstract for this.
+
+Reply: We agree with the reviewer that understanding the model was very hard from our previous manuscript. This was the case because we limited our description to the essentials, as the model was already described in length in previous papers. Nonetheless, we have now significantly expanded our description of the model and other methodological aspects in sections 2-4, which we agree makes the method easier to follow.
+
+Then, the explanation of the ABC methods left me somewhat in the dark about what it actually does, even when the rationale is quite clearly stated. The nature of the epsilon-value, which is crucial to understanding why this method is better than running a full parameter sweep, should be much better explained. Please provide a more accessible introduction to the method - you probably don't need to convince people who already know how these things work.
+
+Reply: As per our previous reply, we understand that the technique wasn't easy to follow as we limited it's description to the bare minimum. To remedy this, we added several paragraphs to clarify the sequential nature of the ABCPMC algorithm in section 3.1.
+
+There is also some ambiguity in the formulation. In table 2.2 it is stated that initial values are inferred through ABC, but later it is said that they are hypothesized or sampled from a distribution.
+
+Reply: The notation was indeed confusing. By "inferred" in table 2 we meant that these were the parameters explored through ABC, which implies they will be sampled from a distribution. We changed that in table 2 and added explanation in the legend.
+
+In section 4.1 and table 5 the numbers don't match (1.96 - twice and 23 - 20). Finally, give some more consideration to what it means to validate to the data in this context, especially since in section 2 you indicated that the 'data' are actually probabilities of tableware showing up in a site at a particular point in time, with only one-third of those sites actually being real sites with data. I would imagine that this will make things even more complicated.
+
+Reply: We thank the reviewer for this comment, because it reveals we were not clear enough on what we tried to achieve with Bayesian inference. As the reviewer writes, things are more much more complicated and given the high level of uncertainty it's hard to "validate" our model and remove any reference to it in the text. The Bayes Factor helps us see which model is more likely to reproduce the data. This is a probabilistic approach that doesn't give absolute quantities that validate a model, but a qualitative relation between the likelihood of different models to reproduce the data. This is why we first approximated the data in the text as the reviewer noted. In section 4.1 we made changes to avoid confusion, and added a sentence to emphasise this nature of the factors calculated. We also changed the caption of table 5.
+
+## Decision Letter 1
+
+3 Sep 2020
+
+PONE-D-20-15294R1
+
+Tableware trade in the Roman East: exploring cultural and economic transmission with agent-based modelling and approximate Bayesian computation
+
+PLOS ONE
+
+Dear Dr. Carrignon,
+
+Thank you for submitting your manuscript to PLOS ONE. As you can see below, both reviewers are satisfied with the current version. However, they also noticed some typos in the text.
+
+Since PLOS ONE does not copyedit manuscripts to be published, I suggest you check your manuscript for language usage, spelling, and grammar. If you do not know anyone who can help you do this, you may wish to consider employing a professional scientific editing service.
+
+Whilst you may use any professional scientific editing service of your choice, PLOS has partnered with both American Journal Experts (AJE) and Editage to provide discounted services to PLOS authors. Both organizations have experience helping authors meet PLOS guidelines and can provide language editing, translation, manuscript formatting, and figure formatting to ensure your manuscript meets our submission guidelines. To take advantage of our partnership with AJE, visit the AJE website (http://learn.aje.com/plos/) for a 15% discount off AJE services. To take advantage of our partnership with Editage, visit the Editage website (www.editage.com) and enter referral code PLOSEDIT for a 15% discount off Editage services. If the PLOS editorial team finds any language issues in text that either AJE or Editage has edited, the service provider will re-edit the text for free.
+
+Please submit your revised manuscript by Oct 18 2020 11:59PM. If you will need more time than this to complete your revisions, please reply to this message or contact the journal office at plosone@plos.org. When you're ready to submit your revision, log on to https://www.editorialmanager.com/pone/ and select the 'Submissions Needing Revision' folder to locate your manuscript file.
+
+Please include the following items when submitting your revised manuscript:
+
+A rebuttal letter that responds to each point raised by the academic editor and reviewer(s). You should upload this letter as a separate file labeled 'Response to Reviewers'.A marked-up copy of your manuscript that highlights changes made to the original version. You should upload this as a separate file labeled 'Revised Manuscript with Track Changes'.An unmarked version of your revised paper without tracked changes. You should upload this as a separate file labeled 'Manuscript'.
+
+If you would like to make changes to your financial disclosure, please include your updated statement in your cover letter. Guidelines for resubmitting your figure files are available below the reviewer comments at the end of this letter.
+
+If applicable, we recommend that you deposit your laboratory protocols in protocols.io to enhance the reproducibility of your results. Protocols.io assigns your protocol its own identifier (DOI) so that it can be cited independently in the future. For instructions see: http://journals.plos.org/plosone/s/submission-guidelines#loc-laboratory-protocols
+
+We look forward to receiving your revised manuscript.
+
+Kind regards,
+
+Sergi Lozano
+
+Academic Editor
+
+PLOS ONE
+
+[Note: HTML markup is below. Please do not edit.]
+
+Reviewers' comments:
+
+Reviewer's Responses to Questions
+
+Comments to the Author
+
+1. If the authors have adequately addressed your comments raised in a previous round of review and you feel that this manuscript is now acceptable for publication, you may indicate that here to bypass the “Comments to the Author” section, enter your conflict of interest statement in the “Confidential to Editor” section, and submit your "Accept" recommendation.
+
+Reviewer #1: All comments have been addressed
+
+Reviewer #2: All comments have been addressed
+
+**********
+
+2. Is the manuscript technically sound, and do the data support the conclusions?
+
+The manuscript must describe a technically sound piece of scientific research with data that supports the conclusions. Experiments must have been conducted rigorously, with appropriate controls, replication, and sample sizes. The conclusions must be drawn appropriately based on the data presented.
+
+Reviewer #1: Yes
+
+Reviewer #2: Yes
+
+**********
+
+3. Has the statistical analysis been performed appropriately and rigorously?
+
+Reviewer #1: Yes
+
+Reviewer #2: Yes
+
+**********
+
+4. Have the authors made all data underlying the findings in their manuscript fully available?
+
+The PLOS Data policy requires authors to make all data underlying the findings described in their manuscript fully available without restriction, with rare exception (please refer to the Data Availability Statement in the manuscript PDF file). The data should be provided as part of the manuscript or its supporting information, or deposited to a public repository. For example, in addition to summary statistics, the data points behind means, medians and variance measures should be available. If there are restrictions on publicly sharing data—e.g. participant privacy or use of data from a third party—those must be specified.
+
+Reviewer #1: Yes
+
+Reviewer #2: Yes
+
+**********
+
+5. Is the manuscript presented in an intelligible fashion and written in standard English?
+
+PLOS ONE does not copyedit accepted manuscripts, so the language in submitted articles must be clear, correct, and unambiguous. Any typographical or grammatical errors should be corrected at revision, so please note any specific errors here.
+
+Reviewer #1: Yes
+
+Reviewer #2: Yes
+
+**********
+
+6. Review Comments to the Author
+
+Please use the space provided to explain your answers to the questions above. You may also include additional comments for the author, including concerns about dual publication, research ethics, or publication ethics. (Please upload your review as an attachment if it exceeds 20,000 characters)
+
+Reviewer #1: The paper is now much clearer, especially with regard to the units of analysis. Due to time limitations, I was not able to check the code, but I look forward to doing so when this is published.
+
+If possible, please give the changed sections another pass for English sense and case. There is a major typo on line 582 in the text with track changes enabled: "exited" should be "existed". Please change this.
+
+Thank you for the opportunity to review this paper.
+
+Reviewer #2: The revised paper has adequately addressed all my comments. I still noticed a few typos ('notted' in line 281; 'a prior distribution that describe' in line 320), please give it a thorough last look before final publication.
+
+**********
+
+7. PLOS authors have the option to publish the peer review history of their article (what does this mean?). If published, this will include your full peer review and any attached files.
+
+If you choose “no”, your identity will remain anonymous but your review may still be made public.
+
+Do you want your identity to be public for this peer review? For information about this choice, including consent withdrawal, please see our Privacy Policy.
+
+Reviewer #1: No
+
+Reviewer #2: No
+
+[NOTE: If reviewer comments were submitted as an attachment file, they will be attached to this email and accessible via the submission site. Please log into your account, locate the manuscript record, and check for the action link "View Attachments". If this link does not appear, there are no attachment files.]
+
+While revising your submission, please upload your figure files to the Preflight Analysis and Conversion Engine (PACE) digital diagnostic tool, https://pacev2.apexcovantage.com/. PACE helps ensure that figures meet PLOS requirements. To use PACE, you must first register as a user. Registration is free. Then, login and navigate to the UPLOAD tab, where you will find detailed instructions on how to use the tool. If you encounter any issues or have any questions when using PACE, please email PLOS at figures@plos.org. Please note that Supporting Information files do not need this step.
+
+## Author response to Decision Letter 1
+
+25 Sep 2020
+
+Dear editor,
+
+We updated the manuscript and the latex source file, correcting the typos mentioned by the reviewers and other that we noted after careful examination. We may have not fully updated the file with the track changes enables, as changes were minor typos and we understood that this version won't be send to the reviewers anymore, some changes may be missing in this version. If you want us to integrate all our last minor edits to the version with track changes, let us know and we will do so as soon as possible.
+
+## Decision Letter 2
+
+28 Sep 2020
+
+Tableware trade in the Roman East: exploring cultural and economic transmission with agent-based modelling and approximate Bayesian computation
+
+PONE-D-20-15294R2
+
+Dear Dr. Carrignon,
+
+We’re pleased to inform you that your manuscript has been judged scientifically suitable for publication and will be formally accepted for publication once it meets all outstanding technical requirements.
+
+Within one week, you’ll receive an e-mail detailing the required amendments. When these have been addressed, you’ll receive a formal acceptance letter and your manuscript will be scheduled for publication.
+
+An invoice for payment will follow shortly after the formal acceptance. To ensure an efficient process, please log into Editorial Manager at http://www.editorialmanager.com/pone/, click the 'Update My Information' link at the top of the page, and double check that your user information is up-to-date. If you have any billing related questions, please contact our Author Billing department directly at authorbilling@plos.org.
+
+If your institution or institutions have a press office, please notify them about your upcoming paper to help maximize its impact. If they’ll be preparing press materials, please inform our press team as soon as possible -- no later than 48 hours after receiving the formal acceptance. Your manuscript will remain under strict press embargo until 2 pm Eastern Time on the date of publication. For more information, please contact onepress@plos.org.
+
+Kind regards,
+
+Sergi Lozano
+
+Academic Editor
+
+PLOS ONE
+
+Additional Editor Comments (optional):
+
+Reviewers' comments:
+
+## Acceptance letter
+
+13 Nov 2020
+
+PONE-D-20-15294R2
+
+Tableware trade in the Roman East: exploring cultural and economic transmission with agent-based modelling and approximate Bayesian computation
+
+Dear Dr. Carrignon:
+
+I'm pleased to inform you that your manuscript has been deemed suitable for publication in PLOS ONE. Congratulations! Your manuscript is now with our production department.
+
+If your institution or institutions have a press office, please let them know about your upcoming paper now to help maximize its impact. If they'll be preparing press materials, please inform our press team within the next 48 hours. Your manuscript will remain under strict press embargo until 2 pm Eastern Time on the date of publication. For more information please contact onepress@plos.org.
+
+If we can help with anything else, please email us at plosone@plos.org.
+
+Thank you for submitting your work to PLOS ONE and supporting open access.
+
+Kind regards,
+
+PLOS ONE Editorial Office Staff
+
+on behalf of
+
+Dr. Sergi Lozano
+
+Academic Editor
+
+PLOS ONE
