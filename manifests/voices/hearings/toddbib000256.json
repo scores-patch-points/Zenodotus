@@ -1,0 +1,200 @@
+{
+ "schema": "TwoHearings@1",
+ "id": "toddbib000256",
+ "from": "Voices from the Dust Bowl (AFC 1985/001)",
+ "spoken_to": "two folklorists, Charles L. Todd and Robert Sonkin, with neighbours often present, in government-run migrant camps",
+ "title": "Skip to My Lou",
+ "source_url": "http://www.loc.gov/item/toddbib000256/",
+ "original": {
+  "held_by": "Voices from the Dust Bowl (AFC 1985/001)",
+  "item": "http://www.loc.gov/item/toddbib000256/",
+  "sound": "https://tile.loc.gov/storage-services/media/ingested/api/loc.afc.afcts.5114b1.mp3",
+  "archive_copy": "https://web.archive.org/web/20250301234038id_/https://tile.loc.gov/storage-services/media/ingested/api/loc.afc.afcts.5114b1.mp3",
+  "looked": "2026-12-23",
+  "sha256": "1123fb61db9d004bb3085ec20810c86be7524d5a51de2581d8b59f1af413626f",
+  "bytes": 321752,
+  "note": "to transcribe again: fetch the sound, or the archive copy if it is gone, and compare the sha256"
+ },
+ "seconds": 107.21,
+ "language_given": "en",
+ "language_basis": "the holder's record",
+ "heard_at": "2026-12-24T05:28:11+00:00",
+ "checked_by_a_person": false,
+ "hearings": {
+  "a": {
+   "model": "Systran/faster-whisper-large-v3",
+   "revision": "edaa852ec7e145841d8ffdb056a99866b5f0a478",
+   "runtime": "faster-whisper 1.2.1",
+   "settings": {
+    "compute_type": "int8",
+    "beam_size": 5,
+    "vad_filter": true,
+    "condition_on_previous_text": false,
+    "temperature": 0.0
+   },
+   "language": "en",
+   "language_probability": 1,
+   "took_seconds": 15.4,
+   "segments": [
+    {
+     "start": 9.53,
+     "end": 16.87,
+     "text": "If not, if not, if not, if not, if not, if not.",
+     "avg_logprob": -0.602,
+     "no_speech_prob": 0.722,
+     "compression_ratio": 2.35,
+     "words": [
+      {
+       "text": "If",
+       "start": 9.53,
+       "end": 9.97,
+       "p": 0.05
+      },
+      {
+       "text": "not,",
+       "start": 14.03,
+       "end": 14.43,
+       "p": 0.708
+      },
+      {
+       "text": "if",
+       "start": 14.55,
+       "end": 14.77,
+       "p": 0.082
+      },
+      {
+       "text": "not,",
+       "start": 14.77,
+       "end": 15.09,
+       "p": 0.802
+      },
+      {
+       "text": "if",
+       "start": 15.27,
+       "end": 15.43,
+       "p": 0.786
+      },
+      {
+       "text": "not,",
+       "start": 15.43,
+       "end": 15.87,
+       "p": 0.964
+      },
+      {
+       "text": "if",
+       "start": 15.87,
+       "end": 15.87,
+       "p": 0.977
+      },
+      {
+       "text": "not,",
+       "start": 15.87,
+       "end": 16.31,
+       "p": 0.953
+      },
+      {
+       "text": "if",
+       "start": 16.39,
+       "end": 16.65,
+       "p": 0.982
+      },
+      {
+       "text": "not,",
+       "start": 16.65,
+       "end": 16.81,
+       "p": 0.961
+      },
+      {
+       "text": "if",
+       "start": 16.81,
+       "end": 16.81,
+       "p": 0.976
+      },
+      {
+       "text": "not.",
+       "start": 16.81,
+       "end": 16.87,
+       "p": 0.977
+      }
+     ]
+    }
+   ]
+  },
+  "b": {
+   "model": "istupakov/parakeet-tdt-0.6b-v3-onnx",
+   "derived_from": "nvidia/parakeet-tdt-0.6b-v3 (CC BY 4.0)",
+   "revision": "14bad591109f9512ad41f964d38c55b3c5d4a67e",
+   "runtime": "onnx-asr 0.13.0",
+   "settings": {
+    "quantization": "int8",
+    "vad": "silero"
+   },
+   "took_seconds": 3.1,
+   "segments": [
+    {
+     "start": 0.55,
+     "end": 4.45,
+     "text": ""
+    },
+    {
+     "start": 4.8,
+     "end": 5.79,
+     "text": ""
+    },
+    {
+     "start": 8.42,
+     "end": 9.73,
+     "text": "Yeah."
+    },
+    {
+     "start": 9.86,
+     "end": 10.33,
+     "text": ""
+    },
+    {
+     "start": 13.63,
+     "end": 14.05,
+     "text": "Yeah."
+    },
+    {
+     "start": 14.18,
+     "end": 16.0,
+     "text": "If not get the use."
+    },
+    {
+     "start": 16.26,
+     "end": 16.96,
+     "text": "Yeah."
+    },
+    {
+     "start": 19.33,
+     "end": 19.65,
+     "text": "Yeah."
+    }
+   ]
+  }
+ },
+ "delta": {
+  "words_a": 12,
+  "words_b": 9,
+  "same": 2,
+  "only_a": 0,
+  "only_b": 1,
+  "unlike": 1,
+  "agreement": 0.1905,
+  "places": [
+   {
+    "a": "",
+    "b": "yeah yeah",
+    "start": 8.42,
+    "end": 14.05
+   },
+   {
+    "a": "if not if not if not if not if not",
+    "b": "get the use yeah yeah",
+    "start": 14.18,
+    "end": 19.65
+   }
+  ]
+ }
+}
