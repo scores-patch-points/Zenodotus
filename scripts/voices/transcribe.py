@@ -95,17 +95,21 @@ def main():
     ap.add_argument("--limit", type=int, default=10**9)
     ap.add_argument("--threads", type=int, default=max(1, (os.cpu_count() or 2) - 1))
     ap.add_argument("--keep-audio", action="store_true")
+    ap.add_argument("--no-fetch", action="store_true", help="hear only what is already in --cache; the holder is not contacted from here")
     a = ap.parse_args()
     q = json.load(open(a.queue, encoding="utf8"))
     out = os.path.join(a.root, "manifests", "voices", "hearings")
     os.makedirs(out, exist_ok=True)
     os.makedirs(a.cache, exist_ok=True)
-    engines, done, failed = None, 0, 0
+    engines, done, failed, waiting = None, 0, 0, 0
     for row in q["items"]:
         if done >= a.limit:
             break
         path = os.path.join(out, row["id"] + ".json")
         if os.path.exists(path):
+            continue
+        if a.no_fetch and not os.path.exists(os.path.join(a.cache, row["id"] + ".src")):
+            waiting += 1
             continue
         engines = engines or [Whisper(a.threads), Parakeet(a.threads)]
         mp3, wav = os.path.join(a.cache, row["id"] + ".src"), os.path.join(a.cache, row["id"] + ".wav")
@@ -148,7 +152,7 @@ def main():
             for f in [wav] + ([] if a.keep_audio else [mp3]):
                 if os.path.exists(f):
                     os.remove(f)
-    print(f"DONE {done} heard, {failed} failed", flush=True)
+    print(f"DONE {done} heard, {failed} failed, {waiting} waiting for their sound", flush=True)
     sys.exit(1 if failed else 0)
 
 

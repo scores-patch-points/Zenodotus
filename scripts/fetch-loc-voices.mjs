@@ -12,7 +12,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { politeGet } from './lib/gap-pull-common.mjs';
+import { politeGet, cachedGet, cacheDir } from './lib/gap-pull-common.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ai = process.argv.indexOf('--audio');
@@ -27,8 +27,11 @@ const COLLECTIONS = [
     spoken_to: 'folklorists and linguists, many of them white, mostly in the Jim Crow South', leaveOut: () => false },
 ];
 
+const CACHE = cacheDir('loc-voices');
+let asked = 0;
 async function get(url) {
-  const r = await politeGet(url);
+  const t = Date.now(), r = await cachedGet(CACHE, url, url);
+  if (!r.cached && ++asked % 10 === 0) console.log(`${asked} asked, last took ${Math.round((Date.now() - t) / 1000)} s with the wait, HTTP ${r.status}${r.error ? ' ' + r.error : ''}`);
   return r.status === 200 && r.buf ? r.buf.toString('utf8') : null;
 }
 
@@ -80,21 +83,18 @@ for (const c of COLLECTIONS) {
   const why = {};
   for (const l of q.left_out) why[l.reason] = (why[l.reason] ?? 0) + 1;
   console.log(c.id, q.items.length, 'to transcribe,', q.items.filter((r) => r.library_transcript).length, 'with a human transcript; left out', JSON.stringify(why));
-}
 
-if (AUDIO) {
+  if (!AUDIO) continue;
   fs.mkdirSync(AUDIO, { recursive: true });
   let got = 0, failed = 0;
-  for (const c of COLLECTIONS) {
-    for (const r of JSON.parse(fs.readFileSync(path.join(ROOT, 'manifests', 'voices', `${c.id}.json`))).items) {
-      const f = path.join(AUDIO, `${r.id}.src`);
-      if (fs.existsSync(f)) continue;
-      const a = await politeGet(r.audio);
-      if (a.status !== 200 || !a.buf) { failed++; console.log('audio failed', r.id, a.status); continue; }
-      fs.writeFileSync(f + '.part', a.buf);
-      fs.renameSync(f + '.part', f);
-      got++;
-    }
+  for (const r of q.items) {
+    const f = path.join(AUDIO, `${r.id}.src`);
+    if (fs.existsSync(f)) continue;
+    const a = await politeGet(r.audio);
+    if (a.status !== 200 || !a.buf) { failed++; console.log('audio failed', r.id, a.status, a.error ?? ''); continue; }
+    fs.writeFileSync(f + '.part', a.buf);
+    fs.renameSync(f + '.part', f);
+    got++;
   }
-  console.log(`audio: ${got} fetched, ${failed} failed`);
+  console.log(`${c.id} audio: ${got} fetched, ${failed} failed`);
 }
