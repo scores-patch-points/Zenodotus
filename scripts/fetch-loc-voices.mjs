@@ -23,13 +23,13 @@ const COLLECTIONS = [
     spoken_to: 'two folklorists, Charles L. Todd and Robert Sonkin, with neighbours often present, in government-run migrant camps',
     // camp court hearings are left out: accounts given to a court are not what this shelf is for
     leaveOut: (t) => t.toLowerCase().startsWith('court proceedings') && 'account_given_to_a_court' },
-  { id: 'voices-remembering-slavery', slug: 'voices-remembering-slavery', name: 'Voices Remembering Slavery (American Folklife Center)',
-    spoken_to: 'folklorists and linguists, many of them white, mostly in the Jim Crow South', leaveOut: () => false },
   // the songs of the same camps, for an ear and not for the transcriber: scripts/voices/ is not run on this list, because the
   // words and tunes of some songs may still be in copyright although the Library knows of no restriction on the recordings
   { id: 'dust-bowl-songs', music: true, slug: 'todd-and-sonkin-migrant-workers-from-1940-to-1941', name: 'Voices from the Dust Bowl (AFC 1985/001): songs and tunes',
     spoken_to: 'two folklorists, Charles L. Todd and Robert Sonkin, with neighbours often present, in government-run migrant camps',
     leaveOut: (t) => t.toLowerCase().startsWith('court proceedings') && 'account_given_to_a_court' },
+  { id: 'voices-remembering-slavery', slug: 'voices-remembering-slavery', name: 'Voices Remembering Slavery (American Folklife Center)',
+    spoken_to: 'folklorists and linguists, many of them white, mostly in the Jim Crow South', leaveOut: () => false },
 ];
 
 const CACHE = cacheDir('loc-voices');
