@@ -44,7 +44,9 @@ const WORKS = [
 
   // Euclid — Elements, the 13-book pre-0 math canon (c. 300 BCE)
   { slug: 'euclid-elements', title: 'Εὐκλείδης, Στοιχεῖα (Elements, Ancient Greek)', prefix: 'Στοιχεία/', order: EUCLID_BOOKS, author: 'Ευκλείδης',
-    // "Στοιχεία/1" is a Modern Greek translation of book α.
+    // "Στοιχεία/1" is a Modern Greek translation of book α. The file held was
+    // made before it was skipped and says so in its label; the whole Greek is
+    // euclid-elements-heiberg-grc.txt (fetch-reason-canon.mjs).
     skip: ['Στοιχεία/1'] },
 
   // Septuagint (Rahlfs) — the Greek Old Testament, 3rd–1st c. BCE. Slugs are
@@ -74,8 +76,11 @@ const apiGet = mediaWikiApi(API, { userAgent: 'live_priors corpus builder (educa
 async function pull(work, manifest) {
   const existing = path.join(OUT, `${work.slug}.txt`);
   if (fs.existsSync(existing)) {
-    const words = wordsIn(`---\ntitle: ${work.title}\n---\n\n` + fs.readFileSync(existing, 'utf8'));
-    manifest.pulled.push({ slug: work.slug, title: work.title, words, reused: true, file: path.relative(ROOT, existing) });
+    const held = fs.readFileSync(existing, 'utf8');
+    // A file already held may be labelled more exactly than this list; its own title stands.
+    const title = held.match(/^---\ntitle: (.+)\n/)?.[1] ?? work.title; // regex-ok: frontmatter (file format)
+    const words = wordsIn(`---\ntitle: ${title}\n---\n\n` + held);
+    manifest.pulled.push({ slug: work.slug, title, words, reused: true, file: path.relative(ROOT, existing) });
     console.log(`  ${work.slug}... reused (${words} words)`);
     return;
   }

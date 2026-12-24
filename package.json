@@ -47,7 +47,9 @@
     "pointers:list": "node scripts/read-pointer.mjs --list",
     "pointers:read": "node scripts/read-pointer.mjs",
     "fetch:holodomor": "node scripts/fetch-holodomor-oral-histories.mjs",
-    "fetch:left-theory": "node scripts/fetch-left-theory.mjs"
+    "fetch:left-theory": "node scripts/fetch-left-theory.mjs",
+    "fetch:reason-canon": "node scripts/fetch-reason-canon.mjs",
+    "test:reason-canon": "node --test scripts/reason-canon.test.mjs"
   },
   "keywords": ["corpus", "texts", "priors", "eo", "gutenberg", "wikipedia", "holy-texts"],
   "license": "PolyForm-Noncommercial-1.0.0"
