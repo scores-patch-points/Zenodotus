@@ -1,0 +1,9 @@
+import test from "node:test"; import assert from "node:assert/strict"; import fs from "node:fs"; import os from "node:os"; import path from "node:path"; import { spawnSync } from "node:child_process"; import { fileURLToPath } from "node:url"; import { openLibrary } from "./find.mjs";
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), "library-")), lib = path.join(dir, "lib"), out = path.join(dir, "index"); fs.mkdirSync(path.join(lib, "01-a"), { recursive: true });
+const filler = "The clerk put a stone upon the wall and went home again. ".repeat(60); fs.writeFileSync(path.join(lib, "01-a/sea.txt"), filler + "The dolphin raised her calf near the reef. " + filler); fs.writeFileSync(path.join(lib, "01-a/es.txt"), "El perro duerme bajo la mesa. ".repeat(60) + "La madre espera a su hijo en la puerta. "); fs.writeFileSync(path.join(lib, "01-a/zh.txt"), "天地玄黃宇宙洪荒。".repeat(60) + "母親在門口等待兒子。");
+const r = spawnSync(process.execPath, [fileURLToPath(new URL("./build.mjs", import.meta.url)), lib, out], { encoding: "utf8", env: { ...process.env, WORKERS: "1" } }), W = (...a) => a.map((x) => ({ names: new Map([[x, 1]]) }));
+test("it builds", () => assert.equal(r.status, 0, r.stderr)); const L = openLibrary(out, lib);
+test("a word leads to the texts that hold it, and only to them", () => { assert.deepEqual(L.holds("dolphin").map(([d, n]) => [L.texts[d][0], n]), [["01-a/sea.txt", 1]]); assert.deepEqual(L.holds("whale"), []); });
+test("a place is given with the whole sentences round it", () => { const p = L.wake(W("dolphin", "calf"), [[0, 1]]).places[0]; assert.match(p.text, /The dolphin raised her calf near the reef\./); });
+test("no language is assumed, spaced or not", () => { assert.equal(L.wake(W("madre", "hijo")).places[0].path, "01-a/es.txt"); assert.equal(L.wake(W("等待")).places[0].path, "01-a/zh.txt"); });
+test.after(() => fs.rmSync(dir, { recursive: true, force: true }));
