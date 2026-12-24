@@ -1,0 +1,450 @@
+{
+ "schema": "TwoHearings@1",
+ "id": "toddbib000075",
+ "from": "Voices from the Dust Bowl (AFC 1985/001)",
+ "spoken_to": "two folklorists, Charles L. Todd and Robert Sonkin, with neighbours often present, in government-run migrant camps",
+ "title": "Figure Eight, done to the tune of Sally Goodin",
+ "source_url": "http://www.loc.gov/item/toddbib000075/",
+ "original": {
+  "held_by": "Voices from the Dust Bowl (AFC 1985/001)",
+  "item": "http://www.loc.gov/item/toddbib000075/",
+  "sound": "https://tile.loc.gov/storage-services/media/ingested/api/loc.afc.afcts.4114a1.mp3",
+  "archive_copy": "https://web.archive.org/web/20250204085720id_/https://tile.loc.gov/storage-services/media/ingested/api/loc.afc.afcts.4114a1.mp3",
+  "looked": "2026-12-23",
+  "sha256": "0a3c5d95d60293ea7e560399c0f10d55dcc36625263596ba85e408a154b56c5e",
+  "bytes": 694244,
+  "note": "to transcribe again: fetch the sound, or the archive copy if it is gone, and compare the sha256"
+ },
+ "seconds": 231.37,
+ "language_given": "en",
+ "language_basis": "the holder's record",
+ "heard_at": "2026-12-24T02:49:32+00:00",
+ "checked_by_a_person": false,
+ "hearings": {
+  "a": {
+   "model": "Systran/faster-whisper-large-v3",
+   "revision": "edaa852ec7e145841d8ffdb056a99866b5f0a478",
+   "runtime": "faster-whisper 1.2.1",
+   "settings": {
+    "compute_type": "int8",
+    "beam_size": 5,
+    "vad_filter": true,
+    "condition_on_previous_text": false,
+    "temperature": 0.0
+   },
+   "language": "en",
+   "language_probability": 1,
+   "took_seconds": 14.6,
+   "segments": [
+    {
+     "start": 0.0,
+     "end": 5.1,
+     "text": "All right, folks, this is Noble Square, called the Figure Eight, to the tune of Sally Goodin'.",
+     "avg_logprob": -0.443,
+     "no_speech_prob": 0.141,
+     "compression_ratio": 1.04,
+     "words": [
+      {
+       "text": "All",
+       "start": 0.0,
+       "end": 0.4,
+       "p": 0.246
+      },
+      {
+       "text": "right,",
+       "start": 0.4,
+       "end": 0.62,
+       "p": 0.986
+      },
+      {
+       "text": "folks,",
+       "start": 0.62,
+       "end": 0.82,
+       "p": 0.979
+      },
+      {
+       "text": "this",
+       "start": 0.88,
+       "end": 1.16,
+       "p": 0.992
+      },
+      {
+       "text": "is",
+       "start": 1.16,
+       "end": 1.28,
+       "p": 0.994
+      },
+      {
+       "text": "Noble",
+       "start": 1.28,
+       "end": 1.52,
+       "p": 0.332
+      },
+      {
+       "text": "Square,",
+       "start": 1.52,
+       "end": 1.86,
+       "p": 0.965
+      },
+      {
+       "text": "called",
+       "start": 2.12,
+       "end": 3.24,
+       "p": 0.579
+      },
+      {
+       "text": "the",
+       "start": 3.24,
+       "end": 3.44,
+       "p": 0.838
+      },
+      {
+       "text": "Figure",
+       "start": 3.44,
+       "end": 3.66,
+       "p": 0.478
+      },
+      {
+       "text": "Eight,",
+       "start": 3.66,
+       "end": 3.94,
+       "p": 0.731
+      },
+      {
+       "text": "to",
+       "start": 4.0,
+       "end": 4.1,
+       "p": 0.924
+      },
+      {
+       "text": "the",
+       "start": 4.1,
+       "end": 4.16,
+       "p": 0.993
+      },
+      {
+       "text": "tune",
+       "start": 4.16,
+       "end": 4.34,
+       "p": 0.993
+      },
+      {
+       "text": "of",
+       "start": 4.34,
+       "end": 4.44,
+       "p": 0.997
+      },
+      {
+       "text": "Sally",
+       "start": 4.44,
+       "end": 4.64,
+       "p": 0.966
+      },
+      {
+       "text": "Goodin'.",
+       "start": 4.64,
+       "end": 5.1,
+       "p": 0.741
+      }
+     ]
+    }
+   ]
+  },
+  "b": {
+   "model": "istupakov/parakeet-tdt-0.6b-v3-onnx",
+   "derived_from": "nvidia/parakeet-tdt-0.6b-v3 (CC BY 4.0)",
+   "revision": "14bad591109f9512ad41f964d38c55b3c5d4a67e",
+   "runtime": "onnx-asr 0.13.0",
+   "settings": {
+    "quantization": "int8",
+    "vad": "silero"
+   },
+   "took_seconds": 14.7,
+   "segments": [
+    {
+     "start": 0.29,
+     "end": 2.33,
+     "text": "All right folks, this is no square."
+    },
+    {
+     "start": 3.17,
+     "end": 5.25,
+     "text": "Called the figure eight to the tune of Salogun."
+    },
+    {
+     "start": 5.89,
+     "end": 6.59,
+     "text": "Yeah."
+    },
+    {
+     "start": 6.69,
+     "end": 7.39,
+     "text": "Yeah."
+    },
+    {
+     "start": 7.65,
+     "end": 13.47,
+     "text": ""
+    },
+    {
+     "start": 14.05,
+     "end": 14.37,
+     "text": "Mm."
+    },
+    {
+     "start": 18.53,
+     "end": 19.29,
+     "text": "Yeah."
+    },
+    {
+     "start": 19.59,
+     "end": 20.16,
+     "text": ""
+    },
+    {
+     "start": 21.95,
+     "end": 25.95,
+     "text": "I just don't see no"
+    },
+    {
+     "start": 27.39,
+     "end": 30.81,
+     "text": "I have no message and then for around."
+    },
+    {
+     "start": 32.48,
+     "end": 34.75,
+     "text": ""
+    },
+    {
+     "start": 37.79,
+     "end": 38.97,
+     "text": "I love it."
+    },
+    {
+     "start": 41.15,
+     "end": 41.76,
+     "text": "I love"
+    },
+    {
+     "start": 43.43,
+     "end": 44.86,
+     "text": ""
+    },
+    {
+     "start": 45.89,
+     "end": 46.33,
+     "text": ""
+    },
+    {
+     "start": 46.66,
+     "end": 47.36,
+     "text": ""
+    },
+    {
+     "start": 49.35,
+     "end": 50.65,
+     "text": "Hey, you follow!"
+    },
+    {
+     "start": 52.71,
+     "end": 54.46,
+     "text": "I know, by the way, yeah."
+    },
+    {
+     "start": 55.23,
+     "end": 55.55,
+     "text": ""
+    },
+    {
+     "start": 56.9,
+     "end": 57.57,
+     "text": ""
+    },
+    {
+     "start": 62.75,
+     "end": 63.1,
+     "text": "Yeah."
+    },
+    {
+     "start": 63.75,
+     "end": 64.22,
+     "text": "Yeah."
+    },
+    {
+     "start": 72.26,
+     "end": 74.11,
+     "text": "Oh yo my"
+    },
+    {
+     "start": 77.89,
+     "end": 78.65,
+     "text": ""
+    },
+    {
+     "start": 80.77,
+     "end": 81.41,
+     "text": "Uh"
+    },
+    {
+     "start": 82.98,
+     "end": 83.65,
+     "text": "Yeah."
+    },
+    {
+     "start": 84.19,
+     "end": 84.57,
+     "text": "Yeah."
+    },
+    {
+     "start": 104.07,
+     "end": 104.41,
+     "text": ""
+    },
+    {
+     "start": 107.55,
+     "end": 108.93,
+     "text": "But now I'm"
+    },
+    {
+     "start": 112.64,
+     "end": 118.11,
+     "text": "That they don't want to"
+    },
+    {
+     "start": 120.16,
+     "end": 120.48,
+     "text": "Yeah."
+    },
+    {
+     "start": 123.23,
+     "end": 124.83,
+     "text": ""
+    },
+    {
+     "start": 125.03,
+     "end": 125.41,
+     "text": "Mm."
+    },
+    {
+     "start": 126.18,
+     "end": 127.29,
+     "text": "Five."
+    },
+    {
+     "start": 129.28,
+     "end": 130.01,
+     "text": ""
+    },
+    {
+     "start": 135.84,
+     "end": 136.48,
+     "text": "Yeah,"
+    },
+    {
+     "start": 137.7,
+     "end": 139.61,
+     "text": "No one"
+    },
+    {
+     "start": 142.66,
+     "end": 143.2,
+     "text": "Yeah."
+    },
+    {
+     "start": 151.81,
+     "end": 152.22,
+     "text": "Bye."
+    },
+    {
+     "start": 157.54,
+     "end": 158.05,
+     "text": "No."
+    },
+    {
+     "start": 158.66,
+     "end": 159.17,
+     "text": "What?"
+    },
+    {
+     "start": 165.35,
+     "end": 165.82,
+     "text": "Yeah."
+    },
+    {
+     "start": 181.6,
+     "end": 182.59,
+     "text": "Yeah,"
+    },
+    {
+     "start": 184.64,
+     "end": 186.24,
+     "text": ""
+    },
+    {
+     "start": 187.3,
+     "end": 188.96,
+     "text": "Now nothing you"
+    },
+    {
+     "start": 189.09,
+     "end": 189.41,
+     "text": ""
+    },
+    {
+     "start": 202.15,
+     "end": 203.65,
+     "text": ""
+    },
+    {
+     "start": 206.02,
+     "end": 207.23,
+     "text": ""
+    },
+    {
+     "start": 208.71,
+     "end": 210.75,
+     "text": ""
+    },
+    {
+     "start": 216.03,
+     "end": 219.87,
+     "text": "Não me toquei, pega ele, pega, lindo."
+    },
+    {
+     "start": 226.08,
+     "end": 227.49,
+     "text": "Not fake you no"
+    },
+    {
+     "start": 228.61,
+     "end": 230.05,
+     "text": "Walker can, Colinette."
+    }
+   ]
+  }
+ },
+ "delta": {
+  "words_a": 17,
+  "words_b": 92,
+  "same": 14,
+  "only_a": 0,
+  "only_b": 0,
+  "unlike": 2,
+  "agreement": 0.2569,
+  "places": [
+   {
+    "a": "noble",
+    "b": "no",
+    "start": 0.29,
+    "end": 2.33
+   },
+   {
+    "a": "sally goodin",
+    "b": "salogun yeah yeah mm yeah i just dont see no i have no message and then for around i love it i love hey you follow i know by the way yeah yeah yeah oh yo my uh yeah yeah but now im that they dont want to yeah mm five yeah no one yeah bye no what yeah yeah now nothing you não me toquei pega ele pega lindo not fake you no walker can colinette",
+    "start": 3.17,
+    "end": 230.05
+   }
+  ]
+ }
+}

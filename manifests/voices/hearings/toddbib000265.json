@@ -1,0 +1,63 @@
+{
+ "schema": "TwoHearings@1",
+ "id": "toddbib000265",
+ "from": "Voices from the Dust Bowl (AFC 1985/001)",
+ "spoken_to": "two folklorists, Charles L. Todd and Robert Sonkin, with neighbours often present, in government-run migrant camps",
+ "title": "Bonaparte's Retreat",
+ "source_url": "http://www.loc.gov/item/toddbib000265/",
+ "original": {
+  "held_by": "Voices from the Dust Bowl (AFC 1985/001)",
+  "item": "http://www.loc.gov/item/toddbib000265/",
+  "sound": "https://tile.loc.gov/storage-services/media/ingested/api/loc.afc.afcts.5116b1.mp3",
+  "archive_copy": "https://web.archive.org/web/20260111012315id_/https://tile.loc.gov/storage-services/media/ingested/api/loc.afc.afcts.5116b1.mp3",
+  "looked": "2026-12-23",
+  "sha256": "c68f277365dbdee03ec456c642f63bc09889e2256b0679b6b08c271fc23f1337",
+  "bytes": 212564,
+  "note": "to transcribe again: fetch the sound, or the archive copy if it is gone, and compare the sha256"
+ },
+ "seconds": 70.81,
+ "language_given": "en",
+ "language_basis": "the holder's record",
+ "heard_at": "2026-12-24T05:36:21+00:00",
+ "checked_by_a_person": false,
+ "hearings": {
+  "a": {
+   "model": "Systran/faster-whisper-large-v3",
+   "revision": "edaa852ec7e145841d8ffdb056a99866b5f0a478",
+   "runtime": "faster-whisper 1.2.1",
+   "settings": {
+    "compute_type": "int8",
+    "beam_size": 5,
+    "vad_filter": true,
+    "condition_on_previous_text": false,
+    "temperature": 0.0
+   },
+   "language": "en",
+   "language_probability": 1,
+   "took_seconds": 0.3,
+   "segments": []
+  },
+  "b": {
+   "model": "istupakov/parakeet-tdt-0.6b-v3-onnx",
+   "derived_from": "nvidia/parakeet-tdt-0.6b-v3 (CC BY 4.0)",
+   "revision": "14bad591109f9512ad41f964d38c55b3c5d4a67e",
+   "runtime": "onnx-asr 0.13.0",
+   "settings": {
+    "quantization": "int8",
+    "vad": "silero"
+   },
+   "took_seconds": 0.9,
+   "segments": []
+  }
+ },
+ "delta": {
+  "words_a": 0,
+  "words_b": 0,
+  "same": 0,
+  "only_a": 0,
+  "only_b": 0,
+  "unlike": 0,
+  "agreement": null,
+  "places": []
+ }
+}

@@ -1,0 +1,116 @@
+{
+ "schema": "TwoHearings@1",
+ "id": "toddbib000339",
+ "from": "Voices from the Dust Bowl (AFC 1985/001)",
+ "spoken_to": "two folklorists, Charles L. Todd and Robert Sonkin, with neighbours often present, in government-run migrant camps",
+ "title": "Miller Boy",
+ "source_url": "http://www.loc.gov/item/toddbib000339/",
+ "original": {
+  "held_by": "Voices from the Dust Bowl (AFC 1985/001)",
+  "item": "http://www.loc.gov/item/toddbib000339/",
+  "sound": "https://tile.loc.gov/storage-services/media/ingested/api/loc.afc.afcts.5138b1.mp3",
+  "archive_copy": "https://web.archive.org/web/20260110100748id_/https://tile.loc.gov/storage-services/media/ingested/api/loc.afc.afcts.5138b1.mp3",
+  "looked": "2026-12-23",
+  "sha256": "9f904a4c2600a880f512323fbfdb0f34e65e5050b93b05a80b2df5dadfa74398",
+  "bytes": 555032,
+  "note": "to transcribe again: fetch the sound, or the archive copy if it is gone, and compare the sha256"
+ },
+ "seconds": 184.97,
+ "language_given": "en",
+ "language_basis": "the holder's record",
+ "heard_at": "2026-12-24T06:56:03+00:00",
+ "checked_by_a_person": false,
+ "hearings": {
+  "a": {
+   "model": "Systran/faster-whisper-large-v3",
+   "revision": "edaa852ec7e145841d8ffdb056a99866b5f0a478",
+   "runtime": "faster-whisper 1.2.1",
+   "settings": {
+    "compute_type": "int8",
+    "beam_size": 5,
+    "vad_filter": true,
+    "condition_on_previous_text": false,
+    "temperature": 0.0
+   },
+   "language": "en",
+   "language_probability": 1,
+   "took_seconds": 0.3,
+   "segments": []
+  },
+  "b": {
+   "model": "istupakov/parakeet-tdt-0.6b-v3-onnx",
+   "derived_from": "nvidia/parakeet-tdt-0.6b-v3 (CC BY 4.0)",
+   "revision": "14bad591109f9512ad41f964d38c55b3c5d4a67e",
+   "runtime": "onnx-asr 0.13.0",
+   "settings": {
+    "quantization": "int8",
+    "vad": "silero"
+   },
+   "took_seconds": 4.7,
+   "segments": [
+    {
+     "start": 10.69,
+     "end": 11.29,
+     "text": "And then"
+    },
+    {
+     "start": 11.49,
+     "end": 15.13,
+     "text": "Little ten will be"
+    },
+    {
+     "start": 21.6,
+     "end": 21.92,
+     "text": "Yeah."
+    },
+    {
+     "start": 22.15,
+     "end": 24.7,
+     "text": "Building them with some free will."
+    },
+    {
+     "start": 31.71,
+     "end": 35.9,
+     "text": ""
+    },
+    {
+     "start": 59.97,
+     "end": 62.85,
+     "text": ""
+    },
+    {
+     "start": 129.76,
+     "end": 130.4,
+     "text": ""
+    },
+    {
+     "start": 130.59,
+     "end": 131.65,
+     "text": "What is that?"
+    },
+    {
+     "start": 160.74,
+     "end": 161.92,
+     "text": ""
+    }
+   ]
+  }
+ },
+ "delta": {
+  "words_a": 0,
+  "words_b": 16,
+  "same": 0,
+  "only_a": 0,
+  "only_b": 1,
+  "unlike": 0,
+  "agreement": 0.0,
+  "places": [
+   {
+    "a": "",
+    "b": "and then little ten will be yeah building them with some free will what is that",
+    "start": 10.69,
+    "end": 131.65
+   }
+  ]
+ }
+}
