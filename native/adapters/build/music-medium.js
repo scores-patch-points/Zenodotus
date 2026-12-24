@@ -28,7 +28,7 @@
 //
 // No regular expressions.
 import { createHash } from "node:crypto";
-import { parseMidi, writeMidi } from "../midi/midi.js";
+// The MIDI reader and writer are khora's (senses/midi/midi.js, moved 2026-12-24): they are handed in as `midi`, never reached for.
 import { readLicense } from "../../organs/license-table.js";
 import { sedimentPrior, expertOf, runMixture, continueMixture, lcg } from "../../kernel/continuation.js";
 
@@ -37,7 +37,7 @@ import { sedimentPrior, expertOf, runMixture, continueMixture, lcg } from "../..
 export const BEATS_PER_BAR = 4;
 
 /**
- * makeMusicMedium({ sources }) — sources: [{ uri, url, bytes, license, licenseFrom }]
+ * makeMusicMedium({ sources, midi }) — sources: [{ uri, url, bytes, license, licenseFrom }]; midi: { parseMidi, writeMidi }, handed in
  *   uri          a short name for the source ("wtk1-prelude1.mid")
  *   url          where it was fetched from
  *   bytes        the file as served (Uint8Array / Buffer)
@@ -50,7 +50,9 @@ export const BEATS_PER_BAR = 4;
 export const CONTINUATION_ORDER = 3;
 const CONTINUATION_SEED = 11;
 
-export function makeMusicMedium({ sources = [], beatsPerBar = BEATS_PER_BAR, continues = true } = {}) {
+export function makeMusicMedium({ sources = [], beatsPerBar = BEATS_PER_BAR, continues = true, midi = null } = {}) {
+  const { parseMidi, writeMidi } = midi ?? {};
+  if (typeof parseMidi !== "function" || typeof writeMidi !== "function") throw new Error("music-medium refused: the MIDI reader and writer were not given. Pass midi: { parseMidi, writeMidi } (khora senses/midi/midi.js)");
   const judged = sources.map((src) => {
     const lic = readLicense(src.license);
     const midi = parseMidi(src.bytes);
