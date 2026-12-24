@@ -209,13 +209,13 @@ export function orderSubpages(titles, prefix, order) {
   });
 }
 
-async function readPage(apiGet, title, clean) {
-  const data = await apiGet({ action: 'parse', page: title, prop: 'text|wikitext', redirects: '1' });
+async function readPage(apiGet, title, clean, authorsOf) {
+  const data = await apiGet({ action: 'parse', page: title, prop: 'text|wikitext|revid', redirects: '1' });
   const html = data?.parse?.text?.['*'];
   if (!html) throw new WorkRejected('page_failed', { page: title, error: data?.error?.code ?? 'no_response' });
   const text = clean(html);
   if (!text) throw new WorkRejected('page_empty', { page: title });
-  return { title, text, authors: headerAuthors(data.parse.wikitext?.['*'] ?? '') };
+  return { title, text, authors: authorsOf(data.parse.wikitext?.['*'] ?? '', html), revid: data.parse.revid };
 }
 
 /** `author` is the name exactly as the page headers write it, or null for a
@@ -236,7 +236,9 @@ export function checkAuthor(parts, author) {
 
 /** All the parts of a work ({ page } | { pages } | { prefix, order?, skip? },
  *  plus `author`), in reading order, or a WorkRejected. `skip` names listed
- *  pages that are not part of the work (a translation filed beside it). */
+ *  pages that are not part of the work (a translation filed beside it).
+ *  `authorsOf(wikitext, html)` reads the header of a site whose templates are
+ *  not el.wikisource's (the default, headerAuthors). */
 export async function gatherWork(apiGet, work, clean) {
   let titles;
   if (work.page) titles = [work.page];
@@ -253,7 +255,7 @@ export async function gatherWork(apiGet, work, clean) {
     titles = orderSubpages([...pages.keys()], work.prefix, work.order).map(n => pages.get(n));
   }
   const parts = [];
-  for (const title of titles) parts.push(await readPage(apiGet, title, clean));
+  for (const title of titles) parts.push(await readPage(apiGet, title, clean, work.authorsOf ?? headerAuthors));
   checkAuthor(parts, work.author);
   return parts;
 }
