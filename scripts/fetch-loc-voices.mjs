@@ -62,10 +62,10 @@ for (const c of COLLECTIONS) {
       if (r.fulltext_file) {
         const xml = await get(r.fulltext_file);
         if (xml) {
-          const dir = path.join(ROOT, '20-first-person-voices', c.id, 'library-transcripts');
+          const dir = path.join(ROOT, 'manifests', 'voices', 'library-transcripts');
           fs.mkdirSync(dir, { recursive: true });
           fs.writeFileSync(path.join(dir, `${id}.xml`), xml);
-          row.library_transcript = `20-first-person-voices/${c.id}/library-transcripts/${id}.xml`;
+          row.library_transcript = `manifests/voices/library-transcripts/${id}.xml`;
         }
       }
       q.items.push(row);

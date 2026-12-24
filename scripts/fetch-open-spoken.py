@@ -18,7 +18,7 @@ import argparse, csv, datetime, glob, hashlib, json, os, subprocess, sys
 import xml.etree.ElementTree as ET
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-TOP = "20-first-person-voices/spoken-accounts"
+MIXED = "25-mixed"   # works are mixed, not sorted by people or language: scripts/lib/mixed-shelf.mjs, LP24
 TODAY = datetime.date.today().isoformat()
 ISO = dict(arta="atz", bora="boa", chirag="dar", cypgreek="el", english="en", jinghpaw="kac", kalamang="kgv", mandarin="zh", matukar="mjk",
            nafsan="erk", nkurd="kmr", persian="fa", sanzhi="dar", sumbawa="smw", tabasaran="tab", teop="tio", tondano="tdn", tulil="tuh",
@@ -36,14 +36,14 @@ def emit(man, coll, name, head, lines, lang, translation=None):
         text = "\n".join(body) + "\n"
         words = len(text.split())
         h = {**head, "language": l, "translation_of": f"{of}, {name}.txt (the source's own translation)" if of else "none"}
-        h.update(collection=f"{TOP}/{coll}", retrieved=TODAY, words=words)
+        h.update(collection=MIXED, retrieved=TODAY, words=words)
         if words < 600:
             h["floor_exempt"] = "a whole account as the holder publishes it"
-        path = f"{TOP}/{coll}/{name}{suffix}"
+        path = f"{MIXED}/{hashlib.sha256(name.encode()).hexdigest()[:2]}/{name}{suffix}"
         os.makedirs(os.path.dirname(os.path.join(ROOT, path)), exist_ok=True)
         with open(os.path.join(ROOT, path), "w", encoding="utf8") as f:
             f.write("---\n" + "".join(f"{k}: {json.dumps(v, ensure_ascii=False)}\n" for k, v in h.items()) + "---\n\n" + text)
-        man["pulled"].append({"file": path, **h})
+        man["pulled"].append({"file": path, "package": coll, **h})
 
 
 def sha(p):

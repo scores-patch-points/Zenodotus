@@ -2228,3 +2228,13 @@ This entry records the state of the corpus after the canon fetchers, and the deb
 **Two hearings, not one.** Where a recording has no human transcript, two unrelated speech models write down what they hear, and both are kept with every place where they differ (`scripts/voices/`). Neither is treated as right. Where they agree they can still both be wrong; where a human transcript exists, both are scored against it.
 
 **What this does not decide.** Whether to hold works licensed for non-commercial use. This pass took none; `cuc` (LP22) and the Caribbean interviews from dLOC are earlier cases that do. The map of what exists is [`pointers/first-hand-voices.md`](pointers/first-hand-voices.md).
+
+## LP24 — New works are mixed, not sorted by who or what they are about (2026-12-23)
+
+**The owner's words, of the works added on 2026-12-23.** "Don't organize them in zenodotus by these categories mix them in ways that are coherent with biasing or segregating." Read here as *coherent without* biasing or segregating.
+
+**Why.** A folder is a judgement made before anything is read. A shelf called by a people, a language or a wrong done to someone tells the reader what a life is an example of, and leaves other lives as the ordinary case.
+
+**The rule.** New works go to `25-mixed/`, in a folder taken from a hash of the work's name (`scripts/lib/mixed-shelf.mjs`). What is known about a work goes in its header and its manifest, where it can be searched and corrected. A work and its translation stay together. Nothing is hidden by the mixing: speaker, listener, language, licence and a paper's retraction notice are all still stated.
+
+**What this does not decide.** Whether the older numbered shelves are mixed too. Their paths are named in recorded readings and in code, so that is a separate change.

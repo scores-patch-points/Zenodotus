@@ -137,7 +137,7 @@ Rights notes for each source are in `19-organic-community/ATTRIBUTION.md`.
 
 ### 5. Academic Papers
 
-- **Open papers (added 2026-12-23)**: 1,338 papers, 10,473,605 words, `05-academic-papers/open-papers/`, from the PubMed Central Open
+- **Open papers (added 2026-12-23)**: 1,338 papers, 10,473,605 words, `25-mixed/`, from the PubMed Central Open
   Access Subset (CC BY or public domain, checked in each paper). `python3 scripts/fetch-open-papers.py`.
 - **First-hand accounts (added 2026-12-23)**: see `20-first-person-voices/README.md` and `pointers/first-hand-voices.md`.
 

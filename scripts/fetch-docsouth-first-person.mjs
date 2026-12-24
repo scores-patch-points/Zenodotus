@@ -15,12 +15,11 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { wordsIn } from './lib/corpus-util.mjs';
 import { politeGet, cacheDir, sha256, today, frontmatter, saveManifest } from './lib/gap-pull-common.mjs';
+import { MIXED, shelfPath } from './lib/mixed-shelf.mjs';
 import { csvRows, ent, teiHeader, voiceOf, norm } from './fetch-docsouth-slave-narratives.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const NAME = 'first-person-narratives-american-south';
-const COLL = '20-first-person-voices/docsouth-first-person';
-const OUT = path.join(ROOT, COLL);
 const ZIP = `https://docsouth.unc.edu/full-text/${NAME}.zip`;
 const LICENSE = 'CC BY 4.0';
 const CREDIT = 'Documenting the American South, University Library, The University of North Carolina at Chapel Hill';
@@ -40,7 +39,7 @@ const held = [];
 (function walk(d) {
   for (const e of fs.readdirSync(d, { withFileTypes: true })) {
     const p = path.join(d, e.name);
-    if (e.isDirectory()) { if (path.relative(ROOT, p) !== COLL) walk(p); continue; }
+    if (e.isDirectory()) { walk(p); continue; }
     if (!e.name.endsWith('.txt')) continue;
     const lines = fs.readFileSync(p, 'utf8').slice(0, 6000).split('\n');
     const field = (k) => norm((lines.find((l) => l.startsWith(k + ':')) ?? '').slice(k.length + 1));
@@ -64,7 +63,6 @@ const [hdr, ...rows] = csvRows(fs.readFileSync(path.join(DATA, 'toc.csv'), 'utf8
 const man = { source: `${CREDIT}: First-Person Narratives of the American South`, license: LICENSE, fetched_at: new Date().toISOString(),
   terms_read: [{ url: `${ZIP} (data/readme.txt)`, date: '2026-12-23', summary: "Texts, encoding and metadata are CC BY 4.0, crediting the University Library at UNC-Chapel Hill; Fields's Observation is excepted. Transcribed and corrected by people." }],
   package_sha256: sha256(fs.readFileSync(zip)), pulled: [], rejected: [], gaps: [] };
-fs.mkdirSync(OUT, { recursive: true });
 for (const r of rows.filter((x) => x.length >= 5).map((x) => Object.fromEntries(hdr.map((h, i) => [h, x[i] || ''])))) {
   const id = r.Filename.replace('.xml', ''), title = ent(r.Title), author = ent(r.Author) || 'unknown';
   const dup = byId.get(id) ?? duplicate(title, author)?.file;
@@ -77,20 +75,16 @@ for (const r of rows.filter((x) => x.length >= 5).map((x) => Object.fromEntries(
   const xml = path.join(DATA, 'xml', `${id}.xml`);
   const tei = fs.existsSync(xml) ? teiHeader(fs.readFileSync(xml, 'utf8')) : { author: '', lang: '', subjects: [] };
   const [voice, voice_basis] = voiceOf(tei.author || author, tei.subjects);
-  const head = { title, author, collection: COLL, source: man.source, source_url: r.URL || 'unknown', docsouth_id: id, retrieved: today(), sha256: sha256(buf),
+  const head = { title, author, collection: MIXED, source: man.source, source_url: r.URL || 'unknown', docsouth_id: id, retrieved: today(), sha256: sha256(buf),
     received_format: 'txt', license: LICENSE, license_url: 'https://docsouth.unc.edu/docsouthdata/', license_tier: 'open', attribution: CREDIT,
     language: !tei.lang || tei.lang === 'eng' ? 'en' : tei.lang, language_basis: tei.lang ? 'declared-by-source' : 'catalog',
     date: r.Date.trim() || 'unknown', date_basis: 'source-metadata (date of publication; a diary was written earlier)',
     spoken_to: 'unknown', written_down_by: 'unknown', voice, voice_basis, subjects_lcsh: tei.subjects, translation_of: 'none stated', words };
-  const file = `${COLL}/${id}.txt`;
+  const file = shelfPath(id);
+  fs.mkdirSync(path.dirname(path.join(ROOT, file)), { recursive: true });
   fs.writeFileSync(path.join(ROOT, file), frontmatter(head) + text);
   man.pulled.push({ file, ...head });
 }
 saveManifest(path.join(ROOT, 'manifests', 'docsouth-first-person-manifest.json'), man);
-fs.writeFileSync(path.join(OUT, 'ATTRIBUTION.md'), `# Attribution: First-Person Narratives of the American South
-
-Texts and metadata: ${CREDIT}, from its DocSouth Data package (<${ZIP}>), under the Creative Commons
-Attribution 4.0 licence (<http://creativecommons.org/licenses/by/4.0/>). Each file here has a header added by this library; the text below it is unchanged.
-`);
 console.log(`${man.pulled.length} kept, ${man.rejected.length} left out, ${man.pulled.reduce((a, p) => a + p.words, 0)} words`);
 for (const r of man.rejected) console.log(' -', r.docsouth_id, '|', r.title.slice(0, 60), '|', r.reason, r.held_file ?? '');

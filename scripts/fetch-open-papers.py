@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Good open papers from every field of science: 05-academic-papers/open-papers.
+"""Good open papers from every field of science, onto the mixed shelf (25-mixed, LP24).
 
-Two parts. `major/`: about 40 of the most cited open papers in each of 26 fields, whatever kind of paper they are; a reader
+Two lots. `major`: about 40 of the most cited open papers in each of 26 fields, whatever kind of paper they are; a reader
 can draw the methods out of good work. Beside it, about 300 more chosen by kind (meta-analyses, trials, replications,
 proofs, null results, retraction notices ...), because the most cited papers alone would show few of those.
 
@@ -19,7 +19,7 @@ import urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-SHELF = "05-academic-papers/open-papers"
+MIXED = "25-mixed"   # works are mixed, not sorted by field or kind: scripts/lib/mixed-shelf.mjs
 S3 = "https://pmc-oa-opendata.s3.amazonaws.com/"
 UA = {"User-Agent": "Zenodotus live_priors corpus builder (non-commercial research)"}
 TODAY = datetime.date.today().isoformat()
@@ -268,16 +268,15 @@ def main():
         for c, r in good[:quota]:
             seen.add(c["pmcid"])
             n = len(r["text"].split())
-            folder = "major/" + re.sub(r"[^a-z]+", "-", c["field"].lower()) if kind.startswith("major/") else kind
-            path = f"{SHELF}/{folder}/{r['version']}.txt"
+            path = f"{MIXED}/{hashlib.sha256(r['version'].encode()).hexdigest()[:2]}/{r['version']}.txt"
             h = dict(title=r["title"] or c["title"] or "unknown", authors=r["authors"], journal=c["journal"] or "unknown", year=c["year"], doi=r["doi"], pmcid=r["version"], kind="major" if kind.startswith("major/") else kind, field=c["field"], cited_by=c["cited"],
                      source="PubMed Central (U.S. National Library of Medicine)", source_url=f"https://pmc.ncbi.nlm.nih.gov/articles/{r['version'].split('.')[0]}/", sha256=r["sha256"],
                      license=r["licence"], license_url=r["licence_url"], license_said=r["licence_said"], license_tier="open", changes="text taken out of the publisher's XML; pictures and the reference list left out",
                      references=r["references"], left_out_as_third_party=r["held_back"], retraction_status=f"not marked retracted in PMC on {TODAY}" if kind != "retraction-notice" else "this is the notice, not the retracted paper",
-                     language=r["language"], collection=f"{SHELF}/{folder}", retrieved=TODAY, words=n)
+                     language=r["language"], collection=MIXED, retrieved=TODAY, words=n)
             if n < 600:
                 h["floor_exempt"] = "a whole notice as published"
-            os.makedirs(os.path.join(ROOT, SHELF, folder), exist_ok=True)
+            os.makedirs(os.path.dirname(os.path.join(ROOT, path)), exist_ok=True)
             with open(os.path.join(ROOT, path), "w", encoding="utf8") as o:
                 o.write("---\n" + "".join(f"{k}: {json.dumps(v, ensure_ascii=False)}\n" for k, v in h.items()) + "---\n\n" + r["text"] + "\n")
             man["pulled"].append({"file": path, **h})

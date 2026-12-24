@@ -97,7 +97,7 @@ def main():
     ap.add_argument("--keep-audio", action="store_true")
     a = ap.parse_args()
     q = json.load(open(a.queue, encoding="utf8"))
-    out = os.path.join(a.root, "20-first-person-voices", q["collection"], "hearings")
+    out = os.path.join(a.root, "manifests", "voices", "hearings")
     os.makedirs(out, exist_ok=True)
     os.makedirs(a.cache, exist_ok=True)
     engines, done, failed = None, 0, 0
@@ -122,7 +122,7 @@ def main():
             # a language the models do not know is a gap, never heard as if it were the nearest one they do know
             lang = None if row["language"] == "unknown" else ISO3.get(row["language"], row["language"])
             basis = "the holder's record" if lang else "guessed by hearing a"
-            rec = {"schema": "TwoHearings@1", "id": row["id"], "title": row["title"], "source_url": row["url"], "audio": row["audio"], "audio_sha256": sha,
+            rec = {"schema": "TwoHearings@1", "id": row["id"], "from": q["name"], "spoken_to": q["spoken_to"], "title": row["title"], "source_url": row["url"], "audio": row["audio"], "audio_sha256": sha,
                    "seconds": round(len(audio) / RATE, 2), "language_given": lang, "language_basis": basis, "heard_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
                    "checked_by_a_person": False, "hearings": {}}
             heard = {}
