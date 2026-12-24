@@ -44,6 +44,14 @@ document carries its identity axis in the frontmatter (`woman`, `poc`,
 Full detail in `manifests/gutenberg-voices-manifest.json`; the catalog used for
 resolution is cached at `manifests/gutenberg-catalog.csv`.
 
+### `vivekananda/` — Swami Vivekananda, Complete Works in English (41 files, 2026-12-24)
+
+Lectures, letters, essays and poems (1888-1902), with talks and interviews set
+down by others marked `voice: reported`. Only the pages shown to be in print
+before 1931 are here; see its `ATTRIBUTION.md` and
+`manifests/vivekananda-rights.json`. His Bengali books are in
+`11-multi-language/wikisource/bn/`.
+
 ### Individual first-person works (10)
 
 | File | Voice | Year | Language | Source |
