@@ -40,6 +40,10 @@ are not mistaken for empty documents.
 
 **Total:** 3,071 documents scanned by the floor gate, **2,997 at or above** the 600-word floor (including **297 real-human chat-log documents** in the new `19-organic-community` register, added 2026-10-01), plus 38 children's books exempt from the floor. The remaining 74 under-floor files are pre-existing and are pruned by `run-all.mjs`'s build step.
 
+## Swami Vivekananda (2026-12-24)
+
+47 files pulled by `scripts/fetch-vivekananda.mjs` from Wikisource, listed in `manifests/vivekananda-manifest.json`. English: *The Complete Works*, 41 files, 661 of the 1,322 pages of text, in `20-first-person-voices/vivekananda/` (a colonised people's teacher in his own lectures and letters, beside the other first-person voices; not scripture, so not category 14). Bengali: বর্ত্তমান ভারত (1905), বীরবাণী (1905) and ভাব্‌বার কথা (1919) in his own words, পওহারী বাবা (1909) and মদীয় আচার্য্যদেব (1913) as translations; Hindi: विवेकानंद ग्रंथावली: ज्ञान-योग, second part (1923), in `11-multi-language/wikisource/`. The English pages were admitted one by one: `scripts/date-vivekananda.mjs` looks for each in 476 scans printed 1896-1930 and writes the evidence to `manifests/vivekananda-rights.json`. The other 661, volumes 8 and 9 above all, are cited in `pointers/pointers.json` with the modern Bengali and Hindi collected works.
+
 ## Time-words: primary sources (2026-12-15)
 
 39 files pulled by `scripts/fetch-time-words.mjs`, listed with their licence as stated at the source in
@@ -48,6 +52,62 @@ Abhidharmakośabhāṣya, Pramāṇavārttika, Ratnakīrti, Tattvārtha Sūtra),
 尚書, 通書, 論語集注 5 and 7, 大般涅槃經 14, 楞嚴經 4, 雜阿含經 34), Arabic (Ṭarafa, al-Jurjānī, al-Qushayrī), Rashi on
 Exodus 21, the Popol Vuh in K'iche' (Brasseur 1861), Bertonio's Aymara vocabulary (1612; OCR), and Darmesteter's Vendidad.
 Some carry non-commercial share-alike terms (GRETIL, OpenITI). Sources that could not be vended are in `pointers/`.
+
+## Left theory (2026-12-23)
+
+`22-commons/left-theory/` holds 28 whole texts (993,677 words) of feminist, Marxist,
+deconstructionist, metamodernist, Indigenous and disabled thinkers, and
+`pointers/pointers.json` holds 30 pointers `left-*` for works in copyright. It sits
+under `22-commons/` because that is the shelf for collectivist power; one folder and one
+manifest keep it together, as `21-anti-colonial/saho-archive/` does.
+
+- Script: `scripts/fetch-left-theory.mjs`; the list of works, with the evidence of rights
+  for each, is `scripts/left-theory-sources.mjs`. Manifest with sha256:
+  `manifests/left-theory-manifest.json`. `--check` re-hashes without the network.
+- **Licences travel with the file.** Of the Creative Commons texts here, all but one
+  (*Twilight of the Anthropocene Idols*) are NonCommercial and most are also
+  NoDerivatives: share them whole, with the credit, not for money, and do
+  not publish altered versions. "Public domain in the United States" does not mean free
+  everywhere: `rights_elsewhere` in the frontmatter says where a text is still protected.
+- Several thinkers are held in a translation because only that translation is openly
+  licensed (Spivak, Federici and the Black feminist anthology in Spanish, Lugones in
+  Portuguese). The English editions are not covered by those licences.
+- Claudia Jones was read off the page scan by OCR and corrected by hand against the
+  page images; the script checks that the scan is still the same, but cannot remake the text.
+- Not used, because the site asks automated readers to stay out or refused: LSE Research
+  Online, Duke's repository, UCF Stars, abolitionnotes.org, liberliber.it,
+  jps.library.utoronto.ca, Taylor & Francis, and the University of Chicago Press PDF of HAU.
+
+| Author | Work | Year | Language | Licence |
+|---|---|---|---|---|
+| Gayatri Chakravorty Spivak | *Estudios de la Subalternidad. Deconstruyendo la Historiografía* | 1985; Spanish edition 2008 | es | CC BY-NC-ND 2.5 Spain |
+| Sojourner Truth, Ida B. Wells, Patricia Hill Collins, Angela Davis, Carol Stack, Hazel Carby, Pratibha Parmar, Jayne Ifekwunigwe, Magdalene Ang-Lygate; edited by Mercedes Jabardo | *Feminismos negros. Una antología* | 2012 (texts 1851-1998) | es | CC BY-NC-ND 3.0 Spain |
+| Silvia Federici | *Revolución en punto cero. Trabajo doméstico, reproducción y luchas feministas* | 1975-2010; Spanish edition 2013 | es | CC BY-NC-ND 3.0 Spain |
+| Silvia Federici | *Calibán y la bruja. Mujeres, cuerpo y acumulación originaria* | 2004; Spanish edition 2010 | es | CC BY-NC-ND 3.0 Spain |
+| María Lugones | *Rumo a um feminismo descolonial* | 2010; Portuguese translation 2014 | pt | CC BY-NC 4.0 |
+| Sylvia Tamale | *Alive and Growing: Twenty Years of the African Feminist Forum* | 2026 | en | CC BY-NC-ND 4.0 |
+| Claudia Jones | *An End to the Neglect of the Problems of the Negro Woman!* | 1949 | en | public domain in the United States |
+| Alexandra Kollontai | *The Workers Opposition in Russia* | 1921 | en | public domain in the United States |
+| Alexandra Kollontai | *Red Love* | 1923; English 1927 | en | public domain in the United States |
+| 何殷震 (He-Yin Zhen) | *女子宣布書 (Declaration of Women's Rights)* | 1907 | zh | public domain (transcription CC BY-SA 2.0) |
+| Pandita Ramabai Sarasvati | *The High-Caste Hindu Woman* | 1887 | en | public domain |
+| Rokeya Sakhawat Hossain | *Sultana's Dream* | 1905 | en | public domain |
+| Rosa Luxemburg | *The Crisis in the German Social-Democracy (The "Junius" Pamphlet)* | 1916; English 1918 | en | public domain in the United States |
+| Rosa Luxemburg | *Massenstreik, Partei und Gewerkschaften* | 1906 | de | public domain |
+| György Lukács | *Die Theorie des Romans* | 1916; book 1920 | de | public domain in the United States |
+| Antonio Gramsci | *La città futura; La rivoluzione contro il Capitale; Democrazia operaia; Il popolo delle scimmie* | 1917-1921 | it | public domain |
+| Walter Benjamin | *Einbahnstraße* | 1928 | de | public domain |
+| José Carlos Mariátegui | *7 ensayos de interpretación de la realidad peruana* | 1928 | es | public domain |
+| Ricardo Flores Magón and the Junta Organizadora del Partido Liberal Mexicano | *Manifiesto del 23 de septiembre de 1911* | 1911 | es | public domain |
+| C. L. R. James (signed J. Meyer) | *The Revolutionary Answer to the Negro Problem in the United States* | 1948 | en | public domain in the United States |
+| David Harvey | *Universal Alienation* | 2018 | en | CC BY-NC-ND 4.0 |
+| Michael Hardt and Toni Negri | *The Multiplicities within Capitalist Rule and the Articulation of Struggles* | 2018 | en | CC BY-NC-ND 4.0 |
+| Tom Cohen, Claire Colebrook, J. Hillis Miller | *Twilight of the Anthropocene Idols* | 2016 | en | CC BY-SA (imprint gives no version; the publisher's page links CC BY 4.0) |
+| Timotheus Vermeulen and Robin van den Akker | *Notes on metamodernism* | 2010 | en | CC BY-NC 3.0 |
+| Eve Tuck (Unangax̂) and K. Wayne Yang | *Decolonization is not a metaphor* | 2012 | en | CC BY-NC 3.0 |
+| Leanne Betasamosake Simpson (Michi Saagiig Nishnaabeg) | *Land as pedagogy: Nishnaabeg intelligence and rebellious transformation* | 2014 | en | CC BY-NC 3.0 |
+| Helen Keller | *Out of the Dark: Essays, Letters, and Addresses on Physical and Social Vision* | 1913; printing of 1920 | en | public domain in the United States |
+| Randolph Bourne | *Youth and Life* | 1913 | en | public domain |
 
 ## Fetched Content Details
 
@@ -264,6 +324,7 @@ node scripts/fetch-avestan.mjs                  # the five Gathas (avesta.org, A
 node scripts/fetch-sanskrit-pre0.mjs            # Atharvaveda (GRETIL IAST)
 # voices sweep (2026-10-08):
 node scripts/fetch-gutenberg-voices.mjs         # women + people of colour + global south, across time (resolved live from pg_catalog.csv)
+node scripts/fetch-vivekananda.mjs             # Swami Vivekananda: Complete Works (en), Bengali originals and translations, Hindi translation (Wikisource)
 ```
 
 ## eochat Consumption
