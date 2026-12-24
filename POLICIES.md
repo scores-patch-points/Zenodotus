@@ -2238,3 +2238,11 @@ This entry records the state of the corpus after the canon fetchers, and the deb
 **The rule.** New works go to `25-mixed/`, in a folder taken from a hash of the work's name (`scripts/lib/mixed-shelf.mjs`). What is known about a work goes in its header and its manifest, where it can be searched and corrected. A work and its translation stay together. Nothing is hidden by the mixing: speaker, listener, language, licence and a paper's retraction notice are all still stated.
 
 **What this does not decide.** Whether the older numbered shelves are mixed too. Their paths are named in recorded readings and in code, so that is a separate change.
+
+## LP25 — Every transcript leads back to its original (2026-12-23)
+
+**The owner's words.** "All transcribed files need to point to original on an archive link so they can be retranscribed in future."
+
+**The rule.** A transcript carries `original`: where the sound or page scans are held, the address of the thing itself, a copy at the Internet Archive where there is one, and, for sound a machine heard here, the sha256 and size of exactly what was heard. A missing copy or address is a written gap with the date it was looked for, never left out. `scripts/voices/transcribe.py` will not hear a recording whose original has not been looked up, and `scripts/voices/test_originals.py` fails if a transcript has no way back.
+
+**Known weak spots, 2026-12-23.** Of 321 Nigerian Pidgin recordings the Internet Archive has a copy of one, and the project's own server was not answering that day. The Neo-Aramaic recordings are linked only to the Cambridge site as a whole. Three Multi-CAST texts in Cypriot Greek have no published sound.

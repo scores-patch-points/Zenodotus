@@ -60,6 +60,13 @@ const VOLUMES = [
   [28973, 'Volume XVII, Virginia Narratives'],
 ];
 
+// the Library numbers its scans mesn + volume + part, part 0 where a volume is whole (checked against its list, 2026-12-23)
+const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII'];
+export const scans = (vol) => {
+  const v = ROMAN.indexOf(vol.split(',')[0].replace('Volume ', '')), part = vol.includes('Part ') ? vol.split('Part ')[1] : '0';
+  return `https://www.loc.gov/item/mesn${String(v).padStart(2, '0')}${part}/`;
+};
+
 function clean(text) {
   let t = text;
   const m = t.match(/\*\*\* START OF .*?\*\*\*(.*?)\*\*\* END OF/s);
@@ -102,6 +109,7 @@ async function main() {
         'collection: 20-first-person-voices/slave-narratives-wpa',
         `source: Project Gutenberg #${id}`,
         `source_url: https://www.gutenberg.org/ebooks/${id}`,
+        `original: ${scans(vol)} (page scans of the typescript, Library of Congress)`,
         'license: public domain (US federal works, WPA)',
         'genre: written oral history — transcribed interviews',
         'perspective: the interviewees\' own first person',
