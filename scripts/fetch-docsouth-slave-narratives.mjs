@@ -137,14 +137,14 @@ const KEPT_EDITIONS = {
 };
 const RIGHTS_EXCEPTION = { 'neh-fields-fields': 'the DocSouth Data readme excepts "Fields\'s Observation" from its CC BY licence ("no known rights"); a 1980 journal publication' };
 
-const csvRows = (t) => { const out = []; let row = [], f = '', q = false; for (let i = 0; i < t.length; i++) { const c = t[i];
+export const csvRows = (t) => { const out = []; let row = [], f = '', q = false; for (let i = 0; i < t.length; i++) { const c = t[i];
   if (q) { if (c === '"' && t[i + 1] === '"') { f += '"'; i++; } else if (c === '"') q = false; else f += c; }
   else if (c === '"') q = true; else if (c === ',') { row.push(f); f = ''; } else if (c === '\n') { row.push(f); out.push(row); row = []; f = ''; } else if (c !== '\r') f += c; }
   if (f || row.length) { row.push(f); out.push(row); } return out; };
-const ent = (s) => String(s).replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d)).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
-const norm = (s) => String(s).normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z ]+/g, ' ').replace(/\s+/g, ' ').trim();
+export const ent = (s) => String(s).replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d)).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+export const norm = (s) => String(s).normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z ]+/g, ' ').replace(/\s+/g, ' ').trim();
 
-function teiHeader(xml) {
+export function teiHeader(xml) {
   const head = xml.split('</teiHeader>')[0];
   const titleStmt = (head.match(/<titleStmt>([\s\S]*?)<\/titleStmt>/) || [])[1] || '';
   const author = ent((titleStmt.match(/<author>([\s\S]*?)<\/author>/) || [])[1] || '');
@@ -187,7 +187,7 @@ export function fpShare(text) {
 }
 
 // voice from the holder's own metadata only (the TEI header's LCSH headings).
-function voiceOf(teiAuthor, subjects) {
+export function voiceOf(teiAuthor, subjects) {
   const heads = commaHeads(subjects);
   const own = teiAuthor ? heads.find((p) => samePerson(teiAuthor, p)) : null;
   const others = heads.filter((p) => p !== own && looksPersonal(p));
@@ -323,4 +323,4 @@ The works in this folder carry publication dates from ${y0} to ${y1} (DocSouth's
 `, 'utf8');
 }
 
-main().catch((e) => { console.error(e); process.exit(1); });
+if (import.meta.main ?? process.argv[1] === fileURLToPath(import.meta.url)) main().catch((e) => { console.error(e); process.exit(1); });
