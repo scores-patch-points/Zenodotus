@@ -11,7 +11,7 @@
 
 import { magnitudeSpectrum } from './fft.js';
 import { hannWindow } from './window.js';
-import { monoSum, resampleLinear } from '../../../../../adapters/audio/resample.js';
+import { monoSum, resampleLinear } from './resample.js';
 import { computeChroma } from './chroma.js';
 import { melFilterbank, computeTimbre } from './timbre.js';
 import { computeMoments } from './moments.js';
