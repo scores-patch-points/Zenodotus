@@ -192,3 +192,9 @@ const result = await queryPriors({
 ## Readings are not stored here (2026-10-19)
 
 This repo holds sources and the priors measured from them. The per-source readings that used to sit beside them (`*.eot.json`, `*.eot.jsonl`, `*.cv.md`) were removed: the system's mind is one binary log, [mnemosyne](https://github.com/scores-patch-points/mnemosyne), which records only the differences that make a difference. The reading scripts under `scripts/` still write sidecars when run; they are not committed. Sections above that describe sidecars describe the history before this date. The five hand-adjudicated UDHR readings (`udhr-*.txt.hand.eot.jsonl`) and the `*.structure.json` outlines are kept for now.
+
+## Licence
+
+**Our own code and writing** in this repository: [PolyForm Noncommercial 1.0.0](LICENSE). Free for personal use, research, teaching, charities and public bodies; not for commercial use.
+
+**The texts, and data made from other people's work, are not ours to license.** Each keeps its own terms: public domain, or the licence named in its file, in `SOURCES.md` or in `manifests/`. The LICENSE file does not cover them and takes nothing away from what their own terms allow. Data made from non-commercial treebanks is listed in [DATA-LICENCES.tsv](DATA-LICENCES.tsv).
