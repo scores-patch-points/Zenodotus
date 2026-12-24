@@ -20,35 +20,52 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, '..');
 const OUT_DIR = path.join(ROOT, '20-first-person-voices', 'slave-narratives-wpa');
-const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) eo-corpus/1.0';
+const UA = 'Zenodotus live_priors corpus builder (non-commercial research)';
 
+// Titles come from the Project Gutenberg catalogue (manifests/gutenberg-catalog.csv), not from memory:
+// 2026-12-23, many of the hand-typed titles here had named the wrong volume or state.
 const VOLUMES = [
-  [11255, 'Volume II Arkansas Narratives, Part 1'],
-  [11422, 'Volume II Arkansas Narratives, Part 2'],
-  [11544, 'Volume II Arkansas Narratives, Part 3'],
-  [11709, 'Volume II Arkansas Narratives, Part 5'],
-  [12297, 'Volume III Florida Narratives'],
-  [13579, 'Volume II Arkansas Narratives, Part 6'],
-  [13602, 'Volume IV Georgia Narratives, Part 1'],
-  [18484, 'Volume VI Indiana Narratives'],
-  [18485, 'Volume V Iowa Narratives'],
-  [18912, 'Volume XIV South Carolina Narratives, Part 1'],
-  [19446, 'Volume XIV South Carolina Narratives, Part 5'],
-  [20785, 'Volume XIII Oklahoma Narratives'],
-  [21508, 'Volume XIV South Carolina Narratives, Part 2'],
-  [22166, 'Volume IV Georgia Narratives, Part 2'],
-  [22976, 'Volume XI North Carolina Narratives, Part 1'],
-  [25154, 'Volume II Arkansas Narratives, Part 4'],
-  [28170, 'Volume XIV South Carolina Narratives, Part 4'],
-  [30576, 'Volume XVI Texas Narratives, Part 1'],
-  [30967, 'Volume XIV South Carolina Narratives, Part 6'],
-  [31219, 'Volume XI North Carolina Narratives, Part 2'],
-  [35379, 'Volume X Missouri Narratives'],
-  [35380, 'Volume XVI Texas Narratives, Part 3'],
-  [35381, 'Volume XVI Texas Narratives, Part 4'],
-  [36020, 'Volume XVI Texas Narratives, Part 5'],
-  [36022, 'Volume XIV South Carolina Narratives, Part 3'],
+  [36020, 'Volume I, Alabama Narratives'],
+  [11255, 'Volume II, Arkansas Narratives, Part 1'],
+  [13700, 'Volume II, Arkansas Narratives, Part 2'],
+  [19446, 'Volume II, Arkansas Narratives, Part 3'],
+  [25154, 'Volume II, Arkansas Narratives, Part 4'],
+  [11544, 'Volume II, Arkansas Narratives, Part 5'],
+  [11709, 'Volume II, Arkansas Narratives, Part 6'],
+  [11422, 'Volume II, Arkansas Narratives, Part 7'],
+  [12297, 'Volume III, Florida Narratives'],
+  [13602, 'Volume IV, Georgia Narratives, Part 1'],
+  [22166, 'Volume IV, Georgia Narratives, Part 2'],
+  [18484, 'Volume IV, Georgia Narratives, Part 3'],
+  [18485, 'Volume IV, Georgia Narratives, Part 4'],
+  [13579, 'Volume V, Indiana Narratives'],
+  [11485, 'Volume VI, Kansas Narratives'],
+  [11920, 'Volume VII, Kentucky Narratives'],
+  [11552, 'Volume VIII, Maryland Narratives'],
+  [12055, 'Volume IX, Mississippi Narratives'],
+  [35379, 'Volume X, Missouri Narratives'],
+  [22976, 'Volume XI, North Carolina Narratives, Part 1'],
+  [31219, 'Volume XI, North Carolina Narratives, Part 2'],
+  [13217, 'Volume XII, Ohio Narratives'],
+  [20785, 'Volume XIII, Oklahoma Narratives'],
+  [18912, 'Volume XIV, South Carolina Narratives, Part 1'],
+  [21508, 'Volume XIV, South Carolina Narratives, Part 2'],
+  [36022, 'Volume XIV, South Carolina Narratives, Part 3'],
+  [28170, 'Volume XIV, South Carolina Narratives, Part 4'],
+  [19932, 'Volume XV, Tennessee Narratives'],
+  [30576, 'Volume XVI, Texas Narratives, Part 1'],
+  [30967, 'Volume XVI, Texas Narratives, Part 2'],
+  [35380, 'Volume XVI, Texas Narratives, Part 3'],
+  [35381, 'Volume XVI, Texas Narratives, Part 4'],
+  [28973, 'Volume XVII, Virginia Narratives'],
 ];
+
+// the Library numbers its scans mesn + volume + part, part 0 where a volume is whole (checked against its list, 2026-12-23)
+const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII'];
+export const scans = (vol) => {
+  const v = ROMAN.indexOf(vol.split(',')[0].replace('Volume ', '')), part = vol.includes('Part ') ? vol.split('Part ')[1] : '0';
+  return `https://www.loc.gov/item/mesn${String(v).padStart(2, '0')}${part}/`;
+};
 
 function clean(text) {
   let t = text;
@@ -92,9 +109,12 @@ async function main() {
         'collection: 20-first-person-voices/slave-narratives-wpa',
         `source: Project Gutenberg #${id}`,
         `source_url: https://www.gutenberg.org/ebooks/${id}`,
+        `original: ${scans(vol)} (page scans of the typescript, Library of Congress)`,
         'license: public domain (US federal works, WPA)',
         'genre: written oral history — transcribed interviews',
         'perspective: the interviewees\' own first person',
+        'spoken_to: a paid Federal Writers\' Project interviewer, often white, in the Jim Crow era; people guarded what they said',
+        'written_down_by: the interviewer; dialect spelling is the interviewer\'s',
         '---',
         '',
       ].join('\n');
