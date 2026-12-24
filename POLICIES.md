@@ -2214,3 +2214,17 @@ This entry records the state of the corpus after the canon fetchers, and the deb
 **Application, this pass.** `ugarit-baal-cycle` (Wyatt's *Religious Texts from Ugarit*, © 2002) and `pyramid-texts-translation` (pyramidtextsonline.com) and `nag-hammadi-translations` (gnosis.org) and `zohar-aramaic` (Sefaria's 2013 vocalized digitization, `heLicense: unknown`) are pointer-only; `pyramid-texts-sethe` is PD but OCR-poor and is pointed at pending a CV-loop transcription. The agent reconnaissance recorded the vendorable counter-sources where they exist: **Ugarit** — Copenhagen Ugaritic Corpus (`github.com/DT-UCPH/cuc`, CC BY-NC 4.0) and EUPT (`gitlab.gwdg.de/subugoe/eupt/eupt-xml`, CC-BY-SA-4.0); **Nag Hammadi Coptic** — Coptic Scriptorium's Gospel of Thomas (`github.com/CopticScriptorium/corpora`, CC-BY 4.0); **Zohar English** — the Soncino 1933 translation (Sefaria: Public Domain). Those are the vendorable holds the pointer tier defers to, not substitutes for.
 
 **What this does not decide.** Whether to build the vendorable holds named above, and whether the PD Pyramid/Ugarit originals justify a CV-loop transcription (the NTRS pipeline), are the next passes' to measure, not this entry's to assume.
+
+## LP23 — Accounts before systems: who a person was telling matters as much as what they said (2026-12-23)
+
+**The owner's words.** "We just removed Old Bailey records because they are so carceral. We want first-hand accounts before things get sucked up into systems." And: "it's fine to get primary sources like this from people with different degrees of power, but we just want her in touch with reality."
+
+**The rule.** The library prefers what a person told themselves, their family, their neighbours, or someone who came to listen: diaries, letters, life stories, talk. It leaves out testimony given to a court, the police, a prison, or an agency deciding something about the speaker, because there the questions, the wording and what could safely be said belonged to the institution. The speaker's own power is not a reason to leave anyone out: a shah's diary and a farm worker's letter are both first-hand.
+
+**What every account says about itself.** Who spoke, to whom, who wrote it down, when, where, in what language, and whether the words are the speaker's own or a collector's. What is not known is written `unknown`. "Told to" is not a formality: the narratives of formerly enslaved people were mostly told to white interviewers paid by the government during Jim Crow, and that shaped what could be said. The library holds them and says so.
+
+**Living people.** An open licence is not the same as consent. Recordings of living people, small communities or rites are checked item by item, and the community is asked where its consent is in doubt.
+
+**Two hearings, not one.** Where a recording has no human transcript, two unrelated speech models write down what they hear, and both are kept with every place where they differ (`scripts/voices/`). Neither is treated as right. Where they agree they can still both be wrong; where a human transcript exists, both are scored against it.
+
+**What this does not decide.** Whether to hold works licensed for non-commercial use. This pass took none; `cuc` (LP22) and the Caribbean interviews from dLOC are earlier cases that do. The map of what exists is [`pointers/first-hand-voices.md`](pointers/first-hand-voices.md).

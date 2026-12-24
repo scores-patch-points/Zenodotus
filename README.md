@@ -1,5 +1,9 @@
 # live_priors
 
+> **Look here first: the [front door](front-door/README.md).** Addresses of open encyclopedias, dictionaries and reference works in
+> 397 languages, to look things up at the source. For a program: [`front-door/addresses.json`](front-door/addresses.json), or
+> `node scripts/look-up.mjs --lang <code> "<what to look up>"`.
+
 A living corpus of source texts, organized by the 17 categories from [`eoPriors/docs/corpus-sources.md`](https://github.com/clovenbradshaw-ctrl/eoPriors/blob/main/docs/corpus-sources.md), plus one added category (children's books, `18-`) for bootstrapping LaVar's reading system.
 
 This repo **pulls** the sources — not just catalogs them. Texts are stored as documents with fetch scripts for every API-accessible source.

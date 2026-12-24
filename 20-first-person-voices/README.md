@@ -59,14 +59,40 @@ resolution is cached at `manifests/gutenberg-catalog.csv`.
 | `woolf-room-of-ones-own.txt` | Virginia Woolf — *A Room of One's Own* | 1929 | English | archive.org `virginia-woolf-a-room-of-ones-own` |
 | `hurston-how-it-feels-to-be-colored-me.txt` | Zora Neale Hurston — *How It Feels to Be Colored Me* | 1928 | English | Project Gutenberg #73549 |
 
-### Written oral histories — WPA slave narratives (25 volumes)
+### Written oral histories — WPA narratives of formerly enslaved people (33 volumes, all of them)
 
 `slave-narratives-wpa/` — the Federal Writers' Project interviews (1936-38):
 over 2,300 people who had been enslaved, speaking, transcribed. The single
 largest written-oral-history corpus in American letters, public domain.
-Arkansas (6 parts), Florida, Georgia (2), Indiana, Iowa, Missouri, North
-Carolina (2), Oklahoma, South Carolina (6), Texas (5). Fetched by
-`scripts/fetch-wpa-slave-narratives.mjs`.
+Alabama, Arkansas (7 parts), Florida, Georgia (4), Indiana, Kansas, Kentucky,
+Maryland, Mississippi, Missouri, North Carolina (2), Ohio, Oklahoma, South
+Carolina (4), Tennessee, Texas (4), Virginia. Most were told to white
+interviewers paid by the government, under Jim Crow; each file says so.
+Fetched by `scripts/fetch-wpa-slave-narratives.mjs`. Until 2026-12-23 nine of
+these files carried the wrong state's name; the names now come from Project
+Gutenberg's own catalogue.
+
+### First-Person Narratives of the American South (122 works, 2026-12-23)
+
+`docsouth-first-person/` holds diaries, letters and memoirs by women, soldiers,
+workers, enslaved and formerly enslaved people and slaveholders, from
+Documenting the American South (CC BY 4.0), 6,989,908 words. 28 works already
+held elsewhere were left out. Fetched by `scripts/fetch-docsouth-first-person.mjs`.
+
+### Spoken accounts in 23 languages and dialects (570 accounts, 2026-12-23)
+
+`spoken-accounts/` holds what people said, in their own languages, with the
+sources' English translations beside them where there are any: Nigerian Pidgin
+conversations and life stories, narratives in 20 mostly small languages, and
+Christian Neo-Aramaic. See its `ATTRIBUTION.md`. Fetched by
+`scripts/fetch-open-spoken.py`.
+
+### Sound waiting to be transcribed
+
+`manifests/voices/` lists recordings from the Library of Congress for two
+speech models to hear (`scripts/voices/`). No transcript made by a machine is
+held yet. What else exists in the world, and whether it may be held:
+[`pointers/first-hand-voices.md`](../pointers/first-hand-voices.md).
 
 ### Written oral histories — the empty tiers (6)
 
