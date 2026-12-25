@@ -1,5 +1,7 @@
 # the mind — a discrete pharos
 
+**Not Elinor's log, and not where she starts.** Her one log is `run/hub` in an instance the hub makes. Not the way to Elinor. Hub: scores-patch-points/elinor (private). Reader: readDocument, reader/reading.js, scores-patch-points/Panini. Map: scores-patch-points/scores-patch-points.
+
 A pharos instance capturing the reading / reasoning / inducing / eliminating /
 generating capacities, grounded in Zenodotus and the priors, at the state of
 2026-11-22. It is the starting place: boot from here, and it merges into main by

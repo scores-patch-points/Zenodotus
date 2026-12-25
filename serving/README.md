@@ -1,5 +1,7 @@
 # Zenodotus door — serve the ingested corpus by address
 
+**This serves library bytes by address. It is not Elinor's chat or her dictionary door.** Not the way to Elinor. Hub: scores-patch-points/elinor (private). Reader: readDocument, reader/reading.js, scores-patch-points/Panini. Map: scores-patch-points/scores-patch-points.
+
 `door.mjs` puts the ingested Zenodotus content online so a system can **query it
 and pull only the cited bytes**, without downloading the 4.4 GB corpus.
 

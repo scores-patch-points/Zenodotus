@@ -6,6 +6,14 @@
 
 A living corpus of source texts, organized by the 17 categories from [`eoPriors/docs/corpus-sources.md`](https://github.com/clovenbradshaw-ctrl/eoPriors/blob/main/docs/corpus-sources.md), plus one added category (children's books, `18-`) for bootstrapping LaVar's reading system.
 
+## No wrong door
+This repo is one part of Elinor. No repo holds her, and no part runs alone as her.
+- **To get, start or talk with her:** the hub, `scores-patch-points/elinor` (private). Follow its README. Do not put the parts together by hand.
+- **To read a text:** the one reader, `readDocument` in `reader/reading.js` of [Panini](https://github.com/scores-patch-points/Panini). No dictionary, no read.
+- **To add work:** [the map](https://github.com/scores-patch-points/scores-patch-points) says which repo. Parts never call each other: they write to the instance's one log, Pharos.
+
+**Here** is the library she reads from. The reader is not here: `native/reading.js` only forwards to Panini, and any other reader, chat or log found under `native/`, `serving/` or `mind-pharos/` is older and is not hers.
+
 This repo **pulls** the sources — not just catalogs them. Texts are stored as documents with fetch scripts for every API-accessible source.
 
 **Every document carries at least 600 words**, with one deliberate exception: see
@@ -139,6 +147,8 @@ node scripts/download-archive-media.mjs --category classical-music --limit 5
 
 ## eochat Consumption
 
+**Old: an earlier reader of this library.** Not the way to Elinor. Hub: scores-patch-points/elinor (private). Reader: readDocument, reader/reading.js, scores-patch-points/Panini. Map: scores-patch-points/scores-patch-points.
+
 eochat reads this corpus via `live-priors-source.js`:
 
 ```
@@ -197,7 +207,7 @@ const result = await queryPriors({
 
 ## Readings are not stored here (2026-10-19)
 
-This repo holds sources and the priors measured from them. The per-source readings that used to sit beside them (`*.eot.json`, `*.eot.jsonl`, `*.cv.md`) were removed: the system's mind is one binary log, [mnemosyne](https://github.com/scores-patch-points/mnemosyne), which records only the differences that make a difference. The reading scripts under `scripts/` still write sidecars when run; they are not committed. Sections above that describe sidecars describe the history before this date. The five hand-adjudicated UDHR readings (`udhr-*.txt.hand.eot.jsonl`) and the `*.structure.json` outlines are kept for now.
+This repo holds sources and the priors measured from them. The per-source readings that used to sit beside them (`*.eot.json`, `*.eot.jsonl`, `*.cv.md`) were removed: the system's mind is one binary log, [mnemosyne](https://github.com/scores-patch-points/mnemosyne), which records only the differences that make a difference. (That was the plan of 2026-10-19. In an Elinor instance the one log is Pharos, `run/hub` in the hub's folder.) The reading scripts under `scripts/` still write sidecars when run; they are not committed. Sections above that describe sidecars describe the history before this date. The five hand-adjudicated UDHR readings (`udhr-*.txt.hand.eot.jsonl`) and the `*.structure.json` outlines are kept for now.
 
 ## Licence
 
