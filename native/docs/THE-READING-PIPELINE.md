@@ -1,5 +1,7 @@
 # The reading pipeline — which reader is "the reader"
 
+**Old (2026-10-24): the reader has moved.** `native/reading.js` here only forwards to Panini, and in an instance the hub starts the dictionary door; port 11450 is only the reader's fallback. Not the way to Elinor. Hub: scores-patch-points/elinor (private). Reader: readDocument, reader/reading.js, scores-patch-points/Panini. Map: scores-patch-points/scores-patch-points.
+
 **Standing: nomination.** A reading of the code; the code wins. Written 2026-10-07 after a run was found
 **unprimed** (the legacy host pointed at a 6.1 prior path that no longer exists). This names the real,
 native v7 reader, its priors, and what it does *not* run.
