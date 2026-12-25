@@ -1,4 +1,5 @@
 // conductor/server.mjs — the conductor as the heimdall machine door.
+// Not the way to Elinor. Hub: scores-patch-points/elinor (private). Reader: readDocument, reader/reading.js, scores-patch-points/Panini. Map: scores-patch-points/scores-patch-points.
 //
 // fold-chat (:8814) → heimdall bridge (:8790) POST /api/code → this door.
 // The bridge speaks the opencode-lane wire:
