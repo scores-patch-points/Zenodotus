@@ -1,4 +1,5 @@
 // demo/server.mjs — serve the fold demo: read text into the fold, ask questions, show the narrowing.
+// Not the way to Elinor. Hub: scores-patch-points/elinor (private). Reader: readDocument, reader/reading.js, scores-patch-points/Panini. Map: scores-patch-points/scores-patch-points.
 //   node native/demo/server.mjs   -> http://localhost:4860
 // No dependencies: node:http + the parser + the fold store. The parser model is loaded from
 // KHORA_PRIORS_DIR/parser-eng-ewt.json, else the janus priors, else the vendored path.

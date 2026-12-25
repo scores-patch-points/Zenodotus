@@ -1,4 +1,5 @@
 // reading-one.mjs — THE SINGLE API: read a document, then write it to the pharos.
+// Not the way to Elinor. Hub: scores-patch-points/elinor (private). Reader: readDocument, reader/reading.js, scores-patch-points/Panini. Map: scores-patch-points/scores-patch-points.
 //
 // One input (text or file path), one output (the WeftEntry@4, written to pharos).
 // Everything the reader does happens here; everything the keeper needs reads from pharos.
