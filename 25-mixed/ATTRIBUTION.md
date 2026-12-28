@@ -64,3 +64,24 @@ interview and simulation study, proof, null result, methods paper, retraction no
 Most cited is not the same as right. The replications, null results and retraction notices are here so a reader also sees how
 findings fail. Every paper is in English, which is a gap. Fetched by `scripts/fetch-open-papers.py`; what was refused, and why, is in
 `manifests/open-papers-manifest.json`. The other openly licensed reviews and meta-analyses are listed by number in `pointers/open-reviews.tsv`.
+
+## Thin languages
+
+Fetched by `scripts/fetch-thin-languages.py`; every file, every refusal and every gap is listed in `manifests/thin-languages-manifest.json`.
+Works for languages the library held almost nothing in but the Universal Declaration of Human Rights.
+Changes made: markup, page furniture and the holders' credit pages were removed; the words are not changed.
+A `.fr.txt` or `.es.txt` file is the source's own translation, not ours.
+
+| `package` in the manifest | Source | Licence |
+|---|---|---|
+| `jv-wikisource` | Kajawèn (Balai Pustaka, 1927), Candrakanta (Radyapustaka, 1901), Serat Selarasa (British Library MSS Jav 28, 1804); transcribed by jv.wikisource contributors | works public domain; transcription [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `gdl` | Javanese and Pashto children's books from the Global Digital Library (Let's Read / The Asia Foundation, Darakht-e Danesh, Room to Read, Pratham Books and others; each file names its writers, illustrators and translators) | per book, as labelled: CC BY 4.0, CC BY-SA 4.0, CC BY-NC 4.0 or CC BY-NC-SA 4.0 |
+| `quc` | *Rabinal-Achi*, Brasseur de Bourbourg 1862, Project Gutenberg #15309; Popol Wuj, K'iche' column of Ximénez's copy (Newberry Ayer MS 1515), encoded by the Multepal project, https://github.com/Multepal/popolwuj-original | public domain; Multepal encoding MIT |
+| `yue` | 俗話傾談 (邵彬儒) and 粵謳 (招子庸), zh.wikisource contributors; Hambaanglaang graded readers, https://hambaanglaang.hk; K. K. Luke and May L. Y. Wong, Hong Kong Cantonese Corpus, https://github.com/fcbond/hkcancor | works public domain, transcription CC BY-SA 4.0; Hambaanglaang [CC BY 3.0 / 4.0](https://creativecommons.org/licenses/by/4.0/); HKCanCor [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `si-wikisource` | Dharmasena Thera, *Saddharmaratnāvaliya*; wikisource.org contributors | work public domain; transcription CC BY-SA 4.0 |
+| `gsw` | Rudolf von Tavel (1901), Simon Gfeller (1927), Paul Haller (1912, 1916); alemannic Wikisource contributors | works public domain; transcription CC BY-SA 4.0 |
+| `jeli` | RobotsMali, Jeli-ASR, https://github.com/robotsmali-ai/jeli-asr (sound: https://zenodo.org/records/7296317) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `langas` | LANGAS (2012-), Corpus diacrónico del guaraní en línea (XVI-XIX), http://www.langas.cnrs.fr | [CC BY-NC-SA 2.0 FR](https://creativecommons.org/licenses/by-nc-sa/2.0/fr/): non-commercial |
+| `gu-wikisource` | Jhaverchand Meghani, Mohandas K. Gandhi, Ramanbhai Nilkanth; gu.wikisource contributors | works public domain; transcription CC BY-SA 4.0 |
+| `mk-wikisource` | Krste Petkov Misirkov (1903), Vojdan Chernodrinski (1900); mk.wikisource contributors | works public domain; transcription CC BY-SA 4.0 |
+| `gutenberg-sv` | Ester Blenda Nordström (1914), August Strindberg (1886); Project Gutenberg #48961, #31047 | public domain |
