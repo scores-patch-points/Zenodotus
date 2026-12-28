@@ -1,0 +1,114 @@
+{
+ "config": {
+  "priors": "./data/priors",
+  "book": "01-literature-books/gitenberg/pg215_The-Call-of-the-Wild.txt",
+  "bookHolds": "Buck did not read the newspapers",
+  "wiktionary": {
+   "home": "./wiktionary",
+   "layer": "./wiktionary/layer.jsonl"
+  }
+ },
+ "env": {
+  "ZENODOTUS": "{here}",
+  "FOLD_LIBRARY": "{here}",
+  "KHORA_PRIORS_DIR": "{config:priors}",
+  "FOLD_UD_CODECS": "{config:priors}",
+  "WIKTIONARY_NO_FETCH": "1"
+ },
+ "data": [
+  {
+   "repo": "scores-patch-points/Zenodotus",
+   "tag": "priors-v1",
+   "file": "priors-v1-core.tar.gz",
+   "sha256": "87120dd18c8280546ada17d2f638bfd995ec176b0faa4232d7adb0dd6e8b11c4",
+   "to": "priors"
+  },
+  {
+   "repo": "scores-patch-points/Zenodotus",
+   "tag": "priors-v1",
+   "file": "priors-v1-rest.tar.gz",
+   "sha256": "11d7030526fbcc934975cc2d510cbce69a888e0fc39f01e079d480e69cd1d115",
+   "to": "priors"
+  },
+  {
+   "repo": "scores-patch-points/Zenodotus",
+   "tag": "priors-v1",
+   "file": "priors-v1-roles.tar.gz",
+   "sha256": "f09aa96aa1cc9a8f7734399c924e7af1c8c9ca24679b85eaa14d49db24ab056b",
+   "to": "priors"
+  },
+  {
+   "repo": "scores-patch-points/Zenodotus",
+   "tag": "taggers-relearned-2026-12-25",
+   "file": "taggers-relearned-2026-12-25.tar.gz",
+   "sha256": "6eda7f2c8b97c2e7827e13c883007b70120177a60b133418b5ecc04e454db06b",
+   "to": "priors"
+  },
+  {
+   "repo": "scores-patch-points/Zenodotus",
+   "tag": "languages-por-nld-2026-12-27",
+   "file": "languages-por-nld-2026-12-27.tar.gz",
+   "sha256": "cc3c2cdc69d2a61629e913f131347169d019a648f7cbf5a3ff7f5c04dd0790ec",
+   "to": "priors"
+  },
+  {
+   "repo": "scores-patch-points/Zenodotus",
+   "tag": "languages-nc-2026-12-23",
+   "file": "languages-nc-2026-12-23.tar.gz",
+   "sha256": "9b8ead2c16e6c0a15e8bd0c6890bb0720c9d2bb8d5a47fc85ddfbbc0ffb233fd",
+   "to": "priors"
+  },
+  {
+   "repo": "scores-patch-points/elinor",
+   "tag": "data-2026-12-22",
+   "file": "wiktionary-2026-12-22.tar.zst",
+   "sha256": "523a8d219ae4087c4a82b844073dba4cc21d80a66b022f28d92734d612cf89a2",
+   "to": "../wiktionary",
+   "unless": "base.json"
+  }
+ ],
+ "install": [
+  {
+   "name": "words",
+   "run": "instance/sync.mjs",
+   "makes": [
+    "words"
+   ]
+  },
+  {
+   "name": "compare",
+   "run": "instance/compare.mjs",
+   "needs": [
+    "words"
+   ],
+   "makes": [
+    "words-to-compare"
+   ]
+  },
+  {
+   "name": "index",
+   "run": "instance/index.mjs",
+   "makes": [
+    "library-index"
+   ]
+  }
+ ],
+ "start": [
+  {
+   "name": "Zenodotus",
+   "does": "the library and the kernel",
+   "run": "instance/start-library.mjs",
+   "makes": [
+    "library-index"
+   ]
+  },
+  {
+   "name": "Wiktionary",
+   "does": "the dated checkout and its changes",
+   "run": "instance/start-words.mjs",
+   "makes": [
+    "words"
+   ]
+  }
+ ]
+}
