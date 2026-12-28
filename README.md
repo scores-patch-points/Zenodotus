@@ -1,6 +1,18 @@
 # live_priors
 
+> **Look here first: the [front door](front-door/README.md).** Addresses of open encyclopedias, dictionaries and reference works in
+> 397 languages, to look things up at the source. For a program: [`front-door/addresses.json`](front-door/addresses.json), or
+> `node scripts/look-up.mjs --lang <code> "<what to look up>"`.
+
 A living corpus of source texts, organized by the 17 categories from [`eoPriors/docs/corpus-sources.md`](https://github.com/clovenbradshaw-ctrl/eoPriors/blob/main/docs/corpus-sources.md), plus one added category (children's books, `18-`) for bootstrapping LaVar's reading system.
+
+## No wrong door
+This repo is one part of Elinor. No repo holds her, and no part runs alone as her.
+- **To get, start or talk with her:** the hub, `scores-patch-points/elinor` (private). Follow its README. Do not put the parts together by hand.
+- **To read a text:** the one reader, `readDocument` in `reader/reading.js` of [Panini](https://github.com/scores-patch-points/Panini). No dictionary, no read.
+- **To add work:** [the map](https://github.com/scores-patch-points/scores-patch-points) says which repo. Parts never call each other: they write to the instance's one log, Pharos.
+
+**Here** is the library she reads from. The reader is not here: `native/reading.js` only forwards to Panini, and any other reader, chat or log found under `native/`, `serving/` or `mind-pharos/` is older and is not hers.
 
 This repo **pulls** the sources — not just catalogs them. Texts are stored as documents with fetch scripts for every API-accessible source.
 
@@ -20,6 +32,7 @@ German, Spanish and Italian.
 | `02-encyclopedic/` | 54 articles (Wikipedia, 1911 Britannica) |
 | `03-textbooks/ecampusontario/` | 2 open linguistics textbooks, PDF plus chapter text — see [`03-textbooks/ATTRIBUTION.md`](03-textbooks/ATTRIBUTION.md) |
 | `05-academic-papers/open-access-books/` | 94 chapters from open-licensed scholarly books |
+| [`25-mixed/`](25-mixed/README.md) | **2,030 works, mixed on purpose**: 122 diaries, letters and memoirs, 570 spoken accounts in 23 languages and dialects, and 1,338 open science papers from 26 fields. The folder says nothing about the work; its header does |
 | `05-academic-papers/ntrs-white-papers/` | **97 public-domain NASA white papers** (NTRS technical reports), each with an eoreader7 CV look-loop sidecar (`*.cv.md`) and a `*.structure.json` outline |
 | `06-government-legal/world-legislation/` | **449 statutes and codes from 28 jurisdictions** |
 | `06-government-legal/un-udhr/` | **516 translations of the Universal Declaration of Human Rights** |
@@ -41,8 +54,9 @@ German, Spanish and Italian.
 | `20-first-person-voices/gutenberg/` *(2026-10-08)* | **118 public-domain works by women and people of colour**, global-south focus, across time — resolved live from the Gutenberg catalog (`fetch-gutenberg-voices.mjs`). African American (Chesnutt, Dunbar, F. E. W. Harper, W. W. Brown, Du Bois, McKay, Hughes, Toomer, Cullen, Hopkins, Fauset, Hurston, Ida B. Wells, Truth, Mary Prince, H. E. Wilson); Indigenous (Zitkala-Ša, Eastman); global south (Rizal, Machado de Assis, Gibran, Tagore, Naidu, Toru Dutt, Darío, Martí, Sor Juana, Gorriti, Schreiner, Mansfield); women of the North (Austen, Shelley, Brontës, Gaskell, Eliot, Alcott, Stowe, Chopin, Wharton, Cather…) |
 | `pointers/` *(2026-10-08)* | **Sources the corpus cites but does not hold** — a citation + working fetch recipe for copyrighted/gated works, resolved on demand into a git-ignored local cache (never committed, never served). Seeded: Ugarit (Baal Cycle), the Pyramid Texts, Nag Hammadi, the Zohar, and (2026-10-08) 16 atrocity/global-south oral-history archives (Voice/Vision Holocaust, Boder, South African TRC, Palestinian Nakba, Partition 1947, DC-Cam, Nanjing, Rwanda, Colombia CNMH, Guatemala CEH, Humanizing Deportation…). Policy = **LP22**. See [`pointers/README.md`](pointers/README.md) |
 | `20-first-person-voices/oral-histories/` *(2026-10-08)* | **Holodomor survivor testimony** — the US Commission on the Ukraine Famine Oral History Project (1932-33 famine; English translations; US G.P.O. 1990 = public domain), 3 volumes / ~1.0M words. `fetch-holodomor-oral-histories.mjs` |
+| `20-first-person-voices/vivekananda/` *(2026-12-24)* | **Swami Vivekananda, Complete Works in English** — 661 of 1,322 pages of text, 41 files, 1.03M words: the pages shown to be in print before 1931, evidence per page in `manifests/vivekananda-rights.json`; the rest is pointed at. His own Bengali (3 books), 2 Bengali translations and the 1923 Hindi Jnana-Yoga (second part) are in `11-multi-language/wikisource/`. `fetch-vivekananda.mjs`, `date-vivekananda.mjs` |
 | `21-anti-colonial/` *(2026-10-08)* | **The counter-weight to empire** — 21 public-domain works by the colonized and dispossessed speaking back: Kartini (*Letters of a Javanese Princess*, Indonesia), Sun Yat-sen, Lala Lajpat Rai (×3, India), Sol Plaatje (*Native Life in South Africa*), J. J. Thomas (*Froudacity*, Trinidad), Aguinaldo + Mabini (Philippines), José Martí (Cuba); indigenous — William Apess, E. Pauline Johnson (×3, Mohawk), Simon Pokagon; African-American — David Walker's *Appeal*, Nat Turner, Paul Cuffe, J. W. C. Pennington, N. F. Mossell, J. W. Cromwell. ~873k words. `fetch-counter-archive.mjs` |
-| `22-commons/` *(2026-10-08)* | **Collectivist power and the governing of the commons** — Kropotkin (*Mutual Aid*, *The Conquest of Bread*, *Fields, Factories and Workshops*), Proudhon (*What is Property?*), Boyle (*The Public Domain*), Seebohm (the English village commons), and **Elinor Ostrom's 2009 Nobel lecture** on polycentric governance — the commons cases she learned from. `fetch-commons-healing.mjs` |
+| `22-commons/` *(2026-10-08)* | **Collectivist power and the governing of the commons** — Kropotkin (*Mutual Aid*, *The Conquest of Bread*, *Fields, Factories and Workshops*), Proudhon (*What is Property?*), Boyle (*The Public Domain*), Seebohm (the English village commons), and **Elinor Ostrom's 2009 Nobel lecture** on polycentric governance — the commons cases she learned from. `fetch-commons-healing.mjs` **`left-theory/`** *(2026-12-23)*: 28 whole texts of feminist, Marxist, deconstructionist, metamodernist, Indigenous and disabled thinkers, some under NonCommercial and NoDerivatives licences. `fetch-left-theory.mjs` |
 | `23-healing/` *(2026-10-08)* | **Traditions of self-care and healing** — Culpeper's *Complete Herbal*, Fernie's *Herbal Simples*, Buchan's *Domestic Medicine*, the *Ethnobotany of the Ojibwe Indians*, and the Sanskrit Ayurveda (*Caraka-Saṃhitā*, Vāgbhaṭa's *Aṣṭāṅgahṛdaya*). `fetch-commons-healing.mjs` |
 | `24-global-literature/` *(2026-10-08)* | **The global-south canon in original languages** — a mass-pull of the Gutenberg corpus by language: Spanish (704), Portuguese (548), Chinese (413), Catalan (89), Esperanto (106), Tagalog (51), Japanese, Afrikaans, Hebrew, Telugu, Gujarati, Arabic, Persian, Sanskrit and more — **1,893 works / ~103M words**, held in their own scripts. Built by `fetch-global-literature.mjs` to counter-weight the empire block. |
 
@@ -136,3 +150,9 @@ node scripts/download-archive-media.mjs --category classical-music --limit 5
 It holds source texts, and what is needed to describe them, find them and fetch them again. It does not read them: the reading pipeline is [Panini](https://github.com/scores-patch-points/Panini).
 
 Some code and data that are not sources are still here because other repos load them from here today. [`NOT-YET-MOVED.md`](NOT-YET-MOVED.md) lists each one and what has to happen before it leaves. Nothing new of that kind belongs here.
+
+## Licence
+
+**Our own code and writing** in this repository: [PolyForm Noncommercial 1.0.0](LICENSE). Free for personal use, research, teaching, charities and public bodies; not for commercial use.
+
+**The texts, and data made from other people's work, are not ours to license.** Each keeps its own terms: public domain, or the licence named in its file, in `SOURCES.md` or in `manifests/`. The LICENSE file does not cover them and takes nothing away from what their own terms allow. Data made from non-commercial treebanks is listed in [DATA-LICENCES.tsv](DATA-LICENCES.tsv).

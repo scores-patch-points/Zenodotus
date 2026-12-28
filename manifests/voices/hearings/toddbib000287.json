@@ -1,0 +1,199 @@
+{
+ "schema": "TwoHearings@1",
+ "id": "toddbib000287",
+ "from": "Voices from the Dust Bowl (AFC 1985/001)",
+ "spoken_to": "two folklorists, Charles L. Todd and Robert Sonkin, with neighbours often present, in government-run migrant camps",
+ "title": "Imitations of Animals",
+ "source_url": "http://www.loc.gov/item/toddbib000287/",
+ "original": {
+  "held_by": "Voices from the Dust Bowl (AFC 1985/001)",
+  "item": "http://www.loc.gov/item/toddbib000287/",
+  "sound": "https://tile.loc.gov/storage-services/media/ingested/api/loc.afc.afcts.5122a1.mp3",
+  "archive_copy": "https://web.archive.org/web/20250418185203id_/https://tile.loc.gov/storage-services/media/ingested/api/loc.afc.afcts.5122a1.mp3",
+  "looked": "2026-12-23",
+  "sha256": "fbb9bf198d0fe74f1c592084e5e96c28d78e8fef0f7a6766c57bd858d8d1c766",
+  "bytes": 144524,
+  "note": "to transcribe again: fetch the sound, or the archive copy if it is gone, and compare the sha256"
+ },
+ "seconds": 48.13,
+ "language_given": "en",
+ "language_basis": "the holder's record",
+ "heard_at": "2026-12-24T06:01:40+00:00",
+ "checked_by_a_person": false,
+ "hearings": {
+  "a": {
+   "model": "Systran/faster-whisper-large-v3",
+   "revision": "edaa852ec7e145841d8ffdb056a99866b5f0a478",
+   "runtime": "faster-whisper 1.2.1",
+   "settings": {
+    "compute_type": "int8",
+    "beam_size": 5,
+    "vad_filter": true,
+    "condition_on_previous_text": false,
+    "temperature": 0.0
+   },
+   "language": "en",
+   "language_probability": 1,
+   "took_seconds": 15.7,
+   "segments": [
+    {
+     "start": 0.11,
+     "end": 1.19,
+     "text": "This one's a frog.",
+     "avg_logprob": -0.557,
+     "no_speech_prob": 0.065,
+     "compression_ratio": 0.79,
+     "words": [
+      {
+       "text": "This",
+       "start": 0.11,
+       "end": 0.51,
+       "p": 0.66
+      },
+      {
+       "text": "one's",
+       "start": 0.51,
+       "end": 0.79,
+       "p": 0.852
+      },
+      {
+       "text": "a",
+       "start": 0.79,
+       "end": 0.87,
+       "p": 0.964
+      },
+      {
+       "text": "frog.",
+       "start": 0.87,
+       "end": 1.19,
+       "p": 0.925
+      }
+     ]
+    },
+    {
+     "start": 10.96,
+     "end": 11.8,
+     "text": "Right turn.",
+     "avg_logprob": -0.557,
+     "no_speech_prob": 0.065,
+     "compression_ratio": 0.79,
+     "words": [
+      {
+       "text": "Right",
+       "start": 10.96,
+       "end": 11.56,
+       "p": 0.914
+      },
+      {
+       "text": "turn.",
+       "start": 11.56,
+       "end": 11.8,
+       "p": 0.916
+      }
+     ]
+    }
+   ]
+  },
+  "b": {
+   "model": "istupakov/parakeet-tdt-0.6b-v3-onnx",
+   "derived_from": "nvidia/parakeet-tdt-0.6b-v3 (CC BY 4.0)",
+   "revision": "14bad591109f9512ad41f964d38c55b3c5d4a67e",
+   "runtime": "onnx-asr 0.13.0",
+   "settings": {
+    "quantization": "int8",
+    "vad": "silero"
+   },
+   "took_seconds": 2.0,
+   "segments": [
+    {
+     "start": 0.35,
+     "end": 1.6,
+     "text": "This one's a fro."
+    },
+    {
+     "start": 1.92,
+     "end": 2.53,
+     "text": "Mm-hmm."
+    },
+    {
+     "start": 2.91,
+     "end": 3.49,
+     "text": "Mm-hmm."
+    },
+    {
+     "start": 11.39,
+     "end": 12.19,
+     "text": "Right trying."
+    },
+    {
+     "start": 22.21,
+     "end": 22.75,
+     "text": "Chicken."
+    },
+    {
+     "start": 29.03,
+     "end": 29.63,
+     "text": "Turkey."
+    },
+    {
+     "start": 34.4,
+     "end": 34.88,
+     "text": "No."
+    },
+    {
+     "start": 35.59,
+     "end": 36.16,
+     "text": ""
+    },
+    {
+     "start": 37.22,
+     "end": 37.6,
+     "text": ""
+    },
+    {
+     "start": 42.08,
+     "end": 42.62,
+     "text": "Walkenberg?"
+    },
+    {
+     "start": 46.34,
+     "end": 46.88,
+     "text": "Yeah."
+    },
+    {
+     "start": 47.14,
+     "end": 47.58,
+     "text": "Yeah."
+    },
+    {
+     "start": 47.81,
+     "end": 48.13,
+     "text": "Yeah."
+    }
+   ]
+  }
+ },
+ "delta": {
+  "words_a": 6,
+  "words_b": 17,
+  "same": 4,
+  "only_a": 0,
+  "only_b": 0,
+  "unlike": 2,
+  "agreement": 0.3478,
+  "places": [
+   {
+    "a": "frog",
+    "b": "fro mm hmm mm hmm",
+    "start": 0.35,
+    "end": 3.49
+   },
+   {
+    "a": "turn",
+    "b": "trying chicken turkey no walkenberg yeah yeah yeah",
+    "start": 11.39,
+    "end": 48.13
+   }
+  ]
+ }
+}

@@ -35,12 +35,16 @@
     "fetch:arabic-originals": "node scripts/fetch-arabic-originals.mjs",
     "structure:canon": "node scripts/extract-source-structure.mjs --manifest manifests/source-structure-manifest.json 14-holy-texts/upanishads/*.txt 14-holy-texts/bhagavad-gita/*.txt 11-multi-language/sanskrit-originals/*.txt 11-multi-language/greek-originals/*.txt 11-multi-language/latin-originals/*.txt 11-multi-language/japanese-originals/*.txt 11-multi-language/arabic-originals/*.txt",
     "download:media": "node scripts/download-archive-media.mjs",
-    "test:wikisource": "node --test scripts/wikisource.test.mjs",
+    "fetch:vivekananda": "node scripts/fetch-vivekananda.mjs",
+    "test:wikisource": "node --test scripts/wikisource.test.mjs scripts/wiki-plain.test.mjs",
     "stats": "find . -name '*.txt' -o -name '*.json' | grep -v node_modules | grep -v .git | wc -l && du -sh .",
     "pointers:list": "node scripts/read-pointer.mjs --list",
     "pointers:read": "node scripts/read-pointer.mjs",
-    "fetch:holodomor": "node scripts/fetch-holodomor-oral-histories.mjs"
+    "fetch:holodomor": "node scripts/fetch-holodomor-oral-histories.mjs",
+    "fetch:left-theory": "node scripts/fetch-left-theory.mjs",
+    "fetch:reason-canon": "node scripts/fetch-reason-canon.mjs",
+    "test:reason-canon": "node --test scripts/reason-canon.test.mjs"
   },
   "keywords": ["corpus", "texts", "priors", "eo", "gutenberg", "wikipedia", "holy-texts"],
-  "license": "MIT"
+  "license": "PolyForm-Noncommercial-1.0.0"
 }

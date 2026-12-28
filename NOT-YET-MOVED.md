@@ -23,8 +23,7 @@ Zenodotus is a library of sources. On 2026-12-16 everything that was not a sourc
 ## Waiting for the owner to say
 
 - `mind-pharos/`: a pharos log. It is a record of what was done, so where it goes is not a tidying question.
-- `GREAT-SCROLL.md`: an append-only ledger about gaps in the sources. It may count as describing the library, or it may belong in the private archive.
 
 ## Stays for good
 
-The numbered folders, `pointers/`, `manifests/`, the fetchers and source tools in `scripts/`, `README.md`, `SOURCES.md`, `POLICIES.md`, `PERSPECTIVES-REGISTER.md`, `GAP-INGEST-SPEC.md`, `LICENSE`, `package.json`, `.gitignore`, and the nexus's generated `CLAUDE.md` and checks.
+The numbered folders, `pointers/`, `manifests/`, the fetchers and source tools in `scripts/`, `README.md`, `SOURCES.md`, `POLICIES.md`, `GAP-INGEST-SPEC.md`, `LICENSE`, `package.json`, `.gitignore`, and the nexus's generated `CLAUDE.md` and checks.
