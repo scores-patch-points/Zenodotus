@@ -49,6 +49,13 @@ const WORKS = [
   { slug: 'en-giles-1904', wiki: 'en', title: 'The Sayings of Lao Tzŭ', lang: 'en', translator: 'Lionel Giles (1875-1958)', year: 1904, license: PD('in the US only'), life70: 'protected until 2029-01-01', note: 'selection, rearranged by subject', pages: ['Introduction', ...[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `Chapter ${n}`)] },
   { slug: 'en-heysinger-1903', terebess: 'heysinger', lang: 'en', translator: 'Isaac Winter Heysinger (1842-1917)', year: 1903, license: PD('translator d. 1917'), note: 'The Light of China; verse' },
   { slug: 'en-crowley', terebess: 'crowley', lang: 'en', translator: 'Aleister Crowley (1875-1947)', license: PD('translator d. 1947'), note: 'Liber CLVII' },
+  // German
+  { slug: 'de-wilhelm-1911', zeno: true, lang: 'de', translator: 'Richard Wilhelm (1873-1930)', year: 1911, license: PD('translator d. 1930'), note: 'with his explanations' },
+  { slug: 'de-strauss-1870', archive: 'latsstatekingau00torngoog', from: 'VICTOR', lang: 'de', translator: 'Victor von Strauss (1809-1899)', year: 1870, license: PD('translator d. 1899'), note: 'with commentary; uncorrected OCR, Chinese characters unreliable' },
+  { slug: 'de-plaenckner-1870', archive: 'totking00plaegoog', from: 'Lao', lang: 'de', translator: 'Reinhold von Plänckner (1820-1884)', year: 1870, license: PD('translator d. 1884'), note: 'with commentary; uncorrected OCR' },
+  { slug: 'de-ular-1903', archive: 'B-001-002-406', file: 'Die_Bahn_und_der_rechte_Weg_des_Lao_tse', from: 'DIE BAHN', lang: 'de', translator: 'Alexander Ular (1876-1919)', year: 1903, license: PD('translator d. 1919'), note: 'uncorrected OCR' },
+  { slug: 'de-hahn-1924', archive: 'wollenohnewahldi00laot', from: 'WOLLEN OHNE WAHL', lang: 'de', translator: 'Elisabeth Hahn', year: 1924, license: PD("published 1924; translator's death date not established"), note: 'free verse rendering; uncorrected OCR' },
+  { slug: 'de-wikisource-ai', wiki: 'de', title: 'Daodejing (Wang Bi)', lang: 'de', translator: 'Wikisource user Ai', year: 2016, license: 'CC0 (public domain dedication by the translator); page also marked GFDL', note: 'marked uncorrected at the source' },
   // translations, openly licensed
   { slug: 'en-wikisource', wiki: 'en', title: 'Translation:Tao Te Ching', lang: 'en', translator: 'Wikisource contributors', license: BYSA },
   { slug: 'et-sarv', wiki: 'et', title: 'Daodejing', lang: 'et', translator: 'Tõnn Sarv', year: 2011, license: 'CC BY-SA 3.0 (permission on file, ticket 2020110110002473); attribution and share-alike required' },
@@ -98,6 +105,7 @@ const toMark = (t, m) => t.includes(m) ? t.slice(0, t.lastIndexOf(m)) : t;
 const dropLines = (t, test) => t.split('\n').filter(l => !test(l)).join('\n');
 const chapterMenu = l => /^(\d+ —?|—|Livre \d, chapitre —)$/.test(l.trim()); // regex-ok: navigation rows
 const TIDY = {
+  'de-wikisource-ai': t => toMark(fromMark(t, 'Editionsrichtlinien:'), '\nLiteratur\n'),
   'es-montagne-1916': t => fromMark(t, 'LAO-TSÉ').replace(/ ?Página:El libro del sendero y de la línea recta\.pdf\/\d+/g, ''), // regex-ok: page-link text
   'et-sarv': t => fromMark(t, 'Artikkel Vikipeedias').slice('Artikkel Vikipeedias'.length),
   'ja-inoue': t => toMark(t, 'この文書は翻訳文であり'),
@@ -125,6 +133,7 @@ async function render(w, page) {
 // The rights flags every held file carries. They describe; they are not advice.
 export function flags(w) {
   const open = w.license.startsWith('CC ');
+  if (w.license.startsWith('CC0')) return { rights_status: 'open-licence', rights_us: 'dedicated to the public domain', rights_life70: 'dedicated to the public domain', conditions: 'none known' };
   const ancient = w.license.includes('ancient text');
   return {
     rights_status: open ? 'open-licence' : 'public-domain',
@@ -148,7 +157,47 @@ async function terebess(page) {
   return { url, source: 'Terebess Asia Online', text: rest.slice(start).join('\n').trim(), pages: 1 };
 }
 
+const pause = ms => new Promise(r => setTimeout(r, ms));
+async function page(url, charset = 'utf-8') {
+  await pause(1000);
+  const res = await fetch(url, { headers: { 'User-Agent': UA } });
+  if (!res.ok) throw new Error(`HTTP ${res.status} ${url}`);
+  return new TextDecoder(charset).decode(await res.arrayBuffer());
+}
+
+// Internet Archive OCR text, from the book's own title on, leaving the scanner's notice behind.
+async function archive(work) {
+  const all = await page(`https://archive.org/download/${work.archive}/${work.file ?? work.archive}_djvu.txt`);
+  const notice = all.startsWith('Google') || all.slice(0, 200).includes('digital copy of a book') || all.slice(0, 200).includes('digital  copy');
+  const after = notice ? Math.max(all.indexOf('books.google'), 0) : 0;
+  const at = all.indexOf(work.from, after);
+  if (at < 0) throw new Error(`${work.slug}: title not found`);
+  const text = all.slice(at).split('\n').filter(l => !l.includes('Digitized by')).join('\n').replace(/\n{3,}/g, '\n\n').trim(); // regex-ok: whitespace
+  return { url: `https://archive.org/details/${work.archive}`, source: 'Internet Archive (OCR)', text, pages: 1 };
+}
+
+// Zeno.org, one page per chapter, in the order the contents page lists them.
+async function zeno() {
+  const root = 'http://www.zeno.org';
+  const base = '/Philosophie/M/Laozi+(Laotse)/Tao+Te+King+-+Das+Buch+des+Alten+vom+Sinn+und+Leben';
+  const contents = await page(root + base, 'windows-1252');
+  const chapters = [...new Set([...contents.matchAll(/href="([^"#]*\/(?:Der\+Sinn|Das\+Leben)\/\d+\.[^"#]*)"/g)].map(m => m[1]))]; // regex-ok: link paths
+  if (chapters.length !== 81) throw new Error(`zeno: ${chapters.length} chapter links, expected 81`);
+  const parts = [];
+  for (const href of chapters) {
+    const html = await page(root + href, 'windows-1252');
+    const from = html.indexOf('<div class="zenoCOMain">'), to = html.indexOf('<div class="zenoCOFooter">', from);
+    if (from < 0 || to < 0) throw new Error(`zeno: layout ${href}`);
+    const body = textOf(html.slice(from, to).replace(/<sup>[\s\S]*?<\/sup>|<a [^>]*zenoTXKonk[\s\S]*?<\/a>/g, '')); // regex-ok: footnote markers
+    if (!body) throw new Error(`zeno: empty ${href}`);
+    parts.push(body);
+  }
+  return { url: root + base, source: 'Zeno.org', text: parts.join('\n\n'), pages: chapters.length };
+}
+
 async function gather(work) {
+  if (work.archive) return archive(work);
+  if (work.zeno) return zeno();
   if (work.terebess) return terebess(work.terebess);
   if (work.gutenberg) {
     const url = `https://www.gutenberg.org/cache/epub/${work.gutenberg}/pg${work.gutenberg}.txt`;
