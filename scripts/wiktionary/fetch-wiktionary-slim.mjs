@@ -16,7 +16,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const arg = (k, d) => { const i = process.argv.indexOf(`--${k}`); return i < 0 ? d : process.argv[i + 1]; };
 const man = JSON.parse(readFileSync(join(here, "..", "..", "11-multi-language", "wiktionary", "manifest.json"), "utf8"));
 const url = arg("url", man.url);
-if (!url) { console.error("manifest.json has no url yet: the pack has not been published. Pass --url, or build it with scripts/wiktionary/build-fast.mjs."); process.exit(3); }
+if (!url) { console.error("manifest.json has no url yet: the pack has not been published. Pass --url, or build it with instance/fetch-pages.mjs, Panini's instance/read-pages.mjs and instance/sync.mjs."); process.exit(3); }
 const dir = arg("dir", join(homedir(), ".cache", "live_priors", "wiktionary")); mkdirSync(dir, { recursive: true });
 const dest = join(dir, man.name), part = `${dest}.part`;
 

@@ -22,7 +22,7 @@ if (!IN) { console.error("usage: node build-slim.mjs --in <extract.jsonl> --out 
 mkdirSync(join(OUT, "chunks"), { recursive: true });
 const TSV = join(OUT, "unsorted.tsv"), SORTED = join(OUT, "sorted.tsv");
 
-// --tsv: lines already slim (`word<TAB>json`, language by NAME) from build-fast.mjs; --codes: {name: code} to attach.
+// --tsv: lines already slim (`word<TAB>json`, language by NAME) as the reader of pages writes them; --codes: {name: code} to attach.
 const nameToCode = CODES ? JSON.parse(readFileSync(CODES, "utf8")) : {};
 let unmapped = 0;
 let read = 0, kept = 0, rawIn = 0;

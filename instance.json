@@ -69,8 +69,24 @@
  ],
  "install": [
   {
+   "name": "pages",
+   "run": "instance/fetch-pages.mjs",
+   "after": [
+    "page-reader"
+   ],
+   "makes": [
+    "pages"
+   ]
+  },
+  {
    "name": "words",
    "run": "instance/sync.mjs",
+   "needs": [
+    "pages"
+   ],
+   "after": [
+    "page-entries"
+   ],
    "makes": [
     "words"
    ]
