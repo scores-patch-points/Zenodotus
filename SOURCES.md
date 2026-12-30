@@ -379,3 +379,6 @@ rsync -av aleph.gutenberg.org::gutenberg ./gutenberg-mirror/
 ### Requires API keys
 - CText (Chinese Text Project) — free key at ctext.org/tools/api
 - CORE (academic papers) — free key at core.ac.uk/services/api/
+
+## Tao Te Ching editions (2026-12-29)
+`14-holy-texts/tao-te-ching/` — Chinese recensions and translations that are public domain or openly licensed, from Wikisource and Project Gutenberg; each file's header gives translator, source and licence. `node scripts/fetch-tao-te-ching.mjs`. Left out, and why: `14-holy-texts/tao-te-ching/NOT-HELD.md`.
