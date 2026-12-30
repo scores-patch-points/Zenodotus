@@ -1,7 +1,8 @@
 #!/usr/bin/env node
-// Tao Te Ching editions that may be used for any purpose: public domain or
-// openly licensed only. Fair use is not a ground for holding a text here.
-// What was looked at and left out: 14-holy-texts/tao-te-ching/NOT-HELD.md
+// Tao Te Ching editions held here: a public-domain or open-licence basis only.
+// Every header carries rights flags so a user can decide what they need.
+// In-copyright and unverified versions are pointers (pointers/pointers.json),
+// never copies. See 14-holy-texts/tao-te-ching/RIGHTS.md
 //
 //   node scripts/fetch-tao-te-ching.mjs [slug ...]
 
@@ -45,6 +46,9 @@ const WORKS = [
   { slug: 'pl-lemanski-1921', wiki: 'pl', title: 'Tao (tłum. Lemański)', lang: 'pl', translator: 'Jan Lemański (1866-1945)', year: 1921, license: PD('translator d. 1945'), pages: 'linked' },
   { slug: 'ru-konissi-1913', wiki: 'ru', title: 'Тао-Те-Кинг (Лао-цзы; Конисси)', lang: 'ru', translator: 'D. P. Konissi (1862-1940)', year: 1913, note: 'SELECTION: the 1913 edition, edited by Leo Tolstoy, prints only some chapters', license: PD('translator d. before 1956; marked PD-RusEmpire'), pages: ['Тао-Те-Кинг'] },
   { slug: 'ja-inoue', wiki: 'ja', title: '老子道徳経', lang: 'ja', translator: 'Inoue Shuten (1880-1945)', license: PD('translator d. 1945'), note: 'Chinese with kundoku and Japanese reading' },
+  { slug: 'en-giles-1904', wiki: 'en', title: 'The Sayings of Lao Tzŭ', lang: 'en', translator: 'Lionel Giles (1875-1958)', year: 1904, license: PD('in the US only'), life70: 'protected until 2029-01-01', note: 'selection, rearranged by subject', pages: ['Introduction', ...[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `Chapter ${n}`)] },
+  { slug: 'en-heysinger-1903', terebess: 'heysinger', lang: 'en', translator: 'Isaac Winter Heysinger (1842-1917)', year: 1903, license: PD('translator d. 1917'), note: 'The Light of China; verse' },
+  { slug: 'en-crowley', terebess: 'crowley', lang: 'en', translator: 'Aleister Crowley (1875-1947)', license: PD('translator d. 1947'), note: 'Liber CLVII' },
   // translations, openly licensed
   { slug: 'en-wikisource', wiki: 'en', title: 'Translation:Tao Te Ching', lang: 'en', translator: 'Wikisource contributors', license: BYSA },
   { slug: 'et-sarv', wiki: 'et', title: 'Daodejing', lang: 'et', translator: 'Tõnn Sarv', year: 2011, license: 'CC BY-SA 3.0 (permission on file, ticket 2020110110002473); attribution and share-alike required' },
@@ -118,7 +122,34 @@ async function render(w, page) {
   return d.parse;
 }
 
+// The rights flags every held file carries. They describe; they are not advice.
+export function flags(w) {
+  const open = w.license.startsWith('CC ');
+  const ancient = w.license.includes('ancient text');
+  return {
+    rights_status: open ? 'open-licence' : 'public-domain',
+    rights_us: open ? 'licensed' : 'public domain',
+    rights_life70: w.life70 ?? (open ? 'licensed' : w.license.includes('death date not established') ? 'unknown' : 'public domain'),
+    conditions: open || ancient ? 'attribution; share-alike' + (ancient ? ' (for the transcription)' : '') : 'none known',
+  };
+}
+
+async function terebess(page) {
+  const url = `https://terebess.hu/english/tao/${page}.html`;
+  const res = await fetch(url, { headers: { 'User-Agent': UA } });
+  if (!res.ok) throw new Error(`HTTP ${res.status} ${url}`);
+  const bytes = await res.arrayBuffer();
+  const charset = /charset=["']?([\w-]+)/i.exec(new TextDecoder('latin1').decode(bytes))?.[1] ?? 'windows-1250'; // regex-ok: HTML meta
+  const all = textOf(new TextDecoder(charset).decode(bytes));
+  // after the site's list of other versions comes a menu of chapter numbers
+  const rest = all.slice(all.indexOf('More English versions') + 'More English versions'.length).split('\n');
+  const start = rest.findIndex(l => l.trim() && !/^[\d ]+$/.test(l.trim())); // regex-ok: menu numbers
+  if (!all.includes('More English versions') || start < 0) throw new Error(`${page}: layout not recognised`);
+  return { url, source: 'Terebess Asia Online', text: rest.slice(start).join('\n').trim(), pages: 1 };
+}
+
 async function gather(work) {
+  if (work.terebess) return terebess(work.terebess);
   if (work.gutenberg) {
     const url = `https://www.gutenberg.org/cache/epub/${work.gutenberg}/pg${work.gutenberg}.txt`;
     const res = await fetch(url, { headers: { 'User-Agent': UA } });
@@ -153,6 +184,8 @@ async function gather(work) {
   return { url: `https://${work.wiki}.wikisource.org/wiki/${encodeURIComponent(work.title.replaceAll(' ', '_'))}`, source: `Wikisource (${work.wiki}), revision ${main.revid}`, text: parts.join('\n\n'), pages: titles.length };
 }
 
+export { WORKS };
+
 async function main(only) {
   fs.mkdirSync(OUT, { recursive: true });
   let failed = 0;
@@ -169,6 +202,7 @@ async function main(only) {
         `source: ${got.source}`,
         `source_url: ${got.url}`,
         `license: ${work.license}`,
+        ...Object.entries(flags(work)).map(([k, v]) => `${k}: ${v}`),
       ].filter(Boolean).join('\n');
       fs.writeFileSync(path.join(OUT, `tao-te-ching-${work.slug}.txt`), `---\n${front}\n---\n\n${tidy(work.slug, got.text)}\n`);
       console.log('ok  ', work.slug, got.pages, 'pages', got.text.length, 'chars', wordsIn(got.text), 'words');
