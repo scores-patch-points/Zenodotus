@@ -4,13 +4,15 @@
 // pairs under `====Translations====`. This reads that tree directly. Templates are COLLAPSED TO TOKENS, not expanded:
 //   {{lb|en|archaic|slang}} {{q|…}}    → the qualifiers of the sense (where and when it holds), kept, not lost in the gloss
 //   {{plural of|en|cat}} {{… of|…}}    → a form-of pointer {of: cat}
-//   {{n-g|x}} {{gloss|x}} {{l|en|x}}   → their text
+//   {{n-g|x}} {{l|en|x}}               → their text;  {{gloss|x}} → (x), as the page shows it;  {{tcl|de|x}} → x, and a gap
 // Anything else it cannot read is counted per sense (`gaps`): a typed gap, so a page it did not fully read is known and can
 // be sent to wiktextract, the exact path. It never guesses a gloss. No word has one definition and none holds everywhere, so
 // every sense is kept, in order, with its qualifiers.
 //
 // Output entries mirror the slim record shape of project.mjs, with `n` (language NAME). The language CODE comes from a
 // name→code table built from wiktextract's own output (`--codes`), because the names are on the page and the codes are not.
+/** raised when a page is read otherwise than before, so a dictionary made by an older reader is known and made again (instance/sync.mjs). 2 (2026-12-30): an explanation keeps its brackets, {{tcl}} is read */
+export const READER = 2;
 const POS = new Set(["Noun", "Proper noun", "Verb", "Adjective", "Adverb", "Pronoun", "Preposition", "Postposition", "Conjunction", "Interjection",
   "Determiner", "Article", "Particle", "Numeral", "Number", "Prefix", "Suffix", "Infix", "Circumfix", "Interfix", "Affix", "Phrase", "Proverb", "Idiom",
   "Prepositional phrase", "Contraction", "Abbreviation", "Initialism", "Acronym", "Symbol", "Letter", "Character", "Han character", "Hanzi", "Kanji", "Hanja",
@@ -48,7 +50,11 @@ export function readGloss(raw) {
     s = s.replace(/\{\{([^{}]*)\}\}/g, (_, inner) => {
       const a = splitArgs(inner).map((x) => x.trim()); const name = (a[0] || "").toLowerCase();
       if (LABEL.test(name)) { for (const t of a.slice(2)) { const v = t.replace(/^\w+=.*$/, "").trim(); if (v && !SKIP_LABEL.has(v)) tags.push(v); } return ""; }
-      if (/^(?:n-g|non-gloss|ng|gloss|gl|nongloss|def-date|vern|w|pedia|pedlink|l|link|m|mention|ll|m-self|l-self|1|small)$/.test(name)) return name === "w" ? a[a.length - 1] ?? "" : (a.length > 2 ? a[a.length - 1] : a[1] ?? "");
+      // the page shows {{gloss|…}} in brackets: without them "to drink (to drink liquids)" ran together as "to drink to drink liquids" (a fifth or more of the verbs of many languages, 2026-12-30)
+      if (/^(?:gloss|gl)$/.test(name)) { const x = a.slice(1).filter((v) => !/^\w+=/.test(v)).at(-1) ?? ""; return x ? `(${x})` : ""; }
+      // {{tcl|de|dog|id=…}}: the meaning is the English word named; the explanation it fetches from that word's own page is not here, and that is counted
+      if (/^(?:tcl|transclude)$/.test(name)) { st.gaps++; return a.slice(2).find((v) => v && !/^\w+=/.test(v)) ?? ""; }
+      if (/^(?:n-g|non-gloss|ng|nongloss|def-date|vern|w|pedia|pedlink|l|link|m|mention|ll|m-self|l-self|1|small)$/.test(name)) return name === "w" ? a[a.length - 1] ?? "" : (a.length > 2 ? a[a.length - 1] : a[1] ?? "");
       if (isOfTemplate(name)) { if (!st.of) st.of = (a[2] || a[1] || "").replace(/^\w+=.*$/, ""); return ""; }
       if (/^(?:senseid|ref|rfdef|rfv|rfc|attention|rfquote-sense|uxi|ux|usex|quote|syn|ant|hyper|hypo|cln|c|topics|catlangname|cat|categories|catlangcode|top\d?|c2|c3|ws|wikipedia|wp|enum|desc|unk|sup|sub|ib)$/.test(name)) return "";
       st.gaps++; if (st.unread.length < 4 && name) st.unread.push(name); return "";
