@@ -1,20 +1,40 @@
 {
- "name": "wiktionary-slim-2026-10-01-v2.pack",
- "snapshot": "2026-10-01",
+ "name": "wiktionary-slim-2026-12-30.pack",
+ "snapshot": "2026-12-30",
+ "dump": "2026-12-01",
  "packVersion": 1,
- "bytes": 192075476,
- "sha256": "3ca48e8a84125a07279c756e408b219939bb96820851d7ae6d6bb6abb95ba478",
- "chunks": 1429,
- "entries": 10409499,
- "reader": "fast-read.mjs (structural, templates collapsed; senses with an unread template carry gaps)",
- "licence": "Wiktionary text is CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/); attribution: Wiktionary contributors, page histories at https://en.wiktionary.org; this slim projection is a derivative under the same licence.",
- "url": "https://github.com/scores-patch-points/Zenodotus/releases/download/wiktionary-slim-2026-10-01-v2/wiktionary-slim-2026-10-01-v2.pack",
- "note": "v2 adds syn/ant/hyper/hypo (per sense and per entry). Install: node scripts/wiktionary/fetch-wiktionary-slim.mjs. Rebuild from the 2026-10-01 Wikimedia dump: scripts/wiktionary/build-fast.mjs, make-codes.mjs, build-slim.mjs --tsv, pack-slim.mjs.",
- "version": "v2",
+ "bytes": 560658272,
+ "sha256": "cad239c3404baa11fd229fd8c2637b05018bc1b45c519fe50660f7ce373f6fa2",
+ "chunks": 10911,
+ "entries": 10776055,
+ "words": 9013150,
+ "reader": "Panini scripts/wiktionary/fast-read.mjs, reader 4",
+ "licence": "Wiktionary text is CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/); attribution: Wiktionary contributors, page histories at https://en.wiktionary.org; this copy is a derivative under the same licence.",
+ "url": "https://github.com/scores-patch-points/Zenodotus/releases/download/wiktionary-2026-12-30/wiktionary-slim-2026-12-30.pack",
+ "codes": {
+  "name": "codes-2026-12-30.json",
+  "sha256": "c804bdbf759c38788dca03e63ace4cd530a331ea656cedebee72f42643489074",
+  "url": "https://github.com/scores-patch-points/Zenodotus/releases/download/wiktionary-2026-12-30/codes-2026-12-30.json"
+ },
+ "base": {
+  "schema": "WiktionaryBase@2",
+  "reader": 4,
+  "date": "2026-12-01",
+  "through": "2026-12-30",
+  "pack": "wiktionary-slim-2026-12-30.pack",
+  "codes": "codes-2026-12-30.json",
+  "sha256": "cad239c3404baa11fd229fd8c2637b05018bc1b45c519fe50660f7ce373f6fa2",
+  "words": 9013150,
+  "blocks": 10911,
+  "bytes": 560658272,
+  "changed": 567704,
+  "withheld": 0
+ },
+ "note": "A dated copy, not the latest: an instance begins from it and folds in the days since (instance/fetch-pages.mjs, sync.mjs). Wikimedia keeps about 41 days of daily files, so a newer copy is to be published at least monthly; after that the full copy is taken instead.",
  "previous": {
-  "name": "wiktionary-slim-2026-10-01.pack",
-  "sha256": "2546a1542564dc53a75f1992bbd6aabcb392bdc35ebdb78659ca22caf4ddb6df",
-  "url": "https://github.com/scores-patch-points/Zenodotus/releases/download/wiktionary-slim-2026-10-01/wiktionary-slim-2026-10-01.pack",
-  "note": "v1: no synonym/antonym/hypernym lists; still available"
+  "name": "wiktionary-slim-2026-10-01-v2.pack",
+  "sha256": "3ca48e8a84125a07279c756e408b219939bb96820851d7ae6d6bb6abb95ba478",
+  "url": "https://github.com/scores-patch-points/Zenodotus/releases/download/wiktionary-slim-2026-10-01-v2/wiktionary-slim-2026-10-01-v2.pack",
+  "note": "v2, reader 1: far less of each entry; still available"
  }
 }
