@@ -57,7 +57,7 @@ const flushWord = () => { if (cur == null) return; const line = JSON.stringify({
 const flushChunk = () => {
   if (!buf.length) return;
   const body = Buffer.from(buf.join(""));
-  const z = brotliCompressSync(body, { params: { [constants.BROTLI_PARAM_QUALITY]: 9, [constants.BROTLI_PARAM_LGWIN]: 24, [constants.BROTLI_PARAM_SIZE_HINT]: body.length } });
+  const z = brotliCompressSync(body, { params: { [constants.BROTLI_PARAM_QUALITY]: 9, [constants.BROTLI_PARAM_LGWIN]: 18 /* as instance/fold.mjs packs: one setting for every block, so a smaller shipped copy can be made back into the same bytes */, [constants.BROTLI_PARAM_SIZE_HINT]: body.length } });
   const id = sha256(z);
   writeFileSync(join(OUT, "chunks", `${id}.br`), z);
   const first = JSON.parse(buf[0]).w, last = JSON.parse(buf[buf.length - 1]).w;
