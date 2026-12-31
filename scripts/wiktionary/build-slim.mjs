@@ -20,6 +20,8 @@ const arg = (k, d) => { const i = process.argv.indexOf(`--${k}`); return i < 0 ?
 const GLOSS = arg("gloss-lang"), TSV_IN = arg("tsv"), CODES = arg("codes"), IN = arg("in") ?? TSV_IN, OUT = arg("out", "slim"), CHUNK = Number(arg("chunk-mb", 8)) * 1048576;
 if (!IN) { console.error("usage: node build-slim.mjs --in <extract.jsonl> --out <dir>"); process.exit(2); }
 mkdirSync(join(OUT, "chunks"), { recursive: true });
+// The run is sorted in the order a reader compares two words in (JavaScript's, by 16-bit units), not by the file's bytes: the two differ for a rare character beside a compatibility one, and such a word was in the pack and never found.
+const orderOf = (word) => Buffer.from(word, "utf16le").swap16().toString("hex");
 const TSV = join(OUT, "unsorted.tsv"), SORTED = join(OUT, "sorted.tsv");
 
 // --tsv: lines already slim (`word<TAB>json`, language by NAME) as the reader of pages writes them; --codes: {name: code} to attach.
@@ -34,18 +36,18 @@ for await (const line of createInterface({ input: createReadStream(IN), crlfDela
   if (TSV_IN) {
     const tab = line.indexOf("\t"); try { s = JSON.parse(line.slice(tab + 1)); } catch { continue; }
     const code = nameToCode[s.n];
-    if (code) { const { tag, inSuite } = tagOf(code); s = { w: s.w, c: code, tag, st: inSuite, n: s.n, p: s.p, s: s.s, ...(s.t ? { t: s.t } : {}), ...(s.rel ? { rel: s.rel } : {}) }; }
+    if (code) { const { tag, inSuite } = tagOf(code); const { w, ...rest } = s; s = { w, c: code, tag, st: inSuite, ...rest }; } // everything the reader of pages gave is kept: this step names the language and packs, it does not choose
     else { unmapped++; s = { ...s, c: null, tag: null, st: 0 }; } // a language the tables do not name: typed gap, not a guess
   } else {
     let e; try { e = JSON.parse(line); } catch { continue; }
     s = slimOf(e); if (!s) continue;
     if (GLOSS) s.gl = GLOSS; // the language the glosses are WRITTEN in (the edition), not the language of the word
   }
-  if (!w.write(`${s.w.replace(/[\t\n]/g, " ")}\t${JSON.stringify(s)}\n`)) await new Promise((r) => w.once("drain", r));
+  const word = s.w.replace(/[\t\n]/g, " "); if (!w.write(`${orderOf(word)}\t${word}\t${JSON.stringify(s)}\n`)) await new Promise((r) => w.once("drain", r));
   kept++;
 }
 await new Promise((r) => w.end(r));
-execFileSync("sort", ["-t", "\t", "-k1,1", "-s", "-S", "4G", "-T", process.env.TMPDIR || "/mnt/tmp", "-o", SORTED, TSV], { env: { ...process.env, LC_ALL: "C" } });
+execFileSync("sort", ["-t", "\t", "-k1,1", "-s", "-S", process.env.SORT_MEMORY ?? "4G", "-T", process.env.TMPDIR || "/mnt/tmp", "-o", SORTED, TSV], { env: { ...process.env, LC_ALL: "C" } });
 rmSync(TSV);
 
 const chunks = [];
@@ -62,7 +64,7 @@ const flushChunk = () => {
   buf = []; raw = 0; words = 0;
 };
 for await (const line of createInterface({ input: createReadStream(SORTED), crlfDelay: Infinity })) {
-  const tab = line.indexOf("\t"); const word = line.slice(0, tab); const rec = JSON.parse(line.slice(tab + 1));
+  const at = line.indexOf("\t") + 1, tab = line.indexOf("\t", at); const word = line.slice(at, tab); const rec = JSON.parse(line.slice(tab + 1));
   if (word !== cur) { flushWord(); if (raw >= CHUNK) flushChunk(); cur = word; curEntries = []; }
   curEntries.push(rec);
 }
