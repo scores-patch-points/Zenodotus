@@ -71,7 +71,7 @@ for await (const line of createInterface({ input: createReadStream(SORTED), crlf
 }
 flushWord(); flushChunk(); rmSync(SORTED);
 
-const manifest = { version: SLIM_VERSION, built: new Date().toISOString(), source: IN,
+const manifest = { version: SLIM_VERSION, order: "utf-16", built: new Date().toISOString(), source: IN,
   licence: "Wiktionary text is CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/); attribution: Wiktionary contributors, page histories at https://en.wiktionary.org; this slim projection is a derivative under the same licence.",
   glossLanguage: GLOSS ?? "en", reader: TSV_IN ? "fast-read.mjs (structural, templates collapsed; senses with an unread template carry gaps)" : "wiktextract", unmappedEntries: unmapped, ...(LABELS ? { labels: JSON.parse(readFileSync(LABELS, "utf8")) } : {}), entriesRead: read, entriesKept: kept, rawBytesIn: rawIn, chunks };
 writeFileSync(join(OUT, "manifest.json"), JSON.stringify(manifest));
