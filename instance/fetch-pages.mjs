@@ -21,6 +21,7 @@ const listed = [...(await get(`${INCR}/`)).matchAll(/href="(\d{8})\/"/g)].map((m
 const m = json(path.join(HERE, "../11-multi-language/wiktionary/manifest.json"));
 if ((!base || lags() || listed[0] > plain(base.through ?? base.date)) && serves(m, { base, reader, first: listed[0] })) { console.log(`taking the dictionary published for ${m.base.through}: ${(m.bytes / 1e6).toFixed(0)} MB`); const old = base;
   await take(m.url, path.join(D, m.base.pack), "sha256", m.base.sha256); await take(m.codes.url, path.join(D, m.base.codes), "sha256", m.codes.sha256); base = m.base;
+  const layer = JSON.parse(process.env.INSTANCE_CONFIG_JSON).wiktionary.layer; if (m.layer && layer) { await take(m.layer.url, layer, "sha256", m.layer.sha256); fs.writeFileSync(path.join(D, "layer.json"), JSON.stringify(m.layer.record)); } // made from this pack for the one store there is; whoever keeps the layer checks both
   const f = path.join(D, "base.json"); fs.writeFileSync(f + ".tmp", JSON.stringify(base, null, 1)); fs.renameSync(f + ".tmp", f); if (old) for (const n of [old.pack, old.codes]) if (n !== base.pack && n !== base.codes) fs.rmSync(path.join(D, n), { force: true }); }
 const older = lags();
 let start = !base ? null : base.through ? new Date(Date.parse(base.through) + 864e5).toISOString().slice(0, 10) : base.date, full = null; // a fresh full copy begins with its own day, a folded one with the day after
