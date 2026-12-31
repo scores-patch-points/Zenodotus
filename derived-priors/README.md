@@ -203,3 +203,8 @@ sign vocabulary `AlhazenSigns@1`). Built by
 source by regex so they cannot drift. Discipline: pointers pinned by `sha256`;
 the falsifying control is a pointer whose hash no longer matches its source, or
 an eye/schema name here the source no longer declares. `standing: CANDIDATE`.
+
+## Taken out on 2026-12-31
+Tables, old reader code (`native/`), scripts and the cached sounds that nothing used any more: no code in any repo of the suite names them, whole or in parts. The list was traced from every repo's main, not guessed. What experiments found is still here (`native/eval/`, `scripts/udhr-core/`). All of it is in history at 306aee2b:
+
+    git show 306aee2b:<path>
