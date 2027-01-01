@@ -4,7 +4,7 @@
 // identified forms (equal weight per form, no count threshold). EMERGENT classes: the words that no canonical class claims (best cosine under that class's own null bound) cluster by the same bound; they are named `emergent:<n>`, never given a canonical tag.
 // The bound is a NULL, as in janus's Smell@1: for each class, the 95th percentile of the cosines between its centroid and EVERY identified form of the OTHER classes (it was 50 random ones: with all of them there is nothing to draw). No hand-set threshold.
 // Pure and synchronous: it holds vectors it was given (organs/vector-library.js is where they live) and never calls a model. A smell PROPOSES; what it proposes stands only by what follows from it (identity/novels PREREG-ROUND17.md, NOVELS-RESULTS-ROUND17.md).
-export const POS_SMELL_SCHEMA = "PosSmell@1"; 
+export const POS_SMELL_SCHEMA = "PosSmell@1";
 const cos = (a, b) => { let d = 0; for (let i = 0; i < a.length; i++) d += a[i] * b[i]; return d; };
 const unit = (v) => { let n = 0; for (const x of v) n += x * x; n = Math.sqrt(n) || 1; return Float32Array.from(v, (x) => x / n); };
 /** buildCentroids(entries: [{ word, cls, vec }], { seed = 1 }) -> { schema, classes: { cls: { centroid, n, nullP95 } } } */

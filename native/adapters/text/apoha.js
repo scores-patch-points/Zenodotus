@@ -3,7 +3,7 @@
 // A GROUND is a kind in a slice (members with classes). Everything is measured RELATIVE to it, in the ground's own units: rel(v) = (v - G) / s, G the ground's centroid, s its spread (RMS distance of its members to G).
 // A class is the members of that class; its CONTRAST is the rest of the same ground (exclusion within the ground, never a fixed opposite). A claim needs the null (Smell@1: the 95th percentile over every member and class with shuffled labels); below it the system abstains.
 // Pure and synchronous: it holds the vectors it is given (organs/vector-library.js holds them) and never calls a model. A proposal, not a verdict: it stands by what follows from it. Status: EXPERIMENTAL.
-export const APOHA_SCHEMA = "Apoha@1"; 
+export const APOHA_SCHEMA = "Apoha@1";
 const dot = (a, b) => { let s = 0; for (let i = 0; i < a.length; i++) s += a[i] * b[i]; return s; };
 const norm = (a) => Math.sqrt(dot(a, a)) || 1; const cosine = (a, b) => dot(a, b) / (norm(a) * norm(b));
 const mean = (vs, dim) => { const o = new Float64Array(dim); for (const v of vs) for (let i = 0; i < dim; i++) o[i] += v[i]; for (let i = 0; i < dim; i++) o[i] /= Math.max(1, vs.length); return o; };
