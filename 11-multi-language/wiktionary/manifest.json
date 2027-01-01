@@ -3,50 +3,50 @@
  "snapshot": "2026-12-31",
  "dump": "2026-12-01",
  "packVersion": 1,
- "bytes": 562985445,
- "sha256": "0574e5ac98d6270e74bd1528c451c07cc0351d71e9d15030f9d44d57d60df112",
- "chunks": 10933,
- "entries": 10777426,
- "words": 9014186,
- "reader": "Panini scripts/wiktionary/fast-read.mjs, reader 5",
+ "bytes": 581073754,
+ "sha256": "1fe7fa908c5cd13472849bdb02be961730bcc23f157e272514ecdac84eaac3a5",
+ "chunks": 12003,
+ "entries": 12218872,
+ "words": 10368289,
+ "reader": "Panini scripts/wiktionary/fast-read.mjs, reader 6",
  "licence": "Wiktionary text is CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/); attribution: Wiktionary contributors, page histories at https://en.wiktionary.org; this copy is a derivative under the same licence.",
- "url": "https://github.com/scores-patch-points/Zenodotus/releases/download/wiktionary-2026-12-31/wiktionary-slim-2026-12-31.pack",
+ "url": "https://github.com/scores-patch-points/Zenodotus/releases/download/wiktionary-2026-12-31-reader6/wiktionary-slim-2026-12-31.pack",
  "codes": {
   "name": "codes-2026-12-31.json",
   "sha256": "c804bdbf759c38788dca03e63ace4cd530a331ea656cedebee72f42643489074",
-  "url": "https://github.com/scores-patch-points/Zenodotus/releases/download/wiktionary-2026-12-31/codes-2026-12-31.json"
+  "url": "https://github.com/scores-patch-points/Zenodotus/releases/download/wiktionary-2026-12-31-reader6/codes-2026-12-31.json"
  },
  "layer": {
   "name": "layer-2026-12-31.jsonl",
-  "sha256": "a9bcc6ef75f4fb3830a4adb86a20ca0c0eac6d3d97aa0b39b4cc4d0eab54e791",
-  "url": "https://github.com/scores-patch-points/Zenodotus/releases/download/wiktionary-2026-12-31/layer-2026-12-31.jsonl",
+  "sha256": "f88495270fb60307d00f4c74a4a445c3dc2e82e4081669dd7fe1111116eb25c0",
+  "url": "https://github.com/scores-patch-points/Zenodotus/releases/download/wiktionary-2026-12-31-reader6/layer-2026-12-31.jsonl",
   "record": {
-   "of": "0574e5ac98d6270e74bd1528c451c07cc0351d71e9d15030f9d44d57d60df112",
+   "of": "1fe7fa908c5cd13472849bdb02be961730bcc23f157e272514ecdac84eaac3a5",
    "store": "fa9add3225efd7ff56ac518ad6b5af91725d5a2d0325262fd6e8bd2986392b0f",
    "through": "2026-12-31",
-   "words": 418696,
-   "rows": 448222
+   "words": 1703334,
+   "rows": 1741630
   }
  },
  "base": {
   "schema": "WiktionaryBase@2",
-  "reader": 5,
+  "reader": 6,
   "date": "2026-12-01",
   "through": "2026-12-31",
   "pack": "wiktionary-slim-2026-12-31.pack",
   "codes": "codes-2026-12-31.json",
-  "sha256": "0574e5ac98d6270e74bd1528c451c07cc0351d71e9d15030f9d44d57d60df112",
-  "words": 9014186,
-  "blocks": 10933,
-  "bytes": 562985445,
-  "changed": 571136,
+  "sha256": "1fe7fa908c5cd13472849bdb02be961730bcc23f157e272514ecdac84eaac3a5",
+  "words": 10368289,
+  "blocks": 12003,
+  "bytes": 581073754,
+  "changed": 571132,
   "withheld": 0
  },
  "note": "A dated copy, not the latest: an instance begins from it and folds in the days since (instance/fetch-pages.mjs, sync.mjs). Wikimedia keeps about 41 days of daily files, so a newer copy is to be published at least monthly; after that the full copy is taken instead.",
  "previous": {
-  "name": "wiktionary-slim-2026-12-30.pack",
-  "sha256": "cad239c3404baa11fd229fd8c2637b05018bc1b45c519fe50660f7ce373f6fa2",
-  "url": "https://github.com/scores-patch-points/Zenodotus/releases/download/wiktionary-2026-12-30/wiktionary-slim-2026-12-30.pack",
-  "note": "reader 4: places, species and other entries written with a template have no meaning in it; still available"
+  "name": "wiktionary-slim-2026-12-31.pack",
+  "sha256": "0574e5ac98d6270e74bd1528c451c07cc0351d71e9d15030f9d44d57d60df112",
+  "url": "https://github.com/scores-patch-points/Zenodotus/releases/download/wiktionary-2026-12-31/wiktionary-slim-2026-12-31.pack",
+  "note": "reader 5: a reference opening inside a template swallowed the sections after it, so some meanings stand under the wrong language; \"a\" and \"i\" are all but empty; still available"
  }
 }
