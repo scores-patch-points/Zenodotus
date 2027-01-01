@@ -428,7 +428,7 @@ export function foldUniverseAt(forWhom, { holder = null, entries = [], atSeq = n
  * reader has no belief about is its `private` world — the reader is out of
  * the loop on it. A real disagreement on a claim both hold is `contested`,
  * reported apart from both — the being IS in the loop on it. */
-export function universeOf(forWhom, { holder = null, entries = [], atSeq = null, claimOf = null, obligations = [], minTrajectory = 12, from = READER, nullDraws = 40, nullSeed = 42 } = {}) {
+export function universeOf(forWhom, { holder = null, entries = [], atSeq = null, claimOf = null, obligations = [], minTrajectory = 12, from = READER, nullDraws = null, nullSeed = 42 } = {}) {
   const target = holder ?? forWhom.id;
   const body = bodyOf(target);
   const list = Array.isArray(entries) ? entries : [];

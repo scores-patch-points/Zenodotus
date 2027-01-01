@@ -140,7 +140,7 @@ export function clearance(read, { floor = RECURRENCE_FLOOR } = {}) {
 
 /** NUL·Pattern — what each part holds, as slots for kernel/settling.js: who
  *  is present, and the first word each part opens on. */
-export function stuck(read, { pValue, rng, shuffles = 400, openings = null }) {
+export function stuck(read, { pValue, rng, shuffles = null, openings = null }) {
   const steps = read.parts.map((p, k) => ({ present: [...p.present].sort().join("+") || "no one", ...(openings ? { opens: openings[k] ?? "" } : {}) }));
   return settling(steps, { pValue, rng, shuffles });
 }

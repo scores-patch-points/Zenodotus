@@ -40,6 +40,7 @@
 //
 //   node for-whom.mjs --for=english --ground=wp-work-prior-v4 <text>
 //   node for-whom.mjs --for=russian --ground=wp-work-prior-v4 <text>
+import { pastChance } from "./nullcheck.js";
 import { koopmanModes } from "./koopman.js";
 
 // A pure SHA-256 (FIPS 180-4) so this organ loads in a browser as well as in Node: it was `node:crypto`'s createHash and the output
@@ -169,7 +170,7 @@ export function foldForWhom(fold, entry) {
  * from the running per-encounter map, the relevance from the running
  * count, and the Koopman coherence from the folded trajectory. Nothing here
  * re-scans the entries the fold has already absorbed. */
-export function gateForWhomFold(fold, { nullDraws = 40, nullSeed = 42, minDiscovered = 0, minRelevance = 0, minTrajectoryLength = 12 } = {}) {
+export function gateForWhomFold(fold, { nullDraws = null, nullSeed = 42, minDiscovered = 0, minRelevance = 0, minTrajectoryLength = 12 } = {}) {
   const trajectory = Object.freeze([...fold.byEncounter.entries()].sort((a, b) => encounterOrder(a[0], b[0])).map(([, n]) => n));
   const real = coherentMass(trajectory);
   const floor = trajectoryNull(trajectory, { draws: nullDraws, seed: nullSeed });
@@ -269,20 +270,18 @@ export function coherentMass(trajectory = []) {
  * trajectory's ORDER destroyed (shuffled), so any dynamics that survive
  * shuffling are not order-dependent signal. Declared draws + seed (the
  * null-arm's own discipline: a null drawn once is a null drawn zero
- * times). Returns the max coherent mass across the draws — the
- * false-positive floor for "this for-whom found Koopman." */
-export function trajectoryNull(trajectory = [], { draws = 40, seed = 42 } = {}) {
+ * times); undeclared, as many as make a difference to whether this
+ * trajectory clears it (nullcheck.js). Returns the max coherent mass across
+ * the draws — the false-positive floor for "this for-whom found Koopman." */
+export function trajectoryNull(trajectory = [], { draws = null, seed = 42 } = {}) {
   let s = seed >>> 0;
   const rng = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
-  const masses = [];
-  for (let d = 0; d < draws; d += 1) {
+  return pastChance(trajectory.length, () => {
     const shuffled = [...trajectory];
     for (let i = shuffled.length - 1; i > 0; i -= 1) {
       const j = Math.floor(rng() * (i + 1));
       [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
     }
-    masses.push(coherentMass(shuffled));
-  }
-  masses.sort((a, b) => a - b);
-  return masses[Math.max(0, Math.ceil(0.99 * masses.length) - 1)];
+    return coherentMass(shuffled);
+  }, coherentMass(trajectory), { draws }).max;
 }

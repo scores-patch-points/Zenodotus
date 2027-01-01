@@ -281,6 +281,7 @@ export function voidCellsFor({ topic, question = "", openQuestions = [], shadowR
 // admission test a section must pass), REC (what forces the declaration to be
 // revised). EVA then checks the written piece against this declaration, and
 // REC re-opens whatever the void still names as missing.
+import { chanceOf } from "../kernel/nullcheck.js";
 import { cellOf } from "../kernel/cube.js";
 import { createShapeRegister } from "../organs/essay-shape-register.js";
 import { settling } from "../kernel/settling.js";
@@ -791,7 +792,7 @@ export function holonicAssertionSatisfaction(root, { theme = "", index = null, r
 // null built by shuffling the openings, and reports the openings that recur
 // above chance (p < 0.05 by permutation). This is the DETECTOR; Murch flags
 // its findings, Oliveros varies them.
-export function detectRepetition(documentLines = [], { shuffles = 400, pValue = 0.05 } = {}) {
+export function detectRepetition(documentLines = [], { shuffles = null, pValue = 0.05 } = {}) {
   const openings = (documentLines ?? [])
     .map((l) => String(l ?? "").trim())
     .filter((l) => l.length > 20)
@@ -822,12 +823,10 @@ export function detectRepetition(documentLines = [], { shuffles = 400, pValue = 
   // word-distribution is kept, but the ORDER is destroyed. A long leading
   // prefix is real repetition only if it exceeds what word-order-scramble
   // would produce by chance. This is the honest null: order matters.
-  let above = 0;
-  for (let s = 0; s < shuffles; s++) {
+  const { p } = chanceOf(openings.length, () => {
     const scrambled = openings.map((o) => ({ ...o, words: [...o.words].sort(() => Math.random() - 0.5) }));
-    if (maxSharedPrefix(scrambled) >= observed) above++;
-  }
-  const p = (above + 1) / (shuffles + 1); // +1: the observed is itself a draw
+    return maxSharedPrefix(scrambled);
+  }, observed, pValue, { draws: shuffles });
   const repeated = p < pValue ? openings
     .filter((o) => {
       const prefix = o.words.slice(0, 3).join(" ");
@@ -860,7 +859,7 @@ export function detectRepetition(documentLines = [], { shuffles = 400, pValue = 
 //      the paragraph head.
 // Each finding names the sections involved so Sacks varies them WITHOUT
 // randomness — the spice is a chosen off-kilter landing, never a shuffle.
-export function detectRedundancy(documentLines = [], { shuffles = 300, pValue = 0.05 } = {}) {
+export function detectRedundancy(documentLines = [], { shuffles = null, pValue = 0.05 } = {}) {
   const sections = (documentLines ?? []).map((l) => String(l ?? "").trim()).filter((l) => l.length > 20);
   const findings = [];
   // 1. REPEATED OPENINGS — Fisher's test over the section heads.
@@ -942,7 +941,7 @@ export function detectRedundancy(documentLines = [], { shuffles = 300, pValue = 
 // for this purpose. `detectTrajectoryBoredom` refuses (bored:false) below
 // detectRepetition's own stated floor of two sections — a two-turn chat has
 // nothing to compare a trajectory against yet.
-export function detectTrajectoryBoredom(assistantTurns = [], { shuffles = 400, pValue = 0.05 } = {}) {
+export function detectTrajectoryBoredom(assistantTurns = [], { shuffles = null, pValue = 0.05 } = {}) {
   const turns = (assistantTurns ?? []).map((t) => String(t ?? "").trim()).filter((t) => t.length > 20);
   if (turns.length < 2) {
     return { bored: false, basis: null, n: turns.length, findings: [] };
@@ -978,7 +977,7 @@ export function detectTrajectoryBoredom(assistantTurns = [], { shuffles = 400, p
 // already kept. `churning` is true only on never_settles; a typed refusal
 // (too_short, settled_order_untestable) is passed through as the verdict with
 // churning:false — a check that did not run never reports a positive (P41).
-export function detectTrajectoryChurn(assistantTurns = [], { pValue = 0.05, shuffles = 400, rng = Math.random } = {}) {
+export function detectTrajectoryChurn(assistantTurns = [], { pValue = 0.05, shuffles = null, rng = Math.random } = {}) {
   const turns = (assistantTurns ?? []).map((t) => String(t ?? "").trim()).filter((t) => t.length > 20);
   const facts = turns.map((t) => {
     const m = new Map();

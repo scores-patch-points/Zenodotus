@@ -26,7 +26,7 @@
 //   line      everything else: a verse line, a prose paragraph, a sentence
 
 import { syllables, rhymeKeys } from "./sound.js";
-import { permutationCount } from "../kernel/nullcheck.js";
+import { chanceOf } from "../kernel/nullcheck.js";
 import { createSeededRng } from "../kernel/rng.js";
 import { loadReadingRules } from "../kernel/reading-rules.js";
 
@@ -260,10 +260,9 @@ function randomCutCv(totalLen, n, rnd) {
  *  under Math.random (2026-09-29, READING-SPEC S136): 283 of 1,553
  *  live_priors documents with a candidate could read differently on two
  *  runs. */
-export function uniformityP(realCv, totalLen, n, { draws = 200, rnd = createSeededRng({ purpose: "medium.uniformityP", totalLen, n }) } = {}) {
+export function uniformityP(realCv, totalLen, n, { draws = null, level = SEGMENT_LEVEL, rnd = createSeededRng({ purpose: "medium.uniformityP", totalLen, n }) } = {}) {
   if (n < 2 || totalLen < n) return 1;
-  const { ge } = permutationCount(draws, () => randomCutCv(totalLen, n, rnd), (cv) => cv <= realCv);
-  return (ge + 1) / (draws + 1);
+  return chanceOf(n, () => -randomCutCv(totalLen, n, rnd), -realCv, level, { draws }).p;
 }
 
 /** The separators segmentCollection weighs, in the order it tries them: each
@@ -299,8 +298,8 @@ export const SEGMENT_LEVEL = Number.isFinite(_segmentLevel) ? _segmentLevel : un
  * same-N-way cuts of the same material (uniformityP above, p <= `level`) — a
  * candidate that fails this is refused and the next-best tried; failing all
  * of them, the text is one unit. What precedes the accepted separator is
- * front matter, left out and counted. Each null draws max(200, ceil(2/level))
- * cuts, so p can reach the level with one tie. With no `rnd`, each
+ * front matter, left out and counted. Each null draws as many cuts as make a
+ * difference to which side of the level p falls (kernel/nullcheck.js). With no `rnd`, each
  * candidate's null is seeded from its own shape and the same text is always
  * cut the same way; a caller's `rnd` is one stream shared by every candidate.
  */
@@ -309,11 +308,10 @@ export function segmentCollection(text, { level = SEGMENT_LEVEL, rnd } = {}) {
   const { elements, markup } = elementsOf(text);
   const cands = collectionCandidates(elements);
   if (!cands.length) return { units: [{ id: "whole", elements }], separator: null, markup, basis: "no label or heading recurs three times: the text is one unit" };
-  const draws = Math.max(200, Math.ceil(2 / level));
   const pText = (p) => p.toFixed(Math.max(3, 1 - Math.floor(Math.log10(level)))); // never prints a real p as 0 at a strict level
   const refusedNotes = [];
   for (const cand of cands) {
-    const p = uniformityP(cand.cv, elements.length, cand.n, rnd ? { draws, rnd } : { draws });
+    const p = uniformityP(cand.cv, elements.length, cand.n, rnd ? { level, rnd } : { level });
     if (p > level) { refusedNotes.push(`"${cand.sk}" refused (p=${pText(p)}, not more uniform than a random ${cand.n}-way cut)`); continue; }
     const front = elements.findIndex((e) => skeletonOf(e) === cand.sk);
     const units = cand.units.map((u) => ({ id: u.id, elements: u.elements.map((e, i) => ({ ...e, i })) }));

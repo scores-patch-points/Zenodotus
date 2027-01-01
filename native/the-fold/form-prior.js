@@ -457,15 +457,18 @@ function scan(F, window, alpha) {
  * every one of `draws` permuted streams, and sits at least `window` from the
  * last boundary.
  */
-export function kindBoundaries(stream, { window, draws = 20, alpha = 1, seed = 5, slots = "ruler" } = {}) {
+export function kindBoundaries(stream, { window, draws: given = null, alpha = 1, seed = 5, slots = "ruler" } = {}) {
   if (!Number.isInteger(window) || window < 2) throw new TypeError("kindBoundaries: window is declared (an integer ≥ 2)");
-  if (stream.length < 2 * window) return { boundaries: [], score: [], cut: null, window, draws, basis: `${stream.length} instance(s): fewer than two windows of ${window} — nothing to compare`, refused: "too_short" };
+  if (stream.length < 2 * window) return { boundaries: [], score: [], cut: null, window, draws: 0, basis: `${stream.length} instance(s): fewer than two windows of ${window} — nothing to compare`, refused: "too_short" };
   const F = stream.map(factsFor(slots));
   const score = scan(F, window, alpha);
   _seed = seed;
-  const maxima = [];
-  for (let d = 0; d < draws; d++) maxima.push(Math.max(...scan(shuffled(F), window, alpha).filter((x) => x != null)));
-  const cut = Math.max(...maxima);
+  // as many permuted streams as make a difference: from one for each instance, doubled until a doubling that raised the cut as far as the last one did would pass the same candidates
+  const passes = (c) => score.filter((s) => s != null && s > c).length;
+  let cut = -Infinity, draws = 0;
+  const to = (m) => { for (; draws < m; draws++) cut = Math.max(cut, ...scan(shuffled(F), window, alpha).filter((x) => x != null)); };
+  to(given ?? F.length);
+  while (!given) { const was = cut; to(2 * draws); if (passes(cut) === passes(cut + (cut - was))) break; }
   const boundaries = [];
   for (let t = window; t + window <= F.length; t++) {
     const s = score[t];

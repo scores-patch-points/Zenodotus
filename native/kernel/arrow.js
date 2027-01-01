@@ -44,6 +44,7 @@
 // CELL. cellOf("CON", "Pattern"): Structure × Relate × Pattern — terrain
 // Network, stance Tracing. A regularity of ORDER relations traced across
 // the whole; not Paradigm (that is the reader's frame, one domain over).
+import { pastChance } from "./nullcheck.js";
 import { cellOf } from "./cube.js";
 import { lcg } from "./continuation.js";
 
@@ -119,7 +120,7 @@ export function irreversibility(events, k) {
  *               when the preference sat beyond every shuffled draw
  * Every number that produced the verdict is returned beside it.
  */
-export function arrowOf(events, { k = 2, draws = 32, seed = 7, reference = null } = {}) {
+export function arrowOf(events, { k = 2, draws: given = null, seed = 7, reference = null } = {}) {
   if (!Array.isArray(events)) return freeze({ schema: SCHEMA, cell: CELL, verdict: "void", reason: "no ordered sequence", n: 0 });
   if (!Number.isInteger(k) || k < 2) throw new TypeError("arrowOf: k is declared and at least 2 — a 1-gram has no order to reverse");
   if (events.length < k + 1) return freeze({ schema: SCHEMA, cell: CELL, verdict: "void", reason: `fewer than ${k + 1} events — nothing to read backwards`, n: events.length });
@@ -128,8 +129,7 @@ export function arrowOf(events, { k = 2, draws = 32, seed = 7, reference = null 
   const count = events.length - k + 1;
   const observed = jsDivergence(p, reversedGrams(p));
   const rng = lcg(seed);
-  const nulls = [];
-  for (let i = 0; i < draws; i += 1) { const d = symmetricDraw(p, count, rng); nulls.push(jsDivergence(d, reversedGrams(d))); }
+  const { xs: nulls, draws } = pastChance(count, () => { const d = symmetricDraw(p, count, rng); return jsDivergence(d, reversedGrams(d)); }, observed, { draws: given });
   const beyond = nulls.filter((x) => x >= observed).length;
   const rank = beyond / draws;
   const verdict = rank === 0 ? "irreversible" : "reversible";
@@ -142,10 +142,9 @@ export function arrowOf(events, { k = 2, draws = 32, seed = 7, reference = null 
     const pref = (d) => jsDivergence(d, ref) - jsDivergence(d, refRev);
     const obs = pref(p);
     const rng2 = lcg(seed + 1);
-    const nullPref = [];
-    for (let i = 0; i < draws; i += 1) nullPref.push(Math.abs(pref(symmetricDraw(p, count, rng2))));
+    const { xs: nullPref } = pastChance(count, () => Math.abs(pref(symmetricDraw(p, count, rng2))), Math.abs(obs), { draws: given });
     const beyondPref = nullPref.filter((x) => x >= Math.abs(obs)).length;
-    preference = freeze({ observed: obs, rank: beyondPref / draws, min: Math.min(...nullPref), max: Math.max(...nullPref) });
+    preference = freeze({ observed: obs, rank: beyondPref / nullPref.length, min: Math.min(...nullPref), max: Math.max(...nullPref) });
     if (beyondPref === 0 && obs !== 0) direction = obs < 0 ? "forward" : "backward";
   }
 

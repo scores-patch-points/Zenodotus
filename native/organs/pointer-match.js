@@ -13,6 +13,7 @@
 // only the verb, and names and numbers alone say nothing about what happened. The best agreement of pages the index
 // does NOT point to is reported as `rival`, not used as a gate: measured on Permanent DST, same-topic pages carry the same slots
 // (CALLIMACHUS.md §15), so a cross-page null could never be beaten and would only have said "this topic is one topic".
+import { chanceOf } from "../kernel/nullcheck.js";
 import { claimFromSentence } from "./claim-realize.js";
 
 const head = (claim, span) => (span ? claim.rows.find((r) => r.id === span.id) ?? null : null);
@@ -46,10 +47,10 @@ const isRole = (k) => !k.startsWith("anchor:");
 /**
  * A synthesized index sentence is carried by a SET of origin sentences, not one. Greedy cover of its role slots by the page's sentences
  * (each pick must add a role slot; ties broken by document order), then a born null: the coverage k RANDOM sentences of the same page
- * reach (seeded, `draws` permutations; the convention of the margin null, 199). The set is pointed only when its coverage covers at
+ * reach (seeded, drawn as many times as makes a difference: kernel/nullcheck.js). The set is pointed only when its coverage covers at
  * least two role slots and is not reached by chance (p <= 0.05, the house convention).
  */
-export function coverSet(q, sents, { draws = 199, seed = 20261014 } = {}) {
+export function coverSet(q, sents, { draws = null, seed = 20261014 } = {}) {
   const want = new Set([...q].filter(isRole));
   if (want.size < 2 || !sents.length) return null;
   const covered = new Set(), chosen = [];
@@ -61,14 +62,12 @@ export function coverSet(q, sents, { draws = 199, seed = 20261014 } = {}) {
   }
   if (covered.size < 2) return null;
   const rnd = mulberry(seed), k = chosen.length;
-  let ge = 0;
-  for (let d = 0; d < draws; d++) {
+  const { p, under } = chanceOf(sents.length, () => {
     const pick = new Set(); while (pick.size < Math.min(k, sents.length)) pick.add(Math.floor(rnd() * sents.length));
     const c = new Set(); for (const i of pick) sents[i].keys.forEach((x) => want.has(x) && c.add(x));
-    if (c.size >= covered.size) ge++;
-  }
-  const p = (ge + 1) / (draws + 1);
-  return { chosen, covered: [...covered], wanted: want.size, p, pointed: p <= 0.05 };
+    return c.size;
+  }, covered.size, 0.05, { draws });
+  return { chosen, covered: [...covered], wanted: want.size, p, pointed: under };
 }
 
 /**
@@ -76,7 +75,7 @@ export function coverSet(q, sents, { draws = 199, seed = 20261014 } = {}) {
  * `record.sources[].index_trail` names the origin hrefs; an origin source is the pinned source whose url/final_url is that href.
  * `pages` is the markup's own witness (the footnote names the page) and is kept whether or not any sentence set is found.
  */
-export function pointedAtoms(record, { model, draws = 199, seed = 20261014 }) {
+export function pointedAtoms(record, { model, draws = null, seed = 20261014 }) {
   const bySource = new Map();
   for (const a of record.atoms) { if (!bySource.has(a.pinax)) bySource.set(a.pinax, []); bySource.get(a.pinax).push(a); }
   const norm = (u) => String(u ?? "").replace(/#.*$/, "").replace(/\/+$/, "").toLowerCase();

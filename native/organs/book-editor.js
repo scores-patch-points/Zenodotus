@@ -229,7 +229,7 @@ export function makeBookEditor({ lf, ask, parse = null, parser = null, medium, m
   function sacks(piece) {
     if (piece.length < 2) return [];
     const out = [];
-    for (const f of detectRedundancy(piece.map((p) => p.pieces.map((pc) => pc.text).join(" ")), { shuffles: 50 })) {
+    for (const f of detectRedundancy(piece.map((p) => p.pieces.map((pc) => pc.text).join(" ")))) {
       const key = quoted(f.detail);
       if (!key || f.kind === "repetition") continue;
       for (const k of f.sections.slice(1)) {
