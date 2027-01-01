@@ -1,7 +1,7 @@
 # Wiktionary (English edition, all languages) — attribution and licence
 
 The dictionary here is a **derivative of English Wiktionary** (https://en.wiktionary.org), built from the Wikimedia dump
-of **2026-12-01** with the daily files through **2026-12-30** folded in; an instance folds in the days after.
+of **2026-12-01** with the daily files through **2026-12-31** folded in; an instance folds in the days after.
 
 - **Licence:** text from Wiktionary is available under the **Creative Commons Attribution-ShareAlike 4.0** licence
   (https://creativecommons.org/licenses/by-sa/4.0/). This derivative is offered under the **same licence**.
