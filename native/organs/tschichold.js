@@ -315,7 +315,7 @@ export function skeletonOf(e) {
  *  The random cuts are seeded (the same material cuts the same way twice).
  *  `level` defaults to segmentCollection's documented 0.05 so the universal
  *  reader cuts where the stock reader cuts; a caller reading under its own T
- *  passes 1/T, and the draws grow so p can reach it. (1/T over the candidates
+ *  passes 1/T, and the null is drawn until p falls surely on one side of it. (1/T over the candidates
  *  alone would be no test: one candidate gives a level of 1.) */
 export function segmentElements(elements, { rnd = seeded(), level = 0.05 } = {}) {
   const counts = new Map();
@@ -324,9 +324,8 @@ export function segmentElements(elements, { rnd = seeded(), level = 0.05 } = {})
   const cut = (sk) => { const units = []; let cur = null; for (const e of elements) { if (skeletonOf(e) === sk) { if (cur?.elements.length) units.push(cur); cur = { id: e.marker ?? e.text, elements: [] }; continue; } if (cur) cur.elements.push(e); } if (cur?.elements.length) units.push(cur); return units; };
   const cands = [...counts].filter(([, n]) => n >= 3).map(([sk, n]) => { const u = cut(sk); return { sk, n, units: u, cv: u.length ? cv(u.map((x) => x.elements.length)) : Infinity }; }).sort((a, b) => b.n - a.n || a.cv - b.cv);
   if (!cands.length) return { units: [{ id: "whole", elements }], separator: null, basis: "no label or heading recurs three times: the text is one unit" };
-  const draws = Math.max(200, Math.ceil(2 / level));
   for (const cand of cands) {
-    const p = uniformityP(cand.cv, elements.length, cand.n, { rnd, draws });
+    const p = uniformityP(cand.cv, elements.length, cand.n, { rnd, level });
     if (p > level) continue;
     return { units: cand.units.map((u) => ({ id: u.id, elements: u.elements.map((e, i) => ({ ...e, i })) })), separator: cand.sk, basis: `cut at "${cand.sk}" (${cand.n} occurrences, p=${p.toFixed(3)} ≤ ${level} vs a random cut)` };
   }

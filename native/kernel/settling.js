@@ -48,6 +48,7 @@
 // Differentiate·Existence at Pattern grain — NUL·Kind, Unraveling — beside
 // `kindnull` (a declared membership challenged against a random-subset null).
 
+import { chanceOf } from "./nullcheck.js";
 import { ABSENT, createHolograph, admit } from "./bayes-surprise.js";
 import { CANONICALIZATION_FLOOR } from "./corroboration.js";
 
@@ -91,9 +92,9 @@ function factorial(n) { let f = 1; for (let i = 2; i <= n; i++) f *= i; return f
  * `steps`: one fact set per step, in order — Maps or objects slot → value, the
  * shape bayes-surprise.js admits. `pValue` is declared by the caller (P9).
  */
-export function settling(steps, { pValue, shuffles = 400, rng = Math.random, floor = CANONICALIZATION_FLOOR, alpha = 1, gamma = 1 } = {}) {
+export function settling(steps, { pValue, shuffles: given = null, rng = Math.random, floor = CANONICALIZATION_FLOOR, alpha = 1, gamma = 1 } = {}) {
   if (!(pValue > 0 && pValue < 1)) throw new TypeError("settling: pValue is declared by the caller, in (0, 1) — never defaulted (P9)");
-  if (!(shuffles >= 1)) throw new TypeError("settling: shuffles is a positive count");
+  if (given !== null && !(given >= 1)) throw new TypeError("settling: shuffles is a positive count");
   const S = (steps ?? []).map(toMap);
   const n = S.length;
   if (n < floor) return { gap: "too_short", schema: SETTLING_SCHEMA, n, floor, basis: `${n} step(s) cannot hold a value for ${floor}: nothing is decided` };
@@ -116,13 +117,11 @@ export function settling(steps, { pValue, shuffles = 400, rng = Math.random, flo
   if (factorial(n) <= 1 / pValue) {
     return { gap: "settled_order_untestable", ...common, settles: true, p: null, shuffles: 0, basis: `${observed.settled.length} slot(s) hold (run mass ${observed.runMass}), but ${n} step(s) admit only ${factorial(n)} ordering(s) — the shuffle cannot reach p < ${pValue}, so whether they hold BY SEQUENCE is undecided; ${band}` };
   }
-  let atLeast = 0;
-  for (let t = 0; t < shuffles; t++) {
+  const { p, draws: shuffles } = chanceOf(n, () => {
     const perm = S.slice();
     for (let i = perm.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [perm[i], perm[j]] = [perm[j], perm[i]]; }
-    if (runs(perm, slots, floor).runMass >= observed.runMass) atLeast++;
-  }
-  const p = (atLeast + 1) / (shuffles + 1);
+    return runs(perm, slots, floor).runMass;
+  }, observed.runMass, pValue, { draws: given });
   const inSequence = p < pValue;
   return {
     ...common,

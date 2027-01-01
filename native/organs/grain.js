@@ -35,6 +35,7 @@
 //
 // NOT HERE: reading a W corpus into spans (the caller supplies spans from whichever reader it trusts; `uSpansFromRecord` does U), and
 // the ladder is not yet routed through this (it still answers at fixed sizes). Nothing here calls a model.
+import { pastChance } from "../kernel/nullcheck.js";
 import { mergeTestimony } from "./capacity-runner.js";
 import { STANCE_BY_MODE } from "../kernel/cube.js";
 import { seg, sentence } from "./prose-laws.js";
@@ -133,7 +134,7 @@ function permutationsOf(xs) {
  * Split the region against W and measure how far apart they are. `real` is true only when the observed number of held spans beats
  * EVERY draw of the predicate-shuffle null.
  */
-export function splitRegion(region, whom, { draws = 199, seed = 20261014, held = "arrangement" } = {}) {
+export function splitRegion(region, whom, { draws: given = null, seed = 20261014, held = "arrangement" } = {}) {
   if (held !== "arrangement" && held !== "claim") throw new TypeError(`splitRegion: held must be "arrangement" or "claim", not ${JSON.stringify(held)}`);
   const wSpans = (whom ?? []).filter((w) => arrangement(w.claim));
   const wKeys = wSpans.map((w) => arrangement(w.claim));
@@ -166,16 +167,14 @@ export function splitRegion(region, whom, { draws = 199, seed = 20261014, held =
   const subjs = wSpans.map((w) => norm(w.claim.subj));
   const objs = wSpans.map((w) => norm(w.claim.obj));
   const pols = wSpans.map((w) => strictPolarity(w.claim));
-  let exceeded = 0, sum = 0;
-  for (let d = 0; d < draws && wSpans.length; d++) {
+  const { draws, xs } = !wSpans.length ? { draws: 0, xs: [] } : pastChance(wSpans.length, () => {
     const p = preds.slice();
     for (let i = p.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; }
     // claim mode keeps each W span's object and polarity with its subject; only the predicate is dealt again
     const keys = subjs.map((s, i) => (byClaim ? (pols[i] ? `${s}|${p[i]}|${objs[i]}|${pols[i]}` : null) : `${s}|${p[i]}`));
-    const h = heldCount(rKeys, keys);
-    sum += h;
-    if (h >= H.length) exceeded++;
-  }
+    return heldCount(rKeys, keys);
+  }, H.length, { draws: given });
+  const exceeded = xs.filter((h) => h >= H.length).length, sum = xs.reduce((a, h) => a + h, 0);
   const real = H.length > 0 && wSpans.length > 0 && exceeded === 0;
   return {
     H, A,

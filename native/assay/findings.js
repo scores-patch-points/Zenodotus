@@ -29,25 +29,34 @@ const mulberry = (seed) => {
 };
 
 /**
- * pairedMeanCI(deltas, { seed, resamples = 2000, ci = 0.95 }) — bootstrap
- * confidence interval over the per-scenario paired differences.
+ * pairedMeanCI(deltas, { seed, resamples, ci = 0.95 }) — bootstrap
+ * confidence interval over the per-scenario paired differences. Resampled once
+ * for each difference, then doubled until a doubling as large as the last would
+ * not change which side of nothing (0) the interval lies on.
  */
-export function pairedMeanCI(deltas, { seed = 42, resamples = 2000, ci = 0.95 } = {}) {
+export function pairedMeanCI(deltas, { seed = 42, resamples = null, ci = 0.95 } = {}) {
   const n = deltas.length;
   const mean = (xs) => xs.reduce((a, b) => a + b, 0) / xs.length;
   const observed = mean(deltas);
   const rand = mulberry(seed);
   const boot = [];
-  for (let i = 0; i < resamples; i += 1) {
-    let sum = 0;
-    for (let j = 0; j < n; j += 1) sum += deltas[Math.floor(rand() * n)];
-    boot.push(sum / n);
+  const to = (m) => {
+    while (boot.length < m) {
+      let sum = 0;
+      for (let j = 0; j < n; j += 1) sum += deltas[Math.floor(rand() * n)];
+      boot.push(sum / n);
+    }
+    const sorted = [...boot].sort((a, b) => a - b), tail = ((1 - ci) / 2) * m;
+    return [sorted[Math.floor(tail)], sorted[Math.max(0, Math.floor(m - tail) - 1)]];
+  };
+  const side = (lo, hi) => (lo > 0 ? 1 : hi < 0 ? -1 : 0);
+  let [lower, upper] = to(resamples ?? Math.max(1, n));
+  while (!resamples) {
+    const [lo, hi] = to(2 * boot.length), same = side(lo, hi) === side(2 * lo - lower, 2 * hi - upper);
+    [lower, upper] = [lo, hi];
+    if (same) break;
   }
-  boot.sort((a, b) => a - b);
-  const tail = ((1 - ci) / 2) * resamples;
-  const lower = boot[Math.floor(tail)];
-  const upper = boot[Math.floor(resamples - tail) - 1];
-  return { n, observed, lower, upper, ci };
+  return { n, observed, lower, upper, ci, resamples: boot.length };
 }
 
 /**
