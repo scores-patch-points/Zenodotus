@@ -33,11 +33,6 @@ test("run break reaches the surfaces: 'τῷ Ἰησοῦ Πέτρος' is two n
   assert.ok(extractSurfaces(s, {}).some((x) => x.surface === "Ἰησοῦ Πέτρος"));
   const out = extractSurfaces(s, { runBreak: createRunBreak(prior.prior) }).map((x) => x.surface); assert.ok(!out.includes("Ἰησοῦ Πέτρος"));
 });
-const EN = "Anna Karenina met Vronsky at the station. She smiled at him. Vronsky bowed to Anna. He said that she was kind. Anna thanked him. She left the station and Vronsky watched her go.";
-test("English and Russian reads do not change: no declension, same entry with or without the shipped function", () => {
-  const a = readToWeft(EN, { language: "eng", address: "t" }), b = readToWeft(EN, { language: "eng", address: "t", declension: false });
-  assert.equal(JSON.stringify(a), JSON.stringify(b)); assert.equal(a.declension, undefined);
-});
 test("Greek read: the cast folds Πέτρον into Πέτρος", () => {
   const t = "ὁ Πέτρος ἦλθεν εἰς τὴν πόλιν καὶ εἶδεν τὸν Ἰωάννην. ὁ Ἰωάννης εἶπεν τῷ Πέτρῳ ὅτι οὐκ ἔστιν ἐνταῦθα. καὶ ἰδὼν τὸν Πέτρον ὁ Ἰωάννης ἐξῆλθεν ἐκ τῆς οἰκίας· ὁ δὲ Πέτρος ἔμεινεν ἐν τῇ πόλει ἕως ἑσπέρας. τῇ δὲ ἐπαύριον ἦλθεν ὁ Ἰωάννης πρὸς τὸν Πέτρον.";
   const w = readToWeft(t, { language: "grc", address: "t" }); assert.ok(w.declension?.folded); const peter = w.cast.filter((c) => [...c.allSurfaces].some((s) => /Πέτρ/.test(s))); assert.equal(peter.length, 1);

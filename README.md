@@ -12,7 +12,7 @@ This repo is one part of Elinor. No repo holds her, and no part runs alone as he
 - **To read a text:** the one reader, `readDocument` in `reader/reading.js` of [Panini](https://github.com/scores-patch-points/Panini). No dictionary, no read.
 - **To add work:** [the map](https://github.com/scores-patch-points/scores-patch-points) says which repo. Parts never call each other: they write to the instance's one log, Pharos.
 
-**Here** is the library she reads from. The reader is not here: `native/reading.js` only forwards to Panini, and any other reader, chat or log found under `native/`, `serving/` or `mind-pharos/` is older and is not hers.
+**Here** is the library she reads from. The reader is not here: `native/reading.js` only forwards to Panini, and what is left under `native/` is what the library's own scripts and a few other repos still load. Most of the older reader that stood there was removed on 2027-01-01 (it is in the history, last at `213f65a`). Any chat or log under `serving/` or `mind-pharos/` is older and is not hers.
 
 This repo **pulls** the sources — not just catalogs them. Texts are stored as documents with fetch scripts for every API-accessible source.
 
