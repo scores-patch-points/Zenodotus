@@ -76,6 +76,14 @@ export function loadLedger(eot) {
   return l;
 }
 
+/** The log in memory: the built file where there is one (git ignores it, so a fresh copy of the repo has none), else built from the corpus the same way. Nothing is written. */
+export function ledgerHere(corpus = CORPUS) {
+  if (existsSync(LOG)) return loadLedger(JSON.parse(readFileSync(LOG, "utf8")));
+  const manifest = freezeManifest(corpus), ledger = new ProvenanceLedger({ artifact: ARTIFACT });
+  ingest(ledger, manifest, corpus); mintReferents(ledger, { setRoot: manifest.root }); relate(ledger, { corpus }); fileRoot(ledger, { setRoot: manifest.root }); fileVariants(ledger);
+  return ledger;
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
   const manifest = freezeManifest();
   const ledger = new ProvenanceLedger({ artifact: ARTIFACT });

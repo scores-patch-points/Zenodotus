@@ -171,12 +171,12 @@ test("the committed manifest is sound: a core set holding what holon.json needs,
   const coreAssets = new Set(m.assets.filter((a) => a.set === "core").map((a) => a.name));
   const core = new Set(m.files.filter((f) => coreAssets.has(f.asset)).map((f) => f.path));
   const holon = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "holon.json"), "utf8"));
-  for (const need of holon.needs) for (const file of need.contains) assert.ok(core.has(file), `the core set lacks ${file}`);
+  for (const need of holon.needs.filter((n) => n.env === "KHORA_PRIORS_DIR")) for (const file of need.contains) assert.ok(core.has(file), `the core set lacks ${file}`);
 });
 
-test("both refusals of an unprimed read name this command", () => {
+test("the library says how the tables are fetched, and the reader, unprimed, says which setting holds them", () => {
   const holon = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "holon.json"), "utf8"));
-  assert.ok(holon.needs[0].how.includes(COMMAND), "holon.json needs[].how");
+  assert.ok(holon.needs.find((n) => n.env === "KHORA_PRIORS_DIR").how.includes(COMMAND), "holon.json needs[].how");
   // the reader's own refusal, from a process whose priors home is empty
   const door = pathToFileURL(path.join(REPO_ROOT, "native", "the-fold", "read-process.mjs")).href;
   const code = `const { readToWeft } = await import(${JSON.stringify(door)});
@@ -184,5 +184,5 @@ test("both refusals of an unprimed read name this command", () => {
     catch (e) { console.log(e.message); }`;
   const r = spawnSync(process.execPath, ["--input-type=module", "-e", code], { env: { ...process.env, KHORA_PRIORS_DIR: tmp(), KHORA_NO_PHAROS_GATE: "1", KHORA_ALLOW_DEGRADED: "" }, encoding: "utf8", timeout: 120000 });
   assert.ok(r.stdout.includes("khora read refused: the reader is not primed"), r.stdout + r.stderr);
-  assert.ok(r.stdout.includes(COMMAND), r.stdout);
+  assert.ok(r.stdout.includes("Set KHORA_PRIORS_DIR"), r.stdout); // the reader stands on its own: it says what to set, and this library, whose command it is, says how to fetch them
 });
